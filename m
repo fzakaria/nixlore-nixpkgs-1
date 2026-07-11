@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Restic: add unitConfig option
-Date: Sun, 14 Jun 2026 21:16:57 +0000
-Message-ID: <368234.rc3410265689@nixpkgs.nixlore.dev>
-In-Reply-To: <368234.patch.21fb5a168039@nixpkgs.nixlore.dev>
-References: <368234@nixpkgs.nixlore.dev> <368234.patch.21fb5a168039@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dd_rescue
+Date: Sat, 11 Jul 2026 00:16:25 +0000
+Message-ID: <368282.c4940668552@nixpkgs.nixlore.dev>
+In-Reply-To: <368282@nixpkgs.nixlore.dev>
+References: <368282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368234#discussion_r3410265689
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368282#issuecomment-4940668552
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
-> @@ -199,6 +199,15 @@ in
-> [...]
->            };
-> +          customUnitConfig = {
-> +            inherit passwordFile paths;
-> +            repository = remoteRepository;
-> +            unitConfig = {
-> +              documentation = [ "custom-unit-config-was-written" ];
-> +              # confirm that nested attrs also merge
-> +              serviceConfig = { };
-
-```suggestion
-              serviceConfig = {
-                ExecPreStart = "${lib.getExe' echo coreutils} works";
-              };
-```
+Now working: https://hydra.nixos.org/build/336885231

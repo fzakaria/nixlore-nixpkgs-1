@@ -2,14 +2,14 @@ From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: bibata-cursors-translucent
 Date: Sat, 11 Jul 2026 00:30:45 +0000
-Message-ID: <382952.c4940751586@nixpkgs.nixlore.dev>
+Message-ID: <382952.closed.1783729845@nixpkgs.nixlore.dev>
 In-Reply-To: <382952@nixpkgs.nixlore.dev>
 References: <382952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382952#issuecomment-4940751586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382952
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now working: https://hydra.nixos.org/build/336876662
+Closed.

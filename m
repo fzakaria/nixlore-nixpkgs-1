@@ -1,15 +1,17 @@
-From: "fabian-mv" <fabian-mv@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dufs: init module
-Date: Mon, 29 Jun 2026 20:29:01 +0000
-Message-ID: <400582.c4836740509@nixpkgs.nixlore.dev>
-In-Reply-To: <400582@nixpkgs.nixlore.dev>
-References: <400582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/synapse: implement more advanced integration test
+Date: Sat, 11 Jul 2026 17:56:43 +0000
+Message-ID: <400845.rc3564744385@nixpkgs.nixlore.dev>
+In-Reply-To: <400845.patch.fa813ababda0@nixpkgs.nixlore.dev>
+References: <400845@nixpkgs.nixlore.dev> <400845.patch.fa813ababda0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400582#issuecomment-4836740509
-X-GitHub-Login: fabian-mv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400845#discussion_r3564744385
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jackwilsdon i do the same for my dufs deployment, simply copied this module and use it. thanks for your work :) sad to see that this didnt get merged when the pr was created over a year ago
+> diff --git a/pkgs/by-name/ru/rust-federation-tester/package.nix b/pkgs/by-name/ru/rust-federation-tester/package.nix
+
+https://github.com/MTRNord/rust-federation-tester/releases/tag/v0.5.2

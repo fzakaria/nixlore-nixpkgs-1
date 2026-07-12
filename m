@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_lens_2024.11.261604_=E2=86=92_2025.5.81206?=
-Date: Thu, 09 Jul 2026 05:54:21 +0000
-Message-ID: <408265.closed.1783576461@nixpkgs.nixlore.dev>
-In-Reply-To: <408265@nixpkgs.nixlore.dev>
-References: <408265@nixpkgs.nixlore.dev>
+Subject: Re: nixos/userborn: breaks `nixos-install`
+Date: Sun, 12 Jul 2026 22:13:15 +0000
+Message-ID: <408507.c4952976256@nixpkgs.nixlore.dev>
+In-Reply-To: <408507@nixpkgs.nixlore.dev>
+References: <408507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408265
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408507#issuecomment-4952976256
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I don't think we should be managing users during the installation phase. This should be done on first boot by userborn (and that's also how it currently works).

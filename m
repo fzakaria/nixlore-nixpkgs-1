@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaymsg_workspace: init at 0.1.1
-Date: Fri, 10 Jul 2026 22:15:46 +0000
-Message-ID: <406209.c4939960401@nixpkgs.nixlore.dev>
-In-Reply-To: <406209@nixpkgs.nixlore.dev>
-References: <406209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libhangul: 0.1.0 -> 0.2.0
+Date: Mon, 13 Jul 2026 20:55:06 +0000
+Message-ID: <406162.rc3574084116@nixpkgs.nixlore.dev>
+In-Reply-To: <406162.patch.24b041cfa87b@nixpkgs.nixlore.dev>
+References: <406162@nixpkgs.nixlore.dev> <406162.patch.24b041cfa87b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406209#issuecomment-4939960401
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406162#discussion_r3574084116
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/li/libhangul/package.nix b/pkgs/by-name/li/libhangul/package.nix
+> @@ -1,29 +1,42 @@
+> [...]
+> +  version = "0.2.0";
+>  
+> -  src = fetchurl {
+> -    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/libhangul/libhangul-${finalAttrs.version}.tar.gz";
+> -    sha256 = "0ni9b0v70wkm0116na7ghv03pgxsfpfszhgyj3hld3bxamfal1ar";
+> +  src = fetchFromGitHub {
+> +    owner = "libhangul";
+> +    repo = "libhangul";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3155
+this upstream is used by alpine

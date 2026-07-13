@@ -1,15 +1,15 @@
-From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networkd RouteTable required to be an int
-Date: Mon, 29 Jun 2026 20:30:46 +0000
-Message-ID: <288811.closed.1782765046@nixpkgs.nixlore.dev>
-In-Reply-To: <288811@nixpkgs.nixlore.dev>
-References: <288811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socket_vmnet: init at 1.1.4
+Date: Mon, 13 Jul 2026 01:29:11 +0000
+Message-ID: <288822.c4953643329@nixpkgs.nixlore.dev>
+In-Reply-To: <288822@nixpkgs.nixlore.dev>
+References: <288822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288811
-X-GitHub-Login: jackwilsdon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288822#issuecomment-4953643329
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as stale.

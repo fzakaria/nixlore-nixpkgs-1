@@ -1,27 +1,34 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libhangul: 0.1.0 -> 0.2.0
-Date: Mon, 13 Jul 2026 20:55:06 +0000
-Message-ID: <406162.rc3574084116@nixpkgs.nixlore.dev>
-In-Reply-To: <406162.patch.24b041cfa87b@nixpkgs.nixlore.dev>
-References: <406162@nixpkgs.nixlore.dev> <406162.patch.24b041cfa87b@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 20:57:33 +0000
+Message-ID: <406162.c4962617368@nixpkgs.nixlore.dev>
+In-Reply-To: <406162@nixpkgs.nixlore.dev>
+References: <406162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406162#discussion_r3574084116
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406162#issuecomment-4962617368
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libhangul/package.nix b/pkgs/by-name/li/libhangul/package.nix
-> @@ -1,29 +1,42 @@
-> [...]
-> +  version = "0.2.0";
->  
-> -  src = fetchurl {
-> -    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/libhangul/libhangul-${finalAttrs.version}.tar.gz";
-> -    sha256 = "0ni9b0v70wkm0116na7ghv03pgxsfpfszhgyj3hld3bxamfal1ar";
-> +  src = fetchFromGitHub {
-> +    owner = "libhangul";
-> +    repo = "libhangul";
+## `nixpkgs-review` result
 
-this upstream is used by alpine
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 406162 --additional-package libhangul.tests`
+Commit: `24b041cfa87b0edae65f29682cf5a197917eb8e5`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- libhangul.tests
+
+  :white_check_mark: 4 packages built:
+
+- fcitx5-hangul
+- ibus-engines.hangul
+- libhangul
+- nabi

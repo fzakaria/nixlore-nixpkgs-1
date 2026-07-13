@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fuse-t: init at 1.0.42
-Date: Mon, 13 Jul 2026 02:23:51 +0000
-Message-ID: <348804.c4953873219@nixpkgs.nixlore.dev>
+Date: Mon, 13 Jul 2026 02:34:49 +0000
+Message-ID: <348804.c4953916454@nixpkgs.nixlore.dev>
 In-Reply-To: <348804@nixpkgs.nixlore.dev>
 References: <348804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348804#issuecomment-4953873219
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348804#issuecomment-4953916454
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne We don’t generally close PRs just for being inactive for a while, is there something in particular about this one that made you do so?
+@emilazy I was going to shorten the "darwin PRs to review" queue for myself this way, sorry if I overstepped. Is there any documentation on this, or is this just common sense?

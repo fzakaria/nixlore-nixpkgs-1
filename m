@@ -1,33 +1,20 @@
-From: "MOHENOO" <MOHENOO@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: plex-desktop: Unable to utilize hardware acceleration for decoding
-Date: Tue, 14 Jul 2026 15:34:14 +0000
-Message-ID: <379807.c4971004852@nixpkgs.nixlore.dev>
+Date: Tue, 14 Jul 2026 16:50:09 +0000
+Message-ID: <379807.c4971746064@nixpkgs.nixlore.dev>
 In-Reply-To: <379807@nixpkgs.nixlore.dev>
 References: <379807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379807#issuecomment-4971004852
-X-GitHub-Login: MOHENOO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379807#issuecomment-4971746064
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running applications under Hyprland using native Wayland, hardware-accelerated video decoding does not work. However, if the application is forced to run through XWayland, hardware acceleration works correctly.
+I am not immediately able to reproduce this on Hyprland. There is a PR that's meant to fix some issues with hardware decoding. I would recommend trying https://github.com/NixOS/nixpkgs/pull/528535 to see if this helps.
 
-For example, the following configuration enables hardware acceleration:
-
-```nix
-plex-desktop.override {
-  extraEnv = {
-    WAYLAND_DISPLAY = "";
-  };
-}
+```bash
+export NIXPKGS_ALLOW_UNFREE=1
+nix run github:samhatter/nixpkgs/plex-desktop-disabling-bundled-gmmlib#plex-desktop --impure
 ```
-
-If the application runs under Wayland (without overriding WAYLAND_DISPLAY), it produces the following warning:
-
-```text
-libEGL warning: egl: failed to create dri2 screen
-```
-
-In this case, hardware acceleration is not available.

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] enchant: 2.6.9 -> 2.8.21
-Date: Tue, 07 Jul 2026 13:50:57 +0000
-Message-ID: <315615.c4904544567@nixpkgs.nixlore.dev>
+Date: Thu, 16 Jul 2026 20:18:32 +0000
+Message-ID: <315615.c4996200242@nixpkgs.nixlore.dev>
 In-Reply-To: <315615@nixpkgs.nixlore.dev>
 References: <315615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315615#issuecomment-4904544567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315615#issuecomment-4996200242
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for enchant is: https://rrthomas.github.io/enchant/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/rrthomas/enchant/releases/tag/v2.8.18)
+- [Release on GitHub](https://github.com/rrthomas/enchant/releases/tag/v2.8.19)
 
-- [Compare changes on GitHub](https://github.com/rrthomas/enchant/compare/v2.6.9...v2.8.18)
+- [Compare changes on GitHub](https://github.com/rrthomas/enchant/compare/v2.6.9...v2.8.19)
 
 ###### Impact
 
@@ -35,16 +35,16 @@ meta.homepage for enchant is: https://rrthomas.github.io/enchant/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 2.8.18 with grep in /nix/store/c00lx2hqgdr32msx64zz73hx7zw70fp8-enchant-2.8.18
-- found 2.8.18 in filename of file in /nix/store/c00lx2hqgdr32msx64zz73hx7zw70fp8-enchant-2.8.18
+- found 2.8.19 with grep in /nix/store/6cp0g3703ibxyjsbqzrkblm1rbmxi3hs-enchant-2.8.19
+- found 2.8.19 in filename of file in /nix/store/6cp0g3703ibxyjsbqzrkblm1rbmxi3hs-enchant-2.8.19
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-850 total rebuild path(s)
+857 total rebuild path(s)
 
-850 package rebuild(s)
+855 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -103,7 +103,7 @@ beam27Packages.elvis-erlang
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/c00lx2hqgdr32msx64zz73hx7zw70fp8-enchant-2.8.18 \
+nix-store -r /nix/store/6cp0g3703ibxyjsbqzrkblm1rbmxi3hs-enchant-2.8.19 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -115,16 +115,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A enchant https://github.com/r-ryantm/nixpkgs/archive/fad447cad4873b12dbc935ace9b39b0e6bef8f52.tar.gz
+nix-build -A enchant https://github.com/r-ryantm/nixpkgs/archive/c904ce3b2f8c4d89add3cbb9ebe8a6bbb46eb63c.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/fad447cad4873b12dbc935ace9b39b0e6bef8f52#enchant
+nix build github:r-ryantm/nixpkgs/c904ce3b2f8c4d89add3cbb9ebe8a6bbb46eb63c#enchant
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/c00lx2hqgdr32msx64zz73hx7zw70fp8-enchant-2.8.18
-ls -la /nix/store/c00lx2hqgdr32msx64zz73hx7zw70fp8-enchant-2.8.18/bin
+ls -la /nix/store/6cp0g3703ibxyjsbqzrkblm1rbmxi3hs-enchant-2.8.19
+ls -la /nix/store/6cp0g3703ibxyjsbqzrkblm1rbmxi3hs-enchant-2.8.19/bin
 ```
 ---
 

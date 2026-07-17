@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playdate-sdk: init at 3.1.0
-Date: Fri, 17 Jul 2026 11:33:56 +0000
-Message-ID: <320806.rc3602791707@nixpkgs.nixlore.dev>
-In-Reply-To: <320806.patch.cd7e23422b24@nixpkgs.nixlore.dev>
-References: <320806@nixpkgs.nixlore.dev> <320806.patch.cd7e23422b24@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 11:36:38 +0000
+Message-ID: <320806.rc3602807978@nixpkgs.nixlore.dev>
+In-Reply-To: <320806.rc3602791707@nixpkgs.nixlore.dev>
+References: <320806@nixpkgs.nixlore.dev> <320806.rc3602791707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320806#discussion_r3602791707
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320806#discussion_r3602807978
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/applications
 > +    cp "''${desktopItems[0]}/share/applications/PlaydateSimulator.desktop" $out/share/applications/
 
-Could also use `copyDesktopItems` in nativeBuildInputs instead.
+Wasn't aware of that one thanks :)

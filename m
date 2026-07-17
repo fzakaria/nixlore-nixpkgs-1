@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: ignore warnings when falling back to kqueue on x86_64-darwin to avoid test failures
-Date: Sat, 11 Jul 2026 11:10:18 +0000
-Message-ID: <348482.closed.1783768218@nixpkgs.nixlore.dev>
-In-Reply-To: <348482@nixpkgs.nixlore.dev>
-References: <348482@nixpkgs.nixlore.dev>
+Subject: Re: Module request: it-tools
+Date: Fri, 17 Jul 2026 06:25:38 +0000
+Message-ID: <348389.closed.1784269538@nixpkgs.nixlore.dev>
+In-Reply-To: <348389@nixpkgs.nixlore.dev>
+References: <348389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348482
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348389
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed as not planned.

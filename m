@@ -1,23 +1,44 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libeufin: don't override patch phase
-Date: Fri, 17 Jul 2026 14:07:39 +0000
-Message-ID: <407028.r4723391124@nixpkgs.nixlore.dev>
+Date: Fri, 17 Jul 2026 14:13:18 +0000
+Message-ID: <407028.c5004165053@nixpkgs.nixlore.dev>
 In-Reply-To: <407028@nixpkgs.nixlore.dev>
 References: <407028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407028#pullrequestreview-4723391124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/407028#issuecomment-5004165053
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result for [#407028](https://github.com/NixOS/nixpkgs/pull/407028)
 
-> Overriding `patchPhase` is an anti-pattern.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Is it because we'd [essentially be skipping `patches`](https://github.com/NixOS/nixpkgs/blob/dce745ce155ce35a8121ee7280e7ae53559cead3/pkgs/stdenv/generic/setup.sh#L1379-L1406) or are there other reasons?
+Command: `nixpkgs-review pr 407028`
+Commit: [`0824c31d31b29e7082c119525482a1bedd4cdd21`](https://github.com/NixOS/nixpkgs/commit/0824c31d31b29e7082c119525482a1bedd4cdd21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0824c31d31b29e7082c119525482a1bedd4cdd21..pull/407028/head))
+Merge: [`1f2a0762ca78b8e0223f0ff70c7806cc15aa89f9`](https://github.com/NixOS/nixpkgs/commit/1f2a0762ca78b8e0223f0ff70c7806cc15aa89f9)
 
-**PS:** out of curiosity, are there other anti-patterns like this that you know of or are mentioned somewhere?
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/29586481339
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libeufin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libeufin
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- libeufin

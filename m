@@ -1,15 +1,32 @@
-From: "bbaserdem" <bbaserdem@users.noreply.github.com>
+From: "TheKK" <TheKK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhancement: syncthing w/ CAP_CHOWN and CAP_FOWNER
-Date: Mon, 06 Jul 2026 16:31:18 +0000
-Message-ID: <338485.c4895210198@nixpkgs.nixlore.dev>
-In-Reply-To: <338485@nixpkgs.nixlore.dev>
-References: <338485@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `pkgsCross.mingwW64.abseil-cpp` and `pkgsCross.mingw32.abseil-cpp`
+Date: Fri, 17 Jul 2026 11:40:44 +0000
+Message-ID: <338152.c5002883275@nixpkgs.nixlore.dev>
+In-Reply-To: <338152@nixpkgs.nixlore.dev>
+References: <338152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338485#issuecomment-4895210198
-X-GitHub-Login: bbaserdem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338152#issuecomment-5002883275
+X-GitHub-Login: TheKK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CopyOwnershipFromParent is bugged and pretty much not working; https://github.com/syncthing/syncthing/issues/8399 so not sure if adding this would do anything meaningful. Maybe it would enable sync ownership in folder options without running root, so worth doing this?
+```nix
+nix-repl> lib.version
+"26.05.20260716.e4f72d0"
+```
+I think I get it now: there are multiple thread models mingw could pick for its toolchain
+```nix
+nix-repl> pkgsCross.mingwW64.threads.model
+"mcf"
+
+nix-repl> pkgsCross.mingw32.threads.model
+"mcf"
+```
+You could also check it by running GCC
+```bash
+> x86_64-w64-mingw32-g++ -v 2>&1 | grep "Thread model"
+Thread model: mcf
+```
+And `<pthread.h>` only exists when the thread model of toolchain is `posix`, which violates the assumption abseil made, "mingw always has <pthread.h>". I believe this issue should be fixed in abseil.

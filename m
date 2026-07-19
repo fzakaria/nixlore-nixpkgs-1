@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkhunter: init at 1.4.6
-Date: Wed, 08 Jul 2026 13:37:16 +0000
-Message-ID: <289850.c4915362841@nixpkgs.nixlore.dev>
-In-Reply-To: <289850@nixpkgs.nixlore.dev>
-References: <289850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.arm-preprocessing: init at 0.2.0
+Date: Sun, 19 Jul 2026 09:04:07 +0000
+Message-ID: <289823.closed.1784451847@nixpkgs.nixlore.dev>
+In-Reply-To: <289823@nixpkgs.nixlore.dev>
+References: <289823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289850#issuecomment-4915362841
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289823
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @D3vil0p3r unhide is now available. Are you still interested in adding this package?
-
-If in your opinion is not worth, I can close this PR. Just let me know.
+Closed without merging.

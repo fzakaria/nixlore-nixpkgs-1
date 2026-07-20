@@ -1,21 +1,17 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: llvm does not enable `LLVM_ENABLE_ZSTD` for handling zstd compressed debug sections
-Date: Tue, 14 Jul 2026 08:23:12 +0000
-Message-ID: <347795.c4966893955@nixpkgs.nixlore.dev>
-In-Reply-To: <347795@nixpkgs.nixlore.dev>
-References: <347795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: create the stdenv team
+Date: Mon, 20 Jul 2026 15:42:09 +0000
+Message-ID: <347959.c5024141554@nixpkgs.nixlore.dev>
+In-Reply-To: <347959@nixpkgs.nixlore.dev>
+References: <347959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347795#issuecomment-4966893955
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347959#issuecomment-5024141554
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this still really needed?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes I would say so.
-
-> IIRC this is a simple change and now with the help of llm, anyone interested can do this IMO.
-
-I don't use LLMs, but I might be able to give it a go anyway.
+https://discourse.nixos.org/t/is-there-a-better-problems-maintainerless-for-system-auditing/79034/15

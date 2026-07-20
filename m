@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/modules/programs/uutils-coreutils.nix
-Date: Thu, 09 Jul 2026 14:43:02 +0000
-Message-ID: <402632.c4926263377@nixpkgs.nixlore.dev>
-In-Reply-To: <402632@nixpkgs.nixlore.dev>
-References: <402632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atomic-{cli,browser,server}: init at 0.40.0
+Date: Mon, 20 Jul 2026 04:17:50 +0000
+Message-ID: <402598.rc3612004215@nixpkgs.nixlore.dev>
+In-Reply-To: <402598.rc3542845072@nixpkgs.nixlore.dev>
+References: <402598@nixpkgs.nixlore.dev> <402598.rc3542845072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/402632#issuecomment-4926263377
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402598#discussion_r3612004215
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/at/atomic-browser/package.nix b/pkgs/by-name/at/atomic-browser/package.nix
+> @@ -0,0 +1,54 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  nodejs,
+> +  fetchFromGitHub,
+> +  pnpm_9,
 
-https://discourse.nixos.org/t/how-to-use-uutils-coreutils-instead-of-the-builtin-coreutils/8904/43
+Looks like requiring @OluchiTheAnalyst to update this PR to use newer version, later version such as 0.40.3 should be installable using later pnpm versions.

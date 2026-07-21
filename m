@@ -1,17 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Adopt some Lua packages
-Date: Tue, 21 Jul 2026 12:52:59 +0000
-Message-ID: <288665.r4744745473@nixpkgs.nixlore.dev>
+Date: Tue, 21 Jul 2026 13:01:08 +0000
+Message-ID: <288665.merged.1784638868@nixpkgs.nixlore.dev>
 In-Reply-To: <288665@nixpkgs.nixlore.dev>
 References: <288665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288665#pullrequestreview-4744745473
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288665
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: notklea <notklea@users.noreply.github.com>
+Merged into master as 783873250088ecb58c4109612732cf42078ec33c.

@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/userborn: breaks `nixos-install`
-Date: Sun, 12 Jul 2026 22:13:15 +0000
-Message-ID: <408507.c4952976256@nixpkgs.nixlore.dev>
-In-Reply-To: <408507@nixpkgs.nixlore.dev>
-References: <408507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: map kernel make flags to what zfs expects
+Date: Tue, 21 Jul 2026 17:36:50 +0000
+Message-ID: <408433.c5037132904@nixpkgs.nixlore.dev>
+In-Reply-To: <408433@nixpkgs.nixlore.dev>
+References: <408433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/408507#issuecomment-4952976256
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/408433#issuecomment-5037132904
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we should be managing users during the installation phase. This should be done on first boot by userborn (and that's also how it currently works).
+This should fix #473637

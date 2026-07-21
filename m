@@ -1,19 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Lunitur" <Lunitur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extlinux-conf-builder.sh: silence directory not found error
-Date: Mon, 29 Jun 2026 02:51:07 +0000
-Message-ID: <397762.r4588635776@nixpkgs.nixlore.dev>
-In-Reply-To: <397762@nixpkgs.nixlore.dev>
-References: <397762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add Brother MFC-L3730CDN printer drivers
+Date: Tue, 21 Jul 2026 02:09:27 +0000
+Message-ID: <397977.closed.1784599767@nixpkgs.nixlore.dev>
+In-Reply-To: <397977@nixpkgs.nixlore.dev>
+References: <397977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397762#pullrequestreview-4588635776
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397977
+X-GitHub-Login: Lunitur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, hides the harmless error during sdImage builds.
-
-Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
+Closed without merging.

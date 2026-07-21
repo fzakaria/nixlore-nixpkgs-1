@@ -1,30 +1,18 @@
-From: "ynty" <ynty@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to add / run packages with pixi
-Date: Sun, 19 Apr 2026 09:33:46 +0000
-Message-ID: <316443.c4275612259@nixpkgs.nixlore.dev>
-In-Reply-To: <316443@nixpkgs.nixlore.dev>
-References: <316443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epson_201601w: init at 1.0.1
+Date: Tue, 21 Jul 2026 13:02:50 +0000
+Message-ID: <316496.c5034376985@nixpkgs.nixlore.dev>
+In-Reply-To: <316496@nixpkgs.nixlore.dev>
+References: <316496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316443#issuecomment-4275612259
-X-GitHub-Login: ynty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316496#issuecomment-5034376985
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I prefer using `pkgs.buildFHSUserEnv` to wrap `pixi` installed using home-manager (so that I don't have to use `nix develop` and bash).
-> 
-> Here's what I did:
-> 
-> { lib, pkgs, ... }:
-> {
->   home.packages = [
->     (pkgs.buildFHSUserEnv {
->       name = "pixi";
->       runScript = "pixi";
->       targetPkgs = pkgs: with pkgs; [ pixi ];
->     })
->   ];
-> }
+> there is a new version of driver. But I don't have enough time to change package nor testing it.
+> Also I should resolve conflict in maintainer-list.nix file and force-push, am I right?
 
-Is it a good idea to provide a `pixi-fhs` package in nixpkgs (like `vscode-fhs`, `zed-editor-fhs`, etc.)?
+Yes, if there's still a merge conflict you should fix it preferably when you get time to update the package, and test it, since it will likely happen again if the file is changed in the meantime.

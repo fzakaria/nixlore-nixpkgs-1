@@ -1,15 +1,18 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymdown-extensions: fix pyyaml dependency
-Date: Fri, 17 Jul 2026 13:42:38 +0000
-Message-ID: <397642.merged.1784295758@nixpkgs.nixlore.dev>
-In-Reply-To: <397642@nixpkgs.nixlore.dev>
-References: <397642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-settings-daemon: substitute FHS paths
+Date: Wed, 22 Jul 2026 16:12:06 +0000
+Message-ID: <397690.c5048569268@nixpkgs.nixlore.dev>
+In-Reply-To: <397690@nixpkgs.nixlore.dev>
+References: <397690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397642
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397690#issuecomment-5048569268
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce745ce155ce35a8121ee7280e7ae53559cead3.
+pop-gtk-theme depends on gtk-engine-murrine, which goes away due a dependency on GTK2.
+
+https://github.com/NixOS/nixpkgs/pull/544598
+https://github.com/NixOS/nixpkgs/issues/410814

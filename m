@@ -1,18 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cosmic-settings-daemon: substitute FHS paths
-Date: Wed, 22 Jul 2026 16:12:06 +0000
-Message-ID: <397690.c5048569268@nixpkgs.nixlore.dev>
+Date: Wed, 22 Jul 2026 18:50:58 +0000
+Message-ID: <397690.c5050150355@nixpkgs.nixlore.dev>
 In-Reply-To: <397690@nixpkgs.nixlore.dev>
 References: <397690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397690#issuecomment-5048569268
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397690#issuecomment-5050150355
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pop-gtk-theme depends on gtk-engine-murrine, which goes away due a dependency on GTK2.
-
-https://github.com/NixOS/nixpkgs/pull/544598
-https://github.com/NixOS/nixpkgs/issues/410814
+"cosmic-sound-theme has been adding for packaging. The default sound theme will be switched to this as the old pop-os/gtk-theme repo containing the Pop sound theme has been deprecated" from COSMIC 1.4.0 cc: @salva09

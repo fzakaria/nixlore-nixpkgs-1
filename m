@@ -1,17 +1,17 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: GTK 2 removal
-Date: Thu, 23 Jul 2026 14:09:45 +0000
-Message-ID: <410814.c5059405267@nixpkgs.nixlore.dev>
+Date: Thu, 23 Jul 2026 14:57:42 +0000
+Message-ID: <410814.c5059940051@nixpkgs.nixlore.dev>
 In-Reply-To: <410814@nixpkgs.nixlore.dev>
 References: <410814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410814#issuecomment-5059405267
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/410814#issuecomment-5059940051
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * `openjfx17`, `openjfx21`, `openjfx25`: Per https://bugs.openjdk.org/browse/JDK-8273089 it should be possible to remove GTK2 from `openjfx21` and `openjfx25`
+> Feel free to drop `osdlyrics` in the PR that will drop `gtk2`. There is no reason to drop it BEFORE that as it works fine, and it's still maintained. But migrating it rn it's not in my personal roadmap.
 
-`openjfx17` should have no Nixpkgs users after https://github.com/NixOS/nixpkgs/pull/544863
+Please don't shift the work on the people doing the gtk2 removal. You can keep using it from nixos-26.05 or an unstable pin, whatever works for you.

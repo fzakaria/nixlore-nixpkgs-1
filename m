@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mullvad-vpn: build from source, inherit mullvad version
-Date: Fri, 24 Jul 2026 10:29:42 +0000
-Message-ID: <414831.rc3644695494@nixpkgs.nixlore.dev>
+Date: Fri, 24 Jul 2026 10:32:15 +0000
+Message-ID: <414831.rc3644709863@nixpkgs.nixlore.dev>
 In-Reply-To: <414831.rc3644550942@nixpkgs.nixlore.dev>
 References: <414831@nixpkgs.nixlore.dev> <414831.rc3644550942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414831#discussion_r3644695494
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414831#discussion_r3644709863
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          RestartSec = 1;
 > +        };
 
-Wonderful. We can drop iproute2 with whatever update removes it upstream. I'll add a comment.
+Does DAITA work currently for us?

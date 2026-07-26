@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] mercury-browser-bin: init at 122.0.2
-Date: Sat, 11 Jul 2026 01:28:06 +0000
-Message-ID: <261805.closed.1783733286@nixpkgs.nixlore.dev>
-In-Reply-To: <261805@nixpkgs.nixlore.dev>
-References: <261805@nixpkgs.nixlore.dev>
+Subject: Re: OpenTracing should be dropped
+Date: Sun, 26 Jul 2026 12:37:59 +0000
+Message-ID: <261927.closed.1785069479@nixpkgs.nixlore.dev>
+In-Reply-To: <261927@nixpkgs.nixlore.dev>
+References: <261927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261805
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261927
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

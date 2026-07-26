@@ -1,23 +1,81 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/qt: `qt.platformTheme = "gtk2";` breaks qt6 programs (`pcmanfm-qt`, `telegram-desktop` and `keepassxc`) in a pure wayland environment
-Date: Mon, 20 Jul 2026 00:34:18 +0000
-Message-ID: <342115.c5017926786@nixpkgs.nixlore.dev>
+Date: Sun, 26 Jul 2026 18:45:32 +0000
+Message-ID: <342115.c5084878545@nixpkgs.nixlore.dev>
 In-Reply-To: <342115@nixpkgs.nixlore.dev>
 References: <342115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342115#issuecomment-5017926786
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342115#issuecomment-5084878545
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Greetings again! I am here to inform that I have temporarily worked around the only package affecting me, being Fedora's Media Writer utility (`pkgs.mediawriter`), by wrapping it with environment variables that force it to set `QT_QPA_PLATFORMTHEME` to `gtk3` and to unset `QT_STYLE_OVERRIDE`.
+I have since stopped using qt6gtk2 and moved to the built-in platform themes/style plugins instead. The problem is that qt5base has a builtin plugin for gtk2, and qt6base has one for gtk3. 
 
-I am unsure if my way is a good way to do it, but the program now launches without a fuss, and for me, that is sufficient.
+This is my hack to make it work. I basically set both `QT_QPA_PLATFORMTHEME` and `QT_STYLE_OVERRIDE` to `gtk3`, and force the qt5 plugin to also activate if `QT_QPA_PLATFORM_THEME` is gtk3.
 
-https://github.com/Atemo-C/NixOS-configuration/blob/main/programs/accessories.nix#L17
+HM config:
+```nix
+{pkgs, ...}:
+{
+  home.sessionVariables = {
+    # Required for qt5, for some reason.
+    QT_STYLE_OVERRIDE = "gtk3";
+  };
+  qt = {
+    enable = true;
+    platformTheme = {
+      name = "gtk3";
+      package = [
+        (pkgs.libsForQt5.qtstyleplugins.overrideAttrs (old: {
+          # Make qtstyleplugins' gtk2 platform theme activate if QT_QPA_PLATFORMTHEME=gtk3
+          patches = (old.patches or []) ++ [./qtstyleplugins-gtk3-key.patch];
+        }))
+        pkgs.qt5.qtbase
+        pkgs.qt6.qtbase
+      ];
+    };
+  };
+}
+```
 
-The compilation time for it is mere seconds on my Ryzen 7 9850X3D, but it may take a bit longer on other systems. The compilation time, obviously, depends on just how big the software is, too.
+And the patch:
+```diff
+diff --git a/src/plugins/platformthemes/gtk2/gtk2.json b/src/plugins/platformthemes/gtk2/gtk2.json
+index 86dd8e5..178db4b 100644
+--- a/src/plugins/platformthemes/gtk2/gtk2.json
++++ b/src/plugins/platformthemes/gtk2/gtk2.json
+@@ -1,3 +1,3 @@
+ {
+-    "Keys": [ "gtk2" ]
++    "Keys": [ "gtk2", "gtk3" ]
+ }
+diff --git a/src/plugins/styles/gtk2/gtk2.json b/src/plugins/styles/gtk2/gtk2.json
+index 86dd8e5..178db4b 100644
+--- a/src/plugins/styles/gtk2/gtk2.json
++++ b/src/plugins/styles/gtk2/gtk2.json
+@@ -1,3 +1,3 @@
+ {
+-    "Keys": [ "gtk2" ]
++    "Keys": [ "gtk2", "gtk3" ]
+ }
+diff --git a/src/plugins/styles/gtk2/plugin.cpp b/src/plugins/styles/gtk2/plugin.cpp
+index cfd73a3..8aeeac9 100644
+--- a/src/plugins/styles/gtk2/plugin.cpp
++++ b/src/plugins/styles/gtk2/plugin.cpp
+@@ -47,7 +47,7 @@ public:
+ 
+ QStyle *QGtk2StylePlugin::create(const QString &key)
+ {
+-    if (key == "gtk2")
++    if (key == "gtk2" || key == "gtk3")
+         return new QGtkStyle;
+     return 0;
+ }
+```
 
-Anyway, this is not ideal, but it works. I will stay subscribed to this issue in case any new developments occur. Cheers!
+Qt5 and qt6 apps both look okay with my gtk materia-theme.
+
+Works nicely so far, haven't thought about it in a while lol.

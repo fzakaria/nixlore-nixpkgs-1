@@ -1,13 +1,13 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/postgresql: add ensureDatabases.*.withOptions
-Date: Mon, 27 Jul 2026 05:17:49 +0000
-Message-ID: <339195.rc3654568897@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 15:48:54 +0000
+Message-ID: <339195.rc3658750570@nixpkgs.nixlore.dev>
 In-Reply-To: <339195.rc3651242777@nixpkgs.nixlore.dev>
 References: <339195@nixpkgs.nixlore.dev> <339195.rc3651242777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339195#discussion_r3654568897
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339195#discussion_r3658750570
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                }") database.withOptions;
 > +                optionsStr = if builtins.length options > 0 then "WITH " + lib.concatStringsSep " " options else "";
 
-Thanks for the review, but this PR is currently blocked by more serious design preference issues. Although I don't believe that "declaring something runs only during initialization" violates the declarative paradigm, it seems I am unable to convince the maintainers who hold this view, and I am powerless in this regard. Therefore, continuing to improve this PR is futile before this issue is substantively resolved. If you can help advance the resolution of this issue, I would be extremely grateful.
+I already made a comment addressing the concerns: https://github.com/NixOS/nixpkgs/pull/339195#issuecomment-5080901704 (I'm not sure if you saw it).

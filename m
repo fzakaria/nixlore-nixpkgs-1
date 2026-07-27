@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jimtcl: 0.82 -> 0.83
-Date: Fri, 17 Jul 2026 09:22:05 +0000
-Message-ID: <341577.closed.1784280125@nixpkgs.nixlore.dev>
-In-Reply-To: <341577@nixpkgs.nixlore.dev>
-References: <341577@nixpkgs.nixlore.dev>
+Subject: Re: `sudo systemctl soft-reboot` doesnt work
+Date: Mon, 27 Jul 2026 23:15:33 +0000
+Message-ID: <341564.c5097895146@nixpkgs.nixlore.dev>
+In-Reply-To: <341564@nixpkgs.nixlore.dev>
+References: <341564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341577
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341564#issuecomment-5097895146
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Works for me. I belive fixed with #514100.

@@ -1,17 +1,27 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mullvad-vpn: build from source, inherit mullvad version
-Date: Sun, 26 Jul 2026 13:10:07 +0000
-Message-ID: <414831.c5083612189@nixpkgs.nixlore.dev>
-In-Reply-To: <414831@nixpkgs.nixlore.dev>
-References: <414831@nixpkgs.nixlore.dev>
+Date: Mon, 27 Jul 2026 09:44:56 +0000
+Message-ID: <414831.rc3656025649@nixpkgs.nixlore.dev>
+In-Reply-To: <414831.patch.04de5c10bb35@nixpkgs.nixlore.dev>
+References: <414831@nixpkgs.nixlore.dev> <414831.patch.04de5c10bb35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414831#issuecomment-5083612189
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414831#discussion_r3656025649
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now builds 2026.3 and passes the full test suite. I've rebased to the latest master.
+> diff --git a/nixos/modules/services/networking/mullvad-vpn.nix b/nixos/modules/services/networking/mullvad-vpn.nix
+> @@ -5,103 +5,115 @@
+> [...]
+> +      package = mkPackageOption pkgs "mullvad-vpn" { };
+>      };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = cfg.package.hasMullvadDaemon or false;
 
-@airone01, @jackrosenberg (once you're back from your vacation), and anyone else who uses Mullvad: Please do test the module to see if LWO obfuscation and DAITA are both working, and if it correctly gives you migration instructions. The easiest way to do so is to set your Nixpkgs flake input to `github:aktaboot/nixpkgs/mullvad-vpn-source` and rebuild.
+assertion triggers properly on rebuild with old config.

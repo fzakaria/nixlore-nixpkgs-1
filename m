@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thibaultmol" <thibaultmol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_brlcad_7.38.2_=E2=86=92_7.40.2?=
-Date: Wed, 20 May 2026 10:00:19 +0000
-Message-ID: <357987.closed.1779271219@nixpkgs.nixlore.dev>
-In-Reply-To: <357987@nixpkgs.nixlore.dev>
-References: <357987@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: large regular single-core CPU spikes
+Date: Mon, 27 Jul 2026 16:18:47 +0000
+Message-ID: <358005.c5093864765@nixpkgs.nixlore.dev>
+In-Reply-To: <358005@nixpkgs.nixlore.dev>
+References: <358005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357987
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358005#issuecomment-5093864765
+X-GitHub-Login: thibaultmol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(not that I'm having this issue personally, but) @Pandapip1 have you resolved this upstream or has this been resovled by itself?

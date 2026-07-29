@@ -1,15 +1,15 @@
-From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
+From: "BlueskyFR" <BlueskyFR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sudo systemctl soft-reboot` doesnt work
-Date: Tue, 28 Jul 2026 07:11:19 +0000
-Message-ID: <341564.closed.1785222679@nixpkgs.nixlore.dev>
-In-Reply-To: <341564@nixpkgs.nixlore.dev>
-References: <341564@nixpkgs.nixlore.dev>
+Subject: Re: Davinci Resolve missing Wayland plugins
+Date: Wed, 29 Jul 2026 23:54:45 +0000
+Message-ID: <341634.c5124602780@nixpkgs.nixlore.dev>
+In-Reply-To: <341634@nixpkgs.nixlore.dev>
+References: <341634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341564
-X-GitHub-Login: Alper-Celik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341634#issuecomment-5124602780
+X-GitHub-Login: BlueskyFR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Wayland support is mandatory for anything HDR-related :(

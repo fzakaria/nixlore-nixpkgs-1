@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "ARitz-Cracker" <ARitz-Cracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] barebox: undrop & update code
-Date: Sat, 18 Jul 2026 13:29:31 +0000
-Message-ID: <416994.merged.1784381371@nixpkgs.nixlore.dev>
-In-Reply-To: <416994@nixpkgs.nixlore.dev>
-References: <416994@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` with root only access to the daemon system breaks due to the non properly working `--use-remote-sudo` flag
+Date: Thu, 30 Jul 2026 16:11:34 +0000
+Message-ID: <417006.c5133371458@nixpkgs.nixlore.dev>
+In-Reply-To: <417006@nixpkgs.nixlore.dev>
+References: <417006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/416994
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/417006#issuecomment-5133371458
+X-GitHub-Login: ARitz-Cracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46f7867226a5786db1cfbfe47908739d0699d351.
+Hey @thiagokokada (pinging the maintainer of of `nixos-rebuild-ng`), I was going open an issue about this, though it's seemly the same root cause of this one.
+
+This issue makes using  `--ask-sudo-password` is effectively useless with `--target-host`, since it seemingly requires the remote user to already be in `nix.settings.trusted-users` which is a passwordless method of obtaining root anyway. Ideally, the stuff that needs copying to the remote nix store should use the remote `root` user that's accessible via `sudo`

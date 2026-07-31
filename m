@@ -1,15 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: system.autoUpgrade relies on deprecated functionality for flakes
-Date: Fri, 31 Jul 2026 17:36:32 +0000
-Message-ID: <349734.c5145777138@nixpkgs.nixlore.dev>
+Date: Fri, 31 Jul 2026 20:28:11 +0000
+Message-ID: <349734.c5147165789@nixpkgs.nixlore.dev>
 In-Reply-To: <349734@nixpkgs.nixlore.dev>
 References: <349734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349734#issuecomment-5145777138
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349734#issuecomment-5147165789
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That might have changed, but when I tested that, it only worked with file paths to a local flake checkout. It explicitly did not manage the checkout itself.
+@dwt I have a (mostly) working config which clones my repo from GitHub: https://github.com/Zocker1999NET/server/blob/a01a3f082a093c7f312775bfaec70750f1244446/nix/nixosModules/serverCommon.nix#L133-L149 (that I explicitly specify which config is only because my configurations are named by their full FQDN, `server1.example`, and not just by their hostname, `server1`)

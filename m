@@ -1,27 +1,15 @@
-From: "mcmah309" <mcmah309@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] containeryard: init at 0.3.12
-Date: Sat, 25 Jul 2026 13:51:17 +0000
-Message-ID: <371544.rc3650271491@nixpkgs.nixlore.dev>
-In-Reply-To: <371544.rc1956824730@nixpkgs.nixlore.dev>
-References: <371544@nixpkgs.nixlore.dev> <371544.rc1956824730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
+Date: Sat, 01 Aug 2026 17:31:20 +0000
+Message-ID: <371092.c5152565567@nixpkgs.nixlore.dev>
+In-Reply-To: <371092@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371544#discussion_r3650271491
-X-GitHub-Login: mcmah309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#issuecomment-5152565567
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/containeryard/package.nix b/pkgs/by-name/co/containeryard/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-> +
-> +  postPatch = ''
-> +    ln -s ${./Cargo.lock} Cargo.lock
-> +  '';
-
-Changes the target init version, which now has a lock file, so this is no longer needed
+@Ericson2314 since you recently helped merge in the picolibc, do you think you can have a look at & help this one thru too?

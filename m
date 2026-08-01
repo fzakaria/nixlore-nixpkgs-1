@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyp: 1.2.0 -> 1.3.0
-Date: Sun, 28 Jun 2026 15:47:06 +0000
-Message-ID: <417556.c4826598727@nixpkgs.nixlore.dev>
-In-Reply-To: <417556@nixpkgs.nixlore.dev>
-References: <417556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
+Date: Sat, 01 Aug 2026 01:53:44 +0000
+Message-ID: <417565.c5148948454@nixpkgs.nixlore.dev>
+In-Reply-To: <417565@nixpkgs.nixlore.dev>
+References: <417565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417556#issuecomment-4826598727
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#issuecomment-5148948454
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why does this application use `buildPythonPackage`?
+@pilz0 are you still interested on this?
 
-Opened #536343.
+The repo was renamed to `mcp-toolbox`, and several versions have been released.
+
+https://github.com/googleapis/mcp-toolbox
+https://github.com/googleapis/mcp-toolbox/releases/tag/v1.8.0

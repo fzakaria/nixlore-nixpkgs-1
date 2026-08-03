@@ -1,15 +1,20 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "socketpair" <socketpair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_python3Packages.kornia-rs_0.1.2_=E2=86=92_0?= =?utf-8?q?.1.8?=
-Date: Thu, 09 Jul 2026 05:48:38 +0000
-Message-ID: <395057.closed.1783576118@nixpkgs.nixlore.dev>
-In-Reply-To: <395057@nixpkgs.nixlore.dev>
-References: <395057@nixpkgs.nixlore.dev>
+Subject: Re: sstp: server certificate verification fails
+Date: Mon, 03 Aug 2026 08:15:56 +0000
+Message-ID: <395206.c5163920989@nixpkgs.nixlore.dev>
+In-Reply-To: <395206@nixpkgs.nixlore.dev>
+References: <395206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395057
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395206#issuecomment-5163920989
+X-GitHub-Login: socketpair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Exactly the same problem in Fedora 44 (`--ca-cert /etc/ssl/certs/ca-bundle.crt` helps). Before Fedora updates, it worked.
+
+```
+$ sstpc --version
+sstp-client version 1.0.18
+```

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jjramsey" <jjramsey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rstudio: fails to launch
-Date: Mon, 13 Jul 2026 13:42:30 +0000
-Message-ID: <422962.c4958581013@nixpkgs.nixlore.dev>
-In-Reply-To: <422962@nixpkgs.nixlore.dev>
-References: <422962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Patch to allow Workrave GNOME extension to work
+Date: Tue, 04 Aug 2026 17:53:48 +0000
+Message-ID: <422726.closed.1785866028@nixpkgs.nixlore.dev>
+In-Reply-To: <422726@nixpkgs.nixlore.dev>
+References: <422726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/422962#issuecomment-4958581013
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/422726
+X-GitHub-Login: jjramsey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-develop-tries-to-use-non-existing-get-env-sh/78889/5
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "xerz-one" <xerz-one@users.noreply.github.com>
+From: "tscolari" <tscolari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: passt not in service path
-Date: Mon, 20 Jul 2026 13:32:34 +0000
-Message-ID: <400643.c5022826871@nixpkgs.nixlore.dev>
-In-Reply-To: <400643@nixpkgs.nixlore.dev>
-References: <400643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Displaylink's suspend script when DL is not running
+Date: Wed, 05 Aug 2026 14:07:19 +0000
+Message-ID: <400779.c5192814718@nixpkgs.nixlore.dev>
+In-Reply-To: <400779@nixpkgs.nixlore.dev>
+References: <400779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400643#issuecomment-5022826871
-X-GitHub-Login: xerz-one
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400779#issuecomment-5192814718
+X-GitHub-Login: tscolari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not fully solved, `libvirt-python` is unable to find `passt` when executed within `virt-manager`. Would it make sense to inject the path into the Python package or `virt-manager` itself?
+I'm not sure if this is still an issue or not as I'm no longer using displaylink to test, I'm closing it for now

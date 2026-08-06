@@ -1,15 +1,17 @@
-From: "Jucgshu" <Jucgshu@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
-Date: Wed, 05 Aug 2026 22:24:43 +0000
-Message-ID: <418848.c5198088413@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 04:42:18 +0000
+Message-ID: <418848.c5200468851@nixpkgs.nixlore.dev>
 In-Reply-To: <418848@nixpkgs.nixlore.dev>
 References: <418848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#issuecomment-5198088413
-X-GitHub-Login: Jucgshu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#issuecomment-5200468851
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi folks, sorry to bother with that and not sure what's holding up the package, but it still isn't in stable? Also, v5.0.3 is available now.
+The PR was merged in June, so it naturally will be in stable `26.11`. Backports to released packages usually only happen for updates, but not package additions.
+
+I started to write a PR for `5.0.2` the other day, but there are some (at least for my skill) non-trivial build errors to fix and some dependencies updates need to be merged first (I.e. yarn-berry).

@@ -1,32 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.grpc-stubs: init at 1.53.0.5
-Date: Thu, 09 Jul 2026 14:13:08 +0000
-Message-ID: <401836.rc3552280103@nixpkgs.nixlore.dev>
-In-Reply-To: <401836.patch.c912397902c7@nixpkgs.nixlore.dev>
-References: <401836@nixpkgs.nixlore.dev> <401836.patch.c912397902c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gz-math: init at 9.1.0
+Date: Thu, 06 Aug 2026 21:13:52 +0000
+Message-ID: <401753.r4878232750@nixpkgs.nixlore.dev>
+In-Reply-To: <401753@nixpkgs.nixlore.dev>
+References: <401753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401836#discussion_r3552280103
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401753#pullrequestreview-4878232750
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/grpc-stubs/default.nix b/pkgs/development/python-modules/grpc-stubs/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  setuptools,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "grpc-stubs";
-> +  version = "1.53.0.5";
-> +  pyproject = true;
-> +
+Approved.
 
-```suggestion
-
-  __structuredAttrs = true;
-
-```
-Required for new packages.
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

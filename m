@@ -1,12 +1,12 @@
 From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitfocus-companion: init at 4.3.4
-Date: Thu, 06 Aug 2026 04:42:18 +0000
-Message-ID: <418848.c5200468851@nixpkgs.nixlore.dev>
+Date: Thu, 06 Aug 2026 04:42:22 +0000
+Message-ID: <418848.c5200469226@nixpkgs.nixlore.dev>
 In-Reply-To: <418848@nixpkgs.nixlore.dev>
 References: <418848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#issuecomment-5200468851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/418848#issuecomment-5200469226
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

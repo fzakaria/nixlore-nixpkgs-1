@@ -1,18 +1,15 @@
-From: "different-error" <different-error@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Thu, 06 Aug 2026 07:40:13 +0000
-Message-ID: <406725.c5201816357@nixpkgs.nixlore.dev>
-In-Reply-To: <406725@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: fix cross compilation
+Date: Fri, 07 Aug 2026 02:56:35 +0000
+Message-ID: <406608.reopened.1786071395@nixpkgs.nixlore.dev>
+In-Reply-To: <406608@nixpkgs.nixlore.dev>
+References: <406608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-5201816357
-X-GitHub-Login: different-error
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406608
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
-
-- Version bump 5.2.0 -> 5.3.0: #549793. Auto-updating should now work for future releases.
-- Meshnet file transfer now works (see [commit b35b95](https://github.com/different-error/nixpkgs/commit/b35b952f2f0b86aba33c83a8a1989f8d5bf1411f)). Communicating with upstream to get dependent changes merged. *Upvote the issue* to indicate relevance: NordSecurity/nordvpn-linux#1648.
+Reopened.

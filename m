@@ -1,33 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexigif: init at 2018.11a
-Date: Mon, 13 Jul 2026 11:14:27 +0000
-Message-ID: <411281.rc3570156934@nixpkgs.nixlore.dev>
-In-Reply-To: <411281.patch.e019f53192ac@nixpkgs.nixlore.dev>
-References: <411281@nixpkgs.nixlore.dev> <411281.patch.e019f53192ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.colcon-pkg-config: init at 0.1.0
+Date: Fri, 07 Aug 2026 15:12:35 +0000
+Message-ID: <411341.rc3736754751@nixpkgs.nixlore.dev>
+In-Reply-To: <411341.patch.d3793b46a6e7@nixpkgs.nixlore.dev>
+References: <411341@nixpkgs.nixlore.dev> <411341.patch.d3793b46a6e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411281#discussion_r3570156934
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411341#discussion_r3736754751
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flexigif/package.nix b/pkgs/by-name/fl/flexigif/package.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/python-modules/colcon-pkg-config/default.nix b/pkgs/development/python-modules/colcon-pkg-config/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +  fetchgit,
-> +  nix-update-script,
-> +  versionCheckHook,
+> +  pytestCheckHook,
+> +  setuptools,
+> +  scspell,
+> +  writableTmpDirAsHomeHook,
+> +  flake8,
 > +}:
-> +stdenv.mkDerivation {
-> +  pname = "flexigif";
-> +  version = "2018.11a";
 > +
+> +buildPythonPackage rec {
 
-```suggestion
-
-  __structuredAttrs = true;
-  strictDeps = true;
-
-```
-Required for new packages
+Can be switched to use `finalAttrs`

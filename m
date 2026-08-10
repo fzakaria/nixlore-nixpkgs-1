@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.oslo-log: Use a hook to run stestr tests
 Date: Mon, 10 Aug 2026 13:53:18 +0000
-Message-ID: <284113.c5241221722@nixpkgs.nixlore.dev>
+Message-ID: <284113.closed.1786369998@nixpkgs.nixlore.dev>
 In-Reply-To: <284113@nixpkgs.nixlore.dev>
 References: <284113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284113#issuecomment-5241221722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284113
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be done as part of #549305
+Closed without merging.

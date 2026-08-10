@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt5.qtwebengine: fix plugin load path in propagated ALSA
-Date: Thu, 30 Apr 2026 23:44:49 +0000
-Message-ID: <284089.closed.1777592689@nixpkgs.nixlore.dev>
-In-Reply-To: <284089@nixpkgs.nixlore.dev>
-References: <284089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.oslo-log: Use a hook to run stestr tests
+Date: Mon, 10 Aug 2026 13:53:18 +0000
+Message-ID: <284113.c5241221722@nixpkgs.nixlore.dev>
+In-Reply-To: <284113@nixpkgs.nixlore.dev>
+References: <284113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284089
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284113#issuecomment-5241221722
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Will be done as part of #549305

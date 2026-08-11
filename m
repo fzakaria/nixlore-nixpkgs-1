@@ -1,31 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
-Date: Mon, 10 Aug 2026 21:57:08 +0000
-Message-ID: <417565.rc3753702040@nixpkgs.nixlore.dev>
-In-Reply-To: <417565.patch.0dec05fee112@nixpkgs.nixlore.dev>
-References: <417565@nixpkgs.nixlore.dev> <417565.patch.0dec05fee112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abb-libegm: init at 0-unstable-2023-02-22
+Date: Tue, 11 Aug 2026 17:31:13 +0000
+Message-ID: <417824.c5256630063@nixpkgs.nixlore.dev>
+In-Reply-To: <417824@nixpkgs.nixlore.dev>
+References: <417824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#discussion_r3753702040
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417824#issuecomment-5256630063
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-toolbox/package.nix b/pkgs/by-name/mc/mcp-toolbox/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    owner = "googleapis";
-> +    repo = "mcp-toolbox";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-UlvclBwUM6jsF7z43381gsxW/SLNNwRCS6Ix9pB/05U=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  postPatch = "rm -rf docs";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-  postUnpack = ''
-    rm -r docs
-  '';
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3232

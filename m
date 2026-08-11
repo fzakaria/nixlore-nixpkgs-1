@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_ssh_agent_auth: .so not working with PAM on aarch64-linux
-Date: Wed, 15 Jul 2026 08:02:48 +0000
-Message-ID: <386392.closed.1784102568@nixpkgs.nixlore.dev>
-In-Reply-To: <386392@nixpkgs.nixlore.dev>
-References: <386392@nixpkgs.nixlore.dev>
+Subject: Re: Unable to remove Open WebUI due to read-only systemd symlink in NixOS
+Date: Tue, 11 Aug 2026 01:16:04 +0000
+Message-ID: <386171.c5247914627@nixpkgs.nixlore.dev>
+In-Reply-To: <386171@nixpkgs.nixlore.dev>
+References: <386171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386392
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386171#issuecomment-5247914627
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just remove it from your config and delete all old generations with sudo nix-collect-garbage -d and then to nix-store --gc

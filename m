@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abb-librws: init at 0-unstable-2023-02-22
-Date: Tue, 11 Aug 2026 17:31:14 +0000
-Message-ID: <417825.c5256630188@nixpkgs.nixlore.dev>
-In-Reply-To: <417825@nixpkgs.nixlore.dev>
-References: <417825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
+Date: Wed, 12 Aug 2026 07:47:16 +0000
+Message-ID: <417565.rc3764522639@nixpkgs.nixlore.dev>
+In-Reply-To: <417565.rc3753698856@nixpkgs.nixlore.dev>
+References: <417565@nixpkgs.nixlore.dev> <417565.rc3753698856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417825#issuecomment-5256630188
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#discussion_r3764522639
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/mc/mcp-toolbox/package.nix b/pkgs/by-name/mc/mcp-toolbox/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +
+> +  postPatch = "rm -rf docs";
+> +
+> +  vendorHash =
+> +    if stdenv.isDarwin then
+> +      "sha256-bmcsbWsrMLTPGNRNok56o98O6xyWfHI/RrNfLrg3EHE="
+> +    else
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3232
+yes, did that in the latest commit.

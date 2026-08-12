@@ -1,17 +1,29 @@
-From: "Peter3579" <Peter3579@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.slycot: init at 0.7.0
-Date: Tue, 11 Aug 2026 15:17:47 +0000
-Message-ID: <421765.c5255107324@nixpkgs.nixlore.dev>
-In-Reply-To: <421765@nixpkgs.nixlore.dev>
-References: <421765@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 02:20:22 +0000
+Message-ID: <421765.rc3763139442@nixpkgs.nixlore.dev>
+In-Reply-To: <421765.patch.a0c2cdbdd920@nixpkgs.nixlore.dev>
+References: <421765@nixpkgs.nixlore.dev> <421765.patch.a0c2cdbdd920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#issuecomment-5255107324
-X-GitHub-Login: Peter3579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#discussion_r3763139442
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for review and approval.
+> diff --git a/pkgs/development/python-modules/slycot/default.nix b/pkgs/development/python-modules/slycot/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  scipy,
+> +  setuptools-scm,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "slycot";
+> +  version = "0.7.0";
+> +  disabled = pythonOlder "3.10";
 
-The underlying issue for the build failure is the control package, which is still depending on python 3.12. See #543718. That needs to be fixed upstream IMHO.
+```suggestion
+```
+No older version exists in Nixpkgs.

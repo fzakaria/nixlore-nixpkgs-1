@@ -1,17 +1,22 @@
-From: "SophiaH67" <SophiaH67@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Minimise/remove `environment.defaultPackages`
-Date: Fri, 29 May 2026 09:58:05 +0000
-Message-ID: <263289.c4573552698@nixpkgs.nixlore.dev>
-In-Reply-To: <263289@nixpkgs.nixlore.dev>
-References: <263289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system-path: Deprecate `environment.defaultPackages` option
+Date: Thu, 13 Aug 2026 16:04:19 +0000
+Message-ID: <263295.rc3776995904@nixpkgs.nixlore.dev>
+In-Reply-To: <263295@nixpkgs.nixlore.dev>
+References: <263295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263289#issuecomment-4573552698
-X-GitHub-Login: SophiaH67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263295#discussion_r3776995904
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh my god this is why my system is depending on rsync...
+> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+> @@ -193,6 +193,9 @@
+>  
+>  - The `boot.readOnlyNixStore` has been removed. Control over bind mount options on `/nix/store` is now offered by the `boot.nixStoreMountOpts` option.
+>  
+> +- `environment.defaultPackages` was removed. To not leave systems without a
 
-I was trying to remove slopware and spent so much time trying to figure out why it was there, thanks for creating this issue!
+Maybe say that this removes perl, rsync and strace from the default package set?

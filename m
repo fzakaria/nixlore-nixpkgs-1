@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slycot: init at 0.7.0
-Date: Wed, 12 Aug 2026 02:23:31 +0000
-Message-ID: <421765.rc3763150546@nixpkgs.nixlore.dev>
-In-Reply-To: <421765.patch.a0c2cdbdd920@nixpkgs.nixlore.dev>
-References: <421765@nixpkgs.nixlore.dev> <421765.patch.a0c2cdbdd920@nixpkgs.nixlore.dev>
+Subject: Re: `zed-editor`: when JSON LSP is not included `PATH` by default, leading to more difficult configuration
+Date: Thu, 13 Aug 2026 03:33:10 +0000
+Message-ID: <421750.c5275622795@nixpkgs.nixlore.dev>
+In-Reply-To: <421750@nixpkgs.nixlore.dev>
+References: <421750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421765#discussion_r3763150546
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/421750#issuecomment-5275622795
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/slycot/default.nix b/pkgs/development/python-modules/slycot/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    ninja
-> +    scikit-build-core
-> +    setuptools-scm
-> +  ];
-> +
-> +  dependencies = [
-> +    blas
-> +    lapack
-
-Non-Python stuff belongs in buildInputs.
+This caused upstream a bit of trouble with https://github.com/zed-industries/package-version-server/issues/8 and #440455 it probably should be included in the zed editor as a dependency. Also with bash support being integrated in the main editor now ``ShellCheck`` should be added as well since the bash lsp depends on that.

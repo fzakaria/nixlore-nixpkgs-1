@@ -1,17 +1,15 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-toolbox: init at 1.8.0
-Date: Thu, 13 Aug 2026 06:30:26 +0000
-Message-ID: <417565.c5276812078@nixpkgs.nixlore.dev>
-In-Reply-To: <417565@nixpkgs.nixlore.dev>
-References: <417565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abb-libegm: init at 0-unstable-2023-02-22
+Date: Thu, 13 Aug 2026 12:40:03 +0000
+Message-ID: <417824.c5280523967@nixpkgs.nixlore.dev>
+In-Reply-To: <417824@nixpkgs.nixlore.dev>
+References: <417824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417565#issuecomment-5276812078
-X-GitHub-Login: pilz0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417824#issuecomment-5280523967
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please ensure you are following the [Automation/AI Policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-
-Will update the commit to specify the LLM-use; used claude to debug the failing tests on darwin and sort out which/why tests are flaky
+It's consumed by https://github.com/PickNikRobotics/abb_ros2 which I'd like to use with https://github.com/lopsided98/nix-ros-overlay  :). Same goes for #417825.

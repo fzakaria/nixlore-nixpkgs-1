@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: build from source
-Date: Thu, 04 Jun 2026 22:35:36 +0000
-Message-ID: <353182.merged.1780612536@nixpkgs.nixlore.dev>
-In-Reply-To: <353182@nixpkgs.nixlore.dev>
-References: <353182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.tokenize-rt: 5.2.0 -> 6.1.0; python312Packages.pyupgrade: 3.15.0 -> 3.19.0
+Date: Fri, 14 Aug 2026 13:07:23 +0000
+Message-ID: <353178.c5293639092@nixpkgs.nixlore.dev>
+In-Reply-To: <353178@nixpkgs.nixlore.dev>
+References: <353178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353182
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353178#issuecomment-5293639092
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbaa8c58b4020ae06bbef6fae034c88d61d7b3ae.
+Done in #386892.

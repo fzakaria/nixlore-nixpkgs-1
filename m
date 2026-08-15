@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "colepearson27" <colepearson27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nzportable: 2.0.0-indev+20241012190425 -> 2.0.0-indev+20241103095414 & refactorings
-Date: Fri, 14 Aug 2026 13:10:02 +0000
-Message-ID: <357199.closed.1786713002@nixpkgs.nixlore.dev>
-In-Reply-To: <357199@nixpkgs.nixlore.dev>
-References: <357199@nixpkgs.nixlore.dev>
+Subject: Re: Add `initialHashedPasswordFile` option
+Date: Sat, 15 Aug 2026 18:56:45 +0000
+Message-ID: <357057.c5303743109@nixpkgs.nixlore.dev>
+In-Reply-To: <357057@nixpkgs.nixlore.dev>
+References: <357057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357199
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357057#issuecomment-5303743109
+X-GitHub-Login: colepearson27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I would like this to be fixed as well. I can try to work on it a little myself, but I am out of my depth.

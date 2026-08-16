@@ -1,37 +1,15 @@
-From: "djmaxus" <djmaxus@users.noreply.github.com>
+From: "Derpitron" <Derpitron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: valgrind fails to build on macOS
-Date: Tue, 11 Aug 2026 23:24:04 +0000
-Message-ID: <394843.c5260010075@nixpkgs.nixlore.dev>
-In-Reply-To: <394843@nixpkgs.nixlore.dev>
-References: <394843@nixpkgs.nixlore.dev>
+Subject: Re: nixos/radicale: broken PAM auth plugin
+Date: Sun, 16 Aug 2026 07:48:46 +0000
+Message-ID: <394829.c5306392742@nixpkgs.nixlore.dev>
+In-Reply-To: <394829@nixpkgs.nixlore.dev>
+References: <394829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394843#issuecomment-5260010075
-X-GitHub-Login: djmaxus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394829#issuecomment-5306392742
+X-GitHub-Login: Derpitron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you need help with this? I cannot use Devenv on my Mac because of the broken Valgrind 🤡 
-
-@cachix
-
-```nix
-# devenv.nix
-{
-  pkgs,
-  lib,
-  config,
-  ...
-}:
-{
-  languages = {
-    rust = {
-      enable = true;
-      channel = "stable";
-    };
-  };
-}
-```
-
-Why does it pull `valgrind` no matter the particular input in `devenv.yaml`?
+Can you post workarounds/your full proposed solution for each of the bugs you listed?

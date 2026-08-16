@@ -1,15 +1,15 @@
-From: "matiasyocca" <matiasyocca@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] uboot: alias board-specific raspberry pi aarch64 builds to generic build
-Date: Thu, 16 Jul 2026 20:48:36 +0000
-Message-ID: <396156.closed.1784234916@nixpkgs.nixlore.dev>
-In-Reply-To: <396156@nixpkgs.nixlore.dev>
-References: <396156@nixpkgs.nixlore.dev>
+Subject: Re: pkgs/gale: can't use it
+Date: Sun, 16 Aug 2026 10:08:30 +0000
+Message-ID: <396148.c5306894524@nixpkgs.nixlore.dev>
+In-Reply-To: <396148@nixpkgs.nixlore.dev>
+References: <396148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396156
-X-GitHub-Login: matiasyocca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396148#issuecomment-5306894524
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sent PR that fixes this https://github.com/Kesomannen/gale/pull/692

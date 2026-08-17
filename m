@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tabby-terminal: init at 1.0.233
-Date: Thu, 23 Jul 2026 13:22:36 +0000
-Message-ID: <425256.closed.1784812956@nixpkgs.nixlore.dev>
-In-Reply-To: <425256@nixpkgs.nixlore.dev>
-References: <425256@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rfcat
+Date: Mon, 17 Aug 2026 10:37:47 +0000
+Message-ID: <425342.closed.1786963067@nixpkgs.nixlore.dev>
+In-Reply-To: <425342@nixpkgs.nixlore.dev>
+References: <425342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/425256
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/425342
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

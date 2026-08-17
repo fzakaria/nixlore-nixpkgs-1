@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: Warning: 'ozone-platform-hint' is not in the list of known options, but still passed to Electron/Chromium.
-Date: Mon, 04 May 2026 17:36:06 +0000
-Message-ID: <271461.c4373119453@nixpkgs.nixlore.dev>
-In-Reply-To: <271461@nixpkgs.nixlore.dev>
-References: <271461@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.cmake
+Date: Mon, 17 Aug 2026 23:28:40 +0000
+Message-ID: <271428.c5321433705@nixpkgs.nixlore.dev>
+In-Reply-To: <271428@nixpkgs.nixlore.dev>
+References: <271428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271461#issuecomment-4373119453
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271428#issuecomment-5321433705
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to ask on discourse.nixos.org about how to update your system.
+As of f3587aa292addcc1bb9949d142c831998f9a852a, `pkgsStatic.cmake` builds fine. (`pkgsStatic.libiio` still fails but with an error related to `dbus`.)

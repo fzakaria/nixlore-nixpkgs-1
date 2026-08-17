@@ -1,15 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Mon, 17 Aug 2026 10:11:44 +0000
-Message-ID: <354032.closed.1786961504@nixpkgs.nixlore.dev>
-In-Reply-To: <354032@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pipewire: mention possible integration with pulseaudio
+Date: Mon, 17 Aug 2026 18:55:06 +0000
+Message-ID: <353789.c5318889018@nixpkgs.nixlore.dev>
+In-Reply-To: <353789@nixpkgs.nixlore.dev>
+References: <353789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353789#issuecomment-5318889018
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Huh?

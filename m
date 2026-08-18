@@ -1,17 +1,37 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycli: Fix build
-Date: Fri, 11 Dec 2026 19:21:54 +0000
-Message-ID: <600724.r6305025477@nixpkgs.nixlore.dev>
-In-Reply-To: <600724@nixpkgs.nixlore.dev>
-References: <600724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grok-origin-cli: init at 2026.12.10-14-21-52-3332ebe
+Date: Tue, 18 Aug 2026 13:38:51 +0000
+Message-ID: <553923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724#pullrequestreview-6305025477
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553923
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260818133851.EXthc4J2WVpLzbaNJWXT1xA3YruTZLC7coX6mJTa4NM@z>
 
-Approved.
+## Summary
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Add `grok-origin-cli`, the CLI for the Origin code hosting platform. Upstream docs: https://docs.grok.com/build/agents-window/origin/cli
+
+The package was first named `cursor-origin-cli`. Upstream now documents it under Grok Build, so the package uses the new name. The binary is still `origin`.
+
+## Changes
+
+- Add `pkgs/by-name/gr/grok-origin-cli/package.nix`. It installs the prebuilt binary for x86_64-linux, aarch64-linux and aarch64-darwin.
+- Add `update.sh`. It reads the `stable` channel of the upstream installer.
+- Package version is `2026.12.10-14-21-52-3332ebe`.
+
+## Testing
+
+- Built `grok-origin-cli` on x86_64-linux with `nix-build -A grok-origin-cli`.
+- `versionCheckHook` passed. `./result/bin/origin --version` prints `2026.12.10-14-21-52-3332ebe`.
+- Ran `update.sh`. It updated the version and all three hashes.
+- Not tested on aarch64-linux or aarch64-darwin.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553923
+base-commit: 61bd5b1ea1a19fabd29fd26c881e13064630c847

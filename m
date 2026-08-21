@@ -1,27 +1,17 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/immich: add doc & test for listen to all interfaces
-Date: Tue, 18 Aug 2026 22:03:43 +0000
-Message-ID: <347823.rc3808282889@nixpkgs.nixlore.dev>
-In-Reply-To: <347823.rc3740583584@nixpkgs.nixlore.dev>
-References: <347823@nixpkgs.nixlore.dev> <347823.rc3740583584@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 16:30:46 +0000
+Message-ID: <347823.r4995386999@nixpkgs.nixlore.dev>
+In-Reply-To: <347823@nixpkgs.nixlore.dev>
+References: <347823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347823#discussion_r3808282889
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347823#pullrequestreview-4995386999
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -137,7 +137,15 @@ in
-> [...]
-> +      example = ""; # all interfaces
-> +      # hint: the use of "" for IMMICH_HOST is not documented
-> +      # see https://docs.immich.app/install/environment-variables/#ports
-> +      # or https://github.com/immich-app/immich/blob/767caf9bfec2ec74ebdef6f58643ee9505da8550/docs/docs/install/environment-variables.md?plain=1#L70
-> +      # impl: https://github.com/immich-app/immich/blob/60f4dedb2991c8356d2977f1dc9cfa2cf666788c/server/src/app.common.ts#L90
-> +      description = ''
-> +        The host that immich will listen on.
-> +        Set to `""` to listen on all interfaces.
+Approved.
 
-that's indeed a possible misunderstanding xD
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

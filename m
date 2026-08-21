@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.fasthtml: 0.2.1; python312Packages.fastlite: 0.0.7; python312Packages.sqlite-minutils: init 3.36.0.post4-unstable-2024-07-22
-Date: Fri, 14 Aug 2026 20:00:31 +0000
-Message-ID: <331387.closed.1786737631@nixpkgs.nixlore.dev>
-In-Reply-To: <331387@nixpkgs.nixlore.dev>
-References: <331387@nixpkgs.nixlore.dev>
+Subject: Re: Migrate packages away from "python setup.py test"
+Date: Fri, 21 Aug 2026 00:41:01 +0000
+Message-ID: <331159.c5363785505@nixpkgs.nixlore.dev>
+In-Reply-To: <331159@nixpkgs.nixlore.dev>
+References: <331159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331387
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331159#issuecomment-5363785505
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Only `calibre` left, and `python3Packages.pdfquery` which has a comment about it having no tests because `python setup.py test` is deprecated.

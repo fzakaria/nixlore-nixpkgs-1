@@ -1,15 +1,17 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig.hook: fix broken cache dir in impure devshells
-Date: Sat, 25 Jul 2026 15:20:39 +0000
-Message-ID: <310588.closed.1784992839@nixpkgs.nixlore.dev>
-In-Reply-To: <310588@nixpkgs.nixlore.dev>
-References: <310588@nixpkgs.nixlore.dev>
+Subject: Re: hyperscan: replace with `vectorscan`
+Date: Sat, 22 Aug 2026 07:02:51 +0000
+Message-ID: <310772.c5378858706@nixpkgs.nixlore.dev>
+In-Reply-To: <310772@nixpkgs.nixlore.dev>
+References: <310772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310588
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310772#issuecomment-5378858706
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I stumbled over this while looking into the pcre2 migration and will close my issue https://github.com/NixOS/nixpkgs/issues/553417 it's currently not a simple migration 
+
+Im personally in favor of using the wheel builds solution from @ryota2357 until upstream is ready to drop PCRE2.

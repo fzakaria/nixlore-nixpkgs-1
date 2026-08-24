@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rundeck: init
-Date: Mon, 24 Aug 2026 15:53:46 +0000
-Message-ID: <375846.rc3845154985@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 16:37:18 +0000
+Message-ID: <375846.rc3845496404@nixpkgs.nixlore.dev>
 In-Reply-To: <375846.rc3258158575@nixpkgs.nixlore.dev>
 References: <375846@nixpkgs.nixlore.dev> <375846.rc3258158575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r3845154985
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r3845496404
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          group = cfg.group;
 > +        };
 
-@jackrosenberg : Are you OK with this ? I would like to move on with this PR, it's been a couple of month now that it is open.
+Sure, redundancy saves lives

@@ -1,32 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rundeck: init
-Date: Wed, 29 Jul 2026 15:15:30 +0000
-Message-ID: <375846.c5119801440@nixpkgs.nixlore.dev>
-In-Reply-To: <375846@nixpkgs.nixlore.dev>
-References: <375846@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 05:43:40 +0000
+Message-ID: <375846.rc3840954231@nixpkgs.nixlore.dev>
+In-Reply-To: <375846.rc3258158575@nixpkgs.nixlore.dev>
+References: <375846@nixpkgs.nixlore.dev> <375846.rc3258158575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#issuecomment-5119801440
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r3840954231
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/rundeck.nix b/nixos/modules/services/web-apps/rundeck.nix
+> @@ -0,0 +1,653 @@
+> [...]
+> +
+> +    systemd.tmpfiles.settings."10-rundeck" = {
+> +      "${cfg.dataDir}" = {
+> +        d = {
+> +          mode = "0750";
+> +          user = cfg.user;
+> +          group = cfg.group;
+> +        };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 375846 --additional-package nixosTests.rundeck`
-Commit: `5a48b5c2f98a4ec73446e61975e3c42068ed1f6f`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.rundeck
+@liberodark What's the status about this ? ^^

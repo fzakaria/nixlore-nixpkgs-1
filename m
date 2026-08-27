@@ -1,15 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocis: 5.0.9 -> 7.0.1
-Date: Wed, 05 Aug 2026 09:38:23 +0000
-Message-ID: <384343.closed.1785922703@nixpkgs.nixlore.dev>
-In-Reply-To: <384343@nixpkgs.nixlore.dev>
-References: <384343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: disable PCRE2 JIT SEAlloc to avoid crashes
+Date: Thu, 27 Aug 2026 05:45:28 +0000
+Message-ID: <384302.c5434902625@nixpkgs.nixlore.dev>
+In-Reply-To: <384302@nixpkgs.nixlore.dev>
+References: <384302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384343
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384302#issuecomment-5434902625
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Alternative patch is out removing sealloc altogether.

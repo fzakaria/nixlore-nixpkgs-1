@@ -1,22 +1,48 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.fitter, fitter: init at 1.8.0
-Date: Thu, 27 Aug 2026 08:09:18 +0000
-Message-ID: <355869.c5436236239@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 08:16:47 +0000
+Message-ID: <355869.c5436311853@nixpkgs.nixlore.dev>
 In-Reply-To: <355869@nixpkgs.nixlore.dev>
 References: <355869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355869#issuecomment-5436236239
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355869#issuecomment-5436311853
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased the feature branch onto the tip of `master` and resolve merge conflicts in `pkgs/top-level/python-packages.nix`.
+## :x: `nixpkgs-review` result
 
-I also updated fitter from 1.7.1 to 1.8.0.
-Since 1.8.0, the upstream adopts NumPy v2 (instead of asserting NumPy v1), so we no longer need to disable runtime dependency checks.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-In addition, I also applied the following modernisation:
-- Use `finalAttrs` instead of `rec` for overridability.
-- Set `__structuredAttrs = true`.
+Command: `nixpkgs-review pr 355869`
+Commit: [`81357c0a7e78b58d4b0a526eb9aa2091528bf48a`](https://github.com/NixOS/nixpkgs/commit/81357c0a7e78b58d4b0a526eb9aa2091528bf48a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81357c0a7e78b58d4b0a526eb9aa2091528bf48a..pull/355869/head))
+Merge: [`710c089ef4c34717c9be1a205d121043fc8ebdfd`](https://github.com/NixOS/nixpkgs/commit/710c089ef4c34717c9be1a205d121043fc8ebdfd)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/33052864495/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- fitter
+- python313Packages.fitter
+- python314Packages.fitter
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- fitter
+- python313Packages.fitter
+- python314Packages.fitter
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 3 packages failed to build:
+
+- fitter
+- python313Packages.fitter
+- python314Packages.fitter

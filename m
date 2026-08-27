@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "qrzbing" <qrzbing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZapZap shows incorrect system time in messages
-Date: Sat, 04 Jul 2026 15:24:00 +0000
-Message-ID: <361558.closed.1783178640@nixpkgs.nixlore.dev>
-In-Reply-To: <361558@nixpkgs.nixlore.dev>
-References: <361558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiveris: init at 5.5.3
+Date: Thu, 27 Aug 2026 17:16:09 +0000
+Message-ID: <361701.c5442654444@nixpkgs.nixlore.dev>
+In-Reply-To: <361701@nixpkgs.nixlore.dev>
+References: <361701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361558
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361701#issuecomment-5442654444
+X-GitHub-Login: qrzbing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hi, is somebody still planning to work on this?

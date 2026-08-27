@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srd424" <srd424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LibreOffice: Doesn't detect JRE runtime when trying to run Base or install extensions
-Date: Mon, 10 Aug 2026 10:06:31 +0000
-Message-ID: <344494.closed.1786356391@nixpkgs.nixlore.dev>
-In-Reply-To: <344494@nixpkgs.nixlore.dev>
-References: <344494@nixpkgs.nixlore.dev>
+Subject: Re: libpsl cannot be cross-compiled on netbsd
+Date: Thu, 27 Aug 2026 09:49:03 +0000
+Message-ID: <344423.c5437287969@nixpkgs.nixlore.dev>
+In-Reply-To: <344423@nixpkgs.nixlore.dev>
+References: <344423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344494
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344423#issuecomment-5437287969
+X-GitHub-Login: srd424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+OOI, https://github.com/NixOS/nix/blob/aa9d7cdc4a913fc4ced56af5f12cfffbed5141d7/flake.nix#L52-L53 still shows the netbsd as disabled - is it possible to re-enable?

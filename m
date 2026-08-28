@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "RTSAjwad" <RTSAjwad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gamescope cannot be used to launch Steam games
-Date: Tue, 18 Aug 2026 20:27:18 +0000
-Message-ID: <351516.c5333664375@nixpkgs.nixlore.dev>
-In-Reply-To: <351516@nixpkgs.nixlore.dev>
-References: <351516@nixpkgs.nixlore.dev>
+Subject: Re: Gamescope and Steam: Module <PATH> without build-id
+Date: Fri, 28 Aug 2026 03:24:55 +0000
+Message-ID: <351180.c5448011641@nixpkgs.nixlore.dev>
+In-Reply-To: <351180@nixpkgs.nixlore.dev>
+References: <351180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-5333664375
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351180#issuecomment-5448011641
+X-GitHub-Login: RTSAjwad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A PR for fixing Gamescope+CapSysNice+Bubblewrap does exist at https://github.com/ValveSoftware/gamescope/pull/2313 - This issue was originally for the opposite direction (Game WITHIN Gamescope WITHIN Steam).
+My gamescope wasn't working and I had the same build id errors but the issue resolved once I added the libxcb package like mentioned in this issue. Considering this issue is two years old and the issue and solution are the same, either this has not been fixed in NixOS or there has been some sort of regression. Solution is here at least but it took a lot of digging.

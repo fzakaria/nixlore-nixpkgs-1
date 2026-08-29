@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add option neededForBoot
-Date: Fri, 15 May 2026 08:36:20 +0000
-Message-ID: <360092.closed.1778834180@nixpkgs.nixlore.dev>
-In-Reply-To: <360092@nixpkgs.nixlore.dev>
-References: <360092@nixpkgs.nixlore.dev>
+Subject: Re: libaom bin: please include `noise_model` & `photon_noise_table`.
+Date: Sat, 29 Aug 2026 09:43:29 +0000
+Message-ID: <360120.c5461614316@nixpkgs.nixlore.dev>
+In-Reply-To: <360120@nixpkgs.nixlore.dev>
+References: <360120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360092
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360120#issuecomment-5461614316
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not stale.

@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "sitolam" <sitolam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo-lang: use nixpkgs openssl
-Date: Thu, 25 Jun 2026 21:43:08 +0000
-Message-ID: <339032.closed.1782423788@nixpkgs.nixlore.dev>
-In-Reply-To: <339032@nixpkgs.nixlore.dev>
-References: <339032@nixpkgs.nixlore.dev>
+Subject: Re: Package request: StayFree
+Date: Mon, 31 Aug 2026 22:52:29 +0000
+Message-ID: <338978.c5485851711@nixpkgs.nixlore.dev>
+In-Reply-To: <338978@nixpkgs.nixlore.dev>
+References: <338978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339032
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338978#issuecomment-5485851711
+X-GitHub-Login: sitolam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I vibe coded a little flake for people that are interested: https://github.com/sitolam/stayfree-nix

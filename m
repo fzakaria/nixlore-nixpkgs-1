@@ -1,29 +1,18 @@
-From: "Huy-Ngo" <Huy-Ngo@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deprecating aioredis as it was archived
-Date: Mon, 04 Mar 2024 10:15:58 +0000
-Message-ID: <293201@nixpkgs.nixlore.dev>
+Subject: Re: Deprecating aioredis as it was archived
+Date: Wed, 02 Sep 2026 18:54:21 +0000
+Message-ID: <293201.c5514723501@nixpkgs.nixlore.dev>
+In-Reply-To: <293201@nixpkgs.nixlore.dev>
+References: <293201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293201
-X-GitHub-Login: Huy-Ngo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293201#issuecomment-5514723501
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-[aioredis was archived since 2023 February](https://github.com/aio-libs-abandoned/aioredis-py) as it has been moved into redis-py since version 4.2.0 (the current version on nixpkgs stable is 5.0.0, for reference).  However, these packages still depends on aioredis:
-
-- [ ] `pkgs/applications/networking/opsdroid/default.nix`
-- [x] `pkgs/development/python-modules/aiogram/default.nix`
-- [x] `pkgs/development/python-modules/aiocache/default.nix`
-- [ ] `pkgs/development/python-modules/fastapi-mail/default.nix`
-- [ ] `pkgs/development/python-modules/automate-home/default.nix`
-- [ ] `pkgs/development/python-modules/channels-redis/default.nix`
-- [x] `pkgs/development/python-modules/fakeredis/default.nix`
-- [ ] `pkgs/development/python-modules/pyTelegramBotAPI/default.nix`
-
-Please check if it's possible to remove them and work with upstream if necessary. As I checked, some already migrated (e.g. aiocache, fakeredis)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/293201
+## Remaining Items
+- [ ] `opsdriod` https://github.com/NixOS/nixpkgs/pull/559242
+- [ ] `python3Packages.automate-home` Upstream: https://github.com/majamassarini/automate-home/pull/14
+- [x] `python3Packages.pytelegrambotapi` https://github.com/NixOS/nixpkgs/pull/559206

@@ -1,15 +1,19 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: metaphlan
-Date: Tue, 25 Aug 2026 08:06:47 +0000
-Message-ID: <299219.c5407368573@nixpkgs.nixlore.dev>
-In-Reply-To: <299219@nixpkgs.nixlore.dev>
-References: <299219@nixpkgs.nixlore.dev>
+Subject: Re: Deprecating aioredis as it was archived
+Date: Wed, 02 Sep 2026 18:54:21 +0000
+Message-ID: <293201.c5514723501@nixpkgs.nixlore.dev>
+In-Reply-To: <293201@nixpkgs.nixlore.dev>
+References: <293201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299219#issuecomment-5407368573
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293201#issuecomment-5514723501
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260902185421.1BXHFKzNJiOCnu3xrjyadClSyGSAfVW0tylZz4unlas@z>
 
-PR is ready: https://github.com/NixOS/nixpkgs/pull/504118
+## Remaining Items
+- [ ] `opsdriod` https://github.com/NixOS/nixpkgs/pull/559242
+- [x] `python3Packages.automate-home` https://github.com/NixOS/nixpkgs/pull/593384
+- [x] `python3Packages.pytelegrambotapi` https://github.com/NixOS/nixpkgs/pull/559206

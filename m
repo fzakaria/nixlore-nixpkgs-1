@@ -1,67 +1,124 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] opsdroid: 0.30.0 -> 0.31.0
-Date: Wed, 02 Sep 2026 18:52:05 +0000
-Message-ID: <559242.patch.7761086f9632@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] opsdroid: move optional dependencies to optional-dependencies
+Date: Wed, 02 Sep 2026 18:52:06 +0000
+Message-ID: <559242.patch.364e8bcb7f78@nixpkgs.nixlore.dev>
 In-Reply-To: <559242@nixpkgs.nixlore.dev>
 References: <559242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559242/commits/7761086f9632a9d4f4b08d6f8541af429bb6569d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559242/commits/364e8bcb7f78450a284b2740f0c1418bd82e17ea
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/opsdroid/opsdroid/releases/tag/v0.31.0
-
-diff: https://github.com/opsdroid/opsdroid/compare/v0.30.0...v0.31.0
 ---
- pkgs/by-name/op/opsdroid/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ doc/release-notes/rl-2705.section.md |  2 +
+ pkgs/by-name/op/opsdroid/package.nix | 59 +++++++++++++++++++++-------
+ 2 files changed, 46 insertions(+), 15 deletions(-)
 
+diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
+index 7becfe2acb26..bb757c7658de 100644
+--- a/doc/release-notes/rl-2705.section.md
++++ b/doc/release-notes/rl-2705.section.md
+@@ -75,6 +75,8 @@
+ 
+ - `zoom-us`'s `*XdgDesktopPortalSupport` arguments are deprecated in favor of `targetPkgs`.
+ 
++- `opsdroid`'s optional dependencies for connectors, databases and parsers have been moved to `optional-dependencies`
++
+ - `godot-mono` now supports using a dotnet version other than the one it was built with. To do so, override `useDotnetFromEnv` to `true` in the package and add your desired dotnet version (or versions using `dotnetCorePackages.combinePackages`) to your build time environment, e.g. in `stdenv.mkDerivation`'s `nativeBuildInputs`.
+ 
+ ## Nixpkgs Library {#sec-nixpkgs-release-27.05-lib}
 diff --git a/pkgs/by-name/op/opsdroid/package.nix b/pkgs/by-name/op/opsdroid/package.nix
-index 57bbfe9e8a8e..6be70b54901a 100644
+index 6be70b54901a..6aef5ca78aa1 100644
 --- a/pkgs/by-name/op/opsdroid/package.nix
 +++ b/pkgs/by-name/op/opsdroid/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "opsdroid";
--  version = "0.30.0";
-+  version = "0.31.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "opsdroid";
-     repo = "opsdroid";
-     tag = "v${version}";
--    hash = "sha256-7H44wdhJD4Z6OP1sUmSGlepuvx+LlwKLq7iR8cwqR24=";
-+    hash = "sha256-47KTxq2V+2JhV8I9BgKp+S2sAmZsy+hddewjNeWGwiw=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
-@@ -21,7 +21,6 @@ python3Packages.buildPythonPackage rec {
+@@ -21,24 +21,13 @@ python3Packages.buildPythonPackage rec {
    dependencies = with python3Packages; [
      aiohttp
      aiohttp-middlewares
--    aioredis
-     aiosqlite
+-    aiosqlite
      appdirs
      arrow
-@@ -36,14 +35,15 @@ python3Packages.buildPythonPackage rec {
-     emoji
+     babel
+     bitstring
+-    bleach
+-    # botbuilder-core, connector for teams
+-    certifi
+     click
+-    # dialogflow, connector for Dialogflow
+-    dnspython
+-    emoji
      get-video-properties
-     ibm-watson
-+    imagesize
-     (matrix-nio.override { withVodozemac = true; })
-     mattermostdriver
-     motor
+-    ibm-watson
+     imagesize
+-    (matrix-nio.override { withVodozemac = true; })
+-    mattermostdriver
+-    motor
      multidict
      nbconvert
      nbformat
--    opsdroid-get-image-size
-     parse
-+    pkg-resources-backport # for pkg_resources
+@@ -46,18 +35,58 @@ python3Packages.buildPythonPackage rec {
+     pkg-resources-backport # for pkg_resources
      puremagic
      pycron
-     python-olm
+-    python-olm
+     pyyaml
+     regex
+     rich
+-    slack-sdk
+     tailer
+     voluptuous
+     watchgod
+-    webexteamssdk
+-    wrapt
+   ];
+ 
++  # No `connector_teams` and `parser_dialogflow` since both `botbuilder-core` and
++  # `dialogflow` aren't packaged in nixpkgs.
++  optional-dependencies = with python3Packages; {
++    connector_matrix = [
++      bleach
++      (matrix-nio.override { withVodozemac = true; })
++    ];
++    connector_matrix_e2e = [
++      bleach
++      (matrix-nio.override { withVodozemac = true; })
++      python-olm
++    ];
++    connector_mattermost = [
++      mattermostdriver
++    ];
++    connector_slack = [
++      certifi
++      emoji
++      slack-sdk
++    ];
++    connector_webex = [
++      webexteamssdk
++    ];
++    connector_telegram = [
++      emoji
++    ];
++    parser_watson = [
++      ibm-watson
++    ];
++    database_redis = [
++      redis
++    ];
++    database_sqlite = [
++      aiosqlite
++    ];
++    database_mongo = [
++      motor
++      dnspython
++    ];
++    database_matrix = [
++      wrapt
++    ];
++  };
++
+   passthru.python = python3Packages.python;
+ 
+   # Tests are not included in releases

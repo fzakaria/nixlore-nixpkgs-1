@@ -1,15 +1,15 @@
-From: "TeofilC" <TeofilC@users.noreply.github.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: Allow running Haskell tests as passthru.tests
-Date: Mon, 27 Apr 2026 14:30:46 +0000
-Message-ID: <305958.c4327805887@nixpkgs.nixlore.dev>
-In-Reply-To: <305958@nixpkgs.nixlore.dev>
-References: <305958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] teamspeak_client: add ts3Plugins support, ts3-crosstalk: init at 1.6.3.111601-unstable-2024-04-22
+Date: Thu, 03 Sep 2026 12:50:11 +0000
+Message-ID: <305852.c5526027612@nixpkgs.nixlore.dev>
+In-Reply-To: <305852@nixpkgs.nixlore.dev>
+References: <305852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305958#issuecomment-4327805887
-X-GitHub-Login: TeofilC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305852#issuecomment-5526027612
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased and tested this a bit. It looks like the behaviour when testTargets isn't set is quite flakey. It only works with certain versions of `Cabal`. I can either make it more robust or just only allow this if the user is also using testTargets
+teamspeak3 has been removed from nixpkgs, so it looks like this can be closed?

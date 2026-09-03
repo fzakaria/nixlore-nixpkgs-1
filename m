@@ -1,15 +1,15 @@
-From: "tscolari" <tscolari@users.noreply.github.com>
+From: "nanokoala" <nanokoala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Displaylink's suspend script when DL is not running
-Date: Wed, 05 Aug 2026 14:07:19 +0000
-Message-ID: <400779.closed.1785938839@nixpkgs.nixlore.dev>
-In-Reply-To: <400779@nixpkgs.nixlore.dev>
-References: <400779@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: passt not in service path
+Date: Thu, 03 Sep 2026 20:02:21 +0000
+Message-ID: <400643.c5531399096@nixpkgs.nixlore.dev>
+In-Reply-To: <400643@nixpkgs.nixlore.dev>
+References: <400643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400779
-X-GitHub-Login: tscolari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400643#issuecomment-5531399096
+X-GitHub-Login: nanokoala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah I'm facing this error when using Whonix

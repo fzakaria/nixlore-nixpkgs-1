@@ -1,15 +1,21 @@
-From: "kintrix007" <kintrix007@users.noreply.github.com>
+From: "kindlyway" <kindlyway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elmPackages.elm-land: fails to launch - cannot find module @rollup/rollup-linux-x64-gnu
-Date: Tue, 18 Aug 2026 09:44:47 +0000
-Message-ID: <380631.closed.1787046287@nixpkgs.nixlore.dev>
-In-Reply-To: <380631@nixpkgs.nixlore.dev>
-References: <380631@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ntfy-sh: Does not work after enabling
+Date: Thu, 03 Sep 2026 14:23:15 +0000
+Message-ID: <380598.c5527219231@nixpkgs.nixlore.dev>
+In-Reply-To: <380598@nixpkgs.nixlore.dev>
+References: <380598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380631
-X-GitHub-Login: kintrix007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380598#issuecomment-5527219231
+X-GitHub-Login: kindlyway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+adding 
+```
+systemd.services.ntfy-sh.serviceConfig.ReadWritePaths = lib.mkAfter [
+  "/var/lib/ntfy"
+];
+```
+seems to have worked for me

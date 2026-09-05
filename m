@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: new registries.settings option, deprecate others
-Date: Sat, 25 Jul 2026 16:56:54 +0000
-Message-ID: <358180.rc3650588215@nixpkgs.nixlore.dev>
-In-Reply-To: <358180.rc3650551294@nixpkgs.nixlore.dev>
-References: <358180@nixpkgs.nixlore.dev> <358180.rc3650551294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mjolnir: add configuration options for native encryption
+Date: Sat, 05 Sep 2026 18:21:13 +0000
+Message-ID: <358219.c5553854100@nixpkgs.nixlore.dev>
+In-Reply-To: <358219@nixpkgs.nixlore.dev>
+References: <358219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358180#discussion_r3650588215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358219#issuecomment-5553854100
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -83,6 +83,12 @@
->  
->  - Apache Kafka has dropped support for ZooKeeper mode. The `apacheKafka_3_9` and `apacheKafka_4_0` packages have been removed, as every remaining packaged version is KRaft-only. The `services.apache-kafka.zookeeper` option (previously an alias for `services.apache-kafka.settings."zookeeper.connect"`) has been removed; migrate your cluster to [KRaft](#module-services-apache-kafka-kraft) mode instead.
->  
-> +- `virtualisation.registries.block` / `insecure` / `search` were deprecated,
-
-https://github.com/NixOS/nixpkgs/pull/545686
+I am doing a more minimal version in https://github.com/NixOS/nixpkgs/pull/560285

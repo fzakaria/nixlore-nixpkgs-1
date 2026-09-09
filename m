@@ -1,23 +1,15 @@
-From: "ismay-tue" <ismay-tue@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jdk24: openjdk-24.0.1+9 build failure on java.lang.IllegalArgumentException duplicate element jdk.jsobject
-Date: Tue, 23 Jun 2026 08:26:03 +0000
-Message-ID: <412283.c4777230604@nixpkgs.nixlore.dev>
-In-Reply-To: <412283@nixpkgs.nixlore.dev>
-References: <412283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anarch: fix and enable strictDeps build
+Date: Wed, 09 Sep 2026 04:14:07 +0000
+Message-ID: <412487.closed.1788927247@nixpkgs.nixlore.dev>
+In-Reply-To: <412487@nixpkgs.nixlore.dev>
+References: <412487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/412283#issuecomment-4777230604
-X-GitHub-Login: ismay-tue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412487
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those running into this like me, who need a temporary fix while this is being handled, this worked for me (taken from my devenv.nix):
-
-```
-  languages.java = {
-    enable = true;
-    maven.enable = true;
-    jdk.package = (pkgs.zulu25.override { enableJavaFX = true; });
-  };
-```
+Closed without merging.

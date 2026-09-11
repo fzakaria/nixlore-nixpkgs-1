@@ -1,17 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ament_cmake: init at 2.7.3
-Date: Fri, 07 Aug 2026 15:13:49 +0000
-Message-ID: <401178.r4884100503@nixpkgs.nixlore.dev>
-In-Reply-To: <401178@nixpkgs.nixlore.dev>
-References: <401178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.cargoSetupHook: remove references to build directory in binaries
+Date: Fri, 11 Sep 2026 14:52:52 +0000
+Message-ID: <401281.c5636306830@nixpkgs.nixlore.dev>
+In-Reply-To: <401281@nixpkgs.nixlore.dev>
+References: <401281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401178#pullrequestreview-4884100503
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401281#issuecomment-5636306830
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs the new `__structuredAttrs` and `strictDeps` changes
+@emilazy Did you ever make any progress on the above/can I take over your branch/es?

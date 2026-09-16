@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "rskew" <rskew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] logica: init at 1.3.14159265358
-Date: Thu, 16 Jul 2026 21:18:27 +0000
-Message-ID: <378389.rc3598989968@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 12:40:46 +0000
+Message-ID: <378389.rc4026102918@nixpkgs.nixlore.dev>
 In-Reply-To: <378389.rc3598954335@nixpkgs.nixlore.dev>
 References: <378389@nixpkgs.nixlore.dev> <378389.rc3598954335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378389#discussion_r3598989968
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378389#discussion_r4026102918
+X-GitHub-Login: rskew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Build from main, as the last official release
 > +  # 1.3.1415926535897 is 10 months and 146 commits behind
 
-this roughly matches version published on pypi, we could switch to using pypi and not worry about tracking gitcommits, @rskew asking upstream worth it
+Updated to build from latest release from PyPi

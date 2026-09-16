@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: add missing lib.mkDefault for EspLocation
-Date: Mon, 17 Aug 2026 04:36:22 +0000
-Message-ID: <423231.closed.1786941382@nixpkgs.nixlore.dev>
-In-Reply-To: <423231@nixpkgs.nixlore.dev>
-References: <423231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-06-24 -> 0-unstable-2025-07-04
+Date: Wed, 16 Sep 2026 13:04:59 +0000
+Message-ID: <423178.r5223032948@nixpkgs.nixlore.dev>
+In-Reply-To: <423178@nixpkgs.nixlore.dev>
+References: <423178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423231
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423178#pullrequestreview-5223032948
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

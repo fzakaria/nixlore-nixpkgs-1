@@ -1,15 +1,17 @@
-From: "irisjae" <irisjae@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/kea: Kea does not behave gracefully without networkd
-Date: Thu, 27 Aug 2026 03:25:10 +0000
-Message-ID: <396806.c5433969137@nixpkgs.nixlore.dev>
-In-Reply-To: <396806@nixpkgs.nixlore.dev>
-References: <396806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-03-21 -> 0-unstable-2025-04-01
+Date: Wed, 16 Sep 2026 12:58:04 +0000
+Message-ID: <396735.r5222940940@nixpkgs.nixlore.dev>
+In-Reply-To: <396735@nixpkgs.nixlore.dev>
+References: <396735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396806#issuecomment-5433969137
-X-GitHub-Login: irisjae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396735#pullrequestreview-5222940940
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think its reasonable to not handle this, but I believe we should at least add a NixOS warning when rebuilding
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

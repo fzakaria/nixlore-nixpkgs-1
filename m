@@ -1,15 +1,17 @@
-From: "tleydxdy" <tleydxdy@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRock64: ship SPI binary
-Date: Fri, 07 Aug 2026 14:00:21 +0000
-Message-ID: <369243.c5218004214@nixpkgs.nixlore.dev>
-In-Reply-To: <369243@nixpkgs.nixlore.dev>
-References: <369243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2024-12-16 -> 0-unstable-2024-12-26
+Date: Wed, 16 Sep 2026 12:56:05 +0000
+Message-ID: <369488.r5222911907@nixpkgs.nixlore.dev>
+In-Reply-To: <369488@nixpkgs.nixlore.dev>
+References: <369488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369243#issuecomment-5218004214
-X-GitHub-Login: tleydxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369488#pullrequestreview-5222911907
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

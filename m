@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-03-21 -> 0-unstable-2025-04-01
-Date: Wed, 16 Sep 2026 12:58:04 +0000
-Message-ID: <396735.r5222940940@nixpkgs.nixlore.dev>
-In-Reply-To: <396735@nixpkgs.nixlore.dev>
-References: <396735@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/14]_u-config:_0.33.1_=E2=86=92_0.34.0?=
+Date: Tue, 22 Sep 2026 11:29:15 +0000
+Message-ID: <396618.closed.1790076555@nixpkgs.nixlore.dev>
+In-Reply-To: <396618@nixpkgs.nixlore.dev>
+References: <396618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396735#pullrequestreview-5222940940
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Closed without merging.

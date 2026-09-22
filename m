@@ -1,21 +1,15 @@
-From: "kindlyway" <kindlyway@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ntfy-sh: Does not work after enabling
-Date: Thu, 03 Sep 2026 14:23:15 +0000
-Message-ID: <380598.c5527219231@nixpkgs.nixlore.dev>
-In-Reply-To: <380598@nixpkgs.nixlore.dev>
-References: <380598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscmix: init at 0-unstable-2025-06-01
+Date: Tue, 22 Sep 2026 11:29:08 +0000
+Message-ID: <380677.closed.1790076548@nixpkgs.nixlore.dev>
+In-Reply-To: <380677@nixpkgs.nixlore.dev>
+References: <380677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380598#issuecomment-5527219231
-X-GitHub-Login: kindlyway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380677
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding 
-```
-systemd.services.ntfy-sh.serviceConfig.ReadWritePaths = lib.mkAfter [
-  "/var/lib/ntfy"
-];
-```
-seems to have worked for me
+Closed without merging.

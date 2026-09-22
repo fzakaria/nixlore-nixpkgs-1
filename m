@@ -1,17 +1,34 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `<pkg>.overridePythonAttrs { .. }` does not support `.override`
-Date: Mon, 14 Sep 2026 04:57:23 +0000
-Message-ID: <370936.c5659227575@nixpkgs.nixlore.dev>
-In-Reply-To: <370936@nixpkgs.nixlore.dev>
-References: <370936@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fetch-nupkg SkiaSharp.NativeAssets.Linux 3.0.0-preview.4.1
+Date: Tue, 22 Sep 2026 14:25:54 +0000
+Message-ID: <370827.c5778288888@nixpkgs.nixlore.dev>
+In-Reply-To: <370827@nixpkgs.nixlore.dev>
+References: <370827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370936#issuecomment-5659227575
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370827#issuecomment-5778288888
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears `pythonPackagesExtensions` has this issue. You can work around it following this pattern: https://github.com/NixOS/nixpkgs/issues/26487#issuecomment-307363295. The [wiki](https://wiki.nixos.org/wiki/Overlays#Python_Packages_Overlay) appears to also point to that pattern.
+```patch
+diff --git a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+index 3f02ee5c603e..950d1bbefa58 100644
+--- a/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
++++ b/pkgs/build-support/dotnet/fetch-nupkg/overrides.nix
+@@ -79,7 +79,10 @@
+       lib.optionalAttrs stdenv.hostPlatform.isLinux {
+         nativeBuildInputs = old.nativeBuildInputs or [ ] ++ [ autoPatchelfHook ];
+ 
+-        buildInputs = old.buildInputs or [ ] ++ [ fontconfig ];
++        buildInputs = old.buildInputs or [ ] ++ [
++          fontconfig
++          (lib.getLib stdenv.cc.cc)
++        ];
+ 
+         preInstall = old.preInstall or "" + ''
+           cd runtimes
+```
 
-Roughly: override both `python3` adding your `overrideAttr`'d package and override `python3Packages` to point at the overridden `python3`
+This should fix it.  I might make it conditional on version once I track down where it changed (3+ I'm guessing).  Is anyone able to test this?

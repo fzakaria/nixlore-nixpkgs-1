@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shticker-book-unwritten: 1.2.0 -> 1.3.0, shticker-book-unwritten-unwrapped: init at 1.3.0
-Date: Fri, 18 Sep 2026 19:38:28 +0000
-Message-ID: <392239.c5735246831@nixpkgs.nixlore.dev>
-In-Reply-To: <392239@nixpkgs.nixlore.dev>
-References: <392239@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_alsa-ucm-conf:_1.2.15.1_=E2=86=92_1.2.15.3-unst?= =?utf-8?q?able-2026-01-29;_validate_in_alsa-lib?=
+Date: Tue, 22 Sep 2026 11:29:12 +0000
+Message-ID: <392058.closed.1790076552@nixpkgs.nixlore.dev>
+In-Reply-To: <392058@nixpkgs.nixlore.dev>
+References: <392058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392239#issuecomment-5735246831
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392058
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a rebase 1.3.1 is also out.
+Closed without merging.

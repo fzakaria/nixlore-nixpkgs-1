@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vcv-rack 2.6.0: Fails to launch with segfault
-Date: Tue, 02 Jun 2026 15:11:47 +0000
-Message-ID: <393113.closed.1780413107@nixpkgs.nixlore.dev>
-In-Reply-To: <393113@nixpkgs.nixlore.dev>
-References: <393113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: use zero for trivialautovarinit
+Date: Tue, 22 Sep 2026 11:29:13 +0000
+Message-ID: <393344.closed.1790076553@nixpkgs.nixlore.dev>
+In-Reply-To: <393344@nixpkgs.nixlore.dev>
+References: <393344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393113
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393344
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

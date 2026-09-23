@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages: 6.1 -> 6.6
-Date: Sat, 29 Nov 2025 10:14:38 +0000
-Message-ID: <285845.c3591536759@nixpkgs.nixlore.dev>
-In-Reply-To: <285845@nixpkgs.nixlore.dev>
-References: <285845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parsedmarc: fix and switch to OpenSearch
+Date: Wed, 23 Sep 2026 23:20:20 +0000
+Message-ID: <285840.closed.1790205620@nixpkgs.nixlore.dev>
+In-Reply-To: <285840@nixpkgs.nixlore.dev>
+References: <285840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285845#issuecomment-3591536759
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285840
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not that I remember.
+Closed without merging.

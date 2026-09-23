@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch: 1.7.0 -> 1.7.1
-Date: Wed, 16 Sep 2026 12:56:24 +0000
-Message-ID: <371481.r5222916268@nixpkgs.nixlore.dev>
-In-Reply-To: <371481@nixpkgs.nixlore.dev>
-References: <371481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
+Date: Wed, 23 Sep 2026 12:22:14 +0000
+Message-ID: <371092.c5794717573@nixpkgs.nixlore.dev>
+In-Reply-To: <371092@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371481#pullrequestreview-5222916268
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#issuecomment-5794717573
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've rebased and added a patch for clang, support is already in upstream LLVM since LLVM 21. There's some open PRs that need to be merged for libc++ compatability and with those patches applied `pkgsCross.x86_64-unknown-linux-mlibc.pkgsLLVM.*` works. I would like to merge the rest of LLVM support with a later PR.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+I also got Rust with host-tools and std working but that's a looong way off from getting upstreamed. I'm upstreaming the clang patch.

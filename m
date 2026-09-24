@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch: 1.8.1 -> 1.9.0
-Date: Wed, 16 Sep 2026 12:57:58 +0000
-Message-ID: <395904.r5222939618@nixpkgs.nixlore.dev>
-In-Reply-To: <395904@nixpkgs.nixlore.dev>
-References: <395904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/waybar: add settings option
+Date: Thu, 24 Sep 2026 14:48:00 +0000
+Message-ID: <395687.c5816416139@nixpkgs.nixlore.dev>
+In-Reply-To: <395687@nixpkgs.nixlore.dev>
+References: <395687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395904#pullrequestreview-5222939618
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395687#issuecomment-5816416139
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

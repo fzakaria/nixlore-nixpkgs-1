@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: phpExtensions.opentelemetry 1.0.2 on MacOS Sonoma
-Date: Fri, 10 Jul 2026 23:27:46 +0000
-Message-ID: <304809.closed.1783726066@nixpkgs.nixlore.dev>
-In-Reply-To: <304809@nixpkgs.nixlore.dev>
-References: <304809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] grist-core: init at 1.1.13
+Date: Fri, 25 Sep 2026 08:52:51 +0000
+Message-ID: <305019.c5829653684@nixpkgs.nixlore.dev>
+In-Reply-To: <305019@nixpkgs.nixlore.dev>
+References: <305019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304809
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305019#issuecomment-5829653684
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Close in favor of https://github.com/NixOS/nixpkgs/pull/566754.

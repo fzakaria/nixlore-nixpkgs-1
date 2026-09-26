@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "itzTheMeow" <itzTheMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-unstable: b7b64d959f -> 59575c19d8
-Date: Tue, 08 Sep 2026 16:08:05 +0000
-Message-ID: <335314.closed.1788883685@nixpkgs.nixlore.dev>
-In-Reply-To: <335314@nixpkgs.nixlore.dev>
-References: <335314@nixpkgs.nixlore.dev>
+Subject: Re: bun.fetchDeps & bun.ConfigHook
+Date: Sat, 26 Sep 2026 03:09:10 +0000
+Message-ID: <335534.c5842641688@nixpkgs.nixlore.dev>
+In-Reply-To: <335534@nixpkgs.nixlore.dev>
+References: <335534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335314
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335534#issuecomment-5842641688
+X-GitHub-Login: itzTheMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+since https://github.com/oven-sh/bun/pull/40010 was merged and bun v1.4.1 has offline deps support, this can be revisited?

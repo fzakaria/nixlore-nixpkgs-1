@@ -1,15 +1,19 @@
-From: "nanokoala" <nanokoala@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt: passt not in service path
-Date: Thu, 03 Sep 2026 20:02:21 +0000
-Message-ID: <400643.c5531399096@nixpkgs.nixlore.dev>
-In-Reply-To: <400643@nixpkgs.nixlore.dev>
-References: <400643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Append PATH in wrapper script
+Date: Sun, 27 Sep 2026 16:36:29 +0000
+Message-ID: <400665.c5857728676@nixpkgs.nixlore.dev>
+In-Reply-To: <400665@nixpkgs.nixlore.dev>
+References: <400665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400643#issuecomment-5531399096
-X-GitHub-Login: nanokoala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400665#issuecomment-5857728676
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I'm facing this error when using Whonix
+Thanks for your contribution.
+
+FYI, an alternative implementation has been merged in #519232 and #567551 aims improve #519232.
+
+Closing.

@@ -1,27 +1,27 @@
 From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Sun, 27 Sep 2026 10:10:18 +0000
-Message-ID: <371092.rc4114942419@nixpkgs.nixlore.dev>
-In-Reply-To: <371092.rc4112405810@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev> <371092.rc4112405810@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 10:14:08 +0000
+Message-ID: <371092.rc4114952034@nixpkgs.nixlore.dev>
+In-Reply-To: <371092.rc4112405807@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev> <371092.rc4112405807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r4114942419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r4114952034
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch b/pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch
-> @@ -0,0 +1,124 @@
+> diff --git a/pkgs/by-name/ml/mlibc/package.nix b/pkgs/by-name/ml/mlibc/package.nix
+> @@ -0,0 +1,107 @@
 > [...]
-> + #else
-> + #error "Unsupported DEFAULT_LIBC"
-> + #endif /* DEFAULT_LIBC */
-> +@@ -100,18 +108,23 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
-> + #define MUSL_DYNAMIC_LINKER64 "/dev/null"
-> + #define MUSL_DYNAMIC_LINKERX32 "/dev/null"
-> +
-> ++#define MLIBC_DYNAMIC_LINKER "/usr/lib/ld-linux-mlibc.so"
+> +  meson,
+> +  ninja,
+> +  pkg-config,
+> +  linuxHeaders,
+> +  headersOnly ? false,
+> +}:
+> +let
+> +  stdenv = if headersOnly then stdenvNoCC else stdenvNoLibc;
 
-That path gets replaced by the postPatch of the gcc derivation. I only kept the path that way for the patch to be usable outside nixpkgs.
+will mark broken, only -mlibc targets should be used for building mlibc. building mlibc against the native stdenvNoLibc gcc isn't possible because stdenvNoLibc doesn't have C++ enabled except in -mlibc targets (and enabling C++ for other targets broke building musl when I tested it over a year ago)

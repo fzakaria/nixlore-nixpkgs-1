@@ -1,12 +1,12 @@
 From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Sun, 27 Sep 2026 10:09:57 +0000
-Message-ID: <371092.rc4114941636@nixpkgs.nixlore.dev>
+Date: Sun, 27 Sep 2026 10:10:18 +0000
+Message-ID: <371092.rc4114942419@nixpkgs.nixlore.dev>
 In-Reply-To: <371092.rc4112405810@nixpkgs.nixlore.dev>
 References: <371092@nixpkgs.nixlore.dev> <371092.rc4112405810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r4114941636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r4114942419
 X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

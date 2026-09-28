@@ -1,27 +1,38 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Sun, 27 Sep 2026 10:14:29 +0000
-Message-ID: <371092.rc4114952953@nixpkgs.nixlore.dev>
-In-Reply-To: <371092.rc4112405807@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev> <371092.rc4112405807@nixpkgs.nixlore.dev>
+Date: Mon, 28 Sep 2026 01:44:33 +0000
+Message-ID: <371092.rc4117863237@nixpkgs.nixlore.dev>
+In-Reply-To: <371092.rc4112405810@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev> <371092.rc4112405810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r4114952953
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r4117863237
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ml/mlibc/package.nix b/pkgs/by-name/ml/mlibc/package.nix
-> @@ -0,0 +1,107 @@
+> diff --git a/pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch b/pkgs/development/compilers/gcc/patches/add-mlibc-libc.patch
+> @@ -0,0 +1,124 @@
 > [...]
-> +  meson,
-> +  ninja,
-> +  pkg-config,
-> +  linuxHeaders,
-> +  headersOnly ? false,
-> +}:
-> +let
-> +  stdenv = if headersOnly then stdenvNoCC else stdenvNoLibc;
+> + #else
+> + #error "Unsupported DEFAULT_LIBC"
+> + #endif /* DEFAULT_LIBC */
+> +@@ -100,18 +108,23 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+> + #define MUSL_DYNAMIC_LINKER64 "/dev/null"
+> + #define MUSL_DYNAMIC_LINKERX32 "/dev/null"
+> +
+> ++#define MLIBC_DYNAMIC_LINKER "/usr/lib/ld-linux-mlibc.so"
 
-will mark broken, only -mlibc targets should be used for building mlibc. building mlibc against the native stdenvNoLibc gcc isn't possible because stdenvNoLibc doesn't have C++ enabled except in -mlibc targets (and enabling C++ for other targets broke building musl when I tested it over a year ago)
+I don't think the substitution reaches the resulting compiler:
+
+```ShellSession
+$ rawgcc=$(nix-build --no-out-link -A pkgsCross.x86_64-linux-mlibc.stdenv.cc.cc)
+$ libc=$(nix-build --no-out-link -A pkgsCross.x86_64-linux-mlibc.stdenv.cc.libc)
+$ "$rawgcc/bin/x86_64-unknown-linux-mlibc-gcc" -dumpspecs | grep -m1 -oF /usr/lib/ld-linux-mlibc.so
+/usr/lib/ld-linux-mlibc.so
+$ test -e "$libc/usr/lib/ld-linux-mlibc.so"; echo $?
+1
+$ find "$libc" -name ld.so
+/nix/store/dbb3zxd3sp50lwppymf8m0jnx87l1nda-mlibc-x86_64-unknown-linux-mlibc-7.0.0/lib/ld.so
+```

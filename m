@@ -1,15 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protoc-gen-grpc-java-bin: init at 1.70.0
-Date: Mon, 27 Jul 2026 19:28:02 +0000
-Message-ID: <382872.closed.1785180482@nixpkgs.nixlore.dev>
-In-Reply-To: <382872@nixpkgs.nixlore.dev>
-References: <382872@nixpkgs.nixlore.dev>
+Subject: Re: Bug in Adguard Home host/port configuration
+Date: Mon, 28 Sep 2026 13:31:45 +0000
+Message-ID: <382926.c5870887637@nixpkgs.nixlore.dev>
+In-Reply-To: <382926@nixpkgs.nixlore.dev>
+References: <382926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382872
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382926#issuecomment-5870887637
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not stale, it can be fixed by https://github.com/NixOS/nixpkgs/pull/567875

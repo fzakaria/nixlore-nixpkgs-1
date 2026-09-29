@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] ioquake3: enable build on darwin and add high-res mods
-Date: Mon, 16 Jun 2025 05:38:48 +0000
-Message-ID: <388021.c2975168390@nixpkgs.nixlore.dev>
-In-Reply-To: <388021@nixpkgs.nixlore.dev>
-References: <388021@nixpkgs.nixlore.dev>
+Subject: Re: openvino: CPU plugin missing on ARM
+Date: Tue, 29 Sep 2026 10:05:25 +0000
+Message-ID: <388048.c5888023832@nixpkgs.nixlore.dev>
+In-Reply-To: <388048@nixpkgs.nixlore.dev>
+References: <388048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388021#issuecomment-2975168390
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388048#issuecomment-5888023832
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't own such a machine (aarch64) and the lack of motivation.
+Appears addressed by 61d7bf9e9796a

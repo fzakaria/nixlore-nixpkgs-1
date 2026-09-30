@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "0009-0009-1013-986X" <0009-0009-1013-986X@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Introduce 10.13 xnu
-Date: Thu, 17 Sep 2026 07:43:55 +0000
-Message-ID: <273016.closed.1789631035@nixpkgs.nixlore.dev>
-In-Reply-To: <273016@nixpkgs.nixlore.dev>
-References: <273016@nixpkgs.nixlore.dev>
+Subject: Re: firefox: stuck in "Preparing Preview" when opening the print dialog
+Date: Wed, 30 Sep 2026 21:26:17 +0000
+Message-ID: <272907.c5920019557@nixpkgs.nixlore.dev>
+In-Reply-To: <272907@nixpkgs.nixlore.dev>
+References: <272907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273016
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272907#issuecomment-5920019557
+X-GitHub-Login: 0009-0009-1013-986X
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have filed an upstream example, which appears similar to some of your corroborations, at [`bugzilla.mozilla.org/show_bug.cgi?id=2076909`](https://bugzilla.mozilla.org/show_bug.cgi?id=2076909). However, it differs to the behaviour of some comments here.

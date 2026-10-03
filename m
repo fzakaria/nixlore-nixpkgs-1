@@ -1,30 +1,28 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
-Date: Mon, 07 Sep 2026 01:17:47 +0000
-Message-ID: <560397.rc3945906705@nixpkgs.nixlore.dev>
+Date: Sat, 03 Oct 2026 17:01:20 +0000
+Message-ID: <560397.rc4174034124@nixpkgs.nixlore.dev>
 In-Reply-To: <560397.patch.649b7f1b814e@nixpkgs.nixlore.dev>
 References: <560397@nixpkgs.nixlore.dev> <560397.patch.649b7f1b814e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r3945906705
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r4174034124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260907011747.3JHB-ZOGbXIgxJO2B-HM7Gy9b3cj0jjvmlU3aRoKdd8@z>
+Message-ID: <20261003170120.yraPexFdKj_kmAGYr3l5HA5fq-Lm6n10RQ9sSGTfXrM@z>
 
 > diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
-> @@ -1,43 +1,140 @@
+> @@ -1,43 +1,139 @@
 > [...]
-> +  patches = [
-> +    ./disable-download.patch
->    ];
->  
-> -  dontUnpack = true;
-> +  postPatch = ''
-> +    substituteInPlace buildSrc/src/main/kotlin/Constants.kt \
-> +      --replace-fail "getCommitCount()" "${lib.versions.patch finalAttrs.version}"
+> +  gradle_9,
+> +  libappindicator,
+> +  suwayomi-webui,
+> +  zip,
+> +  makeDesktopItem,
+>    nixosTests,
+> +
+> +  jdk ? jdk21_headless,
 
-```suggestion
-      --replace-fail "''${getCommitCount()}" "${lib.versions.patch finalAttrs.version}"
-```
+also a noop

@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiveris: init at 5.5.3
-Date: Thu, 27 Aug 2026 17:21:11 +0000
-Message-ID: <361701.c5442709508@nixpkgs.nixlore.dev>
-In-Reply-To: <361701@nixpkgs.nixlore.dev>
-References: <361701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphql-inspector: init at 5.0.7
+Date: Mon, 05 Oct 2026 15:40:40 +0000
+Message-ID: <361574.closed.1791214840@nixpkgs.nixlore.dev>
+In-Reply-To: <361574@nixpkgs.nixlore.dev>
+References: <361574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361701#issuecomment-5442709508
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361574
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I didn't see any responses on this, I'll make a PR.
+Closed without merging.

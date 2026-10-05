@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-06-11 -> 0-unstable-2025-06-24
-Date: Wed, 16 Sep 2026 13:04:53 +0000
-Message-ID: <420582.r5223031830@nixpkgs.nixlore.dev>
-In-Reply-To: <420582@nixpkgs.nixlore.dev>
-References: <420582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't include efivar and efibootmgr if hostPlatform.is32bit
+Date: Mon, 05 Oct 2026 12:44:20 +0000
+Message-ID: <420959.c5994697962@nixpkgs.nixlore.dev>
+In-Reply-To: <420959@nixpkgs.nixlore.dev>
+References: <420959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420582#pullrequestreview-5223031830
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420959#issuecomment-5994697962
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+https://github.com/rhboot/efivar/pull/301 proposes to fix this upstream.

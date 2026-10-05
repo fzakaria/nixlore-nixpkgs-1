@@ -1,32 +1,19 @@
-From: "Pablito2020" <Pablito2020@users.noreply.github.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dbus broker errors "ignoring duplicate name"
-Date: Mon, 05 Oct 2026 10:24:30 +0000
-Message-ID: <303078.c5992591722@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 14:22:59 +0000
+Message-ID: <303078.c5996426817@nixpkgs.nixlore.dev>
 In-Reply-To: <303078@nixpkgs.nixlore.dev>
 References: <303078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-5992591722
-X-GitHub-Login: Pablito2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-5996426817
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having to recompile the dbus-broker (and apply a patch on top of that) wasn't a solution I particularly liked. I'd rather keep system updates as fast as possible, and since D-Bus is a fairly fundamental library, rebuilding it could potentially trigger rebuilds of quite a few dependent packages as well.
+> since D-Bus is a fairly fundamental library, rebuilding it could potentially trigger rebuilds of quite a few dependent packages as well.
 
-While working on enabling systemd-journal filters for systemd user units, I realized that these errors can probably be filtered directly with:
+(You're right about libdbus being widely used, but dependent packages get that via `pkgs.dbus`, which we don't need to touch: the approach from https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-4698342707 only has to rebuild NixOS's `services.dbus.brokerPackage`, which doesn't cause slow rebuilds. And in the other direction, dbus-broker's dependency tree isn't that large, so rebuilds aren't all that frequent either.
 
-```nix
-  systemd.services = {
-    dbus-broker.serviceConfig.LogFilterPatterns = [
-      "~^Ignoring duplicate name"
-    ];
-    "user@" = {  # this filters the log messages on the systemd --user instances... that's why the solution by abkein wasn't really working..
-      overrideStrategy = "asDropin";
-      serviceConfig.LogFilterPatterns = "~^Ignoring duplicate name";
-    };
-  };
-
-```
-
-Until https://github.com/NixOS/nixpkgs/pull/549241 gets resolved, I think this is a pretty reasonable "hack" to keep in our configurations. It avoids carrying a patched D-Bus build while still getting rid of the noisy log messages.
+But yeah, at this point there's no perfect solution: my patch filters out just the actually harmless cases (but has to patch dbus-broker), #549241 needs changes to other NixOS modules to not break functionality and can't fix NixOS / home-manager collisions, while filtering the log message entirely can (in theory, it's not _that_ likely a problem) silence the warning even if it involves two conflicting config files for the same name that are actually different.)

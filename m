@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix: move nix.nixPath into nix.settings.nix-path
-Date: Sun, 27 Sep 2026 13:13:26 +0000
-Message-ID: <336545.merged.1790514806@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 11:39:55 +0000
+Message-ID: <336545.c5993692485@nixpkgs.nixlore.dev>
 In-Reply-To: <336545@nixpkgs.nixlore.dev>
 References: <336545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336545
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336545#issuecomment-5993692485
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8634f4eb7d96c10aefbc6e47ed581687e37d66e9.
+Please not that cppnix is not the only implementation supported in NixOS, this breaks the NIX_PATH management for all systems that use Lix. cc @RaitoBezarius who closed https://git.lix.systems/lix-project/lix/issues/89

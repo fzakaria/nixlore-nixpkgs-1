@@ -1,21 +1,32 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "Pablito2020" <Pablito2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dbus broker errors "ignoring duplicate name"
-Date: Fri, 21 Aug 2026 13:02:11 +0000
-Message-ID: <303078.c5370121240@nixpkgs.nixlore.dev>
+Date: Mon, 05 Oct 2026 10:24:30 +0000
+Message-ID: <303078.c5992591722@nixpkgs.nixlore.dev>
 In-Reply-To: <303078@nixpkgs.nixlore.dev>
 References: <303078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-5370121240
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-5992591722
+X-GitHub-Login: Pablito2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the solution in https://github.com/NixOS/nixpkgs/pull/549241 seems to be a proper one, if we still want services.dbus.packages to include system.path, while also adding packages to it in modules.
+Having to recompile the dbus-broker (and apply a patch on top of that) wasn't a solution I particularly liked. I'd rather keep system updates as fast as possible, and since D-Bus is a fairly fundamental library, rebuilding it could potentially trigger rebuilds of quite a few dependent packages as well.
 
-I haven't looked closely, but I think that'll fix cases like the first one mentioned in https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-3064686826 (with `/nix/store/xz0r0ndpgivqi17gxcvmkz1a0yvryjl6-system-path/share/dbus-1/system-services/org.freedesktop.UPower.service` versus `/nix/store/50g7m9svx09bhllrfdgy1j4khwj2pn5b-upower-1.90.6/share/dbus-1/system-services/org.freedesktop.UPower.service`) but can't fix the second one (with `/etc/profiles/per-user/marienz/share/dbus-1/services/org.freedesktop.impl.portal.PermissionStore.service` versus `/run/current-system/sw/share/dbus-1/services/org.freedesktop.impl.portal.PermissionStore.service`).
+While working on enabling systemd-journal filters for systemd user units, I realized that these errors can probably be filtered directly with:
 
-(That first one looks like the scenario you describe that PR as fixing (one from `system.path`, the other from a module adding to `services.dbus.packages`). But the second one is user and system profile colliding, which doesn't seem fixable at build time...)
+```nix
+  systemd.services = {
+    dbus-broker.serviceConfig.LogFilterPatterns = [
+      "~^Ignoring duplicate name"
+    ];
+    "user@" = {  # this filters the log messages on the systemd --user instances... that's why the solution by abkein wasn't really working..
+      overrideStrategy = "asDropin";
+      serviceConfig.LogFilterPatterns = "~^Ignoring duplicate name";
+    };
+  };
 
-(The PR might still be a good idea just to cut down on noise, of course.)
+```
+
+Until https://github.com/NixOS/nixpkgs/pull/549241 gets resolved, I think this is a pretty reasonable "hack" to keep in our configurations. It avoids carrying a patched D-Bus build while still getting rid of the noisy log messages.

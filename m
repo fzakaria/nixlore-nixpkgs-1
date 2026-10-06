@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mlibc: init at 7.0.0
-Date: Fri, 02 Oct 2026 09:17:02 +0000
-Message-ID: <371092.c5948993253@nixpkgs.nixlore.dev>
-In-Reply-To: <371092@nixpkgs.nixlore.dev>
-References: <371092@nixpkgs.nixlore.dev>
+Date: Tue, 06 Oct 2026 12:14:48 +0000
+Message-ID: <371092.rc4195088056@nixpkgs.nixlore.dev>
+In-Reply-To: <371092.rc4112405814@nixpkgs.nixlore.dev>
+References: <371092@nixpkgs.nixlore.dev> <371092.rc4112405814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#issuecomment-5948993253
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371092#discussion_r4195088056
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -159,6 +163,13 @@ rec {
+>      config = "i686-unknown-linux-musl";
+>    };
+>  
+> +  x86_64-linux-mlibc = {
+> +    config = "x86_64-unknown-linux-mlibc";
+> +  };
+> +  i686-linux-mlibc = {
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3365
+It has been fixed

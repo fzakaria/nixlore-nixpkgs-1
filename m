@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minixml: 3.3.1 -> 4.0.7
-Date: Fri, 28 Aug 2026 14:50:58 +0000
-Message-ID: <366496.c5454010602@nixpkgs.nixlore.dev>
+Date: Fri, 09 Oct 2026 03:28:03 +0000
+Message-ID: <366496.c6073669435@nixpkgs.nixlore.dev>
 In-Reply-To: <366496@nixpkgs.nixlore.dev>
 References: <366496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366496#issuecomment-5454010602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366496#issuecomment-6073669435
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for minixml is: https://www.msweet.org/mxml/
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/michaelrsweet/mxml/releases/tag/v4.0.5)
+- [Release on GitHub](https://github.com/michaelrsweet/mxml/releases/tag/v4.0.6)
 
-- [Compare changes on GitHub](https://github.com/michaelrsweet/mxml/compare/v3.3.1...v4.0.5)
+- [Compare changes on GitHub](https://github.com/michaelrsweet/mxml/compare/v3.3.1...v4.0.6)
 
 ###### Impact
 
@@ -35,14 +35,14 @@ meta.homepage for minixml is: https://www.msweet.org/mxml/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.0.5 with grep in /nix/store/sir1rpmr86gczw5y84gy8c77yiqi9ryg-mxml-4.0.5
-- found 4.0.5 in filename of file in /nix/store/sir1rpmr86gczw5y84gy8c77yiqi9ryg-mxml-4.0.5
+- found 4.0.6 with grep in /nix/store/bzih60x9p1ybc10gnk3lv2i752y9v5jq-mxml-4.0.6
+- found 4.0.6 in filename of file in /nix/store/bzih60x9p1ybc10gnk3lv2i752y9v5jq-mxml-4.0.6
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-15 total rebuild path(s)
+13 total rebuild path(s)
 
 9 package rebuild(s)
 
@@ -62,7 +62,7 @@ zynaddsubfx-ntk
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/sir1rpmr86gczw5y84gy8c77yiqi9ryg-mxml-4.0.5 \
+nix-store -r /nix/store/bzih60x9p1ybc10gnk3lv2i752y9v5jq-mxml-4.0.6 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -74,16 +74,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A minixml https://github.com/r-ryantm/nixpkgs/archive/b3d8a276705fe9a8bc5a7b61b8b7a8ff298483d3.tar.gz
+nix-build -A minixml https://github.com/r-ryantm/nixpkgs/archive/de83e74245eed37353f9d50a8ac4256467dd388a.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/b3d8a276705fe9a8bc5a7b61b8b7a8ff298483d3#minixml
+nix build github:r-ryantm/nixpkgs/de83e74245eed37353f9d50a8ac4256467dd388a#minixml
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/sir1rpmr86gczw5y84gy8c77yiqi9ryg-mxml-4.0.5
-ls -la /nix/store/sir1rpmr86gczw5y84gy8c77yiqi9ryg-mxml-4.0.5/bin
+ls -la /nix/store/bzih60x9p1ybc10gnk3lv2i752y9v5jq-mxml-4.0.6
+ls -la /nix/store/bzih60x9p1ybc10gnk3lv2i752y9v5jq-mxml-4.0.6/bin
 ```
 ---
 
@@ -101,18 +101,18 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `b3d8a276705fe9a8bc5a7b61b8b7a8ff298483d3`
+Commit: `de83e74245eed37353f9d50a8ac4256467dd388a`
 
 ---
 ### `x86_64-linux`
 
   :x: 6 packages failed to build:
 
-- paulstretch
 - aj-snapshot
 - zynaddsubfx
 - zynaddsubfx-fltk
 - zynaddsubfx-ntk
+- paulstretch
 - pidginPackages.purple-lurch
 
   :white_check_mark: 2 packages built:

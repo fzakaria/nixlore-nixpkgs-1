@@ -1,19 +1,20 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-of-theseus: init at 0-unstable-2023-02-13
-Date: Sat, 10 Oct 2026 04:35:21 +0000
-Message-ID: <391587.r5477597020@nixpkgs.nixlore.dev>
-In-Reply-To: <391587@nixpkgs.nixlore.dev>
-References: <391587@nixpkgs.nixlore.dev>
+Date: Sat, 10 Oct 2026 09:36:29 +0000
+Message-ID: <391587.rc4237194400@nixpkgs.nixlore.dev>
+In-Reply-To: <391587.rc2837342783@nixpkgs.nixlore.dev>
+References: <391587@nixpkgs.nixlore.dev> <391587.rc2837342783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#pullrequestreview-5477597020
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391587#discussion_r4237194400
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gi/git-of-theseus/package.nix b/pkgs/by-name/gi/git-of-theseus/package.nix
+> @@ -0,0 +1,42 @@
+> +{
+> +  python3,
 
-seems in a pretty good state to me now
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+yes indeed.

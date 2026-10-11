@@ -1,19 +1,19 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: Migrate from PCRE to PCRE2
-Date: Tue, 06 Oct 2026 08:35:13 +0000
-Message-ID: <356387.c6012522697@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2026 19:52:09 +0000
+Message-ID: <356387.c6113054497@nixpkgs.nixlore.dev>
 In-Reply-To: <356387@nixpkgs.nixlore.dev>
 References: <356387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-6012522697
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-6113054497
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this is planned for 26.11 release, and if im understanding it correctly it would mean the open packages should be migrated until 2026-10-26. 
+Due to very low activity on the affected packages, I am almost inclined to push this through for 26.11.
 
-And at least for Kodi (the last package that uses pcre-cpp) it doesn't seem like there will be a release soon (imho) https://github.com/xbmc/xbmc/milestone/177
+As Kodi is quite a popular package, I believe this would cause too much breakage for a release. What if we take this out of 26.11 and instead break all packages still using PCRE right after branch off? That way we would have much more time to find solutions for the remaining uses.
 
-Is the goal here to make this happen and package pre releases and workarounds or will this be moved to next release? //fyi @Scrumplex @yayayayaka
+Edit: In general I think we need to do *something* during/right after this release. Otherwise I fear we will still be looking at this when we are releasing 27.05.

@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x86_64-linux builder for darwin is slow; no Rosetta
-Date: Wed, 16 Sep 2026 01:03:16 +0000
-Message-ID: <262941.closed.1789520596@nixpkgs.nixlore.dev>
-In-Reply-To: <262941@nixpkgs.nixlore.dev>
-References: <262941@nixpkgs.nixlore.dev>
+Subject: Re: Add KeePassXC program settings
+Date: Mon, 12 Oct 2026 07:19:03 +0000
+Message-ID: <262631.c6119605064@nixpkgs.nixlore.dev>
+In-Reply-To: <262631@nixpkgs.nixlore.dev>
+References: <262631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262941
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262631#issuecomment-6119605064
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@eclairevoyant I think you're right, this is if anything more of a job for Home Manager.

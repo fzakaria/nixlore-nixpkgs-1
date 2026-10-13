@@ -1,16 +1,27 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] contracts: init
-Date: Tue, 19 May 2026 12:45:52 +0000
-Message-ID: <506343.c4487857865@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 19:46:00 +0000
+Message-ID: <506343.r5509062521@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-4487857865
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#pullrequestreview-5509062521
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260519124552.hBFjMo4X0x2HET6eteDFj87Zey4eYzkrH7SNpAry8mI@z>
+Message-ID: <20261013194600.F5vd81uIqAgGItf263S1EHA8eYFVZYYkNORVBoIJ1SA@z>
 
-On the latest change related to hardcoded secrets and systemd, although technically correct to rely on systemd, the usefulness is limited because the harcoded secret module is only intended to be used in tests, which can probably all be written acceptably using the system activation script.
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.

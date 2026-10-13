@@ -1,21 +1,56 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mcpm: init at 2.15.0
-Date: Sun, 11 Oct 2026 12:57:30 +0000
-Message-ID: <413778.c6109260741@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2026 14:37:51 +0000
+Message-ID: <413778.c6148053999@nixpkgs.nixlore.dev>
 In-Reply-To: <413778@nixpkgs.nixlore.dev>
 References: <413778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413778#issuecomment-6109260741
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413778#issuecomment-6148053999
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picking this back up: the upstream blocker (pathintegral-institute/mcpm.sh#274) was merged and released in v2.12.0, so this now packages the latest v2.15.0, split into three commits (two new Python packages + mcpm itself).
+## :white_check_mark: `nixpkgs-review` result
 
-- v2 depends on fastmcp, inquirerpy and rich-gradient. fastmcp and inquirerpy are already in nixpkgs; rich-gradient (plus its rich-color-ext dep) is packaged here.
-- Upstream pins `pydantic <2.12.0` and `fastmcp ==2.13.0`; both are relaxed against nixpkgs' pydantic 2.13 / fastmcp 3.4. The APIs mcpm uses (`FastMCP.as_proxy`, `MCPConfig`, middleware hooks, `get_http_headers`) are unchanged in fastmcp 3.x — guarded by `pythonImportsCheck = [ "mcpm.cli" ]` (which imports the whole command graph including the fastmcp integration) and verified at runtime by assembling a proxy with MCPM's middleware. `as_proxy` is soft-deprecated in 3.x but works fine; upstream will presumably migrate to `create_proxy` eventually.
-- Tested on x86_64-linux: `nix build` on current master builds mcpm and both new packages; `mcpm --version` and `mcpm doctor` run correctly.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c28ca54`](https://github.com/Defelo/nixpkgs-review-gha/commit/c28ca54ed1671ec15dbe3bee1313d65117b09bd1))
 
-cc @JuliusFreudenberger @Aleksanaa — previous review feedback was against 1.13.1, so a re-review would be appreciated.
+Command: `nixpkgs-review pr 413778`
+Commit: [`06fc7294df6c09cbf2bed83cc576a2c076dc1d48`](https://github.com/NixOS/nixpkgs/commit/06fc7294df6c09cbf2bed83cc576a2c076dc1d48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06fc7294df6c09cbf2bed83cc576a2c076dc1d48..pull/413778/head))
+Merge: [`25a6448efa7264fc8de546cc951455bf9149bdce`](https://github.com/NixOS/nixpkgs/commit/25a6448efa7264fc8de546cc951455bf9149bdce)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/38402640709/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.rich-color-ext
+- python313Packages.rich-gradient
+- python314Packages.rich-color-ext
+- python314Packages.rich-gradient
+- mcpm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.rich-color-ext
+- python313Packages.rich-gradient
+- python314Packages.rich-color-ext
+- python314Packages.rich-gradient
+- mcpm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- mcpm
+- python313Packages.rich-color-ext
+- python313Packages.rich-gradient
+- python314Packages.rich-color-ext
+- python314Packages.rich-gradient

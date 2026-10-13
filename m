@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does `pkgs.lua` resolve to lua 5.2.4 instead of a more modern version
-Date: Sun, 11 Oct 2026 11:56:09 +0000
-Message-ID: <323083.closed.1791719769@nixpkgs.nixlore.dev>
-In-Reply-To: <323083@nixpkgs.nixlore.dev>
-References: <323083@nixpkgs.nixlore.dev>
+Subject: Re: RaySession fails to detect JACK when using pipewire jack compatibility
+Date: Tue, 13 Oct 2026 23:28:48 +0000
+Message-ID: <323195.closed.1791934128@nixpkgs.nixlore.dev>
+In-Reply-To: <323195@nixpkgs.nixlore.dev>
+References: <323195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323083
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323195
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

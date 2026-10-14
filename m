@@ -1,17 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: refactor, support non-crates.io registries
-Date: Wed, 14 Oct 2026 11:37:44 +0000
-Message-ID: <399775.r5517158772@nixpkgs.nixlore.dev>
-In-Reply-To: <399775@nixpkgs.nixlore.dev>
-References: <399775@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2026 12:17:50 +0000
+Message-ID: <399775.rc4270631983@nixpkgs.nixlore.dev>
+In-Reply-To: <399775.rc4270207228@nixpkgs.nixlore.dev>
+References: <399775@nixpkgs.nixlore.dev> <399775.rc4270207228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399775#pullrequestreview-5517158772
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399775#discussion_r4270631983
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested hyperfine, ripgrep, uv, tokei, wezterm, typst, niri, cosmic-edit and lapce. All produce the same hashes as before. That covers the v3 and v4 lockfiles.
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+> @@ -1,57 +1,214 @@
+> [...]
+> +        match source:
+> +            case RegistrySource():
+> +                checksum = raw_pkg.get("checksum", None)
+> 
+> +                # lockfile v1 has the checksum values in a separate metadata table
+> +                if checksum is None:
+> +                    lockfile_version = 1
+> +                    checksum_key = f"checksum {name} {version} ({source})"
 
-LGMT with minor comments
+Nice catch!

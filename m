@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/41] halloy: install AppStream metainfo
-Date: Wed, 14 Oct 2026 21:22:27 +0000
-Message-ID: <574150.patch.0e94eb7d257f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/41] helix-unwrapped: install AppStream metainfo
+Date: Wed, 14 Oct 2026 21:22:28 +0000
+Message-ID: <574150.patch.fcdee2807573@nixpkgs.nixlore.dev>
 In-Reply-To: <574150@nixpkgs.nixlore.dev>
 References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/0e94eb7d257f3fcc3995b3163bc3ede2a468b63a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150/commits/fcdee28075734afb32a547b0065e040478802e49
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/ha/halloy/package.nix | 1 +
+ pkgs/by-name/he/helix-unwrapped/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
-index dbea6f7c9543..d855955fc412 100644
---- a/pkgs/by-name/ha/halloy/package.nix
-+++ b/pkgs/by-name/ha/halloy/package.nix
-@@ -106,6 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   postInstall = ''
-     install -Dm644 assets/linux/icons/hicolor/128x128/apps/org.squidowl.halloy.png \
-       $out/share/icons/hicolor/128x128/apps/org.squidowl.halloy.png
-+    install -Dm644 assets/linux/org.squidowl.halloy.appdata.xml -t $out/share/metainfo
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     APP_DIR="$out/Applications/Halloy.app/Contents"
+diff --git a/pkgs/by-name/he/helix-unwrapped/package.nix b/pkgs/by-name/he/helix-unwrapped/package.nix
+index fff6eed11b78..a81e74eacdf2 100644
+--- a/pkgs/by-name/he/helix-unwrapped/package.nix
++++ b/pkgs/by-name/he/helix-unwrapped/package.nix
+@@ -64,6 +64,7 @@ rustPlatform.buildRustPackage (
+       installShellCompletion contrib/completion/hx.{bash,fish,zsh}
+       mkdir -p $out/share/{applications,icons/hicolor/256x256/apps}
+       cp contrib/Helix.desktop $out/share/applications/Helix.desktop
++      install -Dm644 contrib/Helix.appdata.xml $out/share/metainfo/com.helix_editor.Helix.metainfo.xml
+       cp contrib/helix.png $out/share/icons/hicolor/256x256/apps/helix.png
+       mkdir -p $doc/share/doc
+       cp -r ../book-html $doc/share/doc/$name

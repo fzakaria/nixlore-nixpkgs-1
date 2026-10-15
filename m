@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Samuel-Martineau" <Samuel-Martineau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.cmake
-Date: Mon, 17 Aug 2026 23:28:40 +0000
-Message-ID: <271428.closed.1787009320@nixpkgs.nixlore.dev>
-In-Reply-To: <271428@nixpkgs.nixlore.dev>
-References: <271428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexit: init at version 2.16.5
+Date: Thu, 15 Oct 2026 21:13:34 +0000
+Message-ID: <271345.closed.1792098814@nixpkgs.nixlore.dev>
+In-Reply-To: <271345@nixpkgs.nixlore.dev>
+References: <271345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271428
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271345
+X-GitHub-Login: Samuel-Martineau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

@@ -1,27 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] contracts: init
-Date: Tue, 13 Oct 2026 19:46:00 +0000
-Message-ID: <506343.r5509062521@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 19:35:00 +0000
+Message-ID: <506343.c6223217202@nixpkgs.nixlore.dev>
 In-Reply-To: <506343@nixpkgs.nixlore.dev>
 References: <506343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#pullrequestreview-5509062521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506343#issuecomment-6223217202
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261013194600.F5vd81uIqAgGItf263S1EHA8eYFVZYYkNORVBoIJ1SA@z>
+Message-ID: <20261016193500.qWSUUUICDh1y38pJdawtV8LwCv_J5Ov_lizJmRHBUrI@z>
 
-Thanks for contributing to the documentation.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+https://discourse.nixos.org/t/modular-services-meeting-10-2026-10-16/80596/1

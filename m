@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustPlatform.fetchCargoVendor: refactor, support non-crates.io registries
-Date: Fri, 16 Oct 2026 16:09:15 +0000
-Message-ID: <399775.merged.1792166955@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2026 17:20:49 +0000
+Message-ID: <399775.c6220906842@nixpkgs.nixlore.dev>
 In-Reply-To: <399775@nixpkgs.nixlore.dev>
 References: <399775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399775
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399775#issuecomment-6220906842
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7f9e8bbfaaed62a1551b30f671c9f0c524a16e13.
+AFAICT v5 has not diverged from v4 yet

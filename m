@@ -1,17 +1,15 @@
-From: "BreathOfArsenic" <BreathOfArsenic@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fiji/ImageJ crashing with File > Open
-Date: Thu, 27 Aug 2026 23:40:01 +0000
-Message-ID: <370030.c5446510158@nixpkgs.nixlore.dev>
-In-Reply-To: <370030@nixpkgs.nixlore.dev>
-References: <370030@nixpkgs.nixlore.dev>
+Subject: Re: Blender 4.3.2 crashes under certain conditions
+Date: Sat, 17 Oct 2026 01:15:58 +0000
+Message-ID: <369850.c6227840149@nixpkgs.nixlore.dev>
+In-Reply-To: <369850@nixpkgs.nixlore.dev>
+References: <369850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/370030#issuecomment-5446510158
-X-GitHub-Login: BreathOfArsenic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369850#issuecomment-6227840149
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell -E 'with import <nixpkgs> {}; mkShell { buildInputs = [ gsettings-desktop-schemas gtk3 glib ]; shellHook = "export XDG_DATA_DIRS=$GSETTINGS_SCHEMAS_PATH"; }' --run "fiji --debug"`
-
-running it that way fixes the issue for me
+Issue is nearly two years old and we are many Blender versions later. Closing; if you still have this issue, feel free to reopen or open a new issue.

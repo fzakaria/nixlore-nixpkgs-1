@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ballerina: 2201.13.4 -> 2201.14.2
-Date: Wed, 16 Sep 2026 16:02:43 +0000
-Message-ID: <381444.c5700563868@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2026 09:00:46 +0000
+Message-ID: <381444.c6247980447@nixpkgs.nixlore.dev>
 In-Reply-To: <381444@nixpkgs.nixlore.dev>
 References: <381444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381444#issuecomment-5700563868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381444#issuecomment-6247980447
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,15 +28,17 @@ meta.description for ballerina is: Open-source programming language for the clou
 ---
 
 - built on NixOS
-- The tests defined in `passthru.tests`, if any, passed
-- found 2201.13.6 with grep in /nix/store/92wmvn2mxn95r1f9g49zlalgvgnhs7nd-ballerina-2201.13.6
-- found 2201.13.6 in filename of file in /nix/store/92wmvn2mxn95r1f9g49zlalgvgnhs7nd-ballerina-2201.13.6
+
+> [!CAUTION]
+> A test defined in `passthru.tests` did not pass.
+- found 2201.14.1 with grep in /nix/store/iv8i6qgggx5qqj2rx8lgsj03g1a3cmvp-ballerina-2201.14.1
+- found 2201.14.1 in filename of file in /nix/store/iv8i6qgggx5qqj2rx8lgsj03g1a3cmvp-ballerina-2201.14.1
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-8 total rebuild path(s)
+6 total rebuild path(s)
 
 2 package rebuild(s)
 
@@ -49,7 +51,7 @@ ballerina
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/92wmvn2mxn95r1f9g49zlalgvgnhs7nd-ballerina-2201.13.6 \
+nix-store -r /nix/store/iv8i6qgggx5qqj2rx8lgsj03g1a3cmvp-ballerina-2201.14.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -61,16 +63,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A ballerina https://github.com/r-ryantm/nixpkgs/archive/60cf135c30b5f1864144083fea153454df8d1c50.tar.gz
+nix-build -A ballerina https://github.com/r-ryantm/nixpkgs/archive/17476b8853452dd9c6ff05fc99072e908741dab7.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/60cf135c30b5f1864144083fea153454df8d1c50#ballerina
+nix build github:r-ryantm/nixpkgs/17476b8853452dd9c6ff05fc99072e908741dab7#ballerina
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/92wmvn2mxn95r1f9g49zlalgvgnhs7nd-ballerina-2201.13.6
-ls -la /nix/store/92wmvn2mxn95r1f9g49zlalgvgnhs7nd-ballerina-2201.13.6/bin
+ls -la /nix/store/iv8i6qgggx5qqj2rx8lgsj03g1a3cmvp-ballerina-2201.14.1
+ls -la /nix/store/iv8i6qgggx5qqj2rx8lgsj03g1a3cmvp-ballerina-2201.14.1/bin
 ```
 ---
 
@@ -88,12 +90,12 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `60cf135c30b5f1864144083fea153454df8d1c50`
+Commit: `17476b8853452dd9c6ff05fc99072e908741dab7`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
 - ballerina
 

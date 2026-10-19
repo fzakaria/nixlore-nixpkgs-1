@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "icynstant" <icynstant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] {nixos/}systemd: enable BTF; enable {nsresourced,mountfsd}
-Date: Sat, 03 Oct 2026 10:50:00 +0000
-Message-ID: <404864.closed.1791024600@nixpkgs.nixlore.dev>
-In-Reply-To: <404864@nixpkgs.nixlore.dev>
-References: <404864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: add *bin files
+Date: Mon, 19 Oct 2026 07:13:27 +0000
+Message-ID: <405024.c6261788690@nixpkgs.nixlore.dev>
+In-Reply-To: <405024@nixpkgs.nixlore.dev>
+References: <405024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404864
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/405024#issuecomment-6261788690
+X-GitHub-Login: icynstant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@andre4ik3 Can you make a PR with this functionality, but for zapret2?

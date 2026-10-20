@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Shobhit0109" <Shobhit0109@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inkscape: TexText fail to detect GUI library
-Date: Wed, 22 Jul 2026 11:26:40 +0000
-Message-ID: <384042.closed.1784719600@nixpkgs.nixlore.dev>
-In-Reply-To: <384042@nixpkgs.nixlore.dev>
-References: <384042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added jenkins-server for starting the WAR file.
+Date: Tue, 20 Oct 2026 17:28:48 +0000
+Message-ID: <383917.closed.1792517328@nixpkgs.nixlore.dev>
+In-Reply-To: <383917@nixpkgs.nixlore.dev>
+References: <383917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384042
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383917
+X-GitHub-Login: Shobhit0109
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

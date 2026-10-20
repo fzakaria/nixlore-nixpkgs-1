@@ -1,50 +1,123 @@
-From: "Mop-u" <Mop-u@users.noreply.github.com>
+From: "Quinn Unger" <quinn.unger@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remanager: init at 1.7.4
-Date: Tue, 20 Oct 2026 15:29:19 +0000
-Message-ID: <576447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remanager: init at 2.0.1
+Date: Tue, 20 Oct 2026 15:29:20 +0000
+Message-ID: <576447.patch.9eb4e6e659ff@nixpkgs.nixlore.dev>
+In-Reply-To: <576447@nixpkgs.nixlore.dev>
+References: <576447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/576447/commits/9eb4e6e659ff1453868207d5d703e51022048f0c
 X-GitHub-Login: Mop-u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261020152919.HN_4ebNaND9pPTeDn3Mn24IrBAg88S1cRBivVAOURyI@z>
-
-Added [reManager](https://remanager.io), a mod manager for reMarkable tablets.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/576447
-base-commit: 39b8893ee2f2b00f601ffa3d64c3ad90cf5ead9f
+ pkgs/by-name/re/remanager/package.nix | 98 +++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/re/remanager/package.nix
+
+diff --git a/pkgs/by-name/re/remanager/package.nix b/pkgs/by-name/re/remanager/package.nix
+new file mode 100644
+index 000000000000..96805268d0c6
+--- /dev/null
++++ b/pkgs/by-name/re/remanager/package.nix
+@@ -0,0 +1,98 @@
++{
++  buildGo126Module,
++  copyDesktopItems,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  lib,
++  nodejs,
++  npmHooks,
++  pkg-config,
++  wails3,
++  webkitgtk_6_0,
++  gtk4,
++}:
++buildGo126Module (
++  finalAttrs:
++  let
++    wails3src = "${
++      fetchFromGitHub {
++        owner = "wailsapp";
++        repo = "wails";
++        tag = "v3.0.0";
++        hash = "sha256-7t4mFX9laPX2pvoom7qSCm/TxxPIWey2u0f3kDjqQFU=";
++      }
++    }/v3";
++  in
++  {
++    pname = "remanager";
++    version = "2.0.1";
++    src = fetchFromGitHub {
++      owner = "rmitchellscott";
++      repo = "reManager";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-shaqIwIrH3iqnb5JdjVo3pgVY7DFnfLgxWjS9kM/nhc=";
++    };
++
++    vendorHash = "sha256-W4O1opxLcOL8o1D1mLwiUVcXAuxbN0Gbp9KUpBeCQ00=";
++
++    nativeBuildInputs = [
++      copyDesktopItems
++      nodejs
++      npmHooks.npmConfigHook
++      pkg-config
++      wails3
++    ];
++
++    buildInputs = [
++      webkitgtk_6_0
++      gtk4
++    ];
++
++    # Just build the main package
++    subPackages = [ "./." ];
++
++    # remanager wants to patch their own copy of wails-v3 source
++    postPatch = ''
++      mkdir -p third_party
++      ln -s ${wails3src} third_party/wails-v3
++    '';
++
++    env = {
++      npmDeps = fetchNpmDeps {
++        src = "${finalAttrs.src}/frontend";
++        hash = "sha256-535c/2f6OtiZtlsQKlQfFMSivmMlSd3LRRXRbj9pPFg=";
++      };
++      npmRoot = "frontend";
++    };
++
++    preBuild = ''
++      cd frontend
++      npm install
++      npm run build
++      cd ..
++    '';
++
++    tags = [ "production" ];
++
++    ldflags = [
++      "-s"
++      "-w"
++      "-X main.version=${finalAttrs.version}"
++    ];
++
++    desktopItems = [ "${finalAttrs.src}/flatpak/io.scottlabs.reManager.desktop" ];
++
++    postInstall = ''
++      mkdir -p $out/share/icons/hicolor/scalable/apps
++      cp assets/icon.svg $out/share/icons/hicolor/scalable/apps/io.scottlabs.reManager.svg
++    '';
++
++    meta = {
++      mainProgram = "reManager";
++      description = "Desktop app for managing mods on reMarkable tablets";
++      homepage = "https://github.com/rmitchellscott/reManager";
++      license = lib.licenses.gpl3;
++      maintainers = with lib.maintainers; [ Mop-u ];
++    };
++  }
++)

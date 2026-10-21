@@ -1,12 +1,12 @@
 From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netboxPlugins.netbox-diode: init at 1.19.2
-Date: Wed, 21 Oct 2026 17:54:48 +0000
-Message-ID: <374361.rc4340138899@nixpkgs.nixlore.dev>
-In-Reply-To: <374361.r5603962442@nixpkgs.nixlore.dev>
-References: <374361@nixpkgs.nixlore.dev> <374361.r5603962442@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2026 17:55:26 +0000
+Message-ID: <374361.rc4340145263@nixpkgs.nixlore.dev>
+In-Reply-To: <374361.rc4340138899@nixpkgs.nixlore.dev>
+References: <374361@nixpkgs.nixlore.dev> <374361.rc4340138899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374361#discussion_r4340138899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374361#discussion_r4340145263
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +  fetchFromGitHub,
 > +  setuptools,
 
-```suggestion
-  setuptools,
-  pyprojectVersionPatchHook
+Without this, build fails with
+
+```
+The 'netboxlabs-diode-netbox-plugin' derivation has version '1.18.2' but .dist-info/METADATA specifies version '0.0.1'.
 ```

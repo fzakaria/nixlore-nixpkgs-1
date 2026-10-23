@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytestCheckHook: ignore warnings by default
-Date: Thu, 04 Jun 2026 18:51:10 +0000
-Message-ID: <292350.closed.1780599070@nixpkgs.nixlore.dev>
-In-Reply-To: <292350@nixpkgs.nixlore.dev>
-References: <292350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/consul: add setting
+Date: Fri, 23 Oct 2026 15:28:03 +0000
+Message-ID: <292074.c6368446424@nixpkgs.nixlore.dev>
+In-Reply-To: <292074@nixpkgs.nixlore.dev>
+References: <292074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292074#issuecomment-6368446424
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing: this is very stale and has merge conflicts. @greaka please feel free to fix the merge conflicts and re-open if you're still interested!

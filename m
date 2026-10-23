@@ -1,20 +1,16 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ttkbootstrap: 2.0.1 -> 2.2.8
-Date: Fri, 23 Oct 2026 13:11:37 +0000
-Message-ID: <550000.r5628693047@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 14:11:37 +0000
+Message-ID: <550000.c6366886805@nixpkgs.nixlore.dev>
 In-Reply-To: <550000@nixpkgs.nixlore.dev>
 References: <550000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550000#pullrequestreview-5628693047
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550000#issuecomment-6366886805
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261023131137.qrA7rYKTHN6VI5zqQq3pTx7lKjG22zze-wYBbub41iE@z>
+Message-ID: <20261023141137.RCuczsG-_oVg2dyRFFsF010xDnuICcsKGL6MVcLnWNY@z>
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+@yzhou216 while i appreciate that you run nixpkgs-review-gha on so many PRs, but could you please focus your effort on non-r-ryantm PRs? The :heavy_check_mark: approvals does reduce the signal-to-noise ratio when looking for human-reviewed/tested r-ryantm PRs.

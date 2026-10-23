@@ -1,26 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] system-path: Deprecate `environment.defaultPackages` option
-Date: Fri, 23 Oct 2026 11:43:55 +0000
-Message-ID: <263295.r5627742358@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2026 20:00:38 +0000
+Message-ID: <263295.c6373605150@nixpkgs.nixlore.dev>
 In-Reply-To: <263295@nixpkgs.nixlore.dev>
 References: <263295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263295#pullrequestreview-5627742358
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263295#issuecomment-6373605150
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+This is now at the point where I need some expert help to continue. Some things are still triggering the warning in the eval tests. I can't get a stack trace, because if I try to change the warning to an assertion, or add `builtins.throw` in front of the warning message, the error disappears.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+```patch
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index cab41a811112..b400249c6565 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -225,6 +225,8 @@ in
+       '';
+     };
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
++    assertions = [ {assertion = config.environment.defaultPackages == [ ]; message = "fail";} ];
++
+     warnings =
+       lib.optional (config.environment.defaultPackages != [ ])
+         "`environment.defaultPackages` is set to a non-empty value in ${(lib.elemAt options.environment.defaultPackages.definitionsWithLocations 0).file}. It is highly recommended to set it to `[]`. The `environment.defaultPackages` option will be removed in a future release.";
+```
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+So the question becomes which NixOS tests (hopefully not all!) which will need `environment.defaultPackages = []` for the eval tests to pass.

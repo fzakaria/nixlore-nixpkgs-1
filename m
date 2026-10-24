@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stardust-xr-flatland: 0-unstable-2024-04-13 -> 0.50.1-unstable-2026-03-01
-Date: Fri, 14 Aug 2026 13:05:39 +0000
-Message-ID: <354780.closed.1786712739@nixpkgs.nixlore.dev>
-In-Reply-To: <354780@nixpkgs.nixlore.dev>
-References: <354780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxqt: refactor to work with x11 and wayland sessions
+Date: Sat, 24 Oct 2026 03:17:29 +0000
+Message-ID: <354883.c6379210622@nixpkgs.nixlore.dev>
+In-Reply-To: <354883@nixpkgs.nixlore.dev>
+References: <354883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354780
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354883#issuecomment-6379210622
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@romildo can this be closed?

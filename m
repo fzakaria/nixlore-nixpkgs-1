@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "BernieHuang2008" <BernieHuang2008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.{requests-futures,smtpdfix}: fix darwin sandbox builds
-Date: Thu, 24 Sep 2026 18:46:44 +0000
-Message-ID: <402244.r5308714904@nixpkgs.nixlore.dev>
-In-Reply-To: <402244@nixpkgs.nixlore.dev>
-References: <402244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_fprint_grosshack: init at 0.3.0
+Date: Sat, 24 Oct 2026 13:26:29 +0000
+Message-ID: <402506.c6384774815@nixpkgs.nixlore.dev>
+In-Reply-To: <402506@nixpkgs.nixlore.dev>
+References: <402506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402244#pullrequestreview-5308714904
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402506#issuecomment-6384774815
+X-GitHub-Login: BernieHuang2008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 2 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto d468b602d75c4ec511f6720de36adacf07019838 e6c78b9e8c296abee69bc8d5b5b5a43f52864709
-  git push --force-with-lease
-  ```
+Hello, is anyone here to merge the PR? @SuperSandro2000 ?

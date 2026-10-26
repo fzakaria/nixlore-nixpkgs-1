@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immich should not check for new versions
-Date: Sun, 30 Aug 2026 05:09:02 +0000
-Message-ID: <352230.c5466847881@nixpkgs.nixlore.dev>
-In-Reply-To: <352230@nixpkgs.nixlore.dev>
-References: <352230@nixpkgs.nixlore.dev>
+Subject: Re: Wireplumber extraConfig does not write a config
+Date: Mon, 26 Oct 2026 22:09:24 +0000
+Message-ID: <352440.c6428505987@nixpkgs.nixlore.dev>
+In-Reply-To: <352440@nixpkgs.nixlore.dev>
+References: <352440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352230#issuecomment-5466847881
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352440#issuecomment-6428505987
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe I'm missing something, but on NixOS 26.05 [`newVersionCheck` is set to `false` by default](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/services/web-apps/immich.nix#L179).
+This sounds like to me like a problem that can likely be resolved with a reboot, due to the old service instance still running or environment variables set.
 
-That requires you to use the declarative config.
+If that is not the case and you still have this problem please reopen the issue.

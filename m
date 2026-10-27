@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/42] gittyup: install AppStream metainfo
-Date: Tue, 27 Oct 2026 09:19:37 +0000
-Message-ID: <579597.patch.16ee9539087f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/42] ioquake3: install AppStream metainfo
+Date: Tue, 27 Oct 2026 09:19:38 +0000
+Message-ID: <579597.patch.ae208ace5311@nixpkgs.nixlore.dev>
 In-Reply-To: <579597@nixpkgs.nixlore.dev>
 References: <579597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/16ee9539087f4bcc0b900663967cbdc4d681b944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/ae208ace5311c90996849fa9c6c509f8e0641506
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/gi/gittyup/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/io/ioquake3/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/gi/gittyup/package.nix b/pkgs/by-name/gi/gittyup/package.nix
-index b29a30e40e2f..7fdaf3098453 100644
---- a/pkgs/by-name/gi/gittyup/package.nix
-+++ b/pkgs/by-name/gi/gittyup/package.nix
-@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (cmakeBool "USE_SYSTEM_LUA" true)
-       (cmakeBool "USE_SYSTEM_OPENSSL" true)
-       (cmakeBool "ENABLE_UPDATE_OVER_GUI" false)
-+      (cmakeBool "GENERATE_APPDATA" true)
-     ];
- 
-   nativeBuildInputs = [
-@@ -65,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/io/ioquake3/package.nix b/pkgs/by-name/io/ioquake3/package.nix
+index 2c7c5100ddac..6cb5fcd4f588 100644
+--- a/pkgs/by-name/io/ioquake3/package.nix
++++ b/pkgs/by-name/io/ioquake3/package.nix
+@@ -68,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
    postInstall = ''
-     # Those are not program libs, just some Qt5 libs that the build system leaks for some reason
-     rm -rf $out/{include,lib}
-+    mv $out/share/metainfo/{gittyup.appdata.xml,com.github.Murmele.Gittyup.metainfo.xml}
-   '';
- 
-   meta = {
+     install -Dm644 ${finalAttrs.src}/misc/quake3.svg \
+       $out/share/icons/hicolor/scalable/apps/ioquake3.svg
++    install -Dm644 ${finalAttrs.src}/misc/linux/org.ioquake3.ioquake3.metainfo.xml -t $out/share/metainfo
+     makeWrapper $out/share/ioquake3/ioq3ded $out/bin/ioq3ded
+   ''
+   + lib.optionalString stdenv.hostPlatform.isLinux ''

@@ -1,32 +1,36 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/42] serious-sam-classic: install AppStream metainfo
-Date: Tue, 27 Oct 2026 09:19:59 +0000
-Message-ID: <579597.patch.dbb32cd7f4e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/42] supercell-wx: install AppStream metainfo
+Date: Tue, 27 Oct 2026 09:20:00 +0000
+Message-ID: <579597.patch.05b9800527b1@nixpkgs.nixlore.dev>
 In-Reply-To: <579597@nixpkgs.nixlore.dev>
 References: <579597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/dbb32cd7f4e2e3456acd2157d21fc6dac88bacb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/05b9800527b18e47030439b4c099a6120c5fc561
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027091959.qnl29XBAn76sPQi3p35HVgXH1ea8lmJSFyCo3cuEQeE@z>
+Message-ID: <20261027092000.rwcg4kxpZv0i9tkASkCDhXi7W35QEQEtDJh264bWdqA@z>
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/se/serious-sam-classic/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/su/supercell-wx/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/se/serious-sam-classic/package.nix b/pkgs/by-name/se/serious-sam-classic/package.nix
-index e2bab1fa5ee1..6a36eb83b45d 100644
---- a/pkgs/by-name/se/serious-sam-classic/package.nix
-+++ b/pkgs/by-name/se/serious-sam-classic/package.nix
-@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     wrapProgram $out/bin/serioussam --prefix LD_LIBRARY_PATH : ${libvorbis}/lib
-     wrapProgram $out/bin/serioussamse --prefix LD_LIBRARY_PATH : ${libvorbis}/lib
-+    install -Dm644 ../appimage/serioussam{,se}/*.appdata.xml -t $out/share/metainfo
-   '';
+diff --git a/pkgs/by-name/su/supercell-wx/package.nix b/pkgs/by-name/su/supercell-wx/package.nix
+index 744e0a41a84e..2dab3c4b67fa 100644
+--- a/pkgs/by-name/su/supercell-wx/package.nix
++++ b/pkgs/by-name/su/supercell-wx/package.nix
+@@ -169,9 +169,10 @@ stdenv.mkDerivation (finalAttrs: {
  
-   meta = {
+   doCheck = true;
+ 
+-  # Install .desktop file and icons
++  # Install .desktop file, AppStream metainfo and icons
+   postInstall = ''
+     install -m0644 -D "$src/scwx-qt/res/linux/supercell-wx.desktop" "$out/share/applications/supercell-wx.desktop"
++    install -m0644 -D "scwx-qt/res/linux/net.supercellwx.app.metainfo.xml" "$out/share/metainfo/net.supercellwx.app.metainfo.xml"
+     install -m0644 -D "$src/scwx-qt/res/icons/scwx-256.png"  "$out/share/icons/hicolor/256x256/apps/supercell-wx.png"
+     install -m0644 -D "$src/scwx-qt/res/icons/scwx-64.png"  "$out/share/icons/hicolor/64x64/apps/supercell-wx.png"
+   '';

@@ -1,32 +1,35 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/42] nanosaur2: install AppStream metainfo
-Date: Tue, 27 Oct 2026 09:19:47 +0000
-Message-ID: <579597.patch.318006c10c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/42] neovim-unwrapped: install AppStream metainfo
+Date: Tue, 27 Oct 2026 09:19:48 +0000
+Message-ID: <579597.patch.374bc5a8f17c@nixpkgs.nixlore.dev>
 In-Reply-To: <579597@nixpkgs.nixlore.dev>
 References: <579597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/318006c10c9dfc05eb318681a0685e282c9054ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/374bc5a8f17c4f5e4bbf930e12a0c13865a6fa80
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027091947.ef7KoeHrjyKRSKorYeqBOFEUXRuCpfxnKizrfUl6pJ0@z>
+Message-ID: <20261027091948.nUiCeAMGihVXUgImunPMoWETJKAgHyXyBPcXSKjHttU@z>
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/na/nanosaur2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ne/neovim-unwrapped/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/na/nanosaur2/package.nix b/pkgs/by-name/na/nanosaur2/package.nix
-index 7e4b31dbf7d4..82313b99c222 100644
---- a/pkgs/by-name/na/nanosaur2/package.nix
-+++ b/pkgs/by-name/na/nanosaur2/package.nix
-@@ -39,6 +39,7 @@ stdenv.mkDerivation {
-     wrapProgram $out/bin/Nanosaur2 --chdir "$out/share/Nanosaur2"
-     install -Dm644 $src/packaging/io.jor.nanosaur2.desktop $out/share/applications/nanosaur2.desktop
-     install -Dm644 $src/packaging/io.jor.nanosaur2.png -t $out/share/icons/hicolor/256x256/apps
-+    install -Dm644 $src/packaging/io.jor.nanosaur2.appdata.xml -t $out/share/metainfo
-     runHook postInstall
-   '';
+diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+index 7129b9c375e2..4bc993685954 100644
+--- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
++++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+@@ -258,6 +258,10 @@ stdenv.mkDerivation (
+       '') finalAttrs.treesitter-parsers
+     );
  
++    postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -Dm644 ../runtime/nvim.appdata.xml $out/share/metainfo/io.neovim.nvim.metainfo.xml
++    '';
++
+     shellHook = ''
+       export VIMRUNTIME=$PWD/runtime
+     '';

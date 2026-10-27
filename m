@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm.configHook: improve error message when install fails due to hash
-Date: Thu, 25 Sep 2025 18:03:06 +0000
-Message-ID: <397491.c3335288469@nixpkgs.nixlore.dev>
-In-Reply-To: <397491@nixpkgs.nixlore.dev>
-References: <397491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tinyrange: init at 0.3.2
+Date: Tue, 27 Oct 2026 16:10:02 +0000
+Message-ID: <397534.c6447075577@nixpkgs.nixlore.dev>
+In-Reply-To: <397534@nixpkgs.nixlore.dev>
+References: <397534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397491#issuecomment-3335288469
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397534#issuecomment-6447075577
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/override-npmdepshash-for-ui-in-sunshine-package/69773/1
+tinyrange was archived by the owner on Apr 8, 2026

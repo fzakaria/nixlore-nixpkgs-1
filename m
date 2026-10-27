@@ -1,15 +1,28 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multicharge: 0.3.1 -> 0.5.0
-Date: Fri, 14 Aug 2026 13:13:55 +0000
-Message-ID: <397097.closed.1786713235@nixpkgs.nixlore.dev>
-In-Reply-To: <397097@nixpkgs.nixlore.dev>
-References: <397097@nixpkgs.nixlore.dev>
+Subject: Re: Eval check not catching certain eval errors
+Date: Tue, 27 Oct 2026 19:19:48 +0000
+Message-ID: <397184.c6451366695@nixpkgs.nixlore.dev>
+In-Reply-To: <397184@nixpkgs.nixlore.dev>
+References: <397184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397097
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397184#issuecomment-6451366695
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm currently trying to add a warning/error and fix all the packages that cause it.  If I understand this issue correctly, it seems like there's not really a good way to do it at the moment.
+
+Using `throw`:
+
+- (1) `eval-release.sh` is broken because lots of things it tries to evaluate fail
+- (2) `nix-build ci -A eval.full` omits the packages that throw, but doesn't log the messages
+
+Using `lib.warn`:
+
+- (3) `nix-build ci -A eval.full` fails on warnings, but only prints `evaluation warning: ...` and makes it difficult to find the offender
+
+So the best option seems to be doing (2) and then looking at the removed packages.
+
+Does that make sense, or am I missing something?

@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netopeer2: init at 2.2.13
-Date: Thu, 25 Jun 2026 21:41:53 +0000
-Message-ID: <289172.closed.1782423713@nixpkgs.nixlore.dev>
-In-Reply-To: <289172@nixpkgs.nixlore.dev>
-References: <289172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tritty: init at 1.0+12
+Date: Tue, 27 Oct 2026 16:07:01 +0000
+Message-ID: <289098.r5670372620@nixpkgs.nixlore.dev>
+In-Reply-To: <289098@nixpkgs.nixlore.dev>
+References: <289098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289172
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289098#pullrequestreview-5670372620
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+sjmulder doesn't have any public repositories 👀

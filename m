@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/42] odamex: install AppStream metainfo
-Date: Tue, 27 Oct 2026 09:19:51 +0000
-Message-ID: <579597.patch.ca01d48d0392@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/42] orca-slicer: install AppStream metainfo
+Date: Tue, 27 Oct 2026 09:19:52 +0000
+Message-ID: <579597.patch.93a42644fe1c@nixpkgs.nixlore.dev>
 In-Reply-To: <579597@nixpkgs.nixlore.dev>
 References: <579597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/ca01d48d0392fe70b497a02a4a2f5e29955b863b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/93a42644fe1c0a7213412b19655e3d1538eb2ddb
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-opus-5-5
 ---
- pkgs/by-name/od/odamex/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/or/orca-slicer/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/od/odamex/package.nix b/pkgs/by-name/od/odamex/package.nix
-index 7d1a2d0689f2..beb54b21529a 100644
---- a/pkgs/by-name/od/odamex/package.nix
-+++ b/pkgs/by-name/od/odamex/package.nix
-@@ -134,6 +134,9 @@ stdenv.mkDerivation (finalAttrs: {
-                 $out/share/icons/hicolor/"$size"x"$size"/apps/"$name".png
-             done
-           done
-+
-+          install -Dm644 ../packaging/linux/net.odamex.Odamex.metainfo.xml -t $out/share/metainfo
-+          install -Dm644 ../packaging/linux/net.odamex.Odamex.releases.xml -t $out/share/metainfo/releases
-         ''
-     }
+diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+index e62f930b0f05..a24c006541b2 100644
+--- a/pkgs/by-name/or/orca-slicer/package.nix
++++ b/pkgs/by-name/or/orca-slicer/package.nix
+@@ -267,6 +267,7 @@ clangStdenv.mkDerivation (finalAttrs: {
  
+   postInstall = ''
+     rm $out/LICENSE.txt
++    install -Dm644 ../scripts/flatpak/com.orcaslicer.OrcaSlicer.metainfo.xml -t $out/share/metainfo
+ 
+     # Headers and CMake files installed by the vendored stb_dxt library
+     rm -r $out/include $out/lib

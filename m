@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: RaySession fails to detect JACK when using pipewire jack compatibility
-Date: Tue, 13 Oct 2026 23:28:48 +0000
-Message-ID: <323195.closed.1791934128@nixpkgs.nixlore.dev>
-In-Reply-To: <323195@nixpkgs.nixlore.dev>
-References: <323195@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Tue, 27 Oct 2026 20:19:52 +0000
+Message-ID: <323144.c6452607446@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323195
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-6452607446
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am the HUGEST nix darwin user, and would love to join :)

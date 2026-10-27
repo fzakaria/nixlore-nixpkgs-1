@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postal: init at 3.5.0; nixos/postal: init module
-Date: Mon, 19 Oct 2026 23:10:17 +0000
-Message-ID: <388939.rc4319791808@nixpkgs.nixlore.dev>
-In-Reply-To: <388939.rc3711507556@nixpkgs.nixlore.dev>
-References: <388939@nixpkgs.nixlore.dev> <388939.rc3711507556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] i3-swap-focus: init at 0.4.5
+Date: Tue, 27 Oct 2026 16:03:51 +0000
+Message-ID: <388654.c6446929821@nixpkgs.nixlore.dev>
+In-Reply-To: <388654@nixpkgs.nixlore.dev>
+References: <388654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388939#discussion_r4319791808
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388654#issuecomment-6446929821
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postal/package.nix b/pkgs/by-name/po/postal/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    owner = "postalserver";
-> +    repo = "postal";
-> +    tag = version;
-> +    hash = "sha256-x00TGhJJRUoe/lPVPBDicZ+La1FU7OxkPUba/0/tx0I=";
-> +  };
-> +
-> +  rubyEnv = bundlerEnv rec {
-> +    name = "postal-env-${version}";
-
-Considering the `bundlerEnv` quirk, I'm okay with the `name` workaround here.
+This repo was archived by the owner on Aug 19, 2025

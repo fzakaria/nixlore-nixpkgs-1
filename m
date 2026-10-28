@@ -1,15 +1,17 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.toPythonApplication: should "remove" propagatedBuildInputs
-Date: Tue, 14 Jul 2026 10:05:30 +0000
-Message-ID: <302376.c4967930047@nixpkgs.nixlore.dev>
-In-Reply-To: <302376@nixpkgs.nixlore.dev>
-References: <302376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dxvk_2: 2.3 -> 2.3.1
+Date: Wed, 28 Oct 2026 21:42:14 +0000
+Message-ID: <302187.c6481387229@nixpkgs.nixlore.dev>
+In-Reply-To: <302187@nixpkgs.nixlore.dev>
+References: <302187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302376#issuecomment-4967930047
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302187#issuecomment-6481387229
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair, thanks for the response!
+@reckenrode Do you know why we need to avoid mcf gthreads for this? I see the comments about things not starting, but I mean on more of a fundamental level, why that is happening in the first place.
+
+I am asking because with GCC NG, it is unfortunately a bit more cumbersome to override specific package's threading models because of how `makeScopeWithSplicing` works. (An overlay to adjust the whole package set still works great, however.)

@@ -1,19 +1,28 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Thu, 29 Oct 2026 14:20:18 +0000
-Message-ID: <473285.c6499211778@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 18:40:02 +0000
+Message-ID: <473285.rc4416450421@nixpkgs.nixlore.dev>
+In-Reply-To: <473285.patch.57a84184becf@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev> <473285.patch.57a84184becf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-6499211778
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4416450421
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029142018.XBeZV46zQjTcqDL8mH8fIpwg3HroV29x6zc8l4kTC4A@z>
+Message-ID: <20261029184002.5Ue2WH5qBRFpG-_jYKl1RAmR9uZjH_VvCEttM979zw0@z>
 
-The upstream package is now at v0.88.2, while this PR is still at v0.84.2. I've kept this updated since v0.75.2, but since it's been open for a long time and there hasn't been further feedback since July, I'm not sure whether there are any remaining blockers.
+> diff --git a/pkgs/by-name/je/jelu/package.nix b/pkgs/by-name/je/jelu/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    url = "https://github.com/bayang/jelu/releases/download/v${finalAttrs.version}/jelu-${finalAttrs.version}.jar";
+> +    hash = "sha256-0UWCNqggozVruXTpQ1/gu244RQhVCmYjPc2zb1bJZGk=";
+> +  };
+> +  dontUnpack = true;
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  # TODO: Build from source using buildGradleApplication once Gradle build support
+> +  # is more mature. Currently using pre-built JAR due to complex build process
+> +  # combining Java (Gradle) and Node.js (for the web UI).
 
-If there's anything still needed on my side, please let me know...
-Otherwise I'd appreciate a final review or merge decision.
+It is not complex to build the frontend extra and then symlinking it in before building the jar.

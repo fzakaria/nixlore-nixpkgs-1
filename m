@@ -1,28 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jelu: init at 0.84.2
-Date: Mon, 20 Apr 2026 11:55:27 +0000
-Message-ID: <473285.rc3110417697@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2026 18:40:02 +0000
+Message-ID: <473285.rc4416450421@nixpkgs.nixlore.dev>
+In-Reply-To: <473285.patch.57a84184becf@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev> <473285.patch.57a84184becf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r3110417697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4416450421
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260420115527.hjAbrPDz1vKOTziRI8kCQVRP9YMiOT6YH9Ks1ALCPjY@z>
+Message-ID: <20261029184002.dU8VJ8bLWaO8jDa0KTUWCoXcGjrTCGRoGIfKHOEE-c0@z>
 
-> diff --git a/nixos/modules/services/web-apps/jelu.nix b/nixos/modules/services/web-apps/jelu.nix
-> @@ -0,0 +1,273 @@
+> diff --git a/pkgs/by-name/je/jelu/package.nix b/pkgs/by-name/je/jelu/package.nix
+> @@ -0,0 +1,76 @@
 > [...]
-> +
-> +    users.groups = lib.mkIf (cfg.group == "jelu") {
-> +      jelu = { };
-> +    };
-> +
-> +    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-> +
-> +    systemd.tmpfiles.rules = [
+> +    url = "https://github.com/bayang/jelu/releases/download/v${finalAttrs.version}/jelu-${finalAttrs.version}.jar";
+> +    hash = "sha256-0UWCNqggozVruXTpQ1/gu244RQhVCmYjPc2zb1bJZGk=";
+> +  };
+> +  dontUnpack = true;
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  # TODO: Build from source using buildGradleApplication once Gradle build support
+> +  # is more mature. Currently using pre-built JAR due to complex build process
+> +  # combining Java (Gradle) and Node.js (for the web UI).
 
-Please use the newer tmpfiles.settings option.
+It is not complex to build the frontend extra and then symlinking it in before building the jar.

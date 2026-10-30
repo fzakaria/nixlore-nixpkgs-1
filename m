@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lndinit: 0.1.22-beta -> 0.1.26-beta
-Date: Thu, 29 Oct 2026 11:15:55 +0000
-Message-ID: <420785.closed.1793272555@nixpkgs.nixlore.dev>
-In-Reply-To: <420785@nixpkgs.nixlore.dev>
-References: <420785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flet-client-flutter: 0.80.0 -> 0.80.2
+Date: Fri, 30 Oct 2026 05:02:46 +0000
+Message-ID: <421041.c6515404206@nixpkgs.nixlore.dev>
+In-Reply-To: <421041@nixpkgs.nixlore.dev>
+References: <421041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/420785
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421041#issuecomment-6515404206
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#540737

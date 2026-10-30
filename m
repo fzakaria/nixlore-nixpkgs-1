@@ -1,15 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starry: 2.0.2 -> 2.1.0
-Date: Fri, 02 Oct 2026 03:00:13 +0000
-Message-ID: <296076.closed.1790910013@nixpkgs.nixlore.dev>
-In-Reply-To: <296076@nixpkgs.nixlore.dev>
-References: <296076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.trace: 0.5 -> 0.12
+Date: Fri, 30 Oct 2026 05:02:06 +0000
+Message-ID: <296123.c6515395879@nixpkgs.nixlore.dev>
+In-Reply-To: <296123@nixpkgs.nixlore.dev>
+References: <296123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296076
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296123#issuecomment-6515395879
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#535648

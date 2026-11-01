@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cgtcalc: 0.1.0-unstable-2026-11-26 -> 0.1.0-unstable-2026-12-03
-Date: Fri, 11 Dec 2026 17:01:58 +0000
-Message-ID: <600908.patch.7650e7741456@nixpkgs.nixlore.dev>
-In-Reply-To: <600908@nixpkgs.nixlore.dev>
-References: <600908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gsd: replace with opengsd 1.23.0
+Date: Sun, 01 Nov 2026 22:06:31 +0000
+Message-ID: <581972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600908/commits/7650e77414561690cf2f84a7adee1b7721e43c88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261101220631.Cf0qk4RkkXwN5pBrCARQ2Ly97F0kdUnOTnkxuMdAq5c@z>
+
+The archived [gsd-2 repository](https://github.com/gsd-build/gsd-2) directs users to OpenGSD Pi. Replace `gsd` 3.0.0 with `opengsd` 1.23.0 and add `gsd = opengsd` so existing configurations use the replacement. OpenGSD restarted release numbering at 1.0.0.
+
+The new package uses the pnpm workspace build and compiles the Rust engine from source. Both the engine build and installed addon declare system `libgit2`, as required by the current Rust setup hook. It uses Nixpkgs' default `nodejs` for the build, native headers, and CLI wrappers, replacing Node.js 22. It preserves `gsd` and `gsd-cli`, installs the upstream MCP server, repairs workspace links, and removes unused platform binaries.
+
+[OpenGSD Pi release notes](https://github.com/open-gsd/gsd-pi/releases/tag/v1.23.0)
+
+Tracking: #581880
+
+Tested on x86_64-linux only, with Node.js 24.22.3:
+
+- [nixpkgs-review passed](https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-7628005136) on `28d6daed7098`, with one package built. The run used local evaluation, an explicit checkout of the head commit, and `--package opengsd`.
+- From the review result, `bin/gsd --version` prints `1.23.0`, and `bin/gsd --help` prints usage and exits 0.
+- `gsd.drvPath == opengsd.drvPath` evaluates to `true`. No passthru tests are defined.
+- The recipe's version and native-addon install checks pass.
+- Neither the build dependency graph nor the runtime closure contains Node.js 22.
+- `nixfmt --check` and `git diff --check` pass.
+
+AI assistance: Codex (gpt-6.1-sol) produced the packaging changes, PR text, and temporary runtime smoke checks.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/cg/cgtcalc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/cg/cgtcalc/package.nix b/pkgs/by-name/cg/cgtcalc/package.nix
-index c8f7e65cbffe..beebb7d68e95 100644
---- a/pkgs/by-name/cg/cgtcalc/package.nix
-+++ b/pkgs/by-name/cg/cgtcalc/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cgtcalc";
--  version = "0.1.0-unstable-2026-11-26";
-+  version = "0.1.0-unstable-2026-12-03";
- 
-   src = fetchFromGitHub {
-     owner = "mattjgalloway";
-     repo = "cgtcalc";
--    rev = "274469630b2d0c7e7c875321731c440edf97d97f";
--    hash = "sha256-puop8lWi11bPodsDV+kdsss0YTwvJtDvt4yFPoKHNRY=";
-+    rev = "67799a9b666d4050d47a0e3338578579c5c465c1";
-+    hash = "sha256-uCCd3xFbeabNMZjglJDobNtvcVZ+BFczzPEuVhwLQps=";
-   };
-   nativeBuildInputs = [
-     swift
+GitHub: https://github.com/NixOS/nixpkgs/pull/581972
+base-commit: 92214e5713f34069a1499f62478ae5856d6c91d4

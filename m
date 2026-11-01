@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.4 -> 0.95.5
-Date: Wed, 16 Sep 2026 13:04:29 +0000
-Message-ID: <413316.r5223027214@nixpkgs.nixlore.dev>
-In-Reply-To: <413316@nixpkgs.nixlore.dev>
-References: <413316@nixpkgs.nixlore.dev>
+Subject: Re: nixos/console: console font overriden by later boot process
+Date: Sun, 01 Nov 2026 09:24:31 +0000
+Message-ID: <413128.c6556077072@nixpkgs.nixlore.dev>
+In-Reply-To: <413128@nixpkgs.nixlore.dev>
+References: <413128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/413316#pullrequestreview-5223027214
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413128#issuecomment-6556077072
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> 6\. this is a kernel bug and it happens with either initrd implementation
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+i used a non-systemd initramfs up until its deprecation and with `amdgpu` in `boot.initrd.kernelModules` it loaded the module before setting up the font (and with the module it even restored brightness)

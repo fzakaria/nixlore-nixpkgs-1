@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquid-dsp: 1.6.0 -> 1.8.0
-Date: Fri, 14 Aug 2026 13:11:59 +0000
-Message-ID: <378805.closed.1786713119@nixpkgs.nixlore.dev>
-In-Reply-To: <378805@nixpkgs.nixlore.dev>
-References: <378805@nixpkgs.nixlore.dev>
+Subject: Re: nixos/programs.hyprland: brightness doesn't work by default
+Date: Sun, 01 Nov 2026 03:53:32 +0000
+Message-ID: <378681.c6553091557@nixpkgs.nixlore.dev>
+In-Reply-To: <378681@nixpkgs.nixlore.dev>
+References: <378681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378805
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378681#issuecomment-6553091557
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I am closing this issue as the module is working as intended. I have updated the [Hyprland configuration](https://wiki.nixos.org/wiki/Hyprland#Configuration) section of the NixOS wiki to document this.

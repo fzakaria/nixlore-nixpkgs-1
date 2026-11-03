@@ -1,38 +1,31 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gsd: replace with opengsd 1.23.0
-Date: Sun, 01 Nov 2026 22:06:31 +0000
-Message-ID: <581972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pindakaas: init at 0.6.1; python3Packages.python-sat: 1.9.dev15 -> 1.9.dev27; portmod: 2.9.2 -> 2.9.2
+Date: Tue, 03 Nov 2026 12:06:41 +0000
+Message-ID: <582660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582660
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261101220631.Cf0qk4RkkXwN5pBrCARQ2Ly97F0kdUnOTnkxuMdAq5c@z>
+Message-ID: <20261103120641.4HHrrWQpubiuMD84CKvoruqDk7qqmLykglyOstomEYI@z>
 
-The archived [gsd-2 repository](https://github.com/gsd-build/gsd-2) directs users to OpenGSD Pi. Replace `gsd` 3.0.0 with `opengsd` 1.23.0 and add `gsd = opengsd` so existing configurations use the replacement. OpenGSD restarted release numbering at 1.0.0.
+replaces #579590
+replaces #584744
+replaces #590763
+replaces #595845
 
-The new package uses the pnpm workspace build and compiles the Rust engine from source. Both the engine build and installed addon declare system `libgit2`, as required by the current Rust setup hook. It uses Nixpkgs' default `nodejs` for the build, native headers, and CLI wrappers, replacing Node.js 22. It preserves `gsd` and `gsd-cli`, installs the upstream MCP server, repairs workspace links, and removes unused platform binaries.
+Add the [pindakaas Python package](https://pypi.org/project/pindakaas/) and update python-sat, including pindakaas as an optional dependency.
+[Pindakaas](https://github.com/pindakaashq/pindakaas) is a library for encoding pseudo-Boolean (PB) constraints to SAT.
 
-[OpenGSD Pi release notes](https://github.com/open-gsd/gsd-pi/releases/tag/v1.23.0)
+python-sat changelog: https://pysathq.github.io/updates/
 
-Tracking: #581880
-
-Tested on x86_64-linux only, with Node.js 24.22.3:
-
-- [nixpkgs-review passed](https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-7628005136) on `28d6daed7098`, with one package built. The run used local evaluation, an explicit checkout of the head commit, and `--package opengsd`.
-- From the review result, `bin/gsd --version` prints `1.23.0`, and `bin/gsd --help` prints usage and exits 0.
-- `gsd.drvPath == opengsd.drvPath` evaluates to `true`. No passthru tests are defined.
-- The recipe's version and native-addon install checks pass.
-- Neither the build dependency graph nor the runtime closure contains Node.js 22.
-- `nixfmt --check` and `git diff --check` pass.
-
-AI assistance: Codex (gpt-6.1-sol) produced the packaging changes, PR text, and temporary runtime smoke checks.
+portmod changelog: https://gitlab.com/portmod/portmod/-/releases
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
@@ -40,7 +33,7 @@ AI assistance: Codex (gpt-6.1-sol) produced the packaging changes, PR text, and 
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -63,5 +56,5 @@ AI assistance: Codex (gpt-6.1-sol) produced the packaging changes, PR text, and 
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581972
-base-commit: 92214e5713f34069a1499f62478ae5856d6c91d4
+GitHub: https://github.com/NixOS/nixpkgs/pull/582660
+base-commit: 49b80f1918562dbb323932752b637e207d0a3f7c

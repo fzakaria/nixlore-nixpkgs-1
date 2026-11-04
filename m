@@ -1,12 +1,12 @@
 From: "kleinbem" <martin.kleinberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mesh-llm-ffi: init at 0.81.0
-Date: Wed, 04 Nov 2026 01:02:30 +0000
-Message-ID: <582939.patch.46654004ea96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.mesh-llm: init at 0.76.1
+Date: Wed, 04 Nov 2026 01:02:31 +0000
+Message-ID: <582939.patch.dd8e55993b69@nixpkgs.nixlore.dev>
 In-Reply-To: <582939@nixpkgs.nixlore.dev>
 References: <582939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582939/commits/46654004ea96fcc163a6a82644ad741ac4769d99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582939/commits/dd8e55993b691c354f0b93af805c72ea9d7ec23c
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,72 +15,86 @@ Content-Transfer-Encoding: 8bit
 Assisted-by: Antigravity (gemini-2.5-pro)
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/me/mesh-llm-ffi/package.nix | 59 ++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/me/mesh-llm-ffi/package.nix
+ .../python-modules/mesh-llm/default.nix       | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mesh-llm/default.nix
 
-diff --git a/pkgs/by-name/me/mesh-llm-ffi/package.nix b/pkgs/by-name/me/mesh-llm-ffi/package.nix
+diff --git a/pkgs/development/python-modules/mesh-llm/default.nix b/pkgs/development/python-modules/mesh-llm/default.nix
 new file mode 100644
-index 000000000000..694833d4125b
+index 000000000000..7fd0d4377189
 --- /dev/null
-+++ b/pkgs/by-name/me/mesh-llm-ffi/package.nix
++++ b/pkgs/development/python-modules/mesh-llm/default.nix
 @@ -0,0 +1,59 @@
 +{
 +  lib,
 +  stdenv,
-+  rustPlatform,
-+  pkg-config,
-+  mesh-llm,
++  buildPythonPackage,
++  hatchling,
++  mesh-llm-ffi,
++  pytestCheckHook,
 +}:
 +
 +# nixpkgs-update: no auto update
-+# mesh-llm's update script updates the release.
-+rustPlatform.buildRustPackage {
-+  pname = "mesh-llm-ffi";
++# Follows the mesh-llm release, which mesh-llm's update script updates.
++buildPythonPackage {
++  pname = "mesh-llm";
++  # The SDK ships with each MeshLLM release but has its own version
++  # (mesh/sdk/python/pyproject.toml). Its generated bindings must match
++  # mesh-llm-ffi's native library, so it builds from the same release source.
++  version = "0.76.1";
++  inherit (mesh-llm-ffi) src;
++  pyproject = true;
 +
-+  __structuredAttrs = true;
++  sourceRoot = "${mesh-llm-ffi.src.name}/mesh/sdk/python";
 +
-+  inherit (mesh-llm)
-+    version
-+    src
-+    cargoDeps
-+    postPatch
-+    env
-+    buildInputs
-+    ;
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "mesh-llm-ffi"
-+  ];
-+  # As upstream's mesh/scripts/package-native-sdk.sh; the feature is still empty in 0.81.0.
-+  buildNoDefaultFeatures = true;
-+  buildFeatures = [ "embedded-runtime" ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
++  build-system = [
++    hatchling
 +  ];
 +
-+  # mesh-llm runs the workspace's tests, this crate's included.
-+  doCheck = false;
-+
-+  # Only the shared library the SDKs load; cargo's install would also ship the
-+  # static library and rlib the crate builds.
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 target/*/release/libmeshllm_ffi${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libmeshllm_ffi${stdenv.hostPlatform.extensions.sharedLibrary}
-+    runHook postInstall
++  preBuild = ''
++    cp ${mesh-llm-ffi}/lib/libmeshllm_ffi${stdenv.hostPlatform.extensions.sharedLibrary} \
++      src/meshllm/_generated/libuniffi${stdenv.hostPlatform.extensions.sharedLibrary}
 +  '';
 +
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # The tests put src/ first on sys.path; without it they import the installed package.
++  preCheck = ''
++    rm -r src
++  '';
++
++  pythonImportsCheck = [ "meshllm" ];
++
 +  meta = {
-+    description = "Native FFI bridge for MeshLLM language bindings";
-+    homepage = "https://github.com/Mesh-LLM/mesh-llm";
-+    inherit (mesh-llm.meta) changelog;
++    description = "Python SDK and in-process native node for the MeshLLM mesh";
++    longDescription = ''
++      Client mode needs no model runtime. To serve models, set the variables in
++      `mesh-llm.passthru.runtimeEnvironment` (`MESH_LLM_NATIVE_RUNTIME_BUNDLE_DIR`)
++      to use the runtimes built by Nixpkgs; upstream's prebuilt runtimes don't run
++      on NixOS.
++    '';
++    homepage = "https://github.com/Mesh-LLM/mesh-llm/tree/main/mesh/sdk/python";
++    inherit (mesh-llm-ffi.meta) changelog platforms;
 +    license = with lib.licenses; [
 +      asl20
 +      mit
 +    ];
 +    maintainers = with lib.maintainers; [ kleinbem ];
-+    inherit (mesh-llm.meta) platforms;
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 656f9a5ab5f3..4ff5ac2c2149 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11005,6 +11005,8 @@ self: super: with self; {
+ 
+   meross-iot = callPackage ../development/python-modules/meross-iot { };
+ 
++  mesh-llm = callPackage ../development/python-modules/mesh-llm { };
++
+   meshcat = callPackage ../development/python-modules/meshcat { };
+ 
+   meshcore = callPackage ../development/python-modules/meshcore { };

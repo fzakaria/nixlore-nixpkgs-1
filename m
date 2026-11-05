@@ -1,20 +1,27 @@
 From: "kleinbem" <kleinbem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skippy: init at 0.80.13
-Date: Fri, 30 Oct 2026 23:26:44 +0000
-Message-ID: <581182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] skippy-tools: init at 0.80.13
+Date: Thu, 05 Nov 2026 10:37:08 +0000
+Message-ID: <583562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583562
 X-GitHub-Login: kleinbem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261030232644.Dx0F0LdtSLMoWmelwgfKxtjvWyA-_e3ZeoacUWJTaNg@z>
+Message-ID: <20261105103708.sK-1QbWa3pFBbsu5LPSEEyg4xnK1q79LNgJN7mvQUCA@z>
 
+Adds `skippy-tools` providing four standalone tools (`skippy-package-builder`, `skippy-quantize`, `llama-spec-bench`, and `skippy-correctness`), linked against the Nix-built runtime and depending on #581182.
+
+Under the hood, a patch adjusts the tools' `target/` paths to address the problem described in Mesh-LLM/mesh-llm#3025 (upstream fix pending in Mesh-LLM/mesh-llm#3134). This PR also updates `mesh-llm` to drop testing `skippy-package-builder` (matching upstream `just/ci.just`), while `skippy-tools` runs all 117 tests with the previous test skip removed.
+
+Built and tested on `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin` via GitHub Actions:
 - Packages: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44596972871
-- Tests (`skippy.tests.serve`): https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44596978989
+- Model test: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44596978989
+- Previously skipped test (now passing): https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44620539661
+- `mesh-llm` runs: https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44620788048, https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44621813249, and https://github.com/kleinbem/nixpkgs-review-gha/actions/runs/44621818478
 
-Written with assistance from Antigravity (gemini-2.5-pro, Gemini 4 Carbon); reviewed, understood, and tested, with `Assisted-by:` trailers on commits.
+Written with assistance from Antigravity (gemini-2.5-pro, Gemini 4 Carbon) and Claude Code (claude-opus-5-5); reviewed, understood, and tested, with `Assisted-by:` trailers on commits.
 
 ## Things done
 
@@ -49,5 +56,5 @@ Written with assistance from Antigravity (gemini-2.5-pro, Gemini 4 Carbon); revi
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/581182
-base-commit: 053e23062f6812f921bba7972c6b4581f438f64a
+GitHub: https://github.com/NixOS/nixpkgs/pull/583562
+base-commit: 740d5319c1c040923105d61f9cab5e238f9f646f

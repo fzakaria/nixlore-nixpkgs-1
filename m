@@ -1,15 +1,15 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "PollastreGH" <PollastreGH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Document stability guarantee
-Date: Tue, 06 Oct 2026 14:42:45 +0000
-Message-ID: <322733.r5429878310@nixpkgs.nixlore.dev>
-In-Reply-To: <322733@nixpkgs.nixlore.dev>
-References: <322733@nixpkgs.nixlore.dev>
+Subject: Re: gtkhash: add support for caja, nautilus, nemo, thunar
+Date: Thu, 05 Nov 2026 14:57:17 +0000
+Message-ID: <322626.c6661184299@nixpkgs.nixlore.dev>
+In-Reply-To: <322626@nixpkgs.nixlore.dev>
+References: <322626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#pullrequestreview-5429878310
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322626#issuecomment-6661184299
+X-GitHub-Login: PollastreGH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd add a clear flow on how to add a deprecation. Like, should the deprecation be posted somewhere online?
+Still would be very convenient as an addition, I'm unsure what work would be required to implement this.

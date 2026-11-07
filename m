@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
-Date: Thu, 05 Nov 2026 21:04:37 +0000
-Message-ID: <394610.c6669493486@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 09:20:26 +0000
+Message-ID: <394610.c6704986276@nixpkgs.nixlore.dev>
 In-Reply-To: <394610@nixpkgs.nixlore.dev>
 References: <394610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#issuecomment-6669493486
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#issuecomment-6704986276
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Main issue I see with enabling it by default is that libraries that do not separate their dev outputs may suddenly have a large runtime closure. Which is more of a "stop doing that" problem, but regardless.
+> For enabling it, the easiest place would probably be here
+
+I've been playing around with it back then and I hit a wall with darwin bootstrap which is black magic to me. Feel free to take over this PR if you want.

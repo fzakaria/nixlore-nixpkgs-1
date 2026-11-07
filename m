@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/postgresql: refresh collation version before creating database
-Date: Sat, 07 Nov 2026 08:58:21 +0000
-Message-ID: <320323.c6704772929@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2026 13:10:06 +0000
+Message-ID: <320323.c6707364788@nixpkgs.nixlore.dev>
 In-Reply-To: <320323@nixpkgs.nixlore.dev>
 References: <320323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320323#issuecomment-6704772929
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320323#issuecomment-6707364788
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/psql-error-connection-to-server-on-socket-run-postgresql-s-pgsql-8022-failed-no-such-file-or-directory-and-collation-version-mismatch/81026/1
+This PR is a safe bet and just prevents stupid errors when creating new DBs. I've been rocking it for years with no problems. I more often encounter stupid issues around DynamicUser and postgres' Unix domain sockets.

@@ -1,54 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-rs: 0.10.12 -> 0.12.0
-Date: Sat, 12 Dec 2026 12:38:33 +0000
-Message-ID: <601319.patch.5feb744313e3@nixpkgs.nixlore.dev>
-In-Reply-To: <601319@nixpkgs.nixlore.dev>
-References: <601319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.1
+Date: Sat, 07 Nov 2026 16:30:00 +0000
+Message-ID: <584562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601319/commits/5feb744313e30632d255b4c42afd0d28f902ce6b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261107163000._t5hxWF9A4i_34FcIlDDOJznK0zpHl2azyxWgdEj40c@z>
+
+Changelog:
+
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.7
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.8
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.1
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.2
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.0
+- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1
+
+It does add a new file which gets the llvm-libc header needed, I don't know if that should be its own package or not so please let me know.
+
+Fixes WebGL errors on multiple graphics card.
+
+I removed the ICU patch because ICU is now on version 79 so I don't think there will be any more updates to 78.
+
+Resolves: https://github.com/NixOS/nixpkgs/issues/592645
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/cl/clash-rs/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
-index 09cd431459c7..85af076f57c0 100644
---- a/pkgs/by-name/cl/clash-rs/package.nix
-+++ b/pkgs/by-name/cl/clash-rs/package.nix
-@@ -16,13 +16,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clash-rs";
--  version = "0.10.12";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "Watfaq-legacy";
-     repo = "clash-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P/4cQMeqqGm2uLsd2cCdXMBFR2OXb/DwESUc9yuGTJQ=";
-+    hash = "sha256-FH0Y8KzAEYX4pJs19ycxGfMS6pY/Ln0NbsxAvBxBCz0=";
-   };
- 
-   patches = [
-@@ -30,13 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./skip-npm-ci.patch
-   ];
- 
--  cargoHash = "sha256-gjrFMslfS6tNca/AADhArYnPIEam6vkcdBWKVdE5b6I=";
-+  cargoHash = "sha256-RNtseWMb9AXLiV2eoGjjrA2swV+QDm617+Ynxplcu7k=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
--    hash = "sha256-HdM2VyRBSDlTZiJ1iuclgdtAqAJiBbTTgioqnt7cdrM=";
-+    hash = "sha256-qqPp+AA+UTXczM42q3yxUkYb96H9cfCaBVGMI+Zn2vU=";
-   };
- 
-   npmRoot = "clash-dashboard";
+GitHub: https://github.com/NixOS/nixpkgs/pull/584562
+base-commit: cc8a66cc0c3aa69bf030fa56206eb035b76a89d7

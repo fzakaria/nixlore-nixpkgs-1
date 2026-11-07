@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flet-client-flutter: 0.80.0 -> 0.80.2
-Date: Fri, 30 Oct 2026 05:02:47 +0000
-Message-ID: <421041.closed.1793336567@nixpkgs.nixlore.dev>
-In-Reply-To: <421041@nixpkgs.nixlore.dev>
-References: <421041@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: freeimage
+Date: Sat, 07 Nov 2026 03:12:52 +0000
+Message-ID: <420975.c6701492702@nixpkgs.nixlore.dev>
+In-Reply-To: <420975@nixpkgs.nixlore.dev>
+References: <420975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/421041
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/420975#issuecomment-6701492702
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+pkgs.freeimage was removed in https://github.com/NixOS/nixpkgs/pull/454867

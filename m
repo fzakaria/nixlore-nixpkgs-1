@@ -1,22 +1,17 @@
-From: "EnzyZero" <EnzyZero@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rider: Couldn't find a valid ICU package installed on the system
-Date: Sat, 31 Oct 2026 13:48:44 +0000
-Message-ID: <404880.c6544207914@nixpkgs.nixlore.dev>
-In-Reply-To: <404880@nixpkgs.nixlore.dev>
-References: <404880@nixpkgs.nixlore.dev>
+Subject: Re: ventoy*: Questionable upstream
+Date: Sun, 08 Nov 2026 14:28:08 +0000
+Message-ID: <404663.c6722709850@nixpkgs.nixlore.dev>
+In-Reply-To: <404663@nixpkgs.nixlore.dev>
+References: <404663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404880#issuecomment-6544207914
-X-GitHub-Login: EnzyZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/404663#issuecomment-6722709850
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 3\. I found a fix.
->         configuration.nix:
->           programs.nix-ld.enable = true;
->           programs.nix-ld.libraries = with pkgs; [
->             icu
->           ];
+For y'all's interest: From what I can see there is slow but steady progress on resolving this. Tho i wouldnt consider trust restored until completion. 
 
-Worked like a charm, thanks!
+Also on a side note: When its that time i think `meta.licenses` should be set to a list of all licenses used in components.

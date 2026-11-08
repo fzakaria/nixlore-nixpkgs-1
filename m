@@ -1,15 +1,15 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "gocza" <gocza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-web: 1.1.10 -> 1.1.100-unstable-2024-10-21
-Date: Fri, 11 Sep 2026 16:19:07 +0000
-Message-ID: <350275.closed.1789143547@nixpkgs.nixlore.dev>
-In-Reply-To: <350275@nixpkgs.nixlore.dev>
-References: <350275@nixpkgs.nixlore.dev>
+Subject: Re: nixos/ddclient: race condition (in systemd?)
+Date: Sun, 08 Nov 2026 20:23:13 +0000
+Message-ID: <350408.c6726645431@nixpkgs.nixlore.dev>
+In-Reply-To: <350408@nixpkgs.nixlore.dev>
+References: <350408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350275
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350408#issuecomment-6726645431
+X-GitHub-Login: gocza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'd argue that likely is the proper fix though? Since the service has [`DynamicUser`](https://www.mankier.com/5/systemd.exec#User/Group_Identity-DynamicUser), the ddclient user isn't an 'real' user but only exists in systemd (see the linked man page). When its NSS resolver isn't loaded yet, it will seem like the user doesn't exist, even when the service looks up its own name.

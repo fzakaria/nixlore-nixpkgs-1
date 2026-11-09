@@ -1,58 +1,98 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] apache-airflow: 3.3.2 -> 3.4.1; clean up, fixes and refactor
-Date: Mon, 09 Nov 2026 22:47:44 +0000
-Message-ID: <585749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.cadwyn: 7.3.0 -> 8.2.0
+Date: Mon, 09 Nov 2026 22:47:45 +0000
+Message-ID: <585749.patch.2f9c335f44e5@nixpkgs.nixlore.dev>
+In-Reply-To: <585749@nixpkgs.nixlore.dev>
+References: <585749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585749/commits/2f9c335f44e5bc0c1b95d802e860066ade4f96d8
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261109224744.cJa-E3kiu1CzmHocl2bzrI2nwjW4oXaTpLlRDNQqoJ4@z>
 
-- Update `apache-airflow` from 3.3.2 to 3.4.0 ([release notes](https://airflow.apache.org/docs/apache-airflow/3.4.0/release_notes.html)).
-- Clean up packaging and fix `enabledProviders` CLI symlink.
-- Improve update scripts.
-- Fix `python3.withPackages` `buildEnv` collisions:
-  - Only copy the data files `task-sdk` reads (`config.yml`, `provider_config_fallback_defaults.cfg`, `unit_tests.cfg`) from `airflow-core/src/airflow/config_templates/` to avoid duplicate `.pyc` bytecode with mismatched store paths.
-  - Remove the duplicate `bin/airflow` from `airflowCore` so it does not collide with `apache-airflow`'s `bin/airflow` symlink.
-  - Re-expose `apache-airflow` in `passthru.pythonPackages`.
-
-Fixes #587274
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini 3.8 Flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/585749
-base-commit: e353c1182a03116ab466431d643f0b197fb34e94
+ .../python-modules/cadwyn/default.nix         | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cadwyn/default.nix b/pkgs/development/python-modules/cadwyn/default.nix
+index 8411e8cc3b47..6a1a0d023c74 100644
+--- a/pkgs/development/python-modules/cadwyn/default.nix
++++ b/pkgs/development/python-modules/cadwyn/default.nix
+@@ -6,7 +6,6 @@
+   pytestCheckHook,
+   # runtime dependencies
+   fastapi,
+-  issubclass,
+   jinja2,
+   pydantic,
+   starlette,
+@@ -14,11 +13,14 @@
+   typing-inspection,
+   # test dependencies
+   dirty-equals,
++  fastapi-pagination,
+   httpx,
+   inline-snapshot,
+   pydantic-settings,
+   pytest-fixture-classes,
+   python-multipart,
++  sqlalchemy,
++  sqlmodel,
+   svcs,
+   typer,
+   uvicorn,
+@@ -27,21 +29,20 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "cadwyn";
+-  version = "7.3.0";
++  version = "8.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zmievsa";
+     repo = "cadwyn";
+     tag = finalAttrs.version;
+-    hash = "sha256-Ilk+iTvgb/gCn6BOLwbD5YY1FStkQckEz62iyQcM5aw=";
++    hash = "sha256-DPUDgrM4OPv3XU/EJynxP7P1M3M7R+2loVBUlEzQI+A=";
+   };
+ 
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+     fastapi
+-    issubclass
+     jinja2
+     pydantic
+     starlette
+@@ -53,17 +54,27 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     dirty-equals
++    fastapi-pagination
+     httpx
+     inline-snapshot
+     pydantic-settings
+     pytest-fixture-classes
+     pytestCheckHook
+     python-multipart
++    sqlalchemy
++    sqlmodel
+     svcs
+     typer
+     uvicorn
+   ];
+ 
++  disabledTests = [
++    # Tries to find cadwyn executable in sys.executable.parent which does not exist during checkPhase
++    "test__cadwyn_console_script__run_from_directory_with_user_modules__should_import_them_from_that_directory"
++    "test__render_module__from_app_directory__should_print_module_schemas_in_that_version"
++    "test__render_model__from_app_directory__should_print_schema_in_that_version"
++  ];
++
+   meta = {
+     description = "Production-ready community-driven modern Stripe-like API versioning in FastAPI";
+     homepage = "https://github.com/zmievsa/cadwyn";

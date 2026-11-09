@@ -1,46 +1,58 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fcitx5-table-other: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:42:44 +0000
-Message-ID: <601195.patch.e339f94314ca@nixpkgs.nixlore.dev>
-In-Reply-To: <601195@nixpkgs.nixlore.dev>
-References: <601195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] apache-airflow: 3.3.2 -> 3.4.1; clean up, fixes and refactor
+Date: Mon, 09 Nov 2026 22:47:44 +0000
+Message-ID: <585749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601195/commits/e339f94314ca7bb8844d1d9b88d39856e266db6b
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585749
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261109224744.cJa-E3kiu1CzmHocl2bzrI2nwjW4oXaTpLlRDNQqoJ4@z>
+
+- Update `apache-airflow` from 3.3.2 to 3.4.0 ([release notes](https://airflow.apache.org/docs/apache-airflow/3.4.0/release_notes.html)).
+- Clean up packaging and fix `enabledProviders` CLI symlink.
+- Improve update scripts.
+- Fix `python3.withPackages` `buildEnv` collisions:
+  - Only copy the data files `task-sdk` reads (`config.yml`, `provider_config_fallback_defaults.cfg`, `unit_tests.cfg`) from `airflow-core/src/airflow/config_templates/` to avoid duplicate `.pyc` bytecode with mismatched store paths.
+  - Remove the duplicate `bin/airflow` from `airflowCore` so it does not collide with `apache-airflow`'s `bin/airflow` symlink.
+  - Re-expose `apache-airflow` in `passthru.pythonPackages`.
+
+Fixes #587274
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
- pkgs/by-name/fc/fcitx5-table-other/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fc/fcitx5-table-other/package.nix b/pkgs/by-name/fc/fcitx5-table-other/package.nix
-index d7c81d049382..9948ca1d11f0 100644
---- a/pkgs/by-name/fc/fcitx5-table-other/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-table-other/package.nix
-@@ -21,16 +21,20 @@ stdenv.mkDerivation rec {
-     hash = "sha256-WkofkNwT4qtcztspLXY/ysC03Y4PltoNpvvoYtuC2E4=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     cmake
--    kdePackages.extra-cmake-modules
-     gettext
--    libime
--    fcitx5
-+    libime # libime_tabledict
-   ];
- 
-   buildInputs = [
-+    kdePackages.extra-cmake-modules
-     boost
-+    libime
-+    fcitx5
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/585749
+base-commit: e353c1182a03116ab466431d643f0b197fb34e94

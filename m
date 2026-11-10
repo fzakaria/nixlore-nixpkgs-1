@@ -1,15 +1,26 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "kevinboulain" <kevinboulain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_6?=
-Date: Thu, 22 Oct 2026 02:09:50 +0000
-Message-ID: <343210.c6330987910@nixpkgs.nixlore.dev>
-In-Reply-To: <343210@nixpkgs.nixlore.dev>
-References: <343210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.zig-mode: replace program
+Date: Tue, 10 Nov 2026 09:57:05 +0000
+Message-ID: <343470.c6764372137@nixpkgs.nixlore.dev>
+In-Reply-To: <343470@nixpkgs.nixlore.dev>
+References: <343470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343210#issuecomment-6330987910
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343470#issuecomment-6764372137
+X-GitHub-Login: kevinboulain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once https://github.com/NixOS/nixpkgs/pull/574002 is merged, I can mark https://github.com/NixOS/nixpkgs/pull/577150 as ready. The 6.4.1 PR is nice and boring. Hopefully Swift 6.5 doesn’t have any surprises. The big one for Swift 6.4 was dealing with the fallout of switching SwiftPM to use Swift Build by default. That’s solved now.
+Could you help me understand why overriding a `defcustom` is considered good practice? I was wondering why my Emacs closure is so big and pulling `zig-mode` like this:
+```nix
+emacs.pkgs.withPackages (epkgs: with epkgs; [ zig-mode ])
+```
+Results in 1.8 GB closure for `zig-mode` only. I'd say it's a bit counterintuitive:
+ - The compiler isn't stable and often introduces breakages, people might not want whatever version `pkgs.zig` is for their projects so that's wasted storage and now they need additional configuration when the mode would have picked the appropriate compiler from their path in the first place.
+ - I usually expect Emacs packages to be lightweight so a configuration can be shared between machines with different purposes without having to special case (an unused mode is ~free).
+
+**Edit**: In this particular case, it's easy enough to patch out (but I still think it's surprising so many Emacs packages are patched like this, but not the Rust modes for example):
+```nix
+emacs.pkgs.overrideScope (self: super: { zig-mode = self.nongnuDevelPackages.zig-mode; })).withPackages (epkgs: with epkgs; [ zig-mode ])
+```

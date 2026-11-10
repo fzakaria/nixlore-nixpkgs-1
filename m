@@ -1,17 +1,26 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
-Date: Sat, 07 Nov 2026 09:20:26 +0000
-Message-ID: <394610.c6704986276@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2026 19:41:17 +0000
+Message-ID: <394610.r5848227492@nixpkgs.nixlore.dev>
 In-Reply-To: <394610@nixpkgs.nixlore.dev>
 References: <394610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#issuecomment-6704986276
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#pullrequestreview-5848227492
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For enabling it, the easiest place would probably be here
+Thanks for contributing to the documentation.
 
-I've been playing around with it back then and I hit a wall with darwin bootstrap which is black magic to me. Feel free to take over this PR if you want.
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.

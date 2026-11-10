@@ -1,21 +1,34 @@
-From: "Gordon01" <Gordon01@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-studio: not available on darwin platform
-Date: Sun, 08 Nov 2026 19:30:53 +0000
-Message-ID: <411190.c6726067549@nixpkgs.nixlore.dev>
-In-Reply-To: <411190@nixpkgs.nixlore.dev>
-References: <411190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus/exporters/nut: export all variables by default
+Date: Tue, 10 Nov 2026 15:46:56 +0000
+Message-ID: <411147.rc4527035897@nixpkgs.nixlore.dev>
+In-Reply-To: <411147.patch.986178540172@nixpkgs.nixlore.dev>
+References: <411147@nixpkgs.nixlore.dev> <411147.patch.986178540172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/411190#issuecomment-6726067549
-X-GitHub-Login: Gordon01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411147#discussion_r4527035897
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have started to work on this issue recently, thanks to AI agent assistance: https://github.com/Gordon01/nixpkgs/commit/9050eb86657ffb8dc250d6b73ccf219bce1ce1d8
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nut.nix b/nixos/modules/services/monitoring/prometheus/exporters/nut.nix
+> @@ -67,11 +67,9 @@ in
+> [...]
+>          ${optionalString (cfg.nutUser != "") "--nut.username=${cfg.nutUser}"} \
+> -        ${
+> -          optionalString (
+> -            cfg.nutVariables != [ ]
+> -          ) "--nut.vars_enable=${concatStringsSep "," cfg.nutVariables}"
+> -        } \
+> +        "--nut.vars_enable=${
+> +          if cfg.nutVariables != [ ] then (concatStringsSep "," cfg.nutVariables) else " "
 
-Currently WIP, commit may contain slop, I haven't reviewed it yet.
+Why is this a string with a single space?
 
-Builds and works:
+Wouldn't this work too?
 
-https://github.com/user-attachments/assets/49c79c3a-508d-4fa2-80ab-7e4c94c55945
+
+```suggestion
+          lib.optionalString (cfg.nutVariables != [ ]) (concatStringsSep "," cfg.nutVariables)
+```

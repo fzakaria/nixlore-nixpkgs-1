@@ -1,18 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libresplit: 0.3.0 -> 0.3.2
-Date: Thu, 05 Nov 2026 21:30:27 +0000
-Message-ID: <583347.r5792420443@nixpkgs.nixlore.dev>
-In-Reply-To: <583347@nixpkgs.nixlore.dev>
-References: <583347@nixpkgs.nixlore.dev>
+Subject: Re: Ludusavi v0.21.0 requires setting ICED_BACKEND variable to tiny-skia in order to function/Vulkan support is broken
+Date: Thu, 12 Nov 2026 19:40:02 +0000
+Message-ID: <273626.c6834017429@nixpkgs.nixlore.dev>
+In-Reply-To: <273626@nixpkgs.nixlore.dev>
+References: <273626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583347#pullrequestreview-5792420443
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273626#issuecomment-6834017429
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261105213027.EaSQKcaXsJ653bvqzgkKwpKc2Po0E-afevim0m-daRc@z>
 
-Changes requested.
-
-homepage is outdated.
+This issue seems to be fixed now, so I am closing it. Please re-open it or start a new one if needed.

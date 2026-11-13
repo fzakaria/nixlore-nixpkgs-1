@@ -1,23 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/espanso: provide required capabilities for espanso-wayland
-Date: Mon, 28 Sep 2026 13:42:29 +0000
-Message-ID: <423931.rc4122837703@nixpkgs.nixlore.dev>
-In-Reply-To: <423931.rc4122406251@nixpkgs.nixlore.dev>
-References: <423931@nixpkgs.nixlore.dev> <423931.rc4122406251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazylibrarian: init at 0-unstable-2025-07-08
+Date: Fri, 13 Nov 2026 16:25:25 +0000
+Message-ID: <423722.rc4565864864@nixpkgs.nixlore.dev>
+In-Reply-To: <423722.patch.f9e2b48f8f2d@nixpkgs.nixlore.dev>
+References: <423722@nixpkgs.nixlore.dev> <423722.patch.f9e2b48f8f2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423931#discussion_r4122837703
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/423722#discussion_r4565864864
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
-> @@ -25,10 +25,23 @@ in
->    };
->  
->    config = lib.mkIf cfg.enable {
-> +    security.wrappers.espanso = lib.mkIf (cfg.package.waylandSupport or false) {
-> +      capabilities = "cap_dac_override+p";
+> diff --git a/pkgs/development/python-modules/slskd-api/default.nix b/pkgs/development/python-modules/slskd-api/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  build-system = [
+> +    setuptools
+> +    setuptools-git-versioning
+> +  ];
+> +
+> +  dependencies = [ requests ];
+> +
+> +  # No tests in the sdist.
 
-I'm fairly confused by a few of the above comments; perhaps this should be opened as a new issue if there is a new problem?
+We want to fetch from the primary source, not the sdist https://github.com/bigoulours/slskd-python-api/tree/main/test

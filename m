@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] sddm.theme => sddm.themePackage
-Date: Fri, 13 Nov 2026 13:12:47 +0000
-Message-ID: <412905.c6853964611@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2026 16:46:21 +0000
+Message-ID: <412905.c6859202852@nixpkgs.nixlore.dev>
 In-Reply-To: <412905@nixpkgs.nixlore.dev>
 References: <412905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905#issuecomment-6853964611
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905#issuecomment-6859202852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a difference in closure size, e.g. for sddm + sddm-astronaut theme? I spent some time to reduce it and ensure only .out deps propagate
+@k900 do you have an opinion on this one?

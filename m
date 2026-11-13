@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-excalidraw: 21 -> 22
-Date: Fri, 14 Aug 2026 13:12:25 +0000
-Message-ID: <383065.closed.1786713145@nixpkgs.nixlore.dev>
-In-Reply-To: <383065@nixpkgs.nixlore.dev>
-References: <383065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: Drop init-deps.gradle script
+Date: Fri, 13 Nov 2026 09:46:01 +0000
+Message-ID: <383115.c6849537892@nixpkgs.nixlore.dev>
+In-Reply-To: <383115@nixpkgs.nixlore.dev>
+References: <383115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383065
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383115#issuecomment-6849537892
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/incorporate-buildgradleapplication-in-nixos/81110/3

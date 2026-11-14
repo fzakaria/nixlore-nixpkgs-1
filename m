@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "DaniD3v" <DaniD3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] sddm.theme => sddm.themePackage
-Date: Fri, 13 Nov 2026 16:47:44 +0000
-Message-ID: <412905.c6859235028@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2026 21:44:48 +0000
+Message-ID: <412905.c6884666395@nixpkgs.nixlore.dev>
 In-Reply-To: <412905@nixpkgs.nixlore.dev>
 References: <412905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905#issuecomment-6859235028
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/412905#issuecomment-6884666395
+X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally in favor, but not all the packages are ported (according to the description, anyway?) and needs to go in after branch-off.
+> Is there a difference in closure size, e.g. for sddm + sddm-astronaut theme? I spent some time to reduce it and ensure only .out deps propagate
+
+yes (just 7kb but still), I re-added the `.out` to make sure it takes the same dependencies

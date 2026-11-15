@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.7 -> 0.95.8
-Date: Wed, 16 Sep 2026 13:04:48 +0000
-Message-ID: <419553.r5223030825@nixpkgs.nixlore.dev>
-In-Reply-To: <419553@nixpkgs.nixlore.dev>
-References: <419553@nixpkgs.nixlore.dev>
+Subject: Re: ghidra: Exec parameter in .desktop entry
+Date: Sun, 15 Nov 2026 11:42:55 +0000
+Message-ID: <419265.closed.1794742975@nixpkgs.nixlore.dev>
+In-Reply-To: <419265@nixpkgs.nixlore.dev>
+References: <419265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/419553#pullrequestreview-5223030825
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/419265
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Closed.

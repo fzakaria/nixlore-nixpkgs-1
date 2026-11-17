@@ -1,19 +1,52 @@
-From: "gregorburger" <gregorburger@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: hardcode gsettings schemas
-Date: Thu, 03 Dec 2026 08:25:31 +0000
-Message-ID: <271037.c7372248358@nixpkgs.nixlore.dev>
-In-Reply-To: <271037@nixpkgs.nixlore.dev>
-References: <271037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] discourse{,AllPlugins}: migrate to by-name
+Date: Tue, 17 Nov 2026 00:39:31 +0000
+Message-ID: <589257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271037#issuecomment-7372248358
-X-GitHub-Login: gregorburger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589257
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261117003931.cStvcvCFyVOkIpcBtLJW6KE8rJVu46GIcxD2Z0HeHyw@z>
 
-I regenerated the patch for 3.24.52 with makeHardcodeGsettingsPatch and the mapping from this PR. It applies on top of the current gtk3 patches: [3.0-hardcode-gsettings.patch](https://github.com/user-attachments/files/35790661/3.0-hardcode-gsettings.patch)
+migrate `discourse` to by-name, migrate `discourseAllPlugins` wrapper to by-name to build all plugins.
 
-I tested it on NixOS 26.11 with GNOME by swapping gtk3 system-wide with system.replaceDependencies. It fixes the file dialog crash of Qt apps that use the gtk3 platform theme, e.g. Qt Creator from #495741.
+## Things done
 
-About the lookup order, I would keep the hardcoded path first. I put a FileChooser schema without show-type-column into XDG_DATA_DIRS, like one from an older GTK. Unpatched GTK aborts with does not contain a key named 'show-type-column', the same crash as someone posted in the Discourse thread. With this patch the dialog opens. The default-first patch from #507455 also fixes the crash without schemas, but with the old schema it still aborts.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/589257
+base-commit: d33a40ba9baf3985b57991fc313eeca8955722de

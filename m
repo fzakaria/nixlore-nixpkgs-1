@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deppa: init at 1.2
-Date: Sat, 07 Nov 2026 12:13:24 +0000
-Message-ID: <417396.closed.1794053604@nixpkgs.nixlore.dev>
-In-Reply-To: <417396@nixpkgs.nixlore.dev>
-References: <417396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/postgresql: avoid errors with locale
+Date: Wed, 18 Nov 2026 11:38:48 +0000
+Message-ID: <417474.closed.1795001928@nixpkgs.nixlore.dev>
+In-Reply-To: <417474@nixpkgs.nixlore.dev>
+References: <417474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417396
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417474
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,15 +1,15 @@
-From: "TerrorJack" <TerrorJack@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: podman: catatonit removed, preexisting containers broken
-Date: Thu, 25 Jun 2026 14:56:38 +0000
-Message-ID: <350186.c4800745869@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2026 09:31:03 +0000
+Message-ID: <350186.closed.1794994263@nixpkgs.nixlore.dev>
 In-Reply-To: <350186@nixpkgs.nixlore.dev>
 References: <350186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350186#issuecomment-4800745869
-X-GitHub-Login: TerrorJack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350186
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my own workaround for this issue is setting `virtualisation.containers.containersConf.settings.engine.init_path = lib.mkForce "/run/current-system/sw/bin/catatonit";` and adding `catatonit` to `environment.systemPackages`. i believe this should be the default.
+Closed.

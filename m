@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Python-Control and Python-Slycot with Slicot-Library
-Date: Mon, 12 Oct 2026 17:42:27 +0000
-Message-ID: <416787.c6129478498@nixpkgs.nixlore.dev>
-In-Reply-To: <416787@nixpkgs.nixlore.dev>
-References: <416787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armTrustedFirmware: misc buildInputs fix
+Date: Wed, 18 Nov 2026 11:38:48 +0000
+Message-ID: <417005.closed.1795001928@nixpkgs.nixlore.dev>
+In-Reply-To: <417005@nixpkgs.nixlore.dev>
+References: <417005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/416787#issuecomment-6129478498
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/417005
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll take a look at it! Unfortunately, I don't have the commit bit, so I won't be able to help get it merged.
+Closed without merging.

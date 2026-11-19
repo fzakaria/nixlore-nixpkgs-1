@@ -1,843 +1,338 @@
-From: "0x57e11a" <stella@lifeless.space>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/tests/stalwart: init 0.16 and 1.0
-Date: Thu, 19 Nov 2026 12:04:40 +0000
-Message-ID: <590402.patch.5450ed1a5646@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] stalwart_1: load default web interface and spam filter rules from store
+Date: Thu, 19 Nov 2026 12:04:41 +0000
+Message-ID: <590402.patch.f03c3274eed4@nixpkgs.nixlore.dev>
 In-Reply-To: <590402@nixpkgs.nixlore.dev>
 References: <590402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590402/commits/5450ed1a564602959824b684293526d3348a2aac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590402/commits/f03c3274eed47ace4417b53d680ef3e7376b6eae
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |   4 +-
- nixos/tests/stalwart/0.15/stalwart-config.nix |  85 +++++++++++++
- nixos/tests/stalwart/0.15/stalwart.nix        |  85 +++++++++++++
- nixos/tests/stalwart/0.16/stalwart-config.nix | 114 ++++++++++++++++++
- nixos/tests/stalwart/0.16/stalwart.nix        |  89 ++++++++++++++
- nixos/tests/stalwart/1.0/stalwart-config.nix  | 114 ++++++++++++++++++
- nixos/tests/stalwart/1.0/stalwart.nix         |  89 ++++++++++++++
- nixos/tests/stalwart/stalwart-config.nix      |  85 -------------
- nixos/tests/stalwart/stalwart.nix             |  85 -------------
- 9 files changed, 579 insertions(+), 171 deletions(-)
- create mode 100644 nixos/tests/stalwart/0.15/stalwart-config.nix
- create mode 100644 nixos/tests/stalwart/0.15/stalwart.nix
- create mode 100644 nixos/tests/stalwart/0.16/stalwart-config.nix
- create mode 100644 nixos/tests/stalwart/0.16/stalwart.nix
- create mode 100644 nixos/tests/stalwart/1.0/stalwart-config.nix
- create mode 100644 nixos/tests/stalwart/1.0/stalwart.nix
- delete mode 100644 nixos/tests/stalwart/stalwart-config.nix
- delete mode 100644 nixos/tests/stalwart/stalwart.nix
+In `services.stalwart.provision`, default to using the statically built
+web UI and spam filter rules, rather than
+downloading them from GitHub at run-time.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 20e00e396f2c..e3e40cc71151 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1753,7 +1753,9 @@ in
-   sssd-ldap = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd-ldap.nix { };
-   sssd-legacy-config = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./sssd-legacy-config.nix { };
-   sstorytime = runTest ./sstorytime.nix;
--  stalwart = runTest ./stalwart/stalwart.nix;
-+  stalwart0_15 = runTest ./stalwart/0.15/stalwart.nix;
-+  stalwart0_16 = runTest ./stalwart/0.16/stalwart.nix;
-+  stalwart1_0 = runTest ./stalwart/1.0/stalwart.nix;
-   stardust-xr-atmosphere = runTest ./stardust-xr/atmosphere.nix;
-   stardust-xr-flatland = runTest ./stardust-xr/flatland.nix;
-   stargazer = runTest ./web-servers/stargazer.nix;
-diff --git a/nixos/tests/stalwart/0.15/stalwart-config.nix b/nixos/tests/stalwart/0.15/stalwart-config.nix
-new file mode 100644
-index 000000000000..45a20ba173fd
---- /dev/null
-+++ b/nixos/tests/stalwart/0.15/stalwart-config.nix
-@@ -0,0 +1,85 @@
-+{ pkgs, lib, ... }:
+Signed-off-by: cinereal <cinereal@riseup.net>
+---
+ nixos/doc/manual/redirects.json               |  3 ++
+ .../mail/stalwart/provision-check-sort.lua    | 29 ++++++++++++++
+ .../services/mail/stalwart/provision.nix      | 18 ++++++++-
+ .../services/mail/stalwart/stalwart.md        | 39 +++++++++++++++++++
+ nixos/tests/stalwart/0.16/stalwart.nix        | 25 ++++++++++++
+ nixos/tests/stalwart/1.0/stalwart.nix         | 25 ++++++++++++
+ nixos/tests/stalwart/spam-filter.nix          | 30 ++++++++++++++
+ nixos/tests/stalwart/webui.nix                | 31 +++++++++++++++
+ 8 files changed, 199 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/stalwart/spam-filter.nix
+ create mode 100644 nixos/tests/stalwart/webui.nix
+
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 28cc497c1807..0dfe43328948 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -218,6 +218,9 @@
+   "module-services-stalwart": [
+     "index.html#module-services-stalwart"
+   ],
++  "module-services-stalwart-bundled-files": [
++    "index.html#module-services-stalwart-bundled-files"
++  ],
+   "module-services-stalwart-databases": [
+     "index.html#module-services-stalwart-databases"
+   ],
+diff --git a/nixos/modules/services/mail/stalwart/provision-check-sort.lua b/nixos/modules/services/mail/stalwart/provision-check-sort.lua
+index b30960bbd033..a6f18bec52a3 100644
+--- a/nixos/modules/services/mail/stalwart/provision-check-sort.lua
++++ b/nixos/modules/services/mail/stalwart/provision-check-sort.lua
+@@ -369,6 +369,35 @@ if should_reload then
+ 			},
+ 		},
+ 	})
 +
-+let
-+  certs = import ../../common/acme/server/snakeoil-certs.nix;
-+  domain = certs.domain;
-+in
++	-- pack changed applications
++	if instances.Application then
++		table.insert(result, {
++			["@type"] = "create",
++			object = "Action",
++			value = {
++				updateApps = {
++					["@type"] = "UpdateApps",
++				},
++			},
++		})
++	end
++
++	-- after the reload, load spam filter rules from the configured URL
++	local spam_settings = instances.SpamSettings and instances.SpamSettings[1].value
++	if spam_settings and type(spam_settings.spamFilterRulesUrl) == "string" then
++		table.insert(result, {
++			["@type"] = "create",
++			object = "Task",
++			value = {
++				updateSpamRules = {
++					["@type"] = "SpamFilterMaintenance",
++					maintenanceType = "updateRules",
++				},
++			},
++		})
++	end
++
+ 	print("plan will reload stalwart")
+ else print("plan will not reload stalwart") end
+ 
+diff --git a/nixos/modules/services/mail/stalwart/provision.nix b/nixos/modules/services/mail/stalwart/provision.nix
+index d7d0dba1dcbc..1e23523695b9 100644
+--- a/nixos/modules/services/mail/stalwart/provision.nix
++++ b/nixos/modules/services/mail/stalwart/provision.nix
+@@ -184,7 +184,23 @@ in
+         }
+       ];
+ 
+-      services.stalwart.provision.result = sorted;
++      services.stalwart.provision = {
++        result = sorted;
++
++        # use the statically packaged web interface and spam filter rules
++        singletons.SpamSettings.spamFilterRulesUrl = lib.mkDefault "file://${stalwart.package.spam-filter}/spam-filter-rules.json.gz";
++        objects.Application = {
++          match = lib.mkDefault [ "description" ];
++          objects.webui = {
++            description = lib.mkDefault "Stalwart Web Interface";
++            resourceUrl = lib.mkDefault "file://${stalwart.package.webui}/webui.zip";
++            urlPrefix = lib.mkDefault [
++              "/admin"
++              "/account"
++            ];
++          };
++        };
++      };
+ 
+       systemd.services.stalwart-provision = {
+         description = "Stalwart Configuration Provisioning";
+diff --git a/nixos/modules/services/mail/stalwart/stalwart.md b/nixos/modules/services/mail/stalwart/stalwart.md
+index 47eeab3a65bd..99a94bb7d973 100644
+--- a/nixos/modules/services/mail/stalwart/stalwart.md
++++ b/nixos/modules/services/mail/stalwart/stalwart.md
+@@ -211,6 +211,45 @@ Consider {option}`services.stalwart.provision.objects.<name>.scope` if you need
+ 
+ A list of every object/singleton and their properties may be found [here](https://stalw.art/docs/ref/).
+ 
++### Web interface and spam filter rules {#module-services-stalwart-bundled-files}
++
++When {option}`services.stalwart.provision` is enabled, Stalwart gets its web interface and its spam filter rules from {option}`services.stalwart.package`.
++Without it, Stalwart uses the URLs in its own settings, which by default download these files from GitHub.
++
++To use the upstream downloads with {option}`services.stalwart.provision`, set the URLs to the defaults of Stalwart:
++
++```nix
 +{
-+  security.pki.certificateFiles = [ certs.ca.cert ];
-+
-+  services.stalwart = {
-+    enable = true;
-+    package = pkgs.stalwart_0_15;
-+
-+    stateVersion = lib.trivial.release; # Only for the test; please don't do in production
-+
-+    settings = {
-+      server.hostname = domain;
-+
-+      certificate."snakeoil" = {
-+        cert = "%{file:${certs.${domain}.cert}}%";
-+        private-key = "%{file:${certs.${domain}.key}}%";
-+      };
-+
-+      server.tls = {
-+        certificate = "snakeoil";
-+        enable = true;
-+        implicit = false;
-+      };
-+
-+      server.listener = {
-+        "smtp-submission" = {
-+          bind = [ "[::]:587" ];
-+          protocol = "smtp";
-+        };
-+
-+        "imap" = {
-+          bind = [ "[::]:143" ];
-+          protocol = "imap";
-+        };
-+
-+        "http" = {
-+          bind = [ "[::]:80" ];
-+          protocol = "http";
-+        };
-+      };
-+
-+      session.auth.mechanisms = "[plain]";
-+      session.auth.directory = "'in-memory'";
-+      storage.directory = "in-memory";
-+
-+      storage.data = "rocksdb";
-+      storage.fts = "rocksdb";
-+      storage.blob = "rocksdb";
-+      storage.lookup = "rocksdb";
-+
-+      session.rcpt.directory = "'in-memory'";
-+      queue.strategy.route = "'local'";
-+
-+      store."rocksdb" = {
-+        type = "rocksdb";
-+        path = "/var/lib/stalwart/data";
-+        compression = "lz4";
-+      };
-+
-+      directory."in-memory" = {
-+        type = "memory";
-+        principals = [
-+          {
-+            class = "individual";
-+            name = "alice";
-+            secret = "foobar";
-+            email = [ "alice@${domain}" ];
-+          }
-+          {
-+            class = "individual";
-+            name = "bob";
-+            secret = "foobar";
-+            email = [ "bob@${domain}" ];
-+          }
-+        ];
-+      };
-+    };
-+  };
-+
-+}
-diff --git a/nixos/tests/stalwart/0.15/stalwart.nix b/nixos/tests/stalwart/0.15/stalwart.nix
-new file mode 100644
-index 000000000000..75bf530614d9
---- /dev/null
-+++ b/nixos/tests/stalwart/0.15/stalwart.nix
-@@ -0,0 +1,85 @@
-+# Rudimentary test checking that the Stalwart server can:
-+# - receive some message through SMTP submission, then
-+# - serve this message through IMAP.
-+
-+let
-+  certs = import ../../common/acme/server/snakeoil-certs.nix;
-+  domain = certs.domain;
-+in
-+{ lib, ... }:
-+{
-+  name = "stalwart-0.15";
-+
-+  nodes.main =
-+    { pkgs, ... }:
-+    {
-+      imports = [
-+        ./stalwart-config.nix
-+      ];
-+
-+      environment.systemPackages = [
-+        (pkgs.writers.writePython3Bin "test-smtp-submission" { } ''
-+          from smtplib import SMTP
-+
-+          with SMTP('localhost', 587) as smtp:
-+              smtp.starttls()
-+              smtp.login('alice', 'foobar')
-+              smtp.sendmail(
-+                  'alice@${domain}',
-+                  'bob@${domain}',
-+                  """
-+                      From: alice@${domain}
-+                      To: bob@${domain}
-+                      Subject: Some test message
-+
-+                      This is a test message.
-+                  """.strip()
-+              )
-+        '')
-+
-+        (pkgs.writers.writePython3Bin "test-imap-read" { } ''
-+          from imaplib import IMAP4
-+
-+          with IMAP4('localhost') as imap:
-+              imap.starttls()
-+              status, [caps] = imap.login('bob', 'foobar')
-+              assert status == 'OK'
-+              imap.select()
-+              status, [ref] = imap.search(None, 'ALL')
-+              assert status == 'OK'
-+              [msgId] = ref.split()
-+              status, msg = imap.fetch(msgId, 'BODY[TEXT]')
-+              assert status == 'OK'
-+              assert msg[0][1].strip() == b'This is a test message.'
-+        '')
-+      ];
-+    };
-+
-+  testScript = # python
-+    ''
-+      main.wait_for_unit("stalwart.service")
-+      main.wait_for_open_port(587)
-+      main.wait_for_open_port(143)
-+      main.wait_for_open_port(80)
-+
-+      main.succeed("test-smtp-submission")
-+
-+      # restart stalwart to test rocksdb compaction of existing database
-+      main.succeed("systemctl restart stalwart.service")
-+      main.wait_for_open_port(587)
-+      main.wait_for_open_port(143)
-+      main.wait_for_open_port(80)
-+
-+      main.succeed("test-imap-read")
-+
-+      main.succeed("test -d /var/cache/stalwart-mail/STALWART_WEBADMIN || test -d /var/cache/stalwart/STALWART_WEBADMIN")
-+      main.succeed("curl --fail http://localhost")
-+    '';
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      happysalada
-+      onny
-+    ];
++  services.stalwart.provision = {
++    # for Stalwart 0.16, use `v1.0.11` instead of `v2`
++    objects.Application.objects.webui.resourceUrl =
++      "https://github.com/stalwartlabs/webui/releases/download/v2/webui.zip";
++    singletons.SpamSettings.spamFilterRulesUrl = "https://github.com/stalwartlabs/spam-filter/releases/latest/download/spam-filter-rules.json.gz";
 +  };
 +}
-diff --git a/nixos/tests/stalwart/0.16/stalwart-config.nix b/nixos/tests/stalwart/0.16/stalwart-config.nix
-new file mode 100644
-index 000000000000..ca5b7e59c1df
---- /dev/null
-+++ b/nixos/tests/stalwart/0.16/stalwart-config.nix
-@@ -0,0 +1,114 @@
-+{ lib, pkgs, ... }:
++```
 +
-+let
-+  certs = import ../../common/acme/server/snakeoil-certs.nix;
-+  domain = certs.domain;
-+in
-+{
-+  security.pki.certificateFiles = [ certs.ca.cert ];
++You can also set only one of the two URLs, for example to get the latest spam filter rules but keep the packaged web interface.
 +
-+  services.stalwart =
-+    let
-+      variant = type: value: { "@type" = type; } // value;
-+    in
-+    {
-+      enable = true;
-+      package = pkgs.stalwart_0_16;
-+      openFirewall = true;
-+      admin = {
-+        enable = true;
-+        username = "fallback_admin";
-+      };
-+      credentials = {
-+        fallback_admin = toString (pkgs.writeText "super_secret_admin_password_file" "hunter2");
-+      };
-+      url = "http://${domain}/";
-+      stateVersion = lib.trivial.release; # Only for the test; please don't do in production
++Each time the configuration is provisioned, Stalwart gets the files of all enabled web applications and the spam filter rules again, unless {option}`services.stalwart.provision.reloadSettings` is `false`.
++If `spamFilterRulesUrl` is `null`, Stalwart does not get spam filter rules.
 +
-+      provision = {
-+        enable = true;
-+        urls = [ "http://machine:8080" ];
++An update of the spam filter rules has these effects on your own changes:
 +
-+        singletons = {
-+          SystemSettings = {
-+            defaultHostname = domain;
-+            defaultDomainId = "#main-domain";
-+          };
-+          # specific patches for the test VM environment
-+          DnsResolver = variant "Cloudflare" { };
-+          SpamPyzor.enable = false;
-+        };
-+        objects = {
-+          NetworkListener = {
-+            reconcile = true;
-+            match = [ "name" ];
-+            objects =
-+              let
-+                listener = name: protocol: port: tlsImplicit: {
-+                  inherit name protocol tlsImplicit;
-+                  bind = [ "[::]:${toString port}" ];
-+                };
-+              in
-+              {
-+                management-http = listener "management" "http" 8080 false;
-+                smtp-relay = listener "relay" "smtp" 25 false;
-+                smtp-submission = listener "submission" "smtp" 465 true;
-+                imap = listener "imap" "imap" 993 true;
-+                pop3 = listener "pop3" "pop3" 995 true;
-+                sieve = listener "sieve" "manageSieve" 4190 false;
-+              };
-+          };
-+          Domain = {
-+            reconcile = true;
-+            match = [ "name" ];
-+            objects = {
-+              main-domain =
-+                let
-+                  manual = variant "Manual" { };
-+                in
-+                {
-+                  name = domain;
++- Stalwart keeps the scores of existing spam tags, and keeps disabled rules, DNSBL servers and HTTP lookups disabled.
++- Stalwart replaces all other changes to objects from the rules file, also if you declare these objects in {option}`services.stalwart.provision.objects`.
++- Stalwart adds objects from the rules file again if you deleted them. Disable a rule instead of deleting it.
++- Stalwart does not change objects that are not in the rules file.
 +
-+                  # certs are fake, dns isnt real, and dkim is unchecked
-+                  certificateManagement = manual;
-+                  dnsManagement = manual;
-+                  dkimManagement = manual;
-+                };
-+            };
-+          };
-+          Account = {
-+            reconcile = true;
-+            match = [ "name" ];
-+            objects = {
-+              user-alice = variant "User" {
-+                name = "alice";
-+                domainId = "#main-domain";
-+                credentials = [
-+                  # would've gone with foobar, but stalwart rejects it because it's too short, and is too similar to common passwords. keysamash + number + digit to be safe
-+                  (variant "Password" { secret = "Aslkjfvnskdjfbn1!"; })
-+                ];
-+              };
-+              user-bob = variant "User" {
-+                name = "bob";
-+                domainId = "#main-domain";
-+                credentials = [
-+                  (variant "Password" { secret = "Ogisdhlbjknsgfbn1!"; })
-+                ];
-+              };
-+            };
-+          };
-+          Tracer = {
-+            reconcile = true;
-+            match = [ "@type" ];
-+            objects = {
-+              journal = variant "Journal" {
-+                enable = true;
-+                level = "debug";
-+              };
-+            };
-+          };
-+        };
-+      };
-+    };
++Stalwart does not get new rules between two provisioning runs.
++To get them, for example if you use the URL of the latest upstream rules, use `stalwart-cli` as an administrator:
 +
-+}
++```ShellSession
++$ stalwart-cli --url http://localhost:8080 --user admin create Task/SpamFilterMaintenance --field maintenanceType=updateRules
++```
++
++Stalwart starts before its configuration is provisioned, so on the first start it tries to download the upstream files from GitHub, also if the URLs are set to the packaged files.
++
+ ### Enterprise {#module-services-stalwart-enterprise}
+ 
+ To configure Stalwart with an enterprise license, enable enterprise mode and put your license information in the Enterprise singleton:
 diff --git a/nixos/tests/stalwart/0.16/stalwart.nix b/nixos/tests/stalwart/0.16/stalwart.nix
-new file mode 100644
-index 000000000000..d7d8106b10e5
---- /dev/null
+index d7d8106b10e5..0de08042b463 100644
+--- a/nixos/tests/stalwart/0.16/stalwart.nix
 +++ b/nixos/tests/stalwart/0.16/stalwart.nix
-@@ -0,0 +1,89 @@
-+# Rudimentary test checking that the Stalwart server can:
-+# - receive some message through SMTP submission, then
-+# - serve this message through IMAP.
+@@ -15,6 +15,8 @@ in
+     {
+       imports = [
+         ./stalwart-config.nix
++        ../spam-filter.nix
++        ../webui.nix
+       ];
+ 
+       environment.systemPackages = [
+@@ -72,6 +74,18 @@ in
+ 
+       machine.succeed("test-smtp-submission")
+ 
++      with subtest("packaged web interface"):
++        for path in ["admin", "account"]:
++          machine.wait_until_succeeds(f"curl --fail --silent --location http://localhost:8080/{path}/ | grep '<title>Portal</title>'", timeout=60)
 +
-+let
-+  certs = import ../../common/acme/server/snakeoil-certs.nix;
-+  domain = certs.domain;
-+in
-+{ lib, ... }:
-+{
-+  name = "stalwart-0.16";
++      stalwart_cli = "STALWART_URL=http://localhost:8080 STALWART_USER=fallback_admin STALWART_PASSWORD=hunter2 stalwart-cli"
 +
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      imports = [
-+        ./stalwart-config.nix
-+      ];
++      def wait_for_rule_priority(priority):
++        machine.wait_until_succeeds(f"{stalwart_cli} query SpamRule --json | jq --slurp --exit-status 'flatten | any(.name == \"STWT_SHORT_BAD_HEADERS\" and .priority == {priority})'", timeout=300)
 +
-+      environment.systemPackages = [
-+        (pkgs.writers.writePython3Bin "test-smtp-submission" { } ''
-+          from smtplib import SMTP_SSL
++      with subtest("packaged spam filter rules"):
++        wait_for_rule_priority(1000)
 +
-+          with SMTP_SSL("localhost", 465) as smtp:
-+              smtp.set_debuglevel(1)
-+              smtp.login("alice", "Aslkjfvnskdjfbn1!")
-+              smtp.sendmail(
-+                  "alice@${domain}",
-+                  "bob@${domain}",
-+                  """
-+                      From: alice@${domain}
-+                      To: bob@${domain}
-+                      Subject: Some test message
+       # restart stalwart to test rocksdb compaction of existing database
+       machine.succeed("systemctl restart stalwart.service")
+       wait_for_ports()
+@@ -79,6 +93,17 @@ in
+       machine.succeed("test-imap-read")
+ 
+       machine.succeed("curl --fail http://localhost:8080")
 +
-+                      This is a test message.
-+                  """.strip()
-+              )
-+        '')
++      with subtest("changed web interface"):
++        machine.succeed("/run/current-system/specialisation/changed-webui/bin/switch-to-configuration test")
++        machine.wait_until_succeeds("curl --fail --silent --location http://localhost:8080/admin/ | grep '<title>Changed</title>'", timeout=60)
 +
-+        (pkgs.writers.writePython3Bin "test-imap-read" { } ''
-+          from imaplib import IMAP4_SSL
-+
-+          with IMAP4_SSL('localhost') as imap:
-+              status, [caps] = imap.login('bob', 'Ogisdhlbjknsgfbn1!')
-+              assert status == 'OK'
-+              imap.select()
-+              status, [ref] = imap.search(None, 'ALL')
-+              assert status == 'OK'
-+              [msgId] = ref.split()
-+              status, msg = imap.fetch(msgId, 'BODY[TEXT]')
-+              assert status == 'OK'
-+              assert msg[0][1].strip() == b'This is a test message.'
-+        '')
-+      ];
-+    };
-+
-+  interactive.sshBackdoor.enable = true;
-+
-+  testScript = # python
-+    ''
-+      def wait_for_ports():
-+        machine.wait_for_open_port(8080)
-+        machine.wait_for_open_port(25)
-+        machine.wait_for_open_port(465)
-+        machine.wait_for_open_port(993)
-+        machine.wait_for_open_port(995)
-+        machine.wait_for_open_port(4190)
-+
-+      machine.wait_for_unit("stalwart.service")
-+      machine.succeed("systemctl start stalwart-provision.service")
-+      wait_for_ports()
-+
-+      machine.succeed("test-smtp-submission")
-+
-+      # restart stalwart to test rocksdb compaction of existing database
-+      machine.succeed("systemctl restart stalwart.service")
-+      wait_for_ports()
-+
-+      machine.succeed("test-imap-read")
-+
-+      machine.succeed("curl --fail http://localhost:8080")
-+    '';
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      hexstella
-+    ];
-+  };
-+}
-diff --git a/nixos/tests/stalwart/1.0/stalwart-config.nix b/nixos/tests/stalwart/1.0/stalwart-config.nix
-new file mode 100644
-index 000000000000..4d990604144b
---- /dev/null
-+++ b/nixos/tests/stalwart/1.0/stalwart-config.nix
-@@ -0,0 +1,114 @@
-+{ lib, pkgs, ... }:
-+
-+let
-+  certs = import ../../common/acme/server/snakeoil-certs.nix;
-+  domain = certs.domain;
-+in
-+{
-+  security.pki.certificateFiles = [ certs.ca.cert ];
-+
-+  services.stalwart =
-+    let
-+      variant = type: value: { "@type" = type; } // value;
-+    in
-+    {
-+      enable = true;
-+      package = pkgs.stalwart_1;
-+      openFirewall = true;
-+      admin = {
-+        enable = true;
-+        username = "fallback_admin";
-+      };
-+      credentials = {
-+        fallback_admin = toString (pkgs.writeText "super_secret_admin_password_file" "hunter2");
-+      };
-+      url = "http://${domain}/";
-+      stateVersion = lib.trivial.release; # Only for the test; please don't do in production
-+
-+      provision = {
-+        enable = true;
-+        urls = [ "http://localhost:8080" ];
-+
-+        singletons = {
-+          SystemSettings = {
-+            defaultHostname = domain;
-+            defaultDomainId = "#main-domain";
-+          };
-+          # specific patches for the test VM environment
-+          DnsResolver = variant "Cloudflare" { };
-+          SpamPyzor.enable = false;
-+        };
-+        objects = {
-+          NetworkListener = {
-+            reconcile = true;
-+            match = [ "name" ];
-+            objects =
-+              let
-+                listener = name: protocol: port: implicitTls: {
-+                  inherit name protocol implicitTls;
-+                  bind = [ "[::]:${toString port}" ];
-+                };
-+              in
-+              {
-+                management-http = listener "management" "http" 8080 false;
-+                smtp-relay = listener "relay" "smtp" 25 false;
-+                smtp-submission = listener "submission" "smtp" 465 true;
-+                imap = listener "imap" "imap" 993 true;
-+                pop3 = listener "pop3" "pop3" 995 true;
-+                sieve = listener "sieve" "manageSieve" 4190 false;
-+              };
-+          };
-+          Domain = {
-+            reconcile = true;
-+            match = [ "name" ];
-+            objects = {
-+              main-domain =
-+                let
-+                  manual = variant "Manual" { };
-+                in
-+                {
-+                  name = domain;
-+
-+                  # certs are fake, dns isnt real, and dkim is unchecked
-+                  certificateManagement = manual;
-+                  dnsManagement = manual;
-+                  dkimManagement = manual;
-+                };
-+            };
-+          };
-+          Account = {
-+            reconcile = true;
-+            match = [ "name" ];
-+            objects = {
-+              user-alice = variant "User" {
-+                name = "alice";
-+                domainId = "#main-domain";
-+                credentials = [
-+                  # would've gone with foobar, but stalwart rejects it because it's too short, and is too similar to common passwords. keysamash + number + digit to be safe
-+                  (variant "Password" { secret = "Aslkjfvnskdjfbn1!"; })
-+                ];
-+              };
-+              user-bob = variant "User" {
-+                name = "bob";
-+                domainId = "#main-domain";
-+                credentials = [
-+                  (variant "Password" { secret = "Ogisdhlbjknsgfbn1!"; })
-+                ];
-+              };
-+            };
-+          };
-+          Tracer = {
-+            reconcile = true;
-+            match = [ "@type" ];
-+            objects = {
-+              journal = variant "Journal" {
-+                enable = true;
-+                level = "debug";
-+              };
-+            };
-+          };
-+        };
-+      };
-+    };
-+
-+}
++      with subtest("changed spam filter rules"):
++        tag = machine.succeed(f"{stalwart_cli} query SpamTag --json | jq --slurp --raw-output 'flatten | map(select(.tag == \"ABUSE_FROM_INJECTOR\"))[0].id'").strip()
++        machine.succeed(f"{stalwart_cli} update SpamTag {tag} --field score=7.5")
++        machine.succeed("/run/booted-system/specialisation/changed-spam-filter/bin/switch-to-configuration test")
++        wait_for_rule_priority(1234)
++        machine.succeed(f"{stalwart_cli} get SpamTag {tag} --json | jq --exit-status '.score == 7.5'")
+     '';
+ 
+   meta = {
 diff --git a/nixos/tests/stalwart/1.0/stalwart.nix b/nixos/tests/stalwart/1.0/stalwart.nix
-new file mode 100644
-index 000000000000..760b9f52b0af
---- /dev/null
+index 760b9f52b0af..a2506960c381 100644
+--- a/nixos/tests/stalwart/1.0/stalwart.nix
 +++ b/nixos/tests/stalwart/1.0/stalwart.nix
-@@ -0,0 +1,89 @@
-+# Rudimentary test checking that the Stalwart server can:
-+# - receive some message through SMTP submission, then
-+# - serve this message through IMAP.
+@@ -15,6 +15,8 @@ in
+     {
+       imports = [
+         ./stalwart-config.nix
++        ../spam-filter.nix
++        ../webui.nix
+       ];
+ 
+       environment.systemPackages = [
+@@ -72,6 +74,18 @@ in
+ 
+       machine.succeed("test-smtp-submission")
+ 
++      with subtest("packaged web interface"):
++        for path in ["admin", "account"]:
++          machine.wait_until_succeeds(f"curl --fail --silent --location http://localhost:8080/{path}/ | grep '<title>Portal</title>'", timeout=60)
++
++      stalwart_cli = "STALWART_URL=http://localhost:8080 STALWART_USER=fallback_admin STALWART_PASSWORD=hunter2 stalwart-cli"
++
++      def wait_for_rule_priority(priority):
++        machine.wait_until_succeeds(f"{stalwart_cli} query SpamRule --json | jq --slurp --exit-status 'flatten | any(.name == \"STWT_SHORT_BAD_HEADERS\" and .priority == {priority})'", timeout=300)
++
++      with subtest("packaged spam filter rules"):
++        wait_for_rule_priority(1000)
++
+       # restart stalwart to test rocksdb compaction of existing database
+       machine.succeed("systemctl restart stalwart.service")
+       wait_for_ports()
+@@ -79,6 +93,17 @@ in
+       machine.succeed("test-imap-read")
+ 
+       machine.succeed("curl --fail http://localhost:8080")
++
++      with subtest("changed web interface"):
++        machine.succeed("/run/current-system/specialisation/changed-webui/bin/switch-to-configuration test")
++        machine.wait_until_succeeds("curl --fail --silent --location http://localhost:8080/admin/ | grep '<title>Changed</title>'", timeout=60)
++
++      with subtest("changed spam filter rules"):
++        tag = machine.succeed(f"{stalwart_cli} query SpamTag --json | jq --slurp --raw-output 'flatten | map(select(.tag == \"ABUSE_FROM_INJECTOR\"))[0].id'").strip()
++        machine.succeed(f"{stalwart_cli} update SpamTag {tag} --field score=7.5")
++        machine.succeed("/run/booted-system/specialisation/changed-spam-filter/bin/switch-to-configuration test")
++        wait_for_rule_priority(1234)
++        machine.succeed(f"{stalwart_cli} get SpamTag {tag} --json | jq --exit-status '.score == 7.5'")
+     '';
+ 
+   meta = {
+diff --git a/nixos/tests/stalwart/spam-filter.nix b/nixos/tests/stalwart/spam-filter.nix
+new file mode 100644
+index 000000000000..298efbbf501e
+--- /dev/null
++++ b/nixos/tests/stalwart/spam-filter.nix
+@@ -0,0 +1,30 @@
++# change the priority of a packaged spam filter rule
++{ config, pkgs, ... }:
 +
 +let
-+  certs = import ../../common/acme/server/snakeoil-certs.nix;
-+  domain = certs.domain;
++  stalwart = config.services.stalwart;
 +in
-+{ lib, ... }:
 +{
-+  name = "stalwart-1.0";
++  environment.systemPackages = [
++    pkgs.jq
++    stalwart.provision.package
++  ];
 +
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      imports = [
-+        ./stalwart-config.nix
-+      ];
-+
-+      environment.systemPackages = [
-+        (pkgs.writers.writePython3Bin "test-smtp-submission" { } ''
-+          from smtplib import SMTP_SSL
-+
-+          with SMTP_SSL("localhost", 465) as smtp:
-+              smtp.set_debuglevel(1)
-+              smtp.login("alice", "Aslkjfvnskdjfbn1!")
-+              smtp.sendmail(
-+                  "alice@${domain}",
-+                  "bob@${domain}",
-+                  """
-+                      From: alice@${domain}
-+                      To: bob@${domain}
-+                      Subject: Some test message
-+
-+                      This is a test message.
-+                  """.strip()
-+              )
-+        '')
-+
-+        (pkgs.writers.writePython3Bin "test-imap-read" { } ''
-+          from imaplib import IMAP4_SSL
-+
-+          with IMAP4_SSL('localhost') as imap:
-+              status, [caps] = imap.login('bob', 'Ogisdhlbjknsgfbn1!')
-+              assert status == 'OK'
-+              imap.select()
-+              status, [ref] = imap.search(None, 'ALL')
-+              assert status == 'OK'
-+              [msgId] = ref.split()
-+              status, msg = imap.fetch(msgId, 'BODY[TEXT]')
-+              assert status == 'OK'
-+              assert msg[0][1].strip() == b'This is a test message.'
-+        '')
-+      ];
-+    };
-+
-+  interactive.sshBackdoor.enable = true;
-+
-+  testScript = # python
-+    ''
-+      def wait_for_ports():
-+        machine.wait_for_open_port(8080)
-+        machine.wait_for_open_port(25)
-+        machine.wait_for_open_port(465)
-+        machine.wait_for_open_port(993)
-+        machine.wait_for_open_port(995)
-+        machine.wait_for_open_port(4190)
-+
-+      machine.wait_for_unit("stalwart.service")
-+      machine.succeed("systemctl start stalwart-provision.service")
-+      wait_for_ports()
-+
-+      machine.succeed("test-smtp-submission")
-+
-+      # restart stalwart to test rocksdb compaction of existing database
-+      machine.succeed("systemctl restart stalwart.service")
-+      wait_for_ports()
-+
-+      machine.succeed("test-imap-read")
-+
-+      machine.succeed("curl --fail http://localhost:8080")
-+    '';
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [
-+      hexstella
-+    ];
++  specialisation.changed-spam-filter.configuration = {
++    services.stalwart.provision.singletons.SpamSettings.spamFilterRulesUrl =
++      let
++        changed =
++          pkgs.runCommand "changed-spam-filter"
++            {
++              nativeBuildInputs = [ pkgs.jq ];
++            }
++            ''
++              mkdir $out
++              zcat ${stalwart.package.spam-filter}/spam-filter-rules.json.gz \
++                | jq '(.SpamRule[] | select(.name == "STWT_SHORT_BAD_HEADERS") | .priority) = 1234' \
++                | gzip -n > $out/spam-filter-rules.json.gz
++            '';
++      in
++      "file://${changed}/spam-filter-rules.json.gz";
 +  };
 +}
-diff --git a/nixos/tests/stalwart/stalwart-config.nix b/nixos/tests/stalwart/stalwart-config.nix
-deleted file mode 100644
-index c3c64f4a6876..000000000000
---- a/nixos/tests/stalwart/stalwart-config.nix
-+++ /dev/null
-@@ -1,85 +0,0 @@
--{ pkgs, lib, ... }:
--
--let
--  certs = import ../common/acme/server/snakeoil-certs.nix;
--  domain = certs.domain;
--in
--{
--  security.pki.certificateFiles = [ certs.ca.cert ];
--
--  services.stalwart = {
--    enable = true;
--    package = pkgs.stalwart_0_15;
--
--    stateVersion = lib.trivial.release; # Only for the test; please don't do in production
--
--    settings = {
--      server.hostname = domain;
--
--      certificate."snakeoil" = {
--        cert = "%{file:${certs.${domain}.cert}}%";
--        private-key = "%{file:${certs.${domain}.key}}%";
--      };
--
--      server.tls = {
--        certificate = "snakeoil";
--        enable = true;
--        implicit = false;
--      };
--
--      server.listener = {
--        "smtp-submission" = {
--          bind = [ "[::]:587" ];
--          protocol = "smtp";
--        };
--
--        "imap" = {
--          bind = [ "[::]:143" ];
--          protocol = "imap";
--        };
--
--        "http" = {
--          bind = [ "[::]:80" ];
--          protocol = "http";
--        };
--      };
--
--      session.auth.mechanisms = "[plain]";
--      session.auth.directory = "'in-memory'";
--      storage.directory = "in-memory";
--
--      storage.data = "rocksdb";
--      storage.fts = "rocksdb";
--      storage.blob = "rocksdb";
--      storage.lookup = "rocksdb";
--
--      session.rcpt.directory = "'in-memory'";
--      queue.strategy.route = "'local'";
--
--      store."rocksdb" = {
--        type = "rocksdb";
--        path = "/var/lib/stalwart/data";
--        compression = "lz4";
--      };
--
--      directory."in-memory" = {
--        type = "memory";
--        principals = [
--          {
--            class = "individual";
--            name = "alice";
--            secret = "foobar";
--            email = [ "alice@${domain}" ];
--          }
--          {
--            class = "individual";
--            name = "bob";
--            secret = "foobar";
--            email = [ "bob@${domain}" ];
--          }
--        ];
--      };
--    };
--  };
--
--}
-diff --git a/nixos/tests/stalwart/stalwart.nix b/nixos/tests/stalwart/stalwart.nix
-deleted file mode 100644
-index dd47543eea90..000000000000
---- a/nixos/tests/stalwart/stalwart.nix
-+++ /dev/null
-@@ -1,85 +0,0 @@
--# Rudimentary test checking that the Stalwart server can:
--# - receive some message through SMTP submission, then
--# - serve this message through IMAP.
--
--let
--  certs = import ../common/acme/server/snakeoil-certs.nix;
--  domain = certs.domain;
--in
--{ lib, ... }:
--{
--  name = "stalwart";
--
--  nodes.main =
--    { pkgs, ... }:
--    {
--      imports = [
--        ./stalwart-config.nix
--      ];
--
--      environment.systemPackages = [
--        (pkgs.writers.writePython3Bin "test-smtp-submission" { } ''
--          from smtplib import SMTP
--
--          with SMTP('localhost', 587) as smtp:
--              smtp.starttls()
--              smtp.login('alice', 'foobar')
--              smtp.sendmail(
--                  'alice@${domain}',
--                  'bob@${domain}',
--                  """
--                      From: alice@${domain}
--                      To: bob@${domain}
--                      Subject: Some test message
--
--                      This is a test message.
--                  """.strip()
--              )
--        '')
--
--        (pkgs.writers.writePython3Bin "test-imap-read" { } ''
--          from imaplib import IMAP4
--
--          with IMAP4('localhost') as imap:
--              imap.starttls()
--              status, [caps] = imap.login('bob', 'foobar')
--              assert status == 'OK'
--              imap.select()
--              status, [ref] = imap.search(None, 'ALL')
--              assert status == 'OK'
--              [msgId] = ref.split()
--              status, msg = imap.fetch(msgId, 'BODY[TEXT]')
--              assert status == 'OK'
--              assert msg[0][1].strip() == b'This is a test message.'
--        '')
--      ];
--    };
--
--  testScript = # python
--    ''
--      main.wait_for_unit("stalwart.service")
--      main.wait_for_open_port(587)
--      main.wait_for_open_port(143)
--      main.wait_for_open_port(80)
--
--      main.succeed("test-smtp-submission")
--
--      # restart stalwart to test rocksdb compaction of existing database
--      main.succeed("systemctl restart stalwart.service")
--      main.wait_for_open_port(587)
--      main.wait_for_open_port(143)
--      main.wait_for_open_port(80)
--
--      main.succeed("test-imap-read")
--
--      main.succeed("test -d /var/cache/stalwart-mail/STALWART_WEBADMIN || test -d /var/cache/stalwart/STALWART_WEBADMIN")
--      main.succeed("curl --fail http://localhost")
--    '';
--
--  meta = {
--    maintainers = with lib.maintainers; [
--      happysalada
--      onny
--    ];
--  };
--}
+diff --git a/nixos/tests/stalwart/webui.nix b/nixos/tests/stalwart/webui.nix
+new file mode 100644
+index 000000000000..b109d02dfc68
+--- /dev/null
++++ b/nixos/tests/stalwart/webui.nix
+@@ -0,0 +1,31 @@
++# superficially change the packaged web UI
++{ config, pkgs, ... }:
++
++let
++  stalwart = config.services.stalwart;
++in
++{
++  environment.systemPackages = [ stalwart.provision.package ];
++
++  specialisation.changed-webui.configuration = {
++    services.stalwart.provision.objects.Application.objects.webui.resourceUrl =
++      let
++        changed =
++          pkgs.runCommand "changed-webui"
++            {
++              nativeBuildInputs = [
++                pkgs.unzip
++                pkgs.zip
++              ];
++            }
++            ''
++              mkdir $out
++              unzip -q ${stalwart.package.webui}/webui.zip -d webui
++              cd webui
++              substituteInPlace index.html --replace-fail "<title>Portal</title>" "<title>Changed</title>"
++              zip -qr $out/webui.zip .
++            '';
++      in
++      "file://${changed}/webui.zip";
++  };
++}

@@ -1,54 +1,30 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.consul: 1.7.1 -> 1.9.0
-Date: Thu, 19 Nov 2026 14:49:01 +0000
-Message-ID: <581789.c7012561073@nixpkgs.nixlore.dev>
-In-Reply-To: <581789@nixpkgs.nixlore.dev>
-References: <581789@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2026 16:17:28 +0000
+Message-ID: <581789.rc4644826860@nixpkgs.nixlore.dev>
+In-Reply-To: <581789.patch.2432ad564117@nixpkgs.nixlore.dev>
+References: <581789@nixpkgs.nixlore.dev> <581789.patch.2432ad564117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581789#issuecomment-7012561073
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581789#discussion_r4644826860
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119144901.nPwHcC5oHxyPCbS0vmwkwnVpENubtfkIsHk4CBJLPKk@z>
+Message-ID: <20261120161728.OtVdokMwB2aZLFk_8JtGx9dMr_XhfDQ7IFc2w7V--5w@z>
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/consul/default.nix b/pkgs/development/python-modules/consul/default.nix
+> @@ -111,6 +103,43 @@ buildPythonPackage rec {
+> [...]
+> +    "test_acl_token_expiration_ttl"
+> +    "test_acl_bootstrap_already_done"
+> +    "test_acl_login_unknown_auth_method"
+> +    "test_acl_logout_invalid_token"
+> +    "test_acl_role_crud"
+> +    "test_acl_role_permission_denied"
+> +    "test_acl_auth_method_crud"
+> +    "test_acl_binding_rule_crud"
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ba6f2de`](https://github.com/Defelo/nixpkgs-review-gha/commit/ba6f2de8683b9bfbe57461a51fc78a82798ca1f8))
+At this point we might as well ignore some files like https://github.com/criteo/py-consul/blob/60c331bbaaadc53e5f7a9e733487bec887db8470/tests/api/test_acl.py#L340
 
-Command: `nixpkgs-review pr 581789`
-Commit: [`8556a76f186fef299edab4aaa6ef27c038431e37`](https://github.com/NixOS/nixpkgs/commit/8556a76f186fef299edab4aaa6ef27c038431e37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8556a76f186fef299edab4aaa6ef27c038431e37..pull/581789/head))
-Merge: [`d4847f5aab397cbb893f3c0a8ba8edab02c25fa7`](https://github.com/NixOS/nixpkgs/commit/d4847f5aab397cbb893f3c0a8ba8edab02c25fa7)
-
-Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/44543467164/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python314Packages.consul
-- python313Packages.consul
-- patroni
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.consul
-- python314Packages.consul
-- patroni
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 2 packages failed to build:
-
-- python313Packages.consul
-- python314Packages.consul
+Are tests mostly failing clustered in files? If so please ignore those files.

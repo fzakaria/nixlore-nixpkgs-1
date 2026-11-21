@@ -1,46 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soloist: 1.3.10 -> 2.0.0
-Date: Sat, 21 Nov 2026 18:49:20 +0000
-Message-ID: <591414.patch.b42249794159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soloist: 1.3.10 -> 2.0.0
+Date: Sat, 21 Nov 2026 21:46:59 +0000
+Message-ID: <591414.c7069716356@nixpkgs.nixlore.dev>
 In-Reply-To: <591414@nixpkgs.nixlore.dev>
 References: <591414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591414/commits/b42249794159055850c4c9c6f88598816b7b2ae5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591414#issuecomment-7069716356
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121214659.0_6FQ3nEjQ6ux5RNkBzqG8lGyfdddzZwqjIvuLFgk7U@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d1a8f12`](https://github.com/Defelo/nixpkgs-review-gha/commit/d1a8f12f19666c2a2eb24e4f45346b792673e3f0))
+
+Command: `nixpkgs-review pr 591414`
+Commit: [`bc2f357972456ae85115dd32137b2fd1297c68e3`](https://github.com/NixOS/nixpkgs/commit/bc2f357972456ae85115dd32137b2fd1297c68e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bc2f357972456ae85115dd32137b2fd1297c68e3..pull/591414/head))
+Merge: [`6b9aee9c0cda9c36159f7e7ebd84344b25a1c38c`](https://github.com/NixOS/nixpkgs/commit/6b9aee9c0cda9c36159f7e7ebd84344b25a1c38c)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/44953089521/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/rj3b957gl6r82rawddknyiljgs47srkj-soloist-1.4.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/z20b4z9qcz4s8hl9c1w4b7r9hb09jxf0-soloist-1.4.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- soloist
 
 ---
- pkgs/by-name/so/soloist/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/so/soloist/package.nix b/pkgs/by-name/so/soloist/package.nix
-index 777ebed727d4..a73d9e03e0db 100644
---- a/pkgs/by-name/so/soloist/package.nix
-+++ b/pkgs/by-name/so/soloist/package.nix
-@@ -15,18 +15,18 @@ let
-   # Machine snapshots; update.sh mints fresh ones on update.
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://web.archive.org/web/20261028155813id_/https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz";
--      hash = "sha256-aphaWtAfIGQNfrmbjZD8NcPiiPireQ9molDhX9JtuyQ=";
-+      url = "https://web.archive.org/web/20261212130017id_/https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz";
-+      hash = "sha256-2O803upjlRRm9pVSHU8JAwKzTur2rcM50kIAU9vmAH8=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://web.archive.org/web/20261030080148id_/https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz";
--      hash = "sha256-tI89QyRZJVVgn5s9OR/rYcA7vp9kg9ItXd+9Zq7JIu4=";
-+      url = "https://web.archive.org/web/20261212130044id_/https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz";
-+      hash = "sha256-eKUM+1u02+PMBT+rvQzvTb3McUbcPrnNoE36Hep6GSE=";
-     };
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "soloist";
--  version = "1.3.10";
-+  version = "2.0.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
+  :white_check_mark: 1 package built:
+
+- soloist

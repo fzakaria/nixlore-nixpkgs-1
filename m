@@ -1,45 +1,41 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] wsl-open: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:22:09 +0000
-Message-ID: <601098.patch.36012eaf5aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <601098@nixpkgs.nixlore.dev>
-References: <601098@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: stackage Nightly 2026-09-13 -> Nightly 2026-11-25
+Date: Sat, 21 Nov 2026 12:31:20 +0000
+Message-ID: <591265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601098/commits/36012eaf5aa5cc06b7c5e32290e36fd708c0a6be
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591265
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261121123120.lSU826-wiz9Uwvg98ev7Uq9eamqpido0ekyj0dXpt5s@z>
+
+### This Merge
+
+This PR is the regular merge of the `haskell-updates` branch into `staging`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once ~~every two weeks~~. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `staging` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
 
 ---
- pkgs/by-name/ws/wsl-open/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ws/wsl-open/package.nix b/pkgs/by-name/ws/wsl-open/package.nix
-index 12a5e4ead602..86f2b927404b 100644
---- a/pkgs/by-name/ws/wsl-open/package.nix
-+++ b/pkgs/by-name/ws/wsl-open/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   installShellFiles,
- }:
- 
-@@ -16,8 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-amqkDXdgIqGjRZMkltwco0UAI++G0RY/MxLXwtlxogE=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  # Shebang of wsl-open
-+  buildInputs = [ bashNonInteractive ];
-+
-   installPhase = ''
-     install -m0755 -D wsl-open.sh $out/bin/wsl-open
-     installManPage wsl-open.1
+This is the follow-up to #521260. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591265
+base-commit: f47c79f41ea5f676c0d92f9f1d547f7468566c80

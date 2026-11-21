@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs: Allow passing `{host,build}Platform` directly + Nixpkgs fn docs
-Date: Sat, 21 Nov 2026 17:55:58 +0000
-Message-ID: <324614.rc4654167380@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2026 17:56:52 +0000
+Message-ID: <324614.rc4654173477@nixpkgs.nixlore.dev>
 In-Reply-To: <324614.patch.96898b50f72b@nixpkgs.nixlore.dev>
 References: <324614@nixpkgs.nixlore.dev> <324614.patch.96898b50f72b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324614#discussion_r4654167380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324614#discussion_r4654173477
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/using/as-a-function.chapter.md b/doc/using/as-a-function.chapter.md
 > @@ -0,0 +1,186 @@
 > [...]
-> +If you were to use [`builtins.currentSystem`] for `buildPlatform`, you would instantiate different derivations depending where you invoked the evaluation.
-> +This results in different store paths.
+> +If you run Nix in pure mode, or if you work with expressions for multiple host platforms, use `hostPlatform` for native compilation (locally or on a remote machine), and both `hostPlatform` and `buildPlatform` for cross compilation.
 > +
-> +> [!NOTE]
-> +>
-> +> This is expected, because building on a different platform is a materially different process that can not be brushed off as a mere [build impurity].
-> +> Under (the default) [input addressing], this means that the derivation output store paths are always different, due to [`system`](https://nix.dev/manual/nix/latest/store/derivation/index.html#system) being included.
-> +> Under [content addressing] ([experimental](https://nix.dev/manual/nix/latest/development/experimental-features#xp-feature-ca-derivations)), the derivation output store paths may coincide, making `buildPlatform`-invariance testable, and reducing storage needs. While content addressed build outputs do reduce the build load in general, it does not remove the requirement to actually build on the `buildPlatform`, as success on one platform need not imply success on another, and Nix is designed so that you can reproduce a build *as specified*.
+> +### `hostPlatform` and `buildPlatform` {#sec-nixpkgs-arguments-platforms}
+> +
+> +- `hostPlatform` is the platform for which the package set is built.
+> +  This means that the binaries in the outputs are compatible with `hostPlatform`.
+> +
+> +  You may specify this as a cpu-os string, such as `"x86_64-linux"`, or `aarch64-darwin`, or you can pass a more detailed platform object as produced with `lib.systems`.
 
-Not sure I understand the last part, and particularly what does 'as specified' mean.
+Is this sentence part of the `-` enumerated list? What's with the line separation?

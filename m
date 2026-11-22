@@ -1,19 +1,52 @@
-From: "Mardon-programm" <Mardon-programm@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove uses of 2to3 (removed in Python 3.13)
-Date: Sat, 28 Nov 2026 16:03:25 +0000
-Message-ID: <413845.c7241940299@nixpkgs.nixlore.dev>
-In-Reply-To: <413845@nixpkgs.nixlore.dev>
-References: <413845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awakened-poe-trade: switch to finalAttrs and appimageTools.wrapType2
+Date: Sun, 22 Nov 2026 18:45:46 +0000
+Message-ID: <591813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/413845#issuecomment-7241940299
-X-GitHub-Login: Mardon-programm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591813
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261122184546.6dfnbRpcw7Fr5LIG2hFjNYRlJ_-FXVs4V0eOS6p5xuk@z>
 
-In #413845 the 2to3 removals leave converted files unchecked — the same failure mode as bioconda#68921, where 2to3 aborted with UnicodeDecodeError but the build stayed green. Our free gate turns a dropped public symbol into exit 1; on the Zope migration it caught 2 such deletions.
+switch to appimageTools.wrapType2 and use finalAttrs
 
-Zope report: https://omnimigrate-landing.vercel.app/demand/docs/reports/zope_report.md
+## Things done
 
-Share one converted file and we will return a one-file contract report within 24 hours. MIT gate: https://github.com/Mardon-programm/OmniMigrate_Contract_check
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/591813
+base-commit: 8ed7e450d19792b61a7fa3c72996c215d03b0c2b

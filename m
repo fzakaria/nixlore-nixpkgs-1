@@ -1,61 +1,48 @@
-From: "rlue" <rlue@users.noreply.github.com>
+From: "dotorix" <dotorix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcscd NOT authorized for action: access_pcsc
-Date: Tue, 29 Sep 2026 01:47:51 +0000
-Message-ID: <290926.c5882082202@nixpkgs.nixlore.dev>
-In-Reply-To: <290926@nixpkgs.nixlore.dev>
-References: <290926@nixpkgs.nixlore.dev>
+Subject: Re: `boot.initrd.systemd.enable` seems to apply kernel variables before `/etc` is set up
+Date: Sun, 22 Nov 2026 20:57:02 +0000
+Message-ID: <290569.c7085669637@nixpkgs.nixlore.dev>
+In-Reply-To: <290569@nixpkgs.nixlore.dev>
+References: <290569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290926#issuecomment-5882082202
-X-GitHub-Login: rlue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290569#issuecomment-7085669637
+X-GitHub-Login: dotorix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!WARNING]
-> AI slop ahead
+## Why it happens
 
-I ran into this issue myself; @kolypto's fix did in fact resolve it for me. In case it is of any use to the maintainers, here is Claude's analysis of the issue.
+NixOS has two boot phases:
+1. initrd-stage (when `boot.initrd.systemd.enable = true`):
+  - uses systemd's initrd-manager with config at `config.boot.initrd.systemd.contents."/etc/systemd/system".source`
+  - transitions to system-stage upon reaching `initrd-switch-root.target`
+2. system-stage:
+  - uses systemd's system-manager with config at `config.environment.etc."systemd/system".source`
+  - typically reaches `multi-user.target` (or at least as milestone)
 
-> The `allow_active` default cannot be satisfied on NixOS, which is why this keeps
-> resurfacing and why every workaround in this thread ends up granting the action
-> unconditionally.
->
-> `org.debian.pcsc-lite.access_pcsc` is `allow_any=no / allow_inactive=no /
-> allow_active=yes`, and polkit derives "active" from the *client process's* login
-> session. With `programs.gnupg.agent.enable = true`, gpg-agent is a systemd **user**
-> unit, so scdaemon is parented to the user manager and has no login session at all:
->
->     $ cat /proc/$(pgrep -x scdaemon)/cgroup
->     0::/user.slice/user-1000.slice/user@1000.service/app.slice/gpg-agent.service
->
->     $ pkcheck --action-id org.debian.pcsc-lite.access_pcsc --process $(pgrep -x scdaemon)
->     Not authorized.
->
-> So this is neither a missing-policy-file problem (that was #280826 / #281421) nor
-> seat- or SSH-dependent — it fails identically for a user logged in on seat0. On
-> Debian, gpg-agent is forked from a session process and inherits its session, which
-> is why upstream's `allow_active=yes` default works there and not here.
->
-> A scoped workaround — the ones posted above omit the subject check and hand PC/SC
-> to every user on the machine, including remote and inactive ones:
->
->     security.polkit.extraConfig = ''
->       polkit.addRule(function(action, subject) {
->         if ((action.id == "org.debian.pcsc-lite.access_pcsc" ||
->              action.id == "org.debian.pcsc-lite.access_card") &&
->             subject.user == "alice") {
->           return polkit.Result.YES;
->         }
->       });
->     '';
->
-> Worth noting that fixing this only exposes a second, independent failure: with
-> pcscd enabled, `92_pcscd_ccid.rules` assigns the USB node to group `pcscd`, so
-> scdaemon's built-in CCID driver gets EACCES, reports it as `No such device`, and
-> does *not* fall back to PC/SC. #184493 (open since 2022) is the module-side fix for
-> that half. Both are needed before `services.pcscd` + `programs.gnupg.agent` works
-> out of the box.
->
-> Reproduced on nixpkgs b1b8759, pcsclite-with-polkit 2.4.1, gnupg 2.4.9,
-> YubiKey 5 (1050:0406).
+You can use `nix eval --json '<flake-url>#nixosConfigurations.<machine-name>.<config-path>'` to get paths for your system
+For me the commands were:
+```
+nix eval --json 'path:/etc/nixos#nixosConfigurations.<machine-name>.config.boot.initrd.systemd.contents."/etc/systemd/system".source'
+nix eval --json 'path:/etc/nixos#nixosConfigurations.<machine-name>.config.environment.etc."systemd/system".source'
+```
+The problem is that:
+1. At initrd-stage: `systemd-sysctl.service` wanted by `sysinit.target` somehow survives the `initrd-cleanup.service` continues being active after `initrd-switch-root.target` is reached and boot transitioned to the system-stage
+Because it started before `sysroot.mount`, it couldn't access any vars defined in `/etc/sysctl.d` on rootfs.
+
+2. At system-stage: because `systemd-sysctl.service` from initrd-stage is still alive, the `systemd-sysctl.service` from system-stage cannot start and apply sysctl params defined on rootfs
+
+## Naive fix (tested on `nixos-26.05`-`e8f2fdb22df048fc8f5785f438f281d31fe02db2`):
+You can make initrd service not RemainAfterExit
+```
+{ lib, config, ... }:
+{
+  config.boot.initrd.systemd.services = lib.mkIf (config.boot.initrd.systemd.enable) {
+    systemd-sysctl.serviceConfig.RemainAfterExit = false;
+    systemd-modules-load.serviceConfig.RemainAfterExit = false;
+  };
+}
+```
+(it also fixes the problem with modules from `config.boot.kernelModules` not loading automatically)

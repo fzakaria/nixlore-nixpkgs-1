@@ -1,20 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocmPackages: drop symlinks & split outputs
-Date: Mon, 09 Mar 2026 01:39:06 +0000
-Message-ID: <276846.c4020568647@nixpkgs.nixlore.dev>
-In-Reply-To: <276846@nixpkgs.nixlore.dev>
-References: <276846@nixpkgs.nixlore.dev>
+Subject: Re: chromium: allow for user-provided (`.overrideAttrs`) out-of-tree patches to be passed to chromium-unwrapped
+Date: Sun, 22 Nov 2026 10:55:16 +0000
+Message-ID: <276884.c7078102379@nixpkgs.nixlore.dev>
+In-Reply-To: <276884@nixpkgs.nixlore.dev>
+References: <276884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276846#issuecomment-4020568647
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276884#issuecomment-7078102379
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix path-info -h --closure-size github:nixos/nixpkgs/master#pkgsRocm.llama-cpp                                               nix-shell-env
-/nix/store/fqajbgm9jlwhbn24g4gjlgwv228xs1q7-llama-cpp-8184         3.3 GiB
-```
-
-Typical llama-cpp closure these days is 3GiB.
+User patches would be handy to test if pending https://chromium-review.googlesource.com/c/chromium/src/+/8847181 `chromium` patch fixes breakage exposed by a recent `mesa` change: https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16942#note_3801072

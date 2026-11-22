@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gnat-bootstrap_12_=E2=86=92_13?=
-Date: Thu, 28 May 2026 06:15:53 +0000
-Message-ID: <328900.closed.1779948953@nixpkgs.nixlore.dev>
-In-Reply-To: <328900@nixpkgs.nixlore.dev>
-References: <328900@nixpkgs.nixlore.dev>
+Subject: Re: `mealie` crashes on start-up, complaining about access to `/app/data`
+Date: Sun, 22 Nov 2026 14:20:32 +0000
+Message-ID: <329020.c7080472140@nixpkgs.nixlore.dev>
+In-Reply-To: <329020@nixpkgs.nixlore.dev>
+References: <329020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328900
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329020#issuecomment-7080472140
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This seems like we can close this, please reopen if anything is unclear.

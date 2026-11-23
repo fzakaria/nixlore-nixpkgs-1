@@ -1,15 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "kecrily" <kecrily@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanagawa-gtk-theme: 0-unstable-2023-07-03 -> 0-unstable-2025-04-24, kanagawa-icon-theme: 0-unstable-2023-07-03 -> 0-unstable-2025-04-24
-Date: Sun, 11 Oct 2026 10:33:07 +0000
-Message-ID: <403550.closed.1791714787@nixpkgs.nixlore.dev>
-In-Reply-To: <403550@nixpkgs.nixlore.dev>
-References: <403550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] telegram-mac-bin: init at 13.4.0.283679
+Date: Mon, 23 Nov 2026 13:03:44 +0000
+Message-ID: <403243.c7102003309@nixpkgs.nixlore.dev>
+In-Reply-To: <403243@nixpkgs.nixlore.dev>
+References: <403243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403550
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/403243#issuecomment-7102003309
+X-GitHub-Login: kecrily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Hey [@kecrily](https://github.com/kecrily), if you don't plan to push this PR forward any more, I would make a new PR superseding this one.
+
+@larry0x Sorry, I missed this PR earlier, but I've updated it now. Please feel free to review it.

@@ -1,19 +1,15 @@
-From: "xim" <xim@users.noreply.github.com>
+From: "avikivity" <avikivity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: allow for jobservers across multiple nix builds
-Date: Thu, 09 Jul 2026 20:17:46 +0000
-Message-ID: <314888.c4929159514@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2026 12:17:56 +0000
+Message-ID: <314888.c7100822152@nixpkgs.nixlore.dev>
 In-Reply-To: <314888@nixpkgs.nixlore.dev>
 References: <314888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314888#issuecomment-4929159514
-X-GitHub-Login: xim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314888#issuecomment-7100822152
+X-GitHub-Login: avikivity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @xim I am interested!
-
-https://github.com/xim/jobwarden @aviallon
-
-Didn't have time to publish before now, and it's pretty much exactly what I've been using since 2017. I now have some more ideas I want to tinker with ; an improved protocol and adding fifo support on the client side...
+Suggest to add support for [pressure stall information](https://docs.kernel.org/accounting/psi.html) so we can back off on expensive PGO/LTO builds.

@@ -1,63 +1,76 @@
-From: "1stvamp" <1stvamp@users.noreply.github.com>
+From: "Wes Mason" <wes@1stvamp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knixl: init at 1.12.0
-Date: Tue, 24 Nov 2026 17:51:11 +0000
-Message-ID: <592656@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knixl: init at 1.12.0
+Date: Tue, 24 Nov 2026 17:51:13 +0000
+Message-ID: <592656.patch.84ff75ea2a85@nixpkgs.nixlore.dev>
+In-Reply-To: <592656@nixpkgs.nixlore.dev>
+References: <592656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592656/commits/84ff75ea2a85937ced6dc9b688f1f9179e4c016e
 X-GitHub-Login: 1stvamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124175111.fr7_tJ16OqUHs4k200vb2g3XoGRKXSnW8fmlWo1soNY@z>
 
-Adds knixl, and adds me into the maintainer list.
-
-knixl is a CLI and TUI for defining your hosts in KDL and generating readable **reproducible** Nix that is checked, verified, sha/version pinned and testable on CI.
-
-I use it myself to maintain my homelab machines and Framework laptop. :) 
-
-**Note about nixfmt wrapper**: nixfmt goes onto PATH with `--suffix`, so a project's own nixfmt wins. This is because the nixfmt version is also pinned in the lockfile.
-
-`aarch64` and `darwin` were built on GitHub Actions with [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha).
-
-Homepage: https://knixl.dev/
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/592656
-base-commit: 95f7aeeb6b9080cc833fc9621b264f451ecaad22
+ pkgs/by-name/kn/knixl/package.nix | 50 +++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/kn/knixl/package.nix
+
+diff --git a/pkgs/by-name/kn/knixl/package.nix b/pkgs/by-name/kn/knixl/package.nix
+new file mode 100644
+index 000000000000..e055fbf89282
+--- /dev/null
++++ b/pkgs/by-name/kn/knixl/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  makeWrapper,
++  nixfmt,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "knixl";
++  version = "1.12.0";
++
++  src = fetchFromGitHub {
++    owner = "1stvamp";
++    repo = "knixl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jk+6KWYVz6WgmWneyI0cjWlJ3rgVcSXZGJvDfjxscI8=";
++  };
++
++  cargoHash = "sha256-fNc9Um5HUW9jWitx2DnEbLk2g+06YGyZ8hOlnikXNmY=";
++
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # always prefer nixfmt in project prefix, as nixfmt is pinned in the lockfile as knixl formats
++  # what it generates and different versions of nixfmt would create drift and version skew.
++  postInstall = ''
++    wrapProgram $out/bin/knixl --suffix PATH : ${lib.makeBinPath [ nixfmt ]}
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Generate maintainable, human-readable Nix from small amounts of opinionated KDL";
++    homepage = "https://knixl.dev";
++    changelog = "https://github.com/1stvamp/knixl/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ _1stvamp ];
++    mainProgram = "knixl";
++  };
++})

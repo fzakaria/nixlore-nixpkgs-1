@@ -1,36 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: add libpng for pasting images from clipboard
-Date: Sat, 12 Dec 2026 16:52:08 +0000
-Message-ID: <601348.c7655929841@nixpkgs.nixlore.dev>
-In-Reply-To: <601348@nixpkgs.nixlore.dev>
-References: <601348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ufolint: migrate toPythonApplication call to by-name
+Date: Tue, 24 Nov 2026 00:28:58 +0000
+Message-ID: <592350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601348#issuecomment-7655929841
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592350
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261124002858.mQDeCTYqqbYdBqcqXVzGfVuKSXMaDXL6UnK3XhulBw0@z>
 
-## :white_check_mark: `nixpkgs-review` result
+migrate toPythonApplication wrapper to by-name
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 601348`
-Commit: [`c2d101981392d367e12f91ebbbe5cb92d452fbca`](https://github.com/NixOS/nixpkgs/commit/c2d101981392d367e12f91ebbbe5cb92d452fbca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2d101981392d367e12f91ebbbe5cb92d452fbca..pull/601348/head))
-Merge: [`5e8efdc14cb87ea3f92a17ee58f770a46e26213c`](https://github.com/NixOS/nixpkgs/commit/5e8efdc14cb87ea3f92a17ee58f770a46e26213c)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/48998425832/attempts/1
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- nchat
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nchat
+GitHub: https://github.com/NixOS/nixpkgs/pull/592350
+base-commit: 40047146c796fbcf56a401cd21fda618b672c5d7

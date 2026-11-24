@@ -1,15 +1,19 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordvpn: init at 5.2.0
-Date: Mon, 09 Nov 2026 03:54:01 +0000
-Message-ID: <406725.c6731828764@nixpkgs.nixlore.dev>
-In-Reply-To: <406725@nixpkgs.nixlore.dev>
-References: <406725@nixpkgs.nixlore.dev>
+Subject: Re: chromium: recompressed chromium source FOD differs between unstable and release-24.11 because of zstd version mismatch
+Date: Tue, 24 Nov 2026 17:35:30 +0000
+Message-ID: <407015.c7139421004@nixpkgs.nixlore.dev>
+In-Reply-To: <407015@nixpkgs.nixlore.dev>
+References: <407015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/406725#issuecomment-6731828764
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/407015#issuecomment-7139421004
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello @different-error. could you check ZHF? nixos/tests/nordvpn fails only on aarch64-linux: verify_kernel_modules_loaded() asserts tun is listed by lsmod, but on aarch64 CONFIG_TUN=y (built-in), so it never appears there. x86_64 passes, and the package/module itself build fine — this is a test-only failure added by #547437 (introduced in the current ZHF run #584347).
+With 2d006fdce97aa25077a99f03d77a89a50487863c (#589630) from a week ago and the bumps of `chromium` and `ungoogled-chromium` that followed, we officially stopped recompressing the tarball with `zstd`.
+
+Funnily enough, this happened to be just in time before `zstd` [released a new version today](https://github.com/meta/zstd/releases/tag/v1.6.0), that would have once again caused hash mismatched between unstable and the yet-to-release 26.11.
+
+I believe this can be closed now.

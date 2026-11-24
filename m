@@ -1,66 +1,59 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sphinx-lint: use python3Packages.sphinx-lint
-Date: Tue, 24 Nov 2026 23:15:04 +0000
-Message-ID: <592731.patch.7f91ae19f25e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.sphinx-lint: 1.0.2 -> 1.1.0
+Date: Tue, 24 Nov 2026 23:15:05 +0000
+Message-ID: <592731.patch.d6b831701e3b@nixpkgs.nixlore.dev>
 In-Reply-To: <592731@nixpkgs.nixlore.dev>
 References: <592731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731/commits/7f91ae19f25eb34253f944279c433b9dd073a548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731/commits/d6b831701e3b0e88789db811a3b986659b88a12d
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/sphinx-lint/package.nix | 42 ++-----------------------
- 1 file changed, 2 insertions(+), 40 deletions(-)
+Changelog: https://github.com/sphinx-contrib/sphinx-lint/releases/tag/v1.1.0
 
-diff --git a/pkgs/by-name/sp/sphinx-lint/package.nix b/pkgs/by-name/sp/sphinx-lint/package.nix
-index ceef5e37c016..8e1c50477d22 100644
---- a/pkgs/by-name/sp/sphinx-lint/package.nix
-+++ b/pkgs/by-name/sp/sphinx-lint/package.nix
-@@ -1,41 +1,3 @@
--{
--  lib,
--  python3,
--  fetchFromGitHub,
--}:
-+{ python3Packages }:
+The new benchmark tests use the benchmark fixture from pytest-codspeed.
+
+Assisted-by: Claude Code (claude-opus-5-5)
+---
+ pkgs/development/python-modules/sphinx-lint/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sphinx-lint/default.nix b/pkgs/development/python-modules/sphinx-lint/default.nix
+index fe1428b4711e..5e62f631b2e4 100644
+--- a/pkgs/development/python-modules/sphinx-lint/default.nix
++++ b/pkgs/development/python-modules/sphinx-lint/default.nix
+@@ -6,20 +6,21 @@
+   hatchling,
+   polib,
+   regex,
++  pytest-codspeed,
+   pytestCheckHook,
+   pytest-cov-stub,
+ }:
  
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "sphinx-lint";
+ buildPythonPackage (finalAttrs: {
+   pname = "sphinx-lint";
 -  version = "1.0.2";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "sphinx-contrib";
--    repo = "sphinx-lint";
--    tag = "v${finalAttrs.version}";
++  version = "1.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "sphinx-contrib";
+     repo = "sphinx-lint";
+     tag = "v${finalAttrs.version}";
 -    hash = "sha256-Cg/14asXB1ivKSoGuLghne7kmQiXuimYTUqmdVqba6M=";
--  };
--
--  build-system = [
--    python3.pkgs.hatch-vcs
--    python3.pkgs.hatchling
--  ];
--
--  dependencies = with python3.pkgs; [
--    polib
--    regex
--  ];
--
--  nativeCheckInputs = with python3.pkgs; [
--    pytestCheckHook
--    pytest-cov-stub
--  ];
--
--  meta = {
--    description = "Check for stylistic and formal issues in .rst and .py files included in the documentation";
--    homepage = "https://github.com/sphinx-contrib/sphinx-lint";
--    license = lib.licenses.psfl;
--    maintainers = with lib.maintainers; [ doronbehar ];
--    mainProgram = "sphinx-lint";
--  };
--})
-+python3Packages.toPythonApplication python3Packages.sphinx-lint
++    hash = "sha256-kUERAsEZMV0rFNTaqdaiVKabMTKyXiOQ8io6ayIGLTU=";
+   };
+ 
+   build-system = [
+@@ -33,6 +34,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [
++    pytest-codspeed
+     pytestCheckHook
+     pytest-cov-stub
+   ];

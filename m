@@ -1,15 +1,16 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mango: 0.19.4 -> 0.19.14
-Date: Wed, 25 Nov 2026 19:20:04 +0000
-Message-ID: <593239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mango: 0.19.4 -> 0.19.14
+Date: Wed, 25 Nov 2026 19:20:05 +0000
+Message-ID: <593239.patch.395e8c04d38a@nixpkgs.nixlore.dev>
+In-Reply-To: <593239@nixpkgs.nixlore.dev>
+References: <593239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593239/commits/395e8c04d38ad7260c44b674adb4223aab936388
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125192004.P30VIaWarVWq9sv7w8xdUtBvfixB04sFUP7shQr_uuM@z>
 
 https://github.com/mangowm/mango/releases/tag/0.19.14
 https://github.com/mangowm/mango/releases/tag/0.19.13
@@ -24,40 +25,28 @@ https://github.com/mangowm/mango/releases/tag/0.19.5
 
 Diff: https://github.com/mangowm/mango/compare/0.19.4...0.19.14
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ryan Omasta <git@ryand.ca>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/593239
-base-commit: f9bc0f014833b0bae57f2540197ac4879c403219
+ pkgs/by-name/ma/mango/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mango/package.nix b/pkgs/by-name/ma/mango/package.nix
+index d1f94cdff45f..702d4f0cc5c4 100644
+--- a/pkgs/by-name/ma/mango/package.nix
++++ b/pkgs/by-name/ma/mango/package.nix
+@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+   strictDeps = true;
+   pname = "mango";
+-  version = "0.19.4";
++  version = "0.19.14";
+ 
+   src = fetchFromGitHub {
+     owner = "mangowm";
+     repo = "mango";
+     tag = finalAttrs.version;
+-    hash = "sha256-+5rVqbpXDXBmw7pcgm1+VW01U2RgDcEeewjHPBoO0qQ=";
++    hash = "sha256-QYNg+IH8UQf3bPBHB3GEcwYNhNCkaMoMn245D9kuUUA=";
+   };
+ 
+   nativeBuildInputs = [

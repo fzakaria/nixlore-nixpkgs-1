@@ -1,15 +1,15 @@
-From: "aescalera-defenseunicorns" <aescalera-defenseunicorns@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uds: init at 0.27.6
-Date: Thu, 03 Sep 2026 15:47:48 +0000
-Message-ID: <414375.closed.1788450468@nixpkgs.nixlore.dev>
-In-Reply-To: <414375@nixpkgs.nixlore.dev>
-References: <414375@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: obs-studio-plugins.obs-nvfbc
+Date: Wed, 25 Nov 2026 05:09:50 +0000
+Message-ID: <414414.c7153508011@nixpkgs.nixlore.dev>
+In-Reply-To: <414414@nixpkgs.nixlore.dev>
+References: <414414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414375
-X-GitHub-Login: aescalera-defenseunicorns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414414#issuecomment-7153508011
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing this stale issue since that plugin is not currently packaged.

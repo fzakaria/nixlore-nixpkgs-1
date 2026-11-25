@@ -1,40 +1,52 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nanomsg: add updateScript
-Date: Sat, 12 Dec 2026 16:34:42 +0000
-Message-ID: <601422.patch.1e65c4bb15ee@nixpkgs.nixlore.dev>
-In-Reply-To: <601422@nixpkgs.nixlore.dev>
-References: <601422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {telegram,kotatogram}-desktop: migrate to by-name
+Date: Wed, 25 Nov 2026 22:36:36 +0000
+Message-ID: <593325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601422/commits/1e65c4bb15ee14fd11335e8b4c70f51991dd438c
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593325
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261125223636.fODOAYUK4u4JbnUpO8aSR8ayfAjwSYDTQ3qfLhN3ljE@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+migrate `kotatogram-desktop` and `telegram-desktop` to by-name, use kdePackages across KDE packages and Qt function args.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/na/nanomsg/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/na/nanomsg/package.nix b/pkgs/by-name/na/nanomsg/package.nix
-index 7b756f847b33..b49d76df1a64 100644
---- a/pkgs/by-name/na/nanomsg/package.nix
-+++ b/pkgs/by-name/na/nanomsg/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   cmake,
-   fetchFromGitHub,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Socket library that provides several common communication patterns";
-     homepage = "https://nanomsg.org/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/593325
+base-commit: 6958c5a1dccf8f4bc44bfc97e424442cd5e92876

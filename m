@@ -1,30 +1,16 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] heroic: add dpkg
-Date: Thu, 26 Nov 2026 01:45:04 +0000
-Message-ID: <593389.patch.272dd6466647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] heroic-unwrapped: 2.22.4 -> 3.0.0-beta.3
+Date: Thu, 26 Nov 2026 05:35:01 +0000
+Message-ID: <593389.c7183618041@nixpkgs.nixlore.dev>
 In-Reply-To: <593389@nixpkgs.nixlore.dev>
 References: <593389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389/commits/272dd6466647866b9c49fa96db9df031108ea067
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593389#issuecomment-7183618041
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261126053501.2BWPglpMHt_vG2rBAXzGuVxlEDmKsy5L6W4iq8_xW6w@z>
 
----
- pkgs/by-name/he/heroic/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/he/heroic/package.nix b/pkgs/by-name/he/heroic/package.nix
-index f7d62f0e0942..0cfec54e981a 100644
---- a/pkgs/by-name/he/heroic/package.nix
-+++ b/pkgs/by-name/he/heroic/package.nix
-@@ -25,6 +25,7 @@ steam.buildRuntimeEnv {
-       heroic-unwrapped
-       pkgs.cabextract
-       pkgs.curl
-+      pkgs.dpkg
-       pkgs.rsync
-       pkgs.unzip
-       # winetricks and heroic look for `7z`
+Tested on x86_64-linux and everything looks good, I will test it again when ready for review. One thing I noticed is that two of the patches probably could be upstreamed as well: the fix-notification-name and the disable-update-check as an opt-in build-time option since upstream intentionally keeps the update notice for distro packages

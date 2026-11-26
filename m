@@ -1,23 +1,20 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "WellDocumentedProject" <WellDocumentedProject@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: add listen address option
-Date: Fri, 25 Sep 2026 11:08:11 +0000
-Message-ID: <415157.r5316920022@nixpkgs.nixlore.dev>
-In-Reply-To: <415157@nixpkgs.nixlore.dev>
-References: <415157@nixpkgs.nixlore.dev>
+Subject: Re: invidious: Stopped working with inv-sig-helper?
+Date: Thu, 26 Nov 2026 21:43:59 +0000
+Message-ID: <415116.c7204007023@nixpkgs.nixlore.dev>
+In-Reply-To: <415116@nixpkgs.nixlore.dev>
+References: <415116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415157#pullrequestreview-5316920022
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/415116#issuecomment-7204007023
+X-GitHub-Login: WellDocumentedProject
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hey folks.
+I know this is an old issue by now but if nobody has realized new Invidious instances using the NixOS options now cannot play videos at all as Invidious Companion is a required component.
 
-(Picked a random open PR to review)
+I haven't checked aswell but its terrible timing as Deno has basically been deprecated so it's a waiting game for the Invidious team to port the companion app to a new language/framework. (Edit: https://github.com/iv-org/invidious-companion/issues/390)
 
-This is a potentially significant change: anyone who assumes the dashboard will be available off of localhost is going to see that break without warning when they upgrade.
-
-This needs at least one of (a) a gate on `system.stateVersion`, (b) an eval-time warning if the option hasn't been explicitly configured, or (c) an update in `nixos/doc/manual/release-notes`, where I'd suggest doing both (a) and (c).
-
-I do think that defaulting to localhost is probably sensible for security reasons, so I wouldn't suggest changing that, but I do think we need to warn users about the change in behaviour.
+As of current it appears the only option to get Invidious working is to either use nix docker containers or manually run the deno project as shown above.

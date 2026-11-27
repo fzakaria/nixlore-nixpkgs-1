@@ -1,58 +1,41 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "dmitmel" <dmitmel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sjq: init at 0.4.1
-Date: Fri, 27 Nov 2026 08:59:36 +0000
-Message-ID: <594025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sjq: init at 0.4.1
+Date: Fri, 27 Nov 2026 15:29:07 +0000
+Message-ID: <594025.c7222113895@nixpkgs.nixlore.dev>
+In-Reply-To: <594025@nixpkgs.nixlore.dev>
+References: <594025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594025
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594025#issuecomment-7222113895
+X-GitHub-Login: dmitmel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127085936.AtjSnD8K7Swn-YXKotQUOOJzVCHSH4oK86xC8duBFz0@z>
+Message-ID: <20261127152907.NRj0cLqIxRZbywHPKF1s9dLyBgyTD0mdp9tG6C-B8U8@z>
 
-https://github.com/simdjson/sjq
-
-Marked as a draft as it fails to build since it depends on [simdjson 5.3.0](https://github.com/simdjson/simdjson/releases/tag/v5.3.0), but the latest current version in nixpkgs is [5.1.1](https://github.com/NixOS/nixpkgs/blob/8d150a75d715d37a6a1872da4dd4a50f9d01b459/pkgs/by-name/si/simdjson/package.nix#L12).
-
-Once `simdjson` has been updated, the PR can be rebased and built successfully.
-
-Assisted-by: nix-init
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/594025
-base-commit: 11a9e709ce08e467dd3cd08588a2e18c71d00a58
+Do you mind also enabling the check phase?
+```diff
+diff --git a/pkgs/by-name/sj/sjq/package.nix b/pkgs/by-name/sj/sjq/package.nix
+index 857a8219c21c..402796baf898 100644
+--- a/pkgs/by-name/sj/sjq/package.nix
++++ b/pkgs/by-name/sj/sjq/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   simdjson,
++  python3,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -33,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SJQ_SYSTEM_SIMDJSON" true)
+   ];
+ 
++  nativeCheckInputs = [ python3 ];
++  doCheck = true;
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+```
+It is also possible to add `jq` to `nativeCheckInputs` to run the compatibility tests against real jq, but I'm not sure if this is appropriate in our case (sure, the upstream developers do testing against real jq, but that is their concern, if jq suddenly updates independent of this package, this package will break). Regardless, they do have the reference output they are expecting from jq (at v1.8.2 currently) in the so-called "golden tests" checked into the repo ([example](https://github.com/simdjson/sjq/blob/v0.4.0/tests/cases/builtins.test)), which are run by the Python harness by default, running which I think is useful and appropriate for us as packagers.

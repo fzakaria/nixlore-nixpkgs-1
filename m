@@ -1,60 +1,53 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "pixelcmnd" <pixelcmnd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quadrapassel: 50.2 -> 51.1
-Date: Sat, 12 Dec 2026 13:03:43 +0000
-Message-ID: <601334.patch.cd89f67bc642@nixpkgs.nixlore.dev>
-In-Reply-To: <601334@nixpkgs.nixlore.dev>
-References: <601334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] piki: init at 0.7.1
+Date: Fri, 27 Nov 2026 19:16:21 +0000
+Message-ID: <594310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601334/commits/cd89f67bc642e789849a829048ae4876311d2f40
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594310
+X-GitHub-Login: pixelcmnd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261127191621.7sV6Uw6awa9dkI_jFz6JCqXGPtKYdpJLTaAlNaedxzE@z>
 
-changelog: https://gitlab.gnome.org/GNOME/quadrapassel/-/raw/51.1/NEWS
+- Adds piki, a personal wiki application for managing Markdown files. (upstream: https://github.com/roblillack/piki)
+- Adds myself as the package maintainer
 
-diff: https://gitlab.gnome.org/GNOME/quadrapassel/-/compare/50.2...51.1
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/qu/quadrapassel/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/qu/quadrapassel/package.nix b/pkgs/by-name/qu/quadrapassel/package.nix
-index d3d415d9a3ab..e1a96a4e30c5 100644
---- a/pkgs/by-name/qu/quadrapassel/package.nix
-+++ b/pkgs/by-name/qu/quadrapassel/package.nix
-@@ -5,10 +5,7 @@
-   pkg-config,
-   gtk4,
-   libadwaita,
--  pango,
-   gnome,
--  gdk-pixbuf,
--  librsvg,
-   libmanette,
-   blueprint-compiler,
-   wrapGAppsHook4,
-@@ -22,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "quadrapassel";
--  version = "50.2";
-+  version = "51.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/quadrapassel/${lib.versions.major finalAttrs.version}/quadrapassel-${finalAttrs.version}.tar.xz";
--    hash = "sha256-z5mB/WbOy9jsWz5i9SXRTy/OXkd7xdkTqKy+7j/6FH0=";
-+    hash = "sha256-g3O0zgG6dS5xbd0pAlicSgGWV8105Pd60fSI30c12VQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,9 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gtk4
-     libadwaita
--    pango
--    gdk-pixbuf
--    librsvg
-     libmanette
-     # for libgnome-games-support + sound feature
-     libsndfile
+GitHub: https://github.com/NixOS/nixpkgs/pull/594310
+base-commit: dbaa3cd017689b25b77c33159b6bed67818c92d3

@@ -1,27 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Daniil Bright" <pixelcmnd@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Thu, 29 Oct 2026 18:40:38 +0000
-Message-ID: <473285.rc4416456421@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pixelcmnd
+Date: Fri, 27 Nov 2026 19:16:22 +0000
+Message-ID: <594310.patch.0853095cd4b2@nixpkgs.nixlore.dev>
+In-Reply-To: <594310@nixpkgs.nixlore.dev>
+References: <594310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4416456421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594310/commits/0853095cd4b2f707128312ce4024b590a023db0a
+X-GitHub-Login: pixelcmnd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029184038.ZxekJzjtnJu9RlEcBs_eZ8NwgKO8OBsS6rt54fpOZn8@z>
 
-> diff --git a/nixos/tests/jelu.nix b/nixos/tests/jelu.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, ... }:
-> +{
-> +  name = "jelu";
-> +  meta.maintainers = with lib.maintainers; [ m0streng0 ];
-> +
-> +  nodes.machine = {
+---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-```suggestion
-  containers.machine = {
-```
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1e1e15166a61..45d2a81536d5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23891,6 +23891,13 @@
+     githubId = 149434768;
+     name = "Ed Thomas";
+   };
++  pixelcmnd = {
++    name = "Daniil Svetlichnyi";
++    email = "pixelcmnd+nixpkgs@gmail.com";
++    github = "pixelcmnd";
++    githubId = 214547027;
++    matrix = "@pixelcmnd:matrix.org";
++  };
+   pixelsergey = {
+     email = "sergey.ichtchenko@gmail.com";
+     github = "PixelSergey";

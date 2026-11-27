@@ -1,31 +1,31 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] fixup! various: Improve meta.position accuracy
-Date: Fri, 27 Nov 2026 11:48:05 +0000
-Message-ID: <594068.patch.253461bb4e7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] fixup! various: Improve meta.position accuracy
+Date: Fri, 27 Nov 2026 11:48:06 +0000
+Message-ID: <594068.patch.db9c349df015@nixpkgs.nixlore.dev>
 In-Reply-To: <594068@nixpkgs.nixlore.dev>
 References: <594068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068/commits/253461bb4e7f8236641fb5bc586c02b21cddcab4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068/commits/db9c349df0159e7cf241e2168b77254de48229d2
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 2 +-
+ pkgs/development/libraries/qt-5/qtModule.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 5196c0d3e281..718d7641644f 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -116,7 +116,7 @@ lib.makeScope pkgs.newScope (
-       stdenv.mkDerivation (
-         (removeAttrs args [ "name" ])
-         // {
--          pos = builtins.unsafeGetAttrPos "name" args;
-+          pos = args.pos or builtins.unsafeGetAttrPos "name" args;
-           pname = "php-${name}";
-           extensionName = extName;
+diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
+index 2360e97af3e0..37fa0c25e3fe 100644
+--- a/pkgs/development/libraries/qt-5/qtModule.nix
++++ b/pkgs/development/libraries/qt-5/qtModule.nix
+@@ -26,7 +26,7 @@ mkDerivation (
+   args
+   // {
+     inherit pname version src;
+-    pos = builtins.unsafeGetAttrPos "pname" args;
++    pos = args.pos or builtins.unsafeGetAttrPos "pname" args;
+     patches = (args.patches or [ ]) ++ (patches.${pname} or [ ]);
  
+     buildInputs = args.buildInputs or [ ];

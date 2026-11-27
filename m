@@ -1,53 +1,37 @@
-From: "pixelcmnd" <pixelcmnd@users.noreply.github.com>
+From: "Daniil Bright" <pixelcmnd@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] piki: init at 0.7.1
-Date: Fri, 27 Nov 2026 19:16:21 +0000
-Message-ID: <594310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add pixelcmnd
+Date: Fri, 27 Nov 2026 19:16:22 +0000
+Message-ID: <594310.patch.7ee0d377ac85@nixpkgs.nixlore.dev>
+In-Reply-To: <594310@nixpkgs.nixlore.dev>
+References: <594310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594310/commits/7ee0d377ac85d7f3796aed8df6871dd3b825ab1d
 X-GitHub-Login: pixelcmnd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127191621.7sV6Uw6awa9dkI_jFz6JCqXGPtKYdpJLTaAlNaedxzE@z>
-
-- Adds piki, a personal wiki application for managing Markdown files. (upstream: https://github.com/roblillack/piki)
-- Adds myself as the package maintainer
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261127191622.oQweFcryxkEgEDef4d-0s1XfS2427NK4x-7jD37KEBs@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/594310
-base-commit: dbaa3cd017689b25b77c33159b6bed67818c92d3
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index efb891fb2f41..11889bfa2245 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23711,6 +23711,13 @@
+     githubId = 149434768;
+     name = "Ed Thomas";
+   };
++  pixelcmnd = {
++    name = "Daniil Svetlichnyi";
++    email = "pixelcmnd+nixpkgs@gmail.com";
++    github = "pixelcmnd";
++    githubId = 214547027;
++    matrix = "@pixelcmnd:matrix.org";
++  };
+   pixelsergey = {
+     email = "sergey.ichtchenko@gmail.com";
+     github = "PixelSergey";

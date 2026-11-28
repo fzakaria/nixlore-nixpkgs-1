@@ -1,31 +1,23 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] fixup! various: Improve meta.position accuracy
-Date: Fri, 27 Nov 2026 11:48:08 +0000
-Message-ID: <594068.patch.5d8ec42a981d@nixpkgs.nixlore.dev>
-In-Reply-To: <594068@nixpkgs.nixlore.dev>
-References: <594068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: Improve meta.position accuracy
+Date: Sat, 28 Nov 2026 13:26:34 +0000
+Message-ID: <594068.rc4727192425@nixpkgs.nixlore.dev>
+In-Reply-To: <594068.patch.9bfcfa692e43@nixpkgs.nixlore.dev>
+References: <594068@nixpkgs.nixlore.dev> <594068.patch.9bfcfa692e43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068/commits/5d8ec42a981d728dccf52a36a1b8d12c2bc771e3
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068#discussion_r4727192425
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261128132634.Ky5vPwZ9N5bJRHEEUdP39Py2ajKnx5JC-UDJyJciNoA@z>
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/servers/web-apps/wordpress/packages/default.nix b/pkgs/servers/web-apps/wordpress/packages/default.nix
+> @@ -70,6 +70,7 @@ let
+>              meta = {
+>                license = lib.licenses.${license};
+>              }
+> +            // (args.meta or { })
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index daccc319f2b2..ce75f47e3fe4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4547,7 +4547,7 @@ with pkgs;
-           };
-         }).overrideAttrs
-           (old: {
--            meta = old.meta or {} // ccache.meta;
-+            meta = old.meta or { } // ccache.meta;
-           })
-       )
-       {
+Every WordPress package loses its license because the `meta` defined here is later overridden on line 94. You should add `"meta"` on line 98.

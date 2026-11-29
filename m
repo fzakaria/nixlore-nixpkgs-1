@@ -1,15 +1,15 @@
-From: "r14c" <r14c@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fix hypergiant overrides
-Date: Thu, 22 Oct 2026 21:19:06 +0000
-Message-ID: <393168.closed.1792703946@nixpkgs.nixlore.dev>
-In-Reply-To: <393168@nixpkgs.nixlore.dev>
-References: <393168@nixpkgs.nixlore.dev>
+Subject: Re: quartoMinimal: missing `which` runtime dependency
+Date: Sun, 29 Nov 2026 05:37:47 +0000
+Message-ID: <393246.closed.1795930667@nixpkgs.nixlore.dev>
+In-Reply-To: <393246@nixpkgs.nixlore.dev>
+References: <393246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393168
-X-GitHub-Login: r14c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393246
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

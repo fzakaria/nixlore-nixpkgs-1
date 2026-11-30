@@ -1,28 +1,28 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] tinylid: init at 0-unstable-2026-12-07
-Date: Mon, 30 Nov 2026 02:27:37 +0000
-Message-ID: <595331.patch.a32aebf25bfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] tmarkdown: init at 0-unstable-2026-12-03
+Date: Mon, 30 Nov 2026 02:27:38 +0000
+Message-ID: <595331.patch.cb8af7557efa@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/a32aebf25bfcdd736101af12c178db091c144346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/cb8af7557efa7a5906c01c4b200fd317d919c532
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tinylid/package.nix | 46 +++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ti/tinylid/package.nix
+ pkgs/by-name/tm/tmarkdown/package.nix | 49 +++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/tm/tmarkdown/package.nix
 
-diff --git a/pkgs/by-name/ti/tinylid/package.nix b/pkgs/by-name/ti/tinylid/package.nix
+diff --git a/pkgs/by-name/tm/tmarkdown/package.nix b/pkgs/by-name/tm/tmarkdown/package.nix
 new file mode 100644
-index 000000000000..9fbf289e6976
+index 000000000000..7458eeb211ef
 --- /dev/null
-+++ b/pkgs/by-name/ti/tinylid/package.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/tm/tmarkdown/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  stdenv,
@@ -32,40 +32,43 @@ index 000000000000..9fbf289e6976
 +}:
 +
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tinylid";
-+  version = "0-unstable-2026-12-07";
++  pname = "tmarkdown";
++  version = "0-unstable-2026-12-03";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "dkaraush";
-+    repo = "tinylid";
-+    rev = "3aa39d3ffd3fd25c15be35de1fbc8c2646fef238";
-+    hash = "sha256-qupyAvjyPm8nNuYjn3e++Zv+QmTaJyYWiPzVYASjgwI=";
++    owner = "desktop-app";
++    repo = "tmarkdown";
++    rev = "dd7cf4866be733acc1e22becc257143f4720c198";
++    hash = "sha256-CUKGiB0XCuGtEI50Ebmkr4aIX1GH+FdC8PpeunYGxU4=";
 +  };
 +
-+  cargoHash = "sha256-Uu6hC8oA/a5XL8Vwkbe3irgTAtjz9EVKoO84k+1PpDE=";
++  cargoHash = "sha256-LIsffdHVfhQE+cRHQq/FN8pU7zcnELDgIGAtFGw1dIQ=";
 +
 +  postPatch = ''
-+    substituteInPlace ./Cargo.toml \
-+      --replace-fail 'crate-type = ["rlib"]' \
++    substituteInPlace ./ffi/Cargo.toml \
++      --replace-fail 'crate-type = ["rlib", "staticlib"]' \
 +                     'crate-type = ["cdylib"]'
 +  '';
 +
 +  postInstall = ''
-+    install -Dm644 include/tinylid.h -t "$out/include/tinylid"
++    install -Dm644 include/tmarkdown.h -t "$out/include/tmarkdown"
 +  '';
 +
 +  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
 +    fixDarwinDylibNames
 +  ];
 +
-+  buildFeatures = [ "c-api" ];
++  cargoBuildFlags = [ "--package=tmarkdown-c" ];
 +
 +  meta = {
-+    description = "Tiny Language Identification from audio speech for 58 languages";
-+    homepage = "https://github.com/dkaraush/tinylid";
-+    license = lib.licenses.gpl3Plus;
++    description = "Markdown parser of cmark-gfm in safe Rust, for Telegram Desktop";
++    homepage = "https://github.com/desktop-app/tmarkdown";
++    license = lib.licenses.AND [
++      lib.licenses.mit
++      lib.licenses.bsd2
++    ];
 +    maintainers = with lib.maintainers; [ nickcao ];
 +  };
 +})

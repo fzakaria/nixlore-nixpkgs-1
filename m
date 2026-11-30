@@ -1,49 +1,52 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] ayugram-desktop: override from materialgram
-Date: Mon, 30 Nov 2026 02:27:33 +0000
-Message-ID: <595331.patch.cfa7c9fbf62f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] kotatogram-desktop: override from materialgram
+Date: Mon, 30 Nov 2026 02:27:34 +0000
+Message-ID: <595331.patch.82342f16d779@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/cfa7c9fbf62f2026055a5d9c12c4c967b7498fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/82342f16d779066ab29f14b5049188ed96fc8b20
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ay/ayugram-desktop/package.nix | 8 +++++---
+ pkgs/by-name/ko/kotatogram-desktop/package.nix | 8 +++++---
  1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ay/ayugram-desktop/package.nix b/pkgs/by-name/ay/ayugram-desktop/package.nix
-index bd62effd801f..dfbc83d86c86 100644
---- a/pkgs/by-name/ay/ayugram-desktop/package.nix
-+++ b/pkgs/by-name/ay/ayugram-desktop/package.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/by-name/ko/kotatogram-desktop/package.nix b/pkgs/by-name/ko/kotatogram-desktop/package.nix
+index 9c64f305d073..c3ae33d9fb75 100644
+--- a/pkgs/by-name/ko/kotatogram-desktop/package.nix
++++ b/pkgs/by-name/ko/kotatogram-desktop/package.nix
+@@ -2,17 +2,17 @@
+   lib,
    stdenv,
    fetchFromGitHub,
-   nix-update-script,
 -  telegram-desktop,
 +  materialgram,
    withWebkit ? true,
  }:
  
+ let
+   version = "1.4.9";
+ in
 -telegram-desktop.override {
 +materialgram.override {
-   pname = "ayugram-desktop";
+   pname = "kotatogram-desktop";
    inherit withWebkit;
--  unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-+  unwrapped = materialgram.unwrapped.overrideAttrs (
-     finalAttrs: previousAttrs: {
-       pname = "ayugram-desktop-unwrapped";
-       version = "7.2.9";
-@@ -23,6 +23,8 @@ telegram-desktop.override {
-         fetchSubmodules = true;
-       };
+-  unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: {
++  unwrapped = materialgram.unwrapped.overrideAttrs (old: {
+     pname = "kotatogram-desktop-unwrapped";
+     version = "${version}-unstable-2026-10-06";
  
-+      patches = [ ];
+@@ -24,6 +24,8 @@ telegram-desktop.override {
+       fetchSubmodules = true;
+     };
+ 
++    patches = [ ];
 +
-       # Find the Swift SDK overlays needed by the translation provider.
-       # Remove after next release
-       env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";
+     # Find the Swift SDK overlays needed by the translation provider.
+     # Remove after next release
+     env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-L/usr/lib/swift";

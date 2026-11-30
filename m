@@ -1,53 +1,33 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Mon, 30 Nov 2026 02:27:30 +0000
-Message-ID: <595331@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] wallet-engine: update patches
+Date: Mon, 30 Nov 2026 02:27:35 +0000
+Message-ID: <595331.patch.3dc51bf161fa@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/3dc51bf161fabde102cdd7a9388f0ceb24211f0b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130022730.NNCdtdCO6Swx8g5VVAqcITF7gp05kZWdVEGmOGecLu4@z>
-
-- [x] license of tinylid
-- [x] darwin widget helper
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595331
-base-commit: c1663280baaae04d23c6f2b04bf6bf19125efd6a
+ pkgs/by-name/wa/wallet-engine/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wallet-engine/package.nix b/pkgs/by-name/wa/wallet-engine/package.nix
+index 79102c6c129d..2022f5103ab5 100644
+--- a/pkgs/by-name/wa/wallet-engine/package.nix
++++ b/pkgs/by-name/wa/wallet-engine/package.nix
+@@ -23,8 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   patches = [
+     (fetchpatch2 {
+-      url = "https://github.com/desktop-app/patches/raw/aec474953ff7ee9b6e4cd9b8658288ea86d124f3/wallet-engine.patch";
+-      hash = "sha256-uBkMl6P3v8RrLFuEtv6er4LmQB9CwMc8DWBjOJQEkIo=";
++      url = "https://github.com/desktop-app/patches/raw/75138602fbfd1bd00e123767960657e84c8b13d4/wallet-engine.patch";
++      hash = "sha256-1fou+1q4sBqdYSFGH+A8XXi6H0oZfJb7k9F4bR47iJw=";
+     })
+   ];
+ 

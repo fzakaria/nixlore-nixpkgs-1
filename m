@@ -1,16 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Korny666" <Korny666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mixing-station: 3.2.1 -> 3.2.4
-Date: Mon, 30 Nov 2026 08:16:27 +0000
-Message-ID: <595110.c7272699025@nixpkgs.nixlore.dev>
+Date: Mon, 30 Nov 2026 08:33:35 +0000
+Message-ID: <595110.c7273057011@nixpkgs.nixlore.dev>
 In-Reply-To: <595110@nixpkgs.nixlore.dev>
 References: <595110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595110#issuecomment-7272699025
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595110#issuecomment-7273057011
+X-GitHub-Login: Korny666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130081627.wKkTiS-l76JyikUcC0ZHugNgnoaT-xWIm-tPlHebgH8@z>
+Message-ID: <20261130083335.t9c0mDNQmmgNhYOHktSZ5WbLqAqqZopWk6Z0gjDILzA@z>
 
-Perhaps you can try using wayback machine pin? (like other packages)
+Thank you for pointing out an alternative 💪
+I am in contact with the devs I hope until the end of the week there will be a new URL

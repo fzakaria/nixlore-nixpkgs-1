@@ -1,17 +1,15 @@
-From: "sathieu" <sathieu@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feat: refactor hatch derivation to allow plugins
-Date: Wed, 18 Nov 2026 10:19:08 +0000
-Message-ID: <402730.c6975631653@nixpkgs.nixlore.dev>
-In-Reply-To: <402730@nixpkgs.nixlore.dev>
-References: <402730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.hm.riscv-venus: init at 1.9.1
+Date: Mon, 30 Nov 2026 15:39:01 +0000
+Message-ID: <402782.c7283345131@nixpkgs.nixlore.dev>
+In-Reply-To: <402782@nixpkgs.nixlore.dev>
+References: <402782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402730#issuecomment-6975631653
-X-GitHub-Login: sathieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/402782#issuecomment-7283345131
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm waiting for `hatch-pip-compile`, can this PR be reviewed?
-
-Alternatively, can `hatch-pip-compile` be added in a more specific PR?
+@ju1m I personally don’t use this anymore so I will not do any changes here. Closing for reopen

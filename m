@@ -1,21 +1,53 @@
-From: "ferris-qq" <ferris-qq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/zapret: added nftables support
-Date: Wed, 30 Sep 2026 10:12:10 +0000
-Message-ID: <364313.c5909145495@nixpkgs.nixlore.dev>
-In-Reply-To: <364313@nixpkgs.nixlore.dev>
-References: <364313@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
+Date: Mon, 30 Nov 2026 02:27:30 +0000
+Message-ID: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364313#issuecomment-5909145495
-X-GitHub-Login: ferris-qq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261130022730.CRfeLU-SgvCj6OqhWbVWjh_UxcDVDkIkDfbT25JuebA@z>
 
-Hi @Saiv46, thanks for working on this! In case my review read as a rejection, it wasn't meant as one: with the three suggested changes, both the nftables and the iptables paths worked in my VM tests, so this is close to done.
+- [x] license of tinylid
+- [x] darwin widget helper
 
-Would you like to reopen it with those changes? I also wrote a NixOS test that covers both firewall backends, and I'm happy to add it to your PR.
+## Things done
 
-If you'd rather not spend more time on it, would you mind if I carried it on in a new PR? I'd keep both of your commits as they are, authored by you, put the fixes and the test in separate commits on top, and link back here. If I don't hear back by October 7, I'll go ahead with the new PR.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Disclosure: drafted with help from Claude Code (Claude Opus 5.5).
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595331
+base-commit: a99d7ab0ae1289b84b99d0852795d78f4e411dd2

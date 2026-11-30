@@ -1,18 +1,50 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "cfinn68916" <cfinn68916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firewall configuration within a network namespace
-Date: Fri, 11 Dec 2026 23:07:13 +0000
-Message-ID: <372414.c7638144305@nixpkgs.nixlore.dev>
-In-Reply-To: <372414@nixpkgs.nixlore.dev>
-References: <372414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] overpass-api: init at 0-unstable-2026-10-29
+Date: Mon, 30 Nov 2026 23:03:35 +0000
+Message-ID: <595836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/372414#issuecomment-7638144305
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595836
+X-GitHub-Login: cfinn68916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261130230335.kPRYmvKnLFw4XBwvffbgpBwRi2WywiYWVqsoSAMQYgs@z>
 
-Someone opened a pull request for a module to manage netns with scripted networking, but it hasn't been merged yet.
-https://github.com/NixOS/nixpkgs/pull/475480
-I've documented my workaround (applying the firewall rules in multiple network namespaces) in the wiki:
-https://wiki.nixos.org/wiki/IfState#Firewall_for_netns
+Adds [overpass-api](https://github.com/b1tw153/Overpass-API), an API for querying OpenStreetMap data. 
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/595836
+base-commit: a99d7ab0ae1289b84b99d0852795d78f4e411dd2

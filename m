@@ -1,53 +1,320 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Mon, 30 Nov 2026 02:27:30 +0000
-Message-ID: <595331@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] telegram-desktop: fix widget helper on darwin
+Date: Mon, 30 Nov 2026 02:27:43 +0000
+Message-ID: <595331.patch.3cb8b956acfc@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331/commits/3cb8b956acfc973ab817db4427c14c85cfe56a4e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130022730.MLWLG1JbfFRain0W4fJ_uqsjjUIGc2norODhz3XLDn8@z>
-
-- [x] license of tinylid
-- [x] darwin widget helper
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/595331
-base-commit: 0b794b6c1ec28212be76e0e2ad54936dbbb69fb4
+ .../telegram/telegram-desktop/default.nix     |   7 +-
+ ...telegram-desktop-macos-widget-helper.patch | 249 ++++++++++++++++++
+ .../telegram/telegram-desktop/unwrapped.nix   |   8 +
+ 3 files changed, 263 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-macos-widget-helper.patch
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 9ac8c84459e1..b0fe18517081 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -20,7 +20,12 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   inherit pname;
+-  inherit (finalAttrs.unwrapped) version meta passthru;
++  inherit (finalAttrs.unwrapped)
++    version
++    meta
++    passthru
++    stripExclude
++    ;
+ 
+   inherit unwrapped;
+ 
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-macos-widget-helper.patch b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-macos-widget-helper.patch
+new file mode 100644
+index 000000000000..96b9f3655ef1
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/telegram-desktop-macos-widget-helper.patch
+@@ -0,0 +1,249 @@
++From 2076fb3173ca7727f5394338827fdfca3c034790 Mon Sep 17 00:00:00 2001
++From: Ilya Fedin <fedin-ilja2010@ya.ru>
++Date: Mon, 7 Dec 2026 10:33:36 +0400
++Subject: [PATCH] Read the macOS widget helper signature from the Mach-O
++
++nixpkgs' codesign is sigtool, it can only sign and has no --display
++---
++ Telegram/cmake/widget_helper_identity.py | 170 +++++++++++++++++++----
++ 1 file changed, 142 insertions(+), 28 deletions(-)
++
++diff --git a/Telegram/cmake/widget_helper_identity.py b/Telegram/cmake/widget_helper_identity.py
++index e169d5476ab10a..75b2af4628f76c 100644
++--- a/Telegram/cmake/widget_helper_identity.py
+++++ b/Telegram/cmake/widget_helper_identity.py
++@@ -25,6 +25,20 @@
++ LOAD_LIBRARY_SEARCH_SYSTEM32 = 0x00000800
++ SHA256_SIZE = 32
++ ELF_MACHINES = {62: 'x86_64', 183: 'aarch64'}
+++MACHO_ARCHITECTURES = {
+++    (0x01000007, 3): 'x86_64',
+++    (0x0100000c, 0): 'arm64',
+++}
+++LC_CODE_SIGNATURE = 0x1d
+++CSMAGIC_EMBEDDED_SIGNATURE = 0xfade0cc0
+++CSMAGIC_CODEDIRECTORY = 0xfade0c02
+++CSMAGIC_EMBEDDED_ENTITLEMENTS = 0xfade7171
+++CSSLOT_CODEDIRECTORIES = (0, 0x1000, 0x1001, 0x1002, 0x1003, 0x1004)
+++CSSLOT_ENTITLEMENTS = 5
+++CS_HASH_PRIORITIES = ((4, 'sha384'), (2, 'sha256'), (3, 'sha256'), (1, 'sha1'))
+++CS_ADHOC = 0x2
+++CS_RUNTIME = 0x10000
+++CDHASH_SIZE = 20
++ LITERAL_ESCAPES = {
++     ord('\\'): '\\\\',
++     ord('"'): '\\"',
++@@ -54,6 +68,18 @@ def display(helper, arch=None):
++     return codesign(arguments + [str(helper)]).stderr
++ 
++ 
+++def parsed_entitlements(data, arch):
+++    try:
+++        parsed = plistlib.loads(data)
+++    except (ValueError, xml.parsers.expat.ExpatError) as error:
+++        raise RuntimeError(
+++            'the ' + arch + ' slice has unreadable entitlements: '
+++            + str(error))
+++    if not isinstance(parsed, dict):
+++        raise RuntimeError('the ' + arch + ' slice has unreadable entitlements')
+++    return parsed
+++
+++
++ def entitlements(helper, arch):
++     text = codesign([
++         '--display',
++@@ -64,17 +90,7 @@ def entitlements(helper, arch):
++         arch,
++         str(helper),
++     ]).stdout.strip()
++-    if not text:
++-        return {}
++-    try:
++-        parsed = plistlib.loads(text.encode())
++-    except (ValueError, xml.parsers.expat.ExpatError) as error:
++-        raise RuntimeError(
++-            'the ' + arch + ' slice has unreadable entitlements: '
++-            + str(error))
++-    if not isinstance(parsed, dict):
++-        raise RuntimeError('the ' + arch + ' slice has unreadable entitlements')
++-    return parsed
+++    return parsed_entitlements(text.encode(), arch) if text else {}
++ 
++ 
++ def expected_entitlements(path):
++@@ -133,8 +149,8 @@ def differences(keys, expected):
++     return found
++ 
++ 
++-def check_entitlements(helper, arch, expected, entitlements_file):
++-    found = differences(entitlements(helper, arch), expected)
+++def check_entitlements(arch, keys, expected, entitlements_file):
+++    found = differences(keys, expected)
++     if found:
++         name = 'the ' + arch + ' slice'
++         listed = ', '.join(found)
++@@ -153,14 +169,22 @@ def check_slice(helper, arch, info, expected, entitlements_file):
++         name + ' has no code directory flags')
++     if 'runtime' not in flags.split(','):
++         raise RuntimeError(name + ' has no hardened runtime flag')
++-    check_entitlements(helper, arch, expected, entitlements_file)
+++    check_entitlements(
+++        arch,
+++        entitlements(helper, arch),
+++        expected,
+++        entitlements_file)
++ 
++ 
++ def check_staged(helper, entitlements_file):
++     expected = expected_entitlements(entitlements_file)
++     found = architectures(helper)
++     for arch in found:
++-        check_entitlements(helper, arch, expected, entitlements_file)
+++        check_entitlements(
+++            arch,
+++            entitlements(helper, arch),
+++            expected,
+++            entitlements_file)
++     return found
++ 
++ 
++@@ -178,23 +202,113 @@ def check(helper, entitlements_file):
++     return found
++ 
++ 
+++def macho_slices(image):
+++    if image[:4] == b'\xca\xfe\xba\xbe':
+++        count, = unpack(image, 4, '>I', 'universal header')
+++        found = [
+++            unpack(image, 8 + 20 * index, '>IIII', 'universal header')
+++            for index in range(count)
+++        ]
+++    elif image[:4] == b'\xcf\xfa\xed\xfe':
+++        found = [unpack(image, 4, '<II', 'Mach-O header') + (0, len(image))]
+++    else:
+++        raise RuntimeError('the helper is not a 64-bit Mach-O executable')
+++    if not found:
+++        raise RuntimeError('the helper has no architectures')
+++    result = []
+++    for cpu, subtype, offset, size in found:
+++        arch = MACHO_ARCHITECTURES.get((cpu, subtype & 0xffffff))
+++        if arch is None:
+++            raise RuntimeError(
+++                'the helper has unsupported CPU type 0x%x subtype 0x%x'
+++                % (cpu, subtype))
+++        elif offset + size > len(image):
+++            raise RuntimeError(
+++                'the helper is truncated in its ' + arch + ' slice')
+++        result.append((arch, image[offset:offset + size]))
+++    return result
+++
+++
+++def signature_blobs(image, name):
+++    count, = unpack(image, 16, '<I', 'Mach-O header')
+++    command = 32
+++    for _ in range(count):
+++        kind, length = unpack(image, command, '<II', 'load commands')
+++        if kind == LC_CODE_SIGNATURE:
+++            break
+++        command += length
+++    else:
+++        raise RuntimeError(name + ' is not signed')
+++    start, size = unpack(image, command + 8, '<II', 'load commands')
+++    signature = image[start:start + size]
+++    magic, _, count = unpack(signature, 0, '>III', 'code signature')
+++    if magic != CSMAGIC_EMBEDDED_SIGNATURE:
+++        raise RuntimeError(name + ' has no embedded signature')
+++    blobs = {}
+++    for index in range(count):
+++        slot, offset = unpack(
+++            signature,
+++            12 + 8 * index,
+++            '>II',
+++            'code signature')
+++        magic, length = unpack(signature, offset, '>II', 'code signature')
+++        if offset + length > len(signature):
+++            raise RuntimeError('the helper is truncated in its code signature')
+++        blobs[slot] = (magic, signature[offset:offset + length])
+++    return blobs
+++
+++
+++def signatures(helper):
+++    result = []
+++    for arch, image in macho_slices(helper.read_bytes()):
+++        name = 'the ' + arch + ' slice'
+++        blobs = signature_blobs(image, name)
+++        directories = {}
+++        for slot in CSSLOT_CODEDIRECTORIES:
+++            magic, blob = blobs.get(slot, (None, None))
+++            if magic == CSMAGIC_CODEDIRECTORY:
+++                kind, = unpack(blob, 37, 'B', 'code directory')
+++                directories[kind] = blob
+++        viable = [
+++            (kind, algorithm)
+++            for kind, algorithm in CS_HASH_PRIORITIES
+++            if kind in directories
+++        ]
+++        if not viable:
+++            raise RuntimeError(name + ' has no code directory')
+++        kind, algorithm = viable[0]
+++        directory = directories[kind]
+++        flags, _, ident = unpack(directory, 12, '>III', 'code directory')
+++        end = directory.find(b'\0', ident)
+++        if end < 0:
+++            raise RuntimeError(name + ' has an unterminated identifier')
+++        magic, blob = blobs.get(CSSLOT_ENTITLEMENTS, (None, None))
+++        if blob is None:
+++            keys = {}
+++        elif magic != CSMAGIC_EMBEDDED_ENTITLEMENTS:
+++            raise RuntimeError(name + ' has unreadable entitlements')
+++        else:
+++            keys = parsed_entitlements(blob[8:], arch)
+++        result.append((
+++            arch,
+++            directory[ident:end].decode('utf-8', 'replace'),
+++            flags,
+++            hashlib.new(algorithm, directory).hexdigest()[:2 * CDHASH_SIZE],
+++            keys))
+++    return result
+++
+++
++ def cdhashes(helper, identifier, expected, entitlements_file):
++     digests = []
++-    for arch in architectures(helper):
+++    for arch, signed, flags, digest, keys in signatures(helper):
++         name = 'the ' + arch + ' slice'
++-        info = display(helper, arch)
++-        if not re.search(r'^Signature=adhoc$', info, re.MULTILINE):
+++        if not flags & CS_ADHOC:
++             raise RuntimeError(name + ' is not signed ad-hoc')
++-        if identifier is not None:
++-            find(
++-                '^Identifier=(' + re.escape(identifier) + ')$',
++-                info,
++-                name + ' has no identifier ' + identifier)
++-        check_slice(helper, arch, info, expected, entitlements_file)
++-        digest = find(
++-            r'^CDHash=([0-9a-f]{40})$',
++-            info,
++-            name + ' has no CDHash')
+++        elif identifier is not None and signed != identifier:
+++            raise RuntimeError(name + ' has no identifier ' + identifier)
+++        elif not flags & CS_RUNTIME:
+++            raise RuntimeError(name + ' has no hardened runtime flag')
+++        check_entitlements(arch, keys, expected, entitlements_file)
++         digests.append((arch, digest))
++     return digests
++
++diff --git a/Telegram/cmake/telegram_widget_helper.cmake b/Telegram/cmake/telegram_widget_helper.cmake
++index fa64430..7582fbc 100644
++--- a/Telegram/cmake/telegram_widget_helper.cmake
+++++ b/Telegram/cmake/telegram_widget_helper.cmake
++@@ -124,6 +124,8 @@ if (WIN32)
++ elseif (APPLE)
++     include(cmake/widget_helper_hardening.cmake)
++
+++    target_link_options(TelegramWidgetHelper PRIVATE "LINKER:-dead_strip_dylibs")
+++
++     set_target_properties(TelegramWidgetHelper PROPERTIES
++         RUNTIME_OUTPUT_DIRECTORY ${output_folder}
++         XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED NO
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+index 138035db197d..30d432f21b20 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+@@ -68,6 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-/Kc6dHcjPkqWPBQZXca78bcSANC2BXY+Jcw3/pM4H9M=";
+   };
+ 
++  patches = [
++    ./telegram-desktop-macos-widget-helper.patch
++  ];
++
+   cargoRoot = "Telegram/ThirdParty/twidget/rust";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -164,6 +168,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [
++    "TelegramWidgetHelper"
++  ];
++
+   passthru = {
+     inherit tg_owt;
+     updateScript = nix-update-script { };

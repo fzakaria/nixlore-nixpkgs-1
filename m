@@ -1,27 +1,19 @@
 From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Tue, 01 Dec 2026 19:14:00 +0000
-Message-ID: <376299.rc4759528330@nixpkgs.nixlore.dev>
-In-Reply-To: <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev> <376299.patch.b9418dc9e318@nixpkgs.nixlore.dev>
+Date: Tue, 01 Dec 2026 19:25:44 +0000
+Message-ID: <376299.r6138147005@nixpkgs.nixlore.dev>
+In-Reply-To: <376299@nixpkgs.nixlore.dev>
+References: <376299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#discussion_r4759528330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#pullrequestreview-6138147005
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -501,6 +501,162 @@ Version 3 is the minimum supported value. Versions 1 and 2 were removed in the 2
-> [...]
-> +    inherit (finalAttrs) preBunInstall;
-> +    #...
-> +  };
-> +}
-> +```
-> +
-> +In this example, `preBunInstall` will be run by both `bun.configHook` and by the `bun.fetchDeps` builder.
-> +
+Some small tweaks I noticed.
 
-This seems weird to me. `preBunInstall` sounds like it's defining an entire phase, not arguments passed to specific commands. Shouldn't this be named something else and utilize `__structuredattrs`?
+Regarding `cache pm`, I can say from experience with `bun2nix` that if you use a custom program to manipulate the cache, you should be prepared for it to break on updates and require fixing relatively often. If the `cache pm` commands work then those would likely be less of a maintenance burden. The only downside I can see is that if upstream breaks those commands, there may not be an easy fix/it may require blocking a bun update till a further release or something like that.
+
+Edit to prevent pings: As long as you're good with the maintenance required it's a non issue as far as I'm concerned, just wanted to give my 2c

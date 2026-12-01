@@ -1,70 +1,87 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.smp: 4.1.0 -> 4.3.0; python3Packages.smpclient: 7.0.1 -> 7.5.0; smpmgr: 0.18.1 -> 0.20.3
-Date: Tue, 01 Dec 2026 17:19:58 +0000
-Message-ID: <596191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.smp: 4.1.0 -> 4.3.0
+Date: Tue, 01 Dec 2026 17:19:59 +0000
+Message-ID: <596191.patch.d7bca6d89af5@nixpkgs.nixlore.dev>
+In-Reply-To: <596191@nixpkgs.nixlore.dev>
+References: <596191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596191/commits/d7bca6d89af518c75177f4efa6639ed7db33f9ea
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201171958.hmU_-K8neSbvM7v2tVWfq6rOCmQ7QqIsoWldoP529zg@z>
 
-Update the SMP stack together, because each package needs the one before it:
+Upstream changed the build backend to hatchling and hatch-vcs.
+Upstream now requires cbor2 6. Nixpkgs has cbor2 6.1.4, thus the
+pythonRelaxDeps for cbor2 is not necessary.
+Upstream removed support for Python 3.9 and the eval-type-backport
+dependency.
 
-- python3Packages.smp: 4.1.0 -> 4.3.0 (https://github.com/JPHutchins/smp/compare/4.1.0...4.3.0)
-- python3Packages.smpclient: 7.0.1 -> 7.5.0 (https://github.com/intercreate/smpclient/compare/7.0.1...7.5.0), needs `smp>=4.3.0`
-- smpmgr: 0.18.1 -> 0.20.3 (https://github.com/intercreate/smpmgr/compare/0.18.1...0.20.3), pins `smpclient[all]==7.4.0`
+Version 4.3.0 removes MCUbootModeQueryResponse,
+BootloaderInformationReadRequest.query and
+BootloaderInformationReadResponse.response.
 
-Packaging changes:
-- smp: the build backend is now hatchling + hatch-vcs. `eval-type-backport` and the `cbor2` relax are removed.
-- smpclient: adds the new `bumble` extra (`bumble`, `libusb1`, `platformdirs`) with `pythonRelaxDeps = [ "bumble" ]` (upstream pins 0.0.228, nixpkgs has 0.0.236; the bumble transport tests pass). The `hci_firmware` extra is not packaged: it needs `zephyr-4.4.0-hci` and prebuilt firmware packages that are not in nixpkgs. smpclient imports it only when needed.
-- smpmgr: the `typer` relax is removed, and `rich` is added as a direct dependency. The `smpclient` relax stays: 0.20.3 pins `smpclient==7.4.0`, but its `upload(image, slot)` call works with 7.5.0 and gives only a DeprecationWarning.
-
-API changes: smp 4.3.0 removes `MCUbootModeQueryResponse`, `BootloaderInformationReadRequest.query` and `BootloaderInformationReadResponse.response` (use `MCUbootModeReadRequest`). smpclient moves the `mcuboot` classes from pydantic dataclasses to stdlib dataclasses, and 7.5.0 renames the `slot` argument of `upload()` to `image` (`slot` is deprecated, not removed). The smpmgr CLI only adds things (`image slot-info`, SHA512 image hash TLV).
-
-nixpkgs-review also built esphome and esphome-device-builder; the esphome tests pass with smpclient 7.5.0.
-
-Tests: smp 41103 passed; smpclient 415 passed, 345 skipped (QEMU integration and `hci_firmware`); smpmgr 63 passed, 13 deselected (QEMU e2e). `smpmgr --help`, `--version` and `image --help` work.
-
-Not for backport: smp 4.3.0 removes public API.
-
-## Things done
-
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. Each commit has an `Assisted-by:` trailer. Tested on x86_64-linux only.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/JPHutchins/smp/compare/4.1.0...4.3.0
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596191
-base-commit: f8d517c1692478ed10a41345969371411e944432
+ pkgs/development/python-modules/smp/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/smp/default.nix b/pkgs/development/python-modules/smp/default.nix
+index 9f4e65e45917..c2d677466985 100644
+--- a/pkgs/development/python-modules/smp/default.nix
++++ b/pkgs/development/python-modules/smp/default.nix
+@@ -2,10 +2,10 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatch-vcs,
++  hatchling,
+   cbor2,
+   crcmod,
+-  eval-type-backport,
+   pydantic,
+   pyprojectVersionPatchHook,
+   pytestCheckHook,
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "smp";
+-  version = "4.1.0";
++  version = "4.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "JPHutchins";
+     repo = "smp";
+     tag = version;
+-    hash = "sha256-RjecTnMYNcJeD7wqq4FkwRvEgTn5V/RwMfOjf2dqQ+U=";
++    hash = "sha256-rUHRV42tbsCi0gQ0ZU5ArJeo4zPzBHv2uHKf54P5A4s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,20 +28,16 @@ buildPythonPackage rec {
+   ];
+ 
+   build-system = [
+-    poetry-core
++    hatch-vcs
++    hatchling
+   ];
+ 
+   dependencies = [
+     cbor2
+     crcmod
+-    eval-type-backport
+     pydantic
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "cbor2"
+-  ];
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];

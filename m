@@ -1,145 +1,167 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] snagboot: 2.4 -> 3.1.0
-Date: Tue, 01 Dec 2026 17:27:07 +0000
-Message-ID: <596196.patch.b4bf8415de23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] snagboot-cli: init at 3.1.0
+Date: Tue, 01 Dec 2026 17:27:08 +0000
+Message-ID: <596196.patch.a82be04ef12e@nixpkgs.nixlore.dev>
 In-Reply-To: <596196@nixpkgs.nixlore.dev>
 References: <596196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596196/commits/b4bf8415de236f5033a497519306d06a3dc824ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596196/commits/a82be04ef12e900e04715023bcf3c03e7d0d0e2d
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201172707.Ml_YS0EZ-ZzaI3eu2vnYL6_8eIwQayUJDWdnVDoCnU4@z>
 
-Changelog:
-https://github.com/bootlin/snagboot/releases/tag/v3.0
-https://github.com/bootlin/snagboot/releases/tag/v3.0.1
-https://github.com/bootlin/snagboot/releases/tag/v3.1.0
-Diff: https://github.com/bootlin/snagboot/compare/v2.4...v3.1.0
+The snagfactory GUI needs PySide6 and the Qt QML modules. This makes
+the snagboot closure grow from 224 MiB to 1.9 GiB. Users who only need
+snagrecover and snagflash do not need this.
 
-Version 2.4 does not build on master and release-26.11. The runtime
-dependency check cannot find pylibfdt, because python3Packages.libfdt
-does not install dist-info metadata. Relaxing the version does not
-solve this. Remove pylibfdt from the metadata. libfdt stays in the
-dependencies.
+Add a withGui option to snagboot (default true). When it is false, the
+package does not depend on PySide6 and Qt, does not wrap the programs
+with the Qt environment, and does not install snagfactory.
 
-Upstream does not declare swig as a dependency. Remove the obsolete
-pythonRemoveDeps entry.
+Add snagboot-cli as snagboot with withGui = false, so both packages use
+one definition.
 
-Snagfactory now uses PySide6 and QML instead of Kivy. The gui extra
-was optional, so the installed snagfactory program did not start. Even
-with pyside6 present, it failed because the QtQuick QML modules were
-not found. Make pyside6 a dependency and wrap the programs with the Qt
-environment (qtbase, qtdeclarative and, on Linux, qtwayland), so that
-snagfactory works.
-
-At import time, snagfactory reads gui-requirements.txt and checks each
-item with importlib.metadata. The nixpkgs pyside6 package also contains
-the Essentials modules, but it does not supply PySide6_Essentials
-metadata. Delete this line in postPatch.
-
-Run the upstream unit tests with pytestCheckHook, including the new
-TH1520 recovery test, and add pythonImportsCheck.
+Use finalAttrs.finalPackage in passthru.tests.version, so that each
+variant tests its own output.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/by-name/sn/snagboot/package.nix | 49 +++++++++++++++++++++-------
- 1 file changed, 38 insertions(+), 11 deletions(-)
+ pkgs/by-name/sn/snagboot-cli/package.nix |  7 +++
+ pkgs/by-name/sn/snagboot/package.nix     | 75 ++++++++++++++----------
+ 2 files changed, 50 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/sn/snagboot-cli/package.nix
 
+diff --git a/pkgs/by-name/sn/snagboot-cli/package.nix b/pkgs/by-name/sn/snagboot-cli/package.nix
+new file mode 100644
+index 000000000000..17ad898b1812
+--- /dev/null
++++ b/pkgs/by-name/sn/snagboot-cli/package.nix
+@@ -0,0 +1,7 @@
++{
++  snagboot,
++}:
++
++snagboot.override {
++  withGui = false;
++}
 diff --git a/pkgs/by-name/sn/snagboot/package.nix b/pkgs/by-name/sn/snagboot/package.nix
-index 19b935f1787e..a6e9a17bafca 100644
+index a6e9a17bafca..e99bed2642c4 100644
 --- a/pkgs/by-name/sn/snagboot/package.nix
 +++ b/pkgs/by-name/sn/snagboot/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
+@@ -4,10 +4,10 @@
    fetchFromGitHub,
    python3Packages,
-+  qt6,
-   snagboot,
+   qt6,
+-  snagboot,
    testers,
    gitUpdater,
-@@ -11,28 +12,37 @@
+   udevCheckHook,
++  withGui ? true,
+ }:
  
  python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "snagboot";
--  version = "2.4";
-+  version = "3.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bootlin";
-     repo = "snagboot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZjN4k5prOoEdAT4z37XiHdnUgLsz3zeR3+0zxY+2420=";
-+    hash = "sha256-5IHUiTLbWOxq3III/ToBabW9PLvngdZ+X+5i9c33ZlA=";
-   };
- 
-+  postPatch = ''
-+    sed -i '/^PySide6_\(Addons\|Essentials\) /d' src/snagfactory/gui-requirements.txt
-+  '';
-+
-   build-system = with python3Packages; [
-     setuptools
+@@ -31,35 +31,42 @@ python3Packages.buildPythonApplication (finalAttrs: {
    ];
  
--  pythonRemoveDeps = [
--    "swig"
+   nativeBuildInputs = [
+-    qt6.wrapQtAppsHook
+     udevCheckHook
 -  ];
 -
-   nativeBuildInputs = [
+-  buildInputs = [
+-    qt6.qtbase
+-    qt6.qtdeclarative
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    qt6.qtwayland
++  ++ lib.optionals withGui [
 +    qt6.wrapQtAppsHook
-     udevCheckHook
    ];
  
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    qt6.qtwayland
-+  ];
+-  dependencies = with python3Packages; [
+-    pyyaml
+-    pyusb
+-    pyserial
+-    tftpy
+-    crccheck
+-    libfdt
+-    packaging
+-    pyside6
+-    xmodem
+-  ];
++  buildInputs =
++    lib.optionals withGui [
++      qt6.qtbase
++      qt6.qtdeclarative
++    ]
++    ++ lib.optionals (withGui && stdenv.hostPlatform.isLinux) [
++      qt6.qtwayland
++    ];
 +
-   dependencies = with python3Packages; [
-     pyyaml
-     pyusb
-@@ -40,16 +50,33 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     tftpy
-     crccheck
-     libfdt
--    # swig
-     packaging
-+    pyside6
-     xmodem
++  dependencies =
++    with python3Packages;
++    [
++      pyyaml
++      pyusb
++      pyserial
++      tftpy
++      crccheck
++      libfdt
++      packaging
++      xmodem
++    ]
++    ++ lib.optionals withGui [
++      pyside6
++    ];
+ 
+   pythonRemoveDeps = [ "pylibfdt" ];
+ 
+   dontWrapQtApps = true;
+ 
+-  preFixup = ''
++  preFixup = lib.optionalString withGui ''
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+ 
+@@ -78,16 +85,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "snagflash"
    ];
  
--  pythonRelaxDeps = [ "pylibfdt" ];
-+  pythonRemoveDeps = [ "pylibfdt" ];
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    rules="src/snagrecover/50-snagboot.rules"
+-    if [ ! -f "$rules" ]; then
+-        echo "$rules is missing, must update the Nix file."
+-        exit 1
+-    fi
+-
+-    mkdir -p "$out/lib/udev/rules.d"
+-    cp "$rules" "$out/lib/udev/rules.d/50-snagboot.rules"
+-  '';
++  postInstall =
++    lib.optionalString (!withGui) ''
++      rm $out/bin/snagfactory
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      rules="src/snagrecover/50-snagboot.rules"
++      if [ ! -f "$rules" ]; then
++          echo "$rules is missing, must update the Nix file."
++          exit 1
++      fi
++
++      mkdir -p "$out/lib/udev/rules.d"
++      cp "$rules" "$out/lib/udev/rules.d/50-snagboot.rules"
++    '';
  
--  optional-dependencies = with python3Packages; {
--    gui = [ kivy ];
--  };
-+  dontWrapQtApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+  ];
-+
-+  enabledTestPaths = [
-+    "tests/fastboot_uboot.py"
-+    "tests/protocols_fastboot.py"
-+    "tests/recovery_th1520.py"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "snagrecover"
-+    "snagflash"
-+  ];
+   passthru = {
+     updateScript = gitUpdater {
+@@ -96,7 +107,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     };
  
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     rules="src/snagrecover/50-snagboot.rules"
+     tests.version = testers.testVersion {
+-      package = snagboot;
++      package = finalAttrs.finalPackage;
+       command = "snagrecover --version";
+       version = "v${finalAttrs.version}";
+     };

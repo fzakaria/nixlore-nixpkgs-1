@@ -1,17 +1,41 @@
-From: "contrafiat" <contrafiat@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] standardnotes: 3.195.13 -> 3.203.7, fix white screen and updateScript
-Date: Sat, 12 Dec 2026 06:48:53 +0000
-Message-ID: <596127.c7646672739@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] standardnotes: 3.195.13 -> 3.203.7
+Date: Tue, 01 Dec 2026 14:28:07 +0000
+Message-ID: <596127.patch.d73f29a14e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <596127@nixpkgs.nixlore.dev>
 References: <596127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596127#issuecomment-7646672739
-X-GitHub-Login: contrafiat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596127/commits/d73f29a14e8a4d2ff66b61907552f2202c398091
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW - tested [e319e3b](https://github.com/NixOS/nixpkgs/commit/e319e3be6e330b3c84920c69139b22464a1542c6) under Wayland + Sway and works fine.
+---
+ pkgs/by-name/st/standardnotes/src.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-@chuangzhu @M-Gregoire
+diff --git a/pkgs/by-name/st/standardnotes/src.json b/pkgs/by-name/st/standardnotes/src.json
+index 078074d06ab7..fe6121baa41b 100644
+--- a/pkgs/by-name/st/standardnotes/src.json
++++ b/pkgs/by-name/st/standardnotes/src.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "3.195.13",
++  "version": "3.203.7",
+   "deb": {
+     "x86_64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.195.13/standard-notes-3.195.13-linux-amd64.deb",
+-      "hash": "sha512-z7tZkOvzYzEPhu3rz8PG7mWdEua1z2ToVoj6l2wmvZUx/nS6lQ3yIFhEvpnMyXRZ2qDn4ihnBT20fyZttvkjMQ=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.7/standard-notes-3.203.7-linux-amd64.deb",
++      "hash": "sha512-Phtntii5TSZCteatAHPVfolSJGuwUZbJ78Fk++N7EfqM4WXHnXMgyKkhkbCYZISxWPWgniwprl17vByjYFljgw=="
+     },
+     "aarch64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.195.13/standard-notes-3.195.13-linux-arm64.deb",
+-      "hash": "sha512-c9p7aLCkcqdtx/X2vrmb5GCyc7JtR9O9GVwrkgGPJpZ0FdSR5zhX0nI9sJFHBIA/GuPuDYOM4fimyfpQzy0Nfw=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.203.7/standard-notes-3.203.7-linux-arm64.deb",
++      "hash": "sha512-GI5+jLrg+FLXO5Jmy6jM3W+9CHMCiwSyOj4reXSh84qTpGKi2Fw1g9oR9BWlh+OCMX2dTD4mL3DjLjHtdgWwMA=="
+     }
+   }
+ }

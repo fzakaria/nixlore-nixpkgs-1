@@ -1,72 +1,144 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snagboot: 2.4 -> 3.1.0
-Date: Tue, 01 Dec 2026 17:27:06 +0000
-Message-ID: <596196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snagboot: 2.4 -> 3.1.0
+Date: Tue, 01 Dec 2026 17:27:07 +0000
+Message-ID: <596196.patch.b4bf8415de23@nixpkgs.nixlore.dev>
+In-Reply-To: <596196@nixpkgs.nixlore.dev>
+References: <596196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596196/commits/b4bf8415de236f5033a497519306d06a3dc824ac
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201172706.IvnEBmW9tCEHsvUtlkxXRNIWPkB1xDMlvcugfNo16aM@z>
 
-Update snagboot from 2.4 to 3.1.0. This also fixes the build: 2.4 fails on master and on release-26.11 with `pylibfdt not installed` in the runtime dependency check.
-
-Changelog: https://github.com/bootlin/snagboot/releases/tag/v3.0.1, https://github.com/bootlin/snagboot/releases/tag/v3.1.0
+Changelog:
+https://github.com/bootlin/snagboot/releases/tag/v3.0
+https://github.com/bootlin/snagboot/releases/tag/v3.0.1
+https://github.com/bootlin/snagboot/releases/tag/v3.1.0
 Diff: https://github.com/bootlin/snagboot/compare/v2.4...v3.1.0
 
-Packaging changes:
-- `pythonRemoveDeps = [ "pylibfdt" ]` replaces the relax. `python3Packages.libfdt` installs no dist-info, so a relax cannot satisfy the check. `libfdt` stays in `dependencies`.
-- The `swig` remove entry is gone; upstream does not list `swig`.
-- snagfactory now uses PySide6 + QML. `pyside6` is now a dependency (no longer an optional `gui` extra), and the programs are wrapped with the Qt environment (`qtbase`, `qtdeclarative`, `qtwayland` on Linux). Before, the installed `snagfactory` did not start: without the extra it asked to install `snagboot[gui]`, and with `pyside6` it failed with `module "QtQuick.Dialogs" is not installed`. Closure size goes from 224 MiB to 1.9 GiB (mostly the PySide6 closure). `postPatch` removes the `PySide6_Essentials` line (and `PySide6_Addons`, which 3.1.0 already dropped) from `gui-requirements.txt`, because the nixpkgs `pyside6` does not supply metadata with those names and snagfactory checks that file at import time.
-- The upstream unit tests (including the new TH1520 recovery test) now run with `pytestCheckHook`, and `pythonImportsCheck` covers `snagrecover` and `snagflash`.
+Version 2.4 does not build on master and release-26.11. The runtime
+dependency check cannot find pylibfdt, because python3Packages.libfdt
+does not install dist-info metadata. Relaxing the version does not
+solve this. Remove pylibfdt from the metadata. libfdt stays in the
+dependencies.
 
-Changes that users can see:
-- snagfactory GUI: Kivy -> PySide6. The GUI now works out of the box.
-- Console log lines no longer have a timestamp; log files still do.
-- No SoC is removed. New: TI K3, bcm2711/bcm2712, AMLogic, AM654x, Renesas RZ/N1, Qualcomm IQ9075, i.MX7Solo, SoC aliases; 3.1.0 adds T-Head TH1520, Zynq7000 JTAG, STM32MP1 SPL first stage. udev rules only get new lines.
-- 3.1.0: snagflash drops the deprecated `-i`/`-I` options with `-P fastboot` (use `-P fastboot-uboot`).
+Upstream does not declare swig as a dependency. Remove the obsolete
+pythonRemoveDeps entry.
 
-Supersedes #561767.
+Snagfactory now uses PySide6 and QML instead of Kivy. The gui extra
+was optional, so the installed snagfactory program did not start. Even
+with pyside6 present, it failed because the QtQuick QML modules were
+not found. Make pyside6 a dependency and wrap the programs with the Qt
+environment (qtbase, qtdeclarative and, on Linux, qtwayland), so that
+snagfactory works.
 
-Smoke test (x86_64-linux only): `snagrecover --version`/`--help` and `snagflash --version`/`--help` print v3.1.0; `QT_QPA_PLATFORM=offscreen snagfactory` loads all QML components and runs the event loop with no errors; `passthru.tests.version` passes; 18 upstream unit tests pass.
+At import time, snagfactory reads gui-requirements.txt and checks each
+item with importlib.metadata. The nixpkgs pyside6 package also contains
+the Essentials modules, but it does not supply PySide6_Essentials
+metadata. Delete this line in postPatch.
 
-## Things done
+Run the upstream unit tests with pytestCheckHook, including the new
+TH1520 recovery test, and add pythonImportsCheck.
 
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596196
-base-commit: d3d414c658007b98bfd996345dfa3f7b0ce8f916
+ pkgs/by-name/sn/snagboot/package.nix | 49 +++++++++++++++++++++-------
+ 1 file changed, 38 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/sn/snagboot/package.nix b/pkgs/by-name/sn/snagboot/package.nix
+index 19b935f1787e..a6e9a17bafca 100644
+--- a/pkgs/by-name/sn/snagboot/package.nix
++++ b/pkgs/by-name/sn/snagboot/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   python3Packages,
++  qt6,
+   snagboot,
+   testers,
+   gitUpdater,
+@@ -11,28 +12,37 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "snagboot";
+-  version = "2.4";
++  version = "3.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bootlin";
+     repo = "snagboot";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZjN4k5prOoEdAT4z37XiHdnUgLsz3zeR3+0zxY+2420=";
++    hash = "sha256-5IHUiTLbWOxq3III/ToBabW9PLvngdZ+X+5i9c33ZlA=";
+   };
+ 
++  postPatch = ''
++    sed -i '/^PySide6_\(Addons\|Essentials\) /d' src/snagfactory/gui-requirements.txt
++  '';
++
+   build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+-  pythonRemoveDeps = [
+-    "swig"
+-  ];
+-
+   nativeBuildInputs = [
++    qt6.wrapQtAppsHook
+     udevCheckHook
+   ];
+ 
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtdeclarative
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    qt6.qtwayland
++  ];
++
+   dependencies = with python3Packages; [
+     pyyaml
+     pyusb
+@@ -40,16 +50,33 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     tftpy
+     crccheck
+     libfdt
+-    # swig
+     packaging
++    pyside6
+     xmodem
+   ];
+ 
+-  pythonRelaxDeps = [ "pylibfdt" ];
++  pythonRemoveDeps = [ "pylibfdt" ];
+ 
+-  optional-dependencies = with python3Packages; {
+-    gui = [ kivy ];
+-  };
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++  ];
++
++  enabledTestPaths = [
++    "tests/fastboot_uboot.py"
++    "tests/protocols_fastboot.py"
++    "tests/recovery_th1520.py"
++  ];
++
++  pythonImportsCheck = [
++    "snagrecover"
++    "snagflash"
++  ];
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     rules="src/snagrecover/50-snagboot.rules"

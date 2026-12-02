@@ -1,190 +1,84 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] isabelle: 2025-2 -> 2026
-Date: Wed, 02 Dec 2026 22:02:42 +0000
-Message-ID: <596822.patch.5b7a4a3bed32@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] isabelle-components.isabelle-linter: 2025-2-1.0.0 -> 2026-1.0.0
+Date: Wed, 02 Dec 2026 22:02:43 +0000
+Message-ID: <596822.patch.b32936f0fc5b@nixpkgs.nixlore.dev>
 In-Reply-To: <596822@nixpkgs.nixlore.dev>
 References: <596822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822/commits/5b7a4a3bed3299ebeedc0bfe21618b347a7d843c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596822/commits/b32936f0fc5bd5b687e4b570eb60f8f1245f863c
 X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/is/isabelle/package.nix | 81 +++++-----------------------
- 1 file changed, 14 insertions(+), 67 deletions(-)
+ .../isabelle-linter-command-range.patch        | 11 -----------
+ .../is/isabelle/components/isabelle-linter.nix | 18 ++++++------------
+ 2 files changed, 6 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/by-name/is/isabelle/components/isabelle-linter-command-range.patch
 
-diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
-index e22f60861200..7fddf6448c47 100644
---- a/pkgs/by-name/is/isabelle/package.nix
-+++ b/pkgs/by-name/is/isabelle/package.nix
-@@ -5,18 +5,15 @@
-   fetchurl,
-   fetchpatch,
-   fetchFromGitHub,
--  gcc14Stdenv,
-   coreutils,
-   net-tools,
--  openjdk21,
-+  openjdk25,
-   scala_3,
-   polyml,
-   verit,
-   vampire,
-   eprover-ho,
-   cvc5,
--  libpoly,
--  symfpu,
-   csdp,
-   rlwrap,
-   perl,
-@@ -26,14 +23,13 @@
-   desktopToDarwinBundle,
-   isabelle-components,
-   symlinkJoin,
--  fetchhg,
-   electron,
-   writableTmpDirAsHomeHook,
-   patchelf,
+diff --git a/pkgs/by-name/is/isabelle/components/isabelle-linter-command-range.patch b/pkgs/by-name/is/isabelle/components/isabelle-linter-command-range.patch
+deleted file mode 100644
+index 06186b19d2bb..000000000000
+--- a/pkgs/by-name/is/isabelle/components/isabelle-linter-command-range.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/linter_base/src/token_markup.scala
+-+++ b/linter_base/src/token_markup.scala
+-@@ -114,6 +114,8 @@
+-               val span = Command_Span.Span(Command_Span.Ignored_Span, trees.flatMap(map_tokens))
+-               reduce(
+-                 start + XML.text_length(trees), body1.drop(trees.length - 1), res :+ (span, start))
+-+            case XML.Elem(Markup(Markup.COMMAND_RANGE, _), trees) =>
+-+              reduce(start, trees ::: body1, res)
+-             case t =>
+-               find_span(t) match {
+-               case Some(arg) if XML.content(t) == arg.name =>
+diff --git a/pkgs/by-name/is/isabelle/components/isabelle-linter.nix b/pkgs/by-name/is/isabelle/components/isabelle-linter.nix
+index 3941a0d78033..de0b51b1901d 100644
+--- a/pkgs/by-name/is/isabelle/components/isabelle-linter.nix
++++ b/pkgs/by-name/is/isabelle/components/isabelle-linter.nix
+@@ -5,23 +5,17 @@
+   isabelle,
  }:
  
- let
--  java = openjdk21;
-+  java = openjdk25;
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "isabelle-linter";
+-  version = "2025-2-1.0.0";
++  version = "2026-1.0.0";
  
-   #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
-   patchelf' = patchelf.overrideAttrs (
-@@ -58,7 +54,7 @@ let
-   # so we pin polyml to the exact commit that upstream isabelle uses
-   polyml' = polyml.overrideAttrs {
-     pname = "polyml-for-isabelle";
--    version = "2025-1";
-+    version = "2026";
- 
-     src = fetchFromGitHub {
-       owner = "polyml";
-@@ -73,59 +69,14 @@ let
-       "--disable-shared"
-     ];
-     buildFlags = [ "compiler" ];
--  };
--
--  # Isabelle uses a branch of vampire that is not in the normal release line
--  # that adds support for higher order goals
--  vampireStdenv = if stdenv.hostPlatform.isLinux then gcc14Stdenv else stdenv;
--  vampire' =
--    (vampire.override {
--      stdenv = vampireStdenv;
--      enableZ3 = false;
--    }).overrideAttrs
--      (old: {
--        pname = "vampire-for-isabelle";
--        version = "4.8";
--
--        src = fetchFromGitHub {
--          owner = "vprover";
--          repo = "vampire";
--          tag = "v4.8HO4Sledgahammer";
--          hash = "sha256-CmppaGa4M9tkE1b25cY1LSPFygJy5yV4kpHKbPqvcVE=";
--        };
--
--        patches = [ ./vampire-add-install-directive.patch ];
--
--        postInstall = ''
--          mv $out/bin/vampire_rel $out/bin/vampire
--        '';
- 
--        cmakeFlags = old.cmakeFlags ++ [
--          (lib.cmakeFeature "CMAKE_BUILD_HOL" "On")
--        ];
--      });
--
--  sha1 = stdenv.mkDerivation {
--    pname = "isabelle-sha1";
--    version = "2024";
--
--    src = fetchhg {
--      url = "https://isabelle.sketis.net/repos/sha1";
--      rev = "0ce12663fe76";
--      hash = "sha256-DB/ETVZhbT82IMZA97TmHG6gJcGpFavxDKDTwPzIF80=";
--    };
--
--    buildPhase = ''
--      CFLAGS="-fPIC -I."
--      LDFLAGS="-fPIC -shared"
--      $CC $CFLAGS -c sha1.c -o sha1.o
--      $CC $LDFLAGS sha1.o -o libsha1.so
-+    postInstall = ''
-+      echo "ba433f9b-1286-450a-afb6-53f49be54d33" > $out/bin/poly.uuid
-     '';
-+  };
- 
--    installPhase = ''
--      mkdir -p $out/lib
--      cp libsha1.so $out/lib/
--    '';
-+  vampire' = vampire.override {
-+    enableZ3 = false;
+   src = fetchFromGitHub {
+     owner = "isabelle-prover";
+     repo = "isabelle-linter";
+-    rev = "Isabelle2025-2-v1.0.0";
+-    hash = "sha256-V6Bnxyq/WI6U0sVBHA/vFOI0U3Vd5/GLCxbeWVitm8I=";
++    rev = "Isabelle2026-v1.0.0";
++    hash = "sha256-9VDmFGtKSDN5nGlEmFMGPL7CvR4Dh9d15EDcHmNZSRY=";
    };
  
-   cvc5' =
-@@ -158,25 +109,25 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "isabelle";
--  version = "2025-2";
-+  version = "2026";
- 
-   dirname = "Isabelle${finalAttrs.version}";
- 
-   src =
-     if stdenv.hostPlatform.isDarwin then
-       fetchurl {
--        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_macos.tar.gz";
--        hash = "sha256-jxh0luKV8WmVLpRHRa+eSuAMnBzS7UytvPfYmOREkT4=";
-+        url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_macos_arm.tar.gz";
-+        hash = "sha256-ckTlltRO6fu4uYjvKZBHSzOF+kp+wTQ4Z7IkoTtt3Cg=";
-       }
-     else if stdenv.hostPlatform.isx86 then
-       fetchurl {
-         url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_linux.tar.gz";
--        hash = "sha256-ogpQe8fBJw2L6WqfP77AY0U4d4nS3CxNPfYmDUe/szw=";
-+        hash = "sha256-hYyZWzIhazh2vzlcO+hDFH0fHu5AS8bJWNdTTuM15I0=";
-       }
-     else
-       fetchurl {
-         url = "https://isabelle.in.tum.de/website-${finalAttrs.dirname}/dist/${finalAttrs.dirname}_linux_arm.tar.gz";
--        hash = "sha256-ZQqWabSgh2da+zQpTYLe0vBwTUfVgN2e1FzdyfF2S90=";
-+        hash = "sha256-7fsWcNi9+kJIiCnKA3nCGbh0oedUg0DJlR/9IlDaWn8=";
-       };
- 
-   nativeBuildInputs = [
-@@ -280,9 +231,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'cmd.add("/usr/bin/env");' "" \
-       --replace-fail 'cmd.add("bash");' "cmd.add(\"$SHELL\");"
- 
--    substituteInPlace src/Pure/General/sha1.ML \
--      --replace-fail '"$ML_HOME/" ^ (if ML_System.platform_is_windows then "sha1.dll" else "libsha1.so")' '"${sha1}/lib/libsha1.so"'
+-  patches = [
+-    # Isabelle2025-2 wraps markup in command_range; without the patch then the
+-    # commands are ignored span and `isabelle lint` doesn't print anything
+-    ./isabelle-linter-command-range.patch
+-  ];
 -
-     rm -r heaps
-   ''
-   + lib.optionalString stdenv.hostPlatform.isLinux ''
-@@ -330,7 +278,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ARGS["''${#ARGS[@]}"]="src/Tools/Setup/$SRC"
-     done
-     echo "Building isabelle setup"
--    javac -d "$TARGET_DIR" -classpath "${scala_3.bare}/maven2/org/scala-lang/scala3-interfaces/${scala_3.version}/scala3-interfaces-${scala_3.version}.jar:${scala_3.bare}/maven2/org/scala-lang/scala3-compiler_3/${scala_3.version}/scala3-compiler_3-${scala_3.version}.jar:./contrib/flatlaf-3.6.2/lib/flatlaf-3.6.2-no-natives.jar" "''${ARGS[@]}"
-+    javac -d "$TARGET_DIR" -classpath "${scala_3.bare}/maven2/org/scala-lang/scala3-interfaces/${scala_3.version}/scala3-interfaces-${scala_3.version}.jar:${scala_3.bare}/maven2/org/scala-lang/scala3-compiler_3/${scala_3.version}/scala3-compiler_3-${scala_3.version}.jar:./contrib/flatlaf-3.7.2/lib/flatlaf-3.7.2-no-natives.jar" "''${ARGS[@]}"
-     jar -c -f "$TARGET_DIR/isabelle_setup.jar" -e "isabelle.setup.Setup" -C "$TARGET_DIR" isabelle
-     rm -rf "$TARGET_DIR/isabelle"
+   nativeBuildInputs = [ isabelle ];
  
-@@ -379,7 +327,6 @@ stdenv.mkDerivation (finalAttrs: {
-     vampire = vampire';
-     polyml = polyml';
-     cvc5 = cvc5';
--    sha1 = sha1;
-     withComponents =
-       f:
-       let
+   buildPhase = ''
+@@ -31,7 +25,7 @@ stdenvNoCC.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    dir=$out/share/Isabelle${isabelle.version}/contrib/${pname}-${version}
++    dir=$out/share/Isabelle${isabelle.version}/contrib/${finalAttrs.pname}-${finalAttrs.version}
+     mkdir -p $dir
+     cp -r * $dir/
+   '';
+@@ -47,4 +41,4 @@ stdenvNoCC.mkDerivation rec {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+   };
+-}
++})

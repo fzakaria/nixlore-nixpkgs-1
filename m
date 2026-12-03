@@ -1,27 +1,27 @@
 From: "lordkekz" <lordkekz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/syncthing: Add apiKeyFile option (#401745)
-Date: Thu, 03 Dec 2026 13:14:15 +0000
-Message-ID: <401900.rc4785198517@nixpkgs.nixlore.dev>
-In-Reply-To: <401900.rc3543057332@nixpkgs.nixlore.dev>
-References: <401900@nixpkgs.nixlore.dev> <401900.rc3543057332@nixpkgs.nixlore.dev>
+Date: Thu, 03 Dec 2026 13:33:37 +0000
+Message-ID: <401900.rc4785433836@nixpkgs.nixlore.dev>
+In-Reply-To: <401900.rc4783415438@nixpkgs.nixlore.dev>
+References: <401900@nixpkgs.nixlore.dev> <401900.rc4783415438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401900#discussion_r4785198517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/401900#discussion_r4785433836
 X-GitHub-Login: lordkekz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -334,6 +334,25 @@ let
+> diff --git a/nixos/tests/syncthing/init.nix b/nixos/tests/syncthing/init.nix
+> @@ -30,9 +30,9 @@ in
 > [...]
-> +          # otherwise the other gui options would get cleared.
-> +          initial_guiConfig=$(echo ${
-> +            lib.escapeShellArg (builtins.toJSON (if cleanedConfig ? gui then cleanedConfig.gui else { }))
-> +          })
-> +          echo $initial_guiConfig \
-> +            | ${jq} --rawfile data ${lib.escapeShellArg cfg.apiKeyFile} '.apiKey = ($data | trim)' \
-> +            | curl --json @- -X PUT ${curlAddressArgs "/rest/config/gui"}
-> +        ''
+> -    assert "testFolder" in config
+> -    assert "${testId}" in config
+> -    assert "guiUser" in config
+> -    assert "theNewCustomApiKey" in config
+> +    t.assertIn("testFolder", config, "Test Folder Missing")
+> +    t.assertIn("${testId}", config, "Test ID Missing")
+> +    t.assertIn("guiUser", config, "GUI User Missing")
+> +    t.assertIn("theNewCustomApiKey", config, "Wrong API Key")
 
-We can't, `/rest/config/gui/apiKey` gives a 404.
+Resolved in https://github.com/NixOS/nixpkgs/pull/401900/changes/eef824f3d09313339eb090703f23930cde6e56ca, the other tests already use the python unittest calls as far as I saw.

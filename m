@@ -1,41 +1,16 @@
-From: "zendo" <linzway@qq.com>
+From: "contrafiat" <contrafiat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] standardnotes: use electron_43
-Date: Tue, 01 Dec 2026 14:28:08 +0000
-Message-ID: <596127.patch.15caa1674983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] standardnotes: 3.195.13 -> 3.203.7, fix white screen and updateScript
+Date: Thu, 03 Dec 2026 21:56:38 +0000
+Message-ID: <596127.c7393518130@nixpkgs.nixlore.dev>
 In-Reply-To: <596127@nixpkgs.nixlore.dev>
 References: <596127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596127/commits/15caa16749836e10de86f1b8078ee1e9a9df4347
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596127#issuecomment-7393518130
+X-GitHub-Login: contrafiat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203215638.ImxCIA8IBk50PFJJl759HACITirm9cBZfpS7Fui_xv8@z>
 
----
- pkgs/by-name/st/standardnotes/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/st/standardnotes/package.nix b/pkgs/by-name/st/standardnotes/package.nix
-index f04bb2dbbbd5..c32f5b7bc3f4 100644
---- a/pkgs/by-name/st/standardnotes/package.nix
-+++ b/pkgs/by-name/st/standardnotes/package.nix
-@@ -4,7 +4,8 @@
-   fetchurl,
-   dpkg,
-   makeWrapper,
--  electron,
-+  # newer versions crash the renderer ("Buffer is not defined")
-+  electron_43,
-   libsecret,
-   asar,
-   python3,
-@@ -15,6 +16,8 @@
- 
- let
- 
-+  electron = electron_43;
-+
-   srcjson = builtins.fromJSON (builtins.readFile ./src.json);
- 
-   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+FWIW - tested e319e3be6e330b3c84920c69139b22464a1542c6 under Wayland + Sway and works fine.

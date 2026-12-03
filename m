@@ -1,12 +1,12 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixos/limine: name installed files after their whole store path
-Date: Thu, 03 Dec 2026 09:45:19 +0000
-Message-ID: <597007.patch.edebae84d729@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/limine: add installDeviceTree option
+Date: Thu, 03 Dec 2026 09:45:20 +0000
+Message-ID: <597007.patch.0bcd63840e78@nixpkgs.nixlore.dev>
 In-Reply-To: <597007@nixpkgs.nixlore.dev>
 References: <597007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597007/commits/edebae84d7296a13018da772b4931d90898f5d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597007/commits/0bcd63840e788e8f9005eb41047b06d64e6c4b07
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,175 +14,229 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Opus 5.5
 ---
- .../boot/loader/limine/limine-install.py      |  4 ++
- .../system/boot/loader/limine/limine.nix      |  1 +
- .../li/limine-install-ng/src/config.rs        |  1 +
- .../li/limine-install-ng/src/install/files.rs | 40 +++++++++++++++----
- .../li/limine-install-ng/src/install/mod.rs   |  6 ++-
- .../by-name/li/limine-install-ng/src/tests.rs |  1 +
- 6 files changed, 45 insertions(+), 8 deletions(-)
+ .../boot/loader/limine/limine-install.py      | 10 ++++++++
+ .../system/boot/loader/limine/limine.nix      | 23 +++++++++++++++++++
+ .../li/limine-install-ng/src/bootspec.rs      | 18 +++++++++++++++
+ .../li/limine-install-ng/src/install/conf.rs  |  7 ++++++
+ .../by-name/li/limine-install-ng/src/tests.rs | 15 +++++++++++-
+ 5 files changed, 72 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/system/boot/loader/limine/limine-install.py b/nixos/modules/system/boot/loader/limine/limine-install.py
-index 65d6a1ca434f..6b8ef66860d0 100644
+index 6b8ef66860d0..4eca73e62b2f 100644
 --- a/nixos/modules/system/boot/loader/limine/limine-install.py
 +++ b/nixos/modules/system/boot/loader/limine/limine-install.py
-@@ -115,6 +115,10 @@ def is_fs_type_supported(fs_type: str) -> bool:
+@@ -40,6 +40,7 @@ class BootSpec:
+     xen: XenBootSpec | None
+     initrd: str | None = None
+     initrdSecrets: str | None = None
++    devicetree: str | None = None
  
  
- def get_dest_file(path: str) -> str:
-+    store_dir = str(config("storeDir"))
-+    if path.startswith(store_dir + "/"):
-+        return os.path.relpath(path, store_dir).replace("/", "-")
+ install_config = json.load(open("@configPath@", "r"))
+@@ -179,11 +180,17 @@ def bootjson_to_bootspec(bootjson: dict) -> BootSpec:
+     extraInitrdExtension = bootjson.get("org.nixos.extra-initrd.v1", {})
+     extraInitrdPaths = extraInitrdExtension.get("paths", [])
+ 
++    # Generations that passed their blob through systemd-boot recorded it there.
++    devicetree = bootjson.get("org.nixos.limine", {}).get("devicetree") or bootjson.get(
++        "org.nixos.systemd-boot", {}
++    ).get("devicetree")
 +
-     package_id = os.path.basename(os.path.dirname(path))
-     suffix = os.path.basename(path)
-     return f"{package_id}-{suffix}"
+     return BootSpec(
+         **bootjson["org.nixos.bootspec.v1"],
+         specialisations=specialisations,
+         xen=xen,
+         extraInitrdPaths=extraInitrdPaths,
++        devicetree=devicetree,
+     )
+ 
+ 
+@@ -330,6 +337,9 @@ def config_entry_payload(bootspec: BootSpec, label: str) -> str:
+     if resolution is not None:
+         entry += f"resolution: {resolution}\n"
+ 
++    if bootspec.devicetree:
++        entry += "dtb_path: " + get_copied_path_uri(bootspec.devicetree, "dtbs") + "\n"
++
+     if bootspec.initrd:
+         entry += f"module_path: " + get_kernel_uri(bootspec.initrd) + "\n"
+ 
 diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-index 26cb86dfc619..a75fb146403e 100644
+index a75fb146403e..e658d24569e5 100644
 --- a/nixos/modules/system/boot/loader/limine/limine.nix
 +++ b/nixos/modules/system/boot/loader/limine/limine.nix
-@@ -57,6 +57,7 @@ let
-         else
-           null;
-       liminePath = cfg.package;
-+      inherit (builtins) storeDir;
-       efiMountPoint = efi.efiSysMountPoint;
-       fileSystems = config.fileSystems;
-       luksDevices = builtins.attrNames config.boot.initrd.luks.devices;
-diff --git a/pkgs/by-name/li/limine-install-ng/src/config.rs b/pkgs/by-name/li/limine-install-ng/src/config.rs
-index 83f85750132a..1a9ebbc9ac3c 100644
---- a/pkgs/by-name/li/limine-install-ng/src/config.rs
-+++ b/pkgs/by-name/li/limine-install-ng/src/config.rs
-@@ -17,6 +17,7 @@ pub struct InstallConfig {
-     pub global_config: String,
-     pub wallpapers: Vec<PathBuf>,
-     pub limine_path: PathBuf,
-+    pub store_dir: PathBuf,
-     pub efi_boot_mgr_path: Option<PathBuf>,
-     pub efi_mount_point: PathBuf,
-     pub file_systems: BTreeMap<String, FileSystem>,
-diff --git a/pkgs/by-name/li/limine-install-ng/src/install/files.rs b/pkgs/by-name/li/limine-install-ng/src/install/files.rs
-index 04e0d2fe706e..d36d4d65f630 100644
---- a/pkgs/by-name/li/limine-install-ng/src/install/files.rs
-+++ b/pkgs/by-name/li/limine-install-ng/src/install/files.rs
-@@ -9,6 +9,7 @@ use blake2::{Blake2b512, Digest};
+@@ -175,6 +175,19 @@ in
+       '';
+     };
  
- pub(super) struct BootFiles {
-     install_dir: PathBuf,
-+    store_dir: PathBuf,
-     validate_checksums: bool,
-     /// Existing files below `install_dir` that have not been reused or written in this run.
-     unused_files: HashSet<PathBuf>,
-@@ -17,7 +18,11 @@ pub(super) struct BootFiles {
- }
- 
- impl BootFiles {
--    pub(super) fn new(install_dir: PathBuf, validate_checksums: bool) -> Result<Self> {
-+    pub(super) fn new(
-+        install_dir: PathBuf,
-+        store_dir: PathBuf,
-+        validate_checksums: bool,
-+    ) -> Result<Self> {
-         let mut unused_files = HashSet::new();
-         if install_dir.exists() {
-             collect_files(&install_dir, &mut unused_files)?;
-@@ -37,6 +42,7 @@ impl BootFiles {
- 
-         Ok(BootFiles {
-             install_dir,
-+            store_dir,
-             validate_checksums,
-             unused_files,
-             checksums: HashMap::new(),
-@@ -49,7 +55,9 @@ impl BootFiles {
- 
-     /// Where `source` is installed below `target`, named uniquely after its store path.
-     pub(super) fn dest_path(&self, source: &Path, target: &str) -> PathBuf {
--        self.install_dir.join(target).join(dest_file_name(source))
-+        self.install_dir
-+            .join(target)
-+            .join(dest_file_name(&self.store_dir, source))
-     }
- 
-     /// Installs `source` below `target` unless present, and returns its `boot():` URI.
-@@ -60,7 +68,8 @@ impl BootFiles {
-         } else {
-             self.copy_file(source, &dest)?;
++    installDeviceTree = lib.mkOption {
++      default = config.hardware.deviceTree.enable && config.hardware.deviceTree.name != null;
++      defaultText = lib.literalExpression "config.hardware.deviceTree.enable && config.hardware.deviceTree.name != null";
++      type = lib.types.bool;
++      description = ''
++        Whether to install the devicetree blob specified by
++        {option}`hardware.deviceTree.name` and instruct Limine to pass it to
++        Linux instead of the one provided by the firmware.
++
++        Limine ignores the devicetree blob when booting Linux on x86.
++      '';
++    };
++
+     additionalFiles = lib.mkOption {
+       default = { };
+       type = lib.types.attrsOf lib.types.path;
+@@ -540,10 +553,20 @@ in
+           assertion = cfg.biosSupport -> pkgs.stdenv.hostPlatform.isx86;
+           message = "Limine BIOS support is only available on x86 platforms";
          }
--        self.path_uri(source, &Path::new(target).join(dest_file_name(source)))
-+        let relative = Path::new(target).join(dest_file_name(&self.store_dir, source));
-+        self.path_uri(source, &relative)
-     }
++        {
++          assertion =
++            cfg.installDeviceTree
++            -> config.hardware.deviceTree.enable && config.hardware.deviceTree.name != null;
++          message = "Cannot install devicetree without 'config.hardware.deviceTree.enable' enabled and 'config.hardware.deviceTree.name' set";
++        }
+       ];
  
-     /// The `boot():` URI of `relative` in the install directory, checksummed by `source`.
-@@ -137,8 +146,16 @@ fn collect_files(dir: &Path, files: &mut HashSet<PathBuf>) -> Result<()> {
-     Ok(())
+       boot.loader.grub.enable = lib.mkDefault false;
+ 
++      boot.bootspec.extensions."org.nixos.limine" = lib.mkIf cfg.installDeviceTree {
++        devicetree = "${config.hardware.deviceTree.package}/${config.hardware.deviceTree.name}";
++      };
++
+       boot.loader.supportsInitrdSecrets = true;
+ 
+       system = {
+diff --git a/pkgs/by-name/li/limine-install-ng/src/bootspec.rs b/pkgs/by-name/li/limine-install-ng/src/bootspec.rs
+index bfb5c0b11c4d..d3d1d1538688 100644
+--- a/pkgs/by-name/li/limine-install-ng/src/bootspec.rs
++++ b/pkgs/by-name/li/limine-install-ng/src/bootspec.rs
+@@ -17,6 +17,10 @@ pub struct BootJson {
+     pub xen: Option<Xen>,
+     #[serde(rename = "org.nixos.extra-initrd.v1")]
+     pub extra_initrd: Option<ExtraInitrd>,
++    #[serde(rename = "org.nixos.limine")]
++    pub limine: Option<LoaderExtension>,
++    #[serde(rename = "org.nixos.systemd-boot")]
++    pub systemd_boot: Option<LoaderExtension>,
  }
  
--/// `<package>-<file>`, e.g. `…-linux-6.12/bzImage` becomes `…-linux-6.12-bzImage`.
--fn dest_file_name(source: &Path) -> String {
-+/// `source` relative to the store with `/` replaced by `-`, e.g. `…-linux-6.12/bzImage` becomes
-+/// `…-linux-6.12-bzImage`. Outside the store, only the parent directory names it.
-+fn dest_file_name(store_dir: &Path, source: &Path) -> String {
-+    if let Ok(relative) = source.strip_prefix(store_dir) {
-+        let components: Vec<_> = relative
-+            .components()
-+            .map(|component| component.as_os_str().to_string_lossy())
-+            .collect();
-+        return components.join("-");
+ #[derive(Debug, Deserialize)]
+@@ -46,6 +50,12 @@ pub struct ExtraInitrd {
+     pub paths: Vec<String>,
+ }
+ 
++/// The part of a bootloader's extension the installer uses.
++#[derive(Debug, Deserialize)]
++pub struct LoaderExtension {
++    pub devicetree: Option<String>,
++}
++
+ impl BootJson {
+     pub fn load(system: &Path) -> Result<Self> {
+         let path = system.join("boot.json");
+@@ -56,6 +66,14 @@ impl BootJson {
+     pub fn extra_initrd_paths(&self) -> &[String] {
+         self.extra_initrd.as_ref().map_or(&[], |e| &e.paths)
+     }
++
++    /// The devicetree blob, also of generations that passed it through systemd-boot.
++    pub fn devicetree(&self) -> Option<&str> {
++        [&self.limine, &self.systemd_boot]
++            .into_iter()
++            .flatten()
++            .find_map(|extension| extension.devicetree.as_deref())
 +    }
-     let package = source.parent().map(file_name).unwrap_or_default();
-     format!("{package}-{}", file_name(source))
  }
-@@ -179,11 +196,20 @@ mod tests {
-     use super::*;
  
-     #[test]
--    fn names_files_after_their_package() {
-+    fn names_files_after_their_store_path() {
-+        let store = Path::new("/nix/store");
-         assert_eq!(
--            dest_file_name(Path::new("/nix/store/abc-linux-6.12/bzImage")),
-+            dest_file_name(store, Path::new("/nix/store/abc-linux-6.12/bzImage")),
-             "abc-linux-6.12-bzImage"
-         );
-+        assert_eq!(
-+            dest_file_name(store, Path::new("/nix/store/abc-dtbs/qcom/board.dtb")),
-+            "abc-dtbs-qcom-board.dtb"
-+        );
-+        assert_eq!(
-+            dest_file_name(store, Path::new("/etc/wallpapers/wall.png")),
-+            "wallpapers-wall.png"
-+        );
-     }
- 
-     #[test]
-diff --git a/pkgs/by-name/li/limine-install-ng/src/install/mod.rs b/pkgs/by-name/li/limine-install-ng/src/install/mod.rs
-index 8bdd389df5e8..8cc7b5c2987c 100644
---- a/pkgs/by-name/li/limine-install-ng/src/install/mod.rs
-+++ b/pkgs/by-name/li/limine-install-ng/src/install/mod.rs
-@@ -18,7 +18,11 @@ pub fn install(config: &InstallConfig, profiles_dir: &Path, current_system: &Pat
-     let install_dir = install_dir(config)?;
-     secure_boot::ensure_keys_present(config)?;
- 
--    let mut files = BootFiles::new(install_dir, config.validate_checksums)?;
-+    let mut files = BootFiles::new(
-+        install_dir,
-+        config.store_dir.clone(),
-+        config.validate_checksums,
-+    )?;
-     let limine_conf = conf::render(config, &mut files, profiles_dir, current_system)?;
-     files.write_limine_conf(&limine_conf)?;
- 
+ impl BootSpec {
+diff --git a/pkgs/by-name/li/limine-install-ng/src/install/conf.rs b/pkgs/by-name/li/limine-install-ng/src/install/conf.rs
+index f007492db3c4..9f5dba5d38f5 100644
+--- a/pkgs/by-name/li/limine-install-ng/src/install/conf.rs
++++ b/pkgs/by-name/li/limine-install-ng/src/install/conf.rs
+@@ -175,6 +175,13 @@ impl Renderer<'_> {
+         if let Some(resolution) = &self.config.resolution {
+             writeln!(out, "resolution: {resolution}")?;
+         }
++        if let Some(devicetree) = boot.devicetree() {
++            writeln!(
++                out,
++                "dtb_path: {}",
++                self.files.copied_path_uri(Path::new(devicetree), "dtbs")?
++            )?;
++        }
+         self.write_initrds(&mut out, boot)?;
+         if let Some(script) = &spec.initrd_secrets
+             && let Some(uri) = self.initrd_secrets(script, &spec.toplevel, title)?
 diff --git a/pkgs/by-name/li/limine-install-ng/src/tests.rs b/pkgs/by-name/li/limine-install-ng/src/tests.rs
-index 5df28fdefd1f..af012e9fab32 100644
+index af012e9fab32..3cebc1017e0c 100644
 --- a/pkgs/by-name/li/limine-install-ng/src/tests.rs
 +++ b/pkgs/by-name/li/limine-install-ng/src/tests.rs
-@@ -297,6 +297,7 @@ term_margin: 4
- ",
-         "wallpapers": [path("store/www-wallpaper/wall.png")],
-         "liminePath": path("store/lim-limine"),
-+        "storeDir": path("store"),
-         "efiBootMgrPath": null,
-         "efiMountPoint": path("boot"),
-         "fileSystems": {},
+@@ -1,5 +1,5 @@
+ //! Installs into a temporary directory, covering what the NixOS tests do not reach: Xen,
+-//! initrd secrets, extra initrds, extra profiles and removing stale files.
++//! initrd secrets, extra initrds, devicetrees, extra profiles and removing stale files.
+ 
+ use std::ffi::CString;
+ use std::fs;
+@@ -52,6 +52,8 @@ fn installs_and_reinstalls() {
+         [
+             "efi/boot/BOOTX64.EFI",
+             "efi/memtest/memtest.efi",
++            "limine/dtbs/ccc-dtbs-vendor-board.dtb",
++            "limine/dtbs/ddd-dtbs-vendor-board.dtb",
+             "limine/kernels/aaa-initrd-initrd",
+             "limine/kernels/aaa-linux-bzImage",
+             "limine/kernels/bbb-linux-bzImage",
+@@ -75,6 +77,8 @@ fn installs_and_reinstalls() {
+         )
+     );
+     assert_eq!(read("limine/kernels/sys2-secrets"), "secret\n");
++    assert_eq!(read("limine/dtbs/ccc-dtbs-vendor-board.dtb"), "dtb a");
++    assert_eq!(read("limine/dtbs/ddd-dtbs-vendor-board.dtb"), "dtb b");
+     let secrets_mode = fs::metadata(boot.join("limine/kernels/sys2-secrets"))
+         .unwrap()
+         .permissions()
+@@ -123,6 +127,9 @@ fn populate(base: &Path) {
+     write(&path("store/aaa-initrd/initrd"), "initrd a");
+     write(&path("store/bbb-linux/bzImage"), "kernel b");
+     write(&path("store/www-wallpaper/wall.png"), "wallpaper");
++    // Both at the same path in their package, as devicetree blobs below a vendor directory are.
++    write(&path("store/ccc-dtbs/vendor/board.dtb"), "dtb a");
++    write(&path("store/ddd-dtbs/vendor/board.dtb"), "dtb b");
+     write(
+         &path("store/lim-limine/share/limine/BOOTX64.EFI"),
+         "limine efi",
+@@ -148,6 +155,9 @@ fn populate(base: &Path) {
+         Some(&store_path("aaa-initrd/initrd")),
+     );
+     sys1["org.nixos.specialisation.v1"] = json!({ "other": other });
++    // Built with systemd-boot, which recorded the blob in its own extension.
++    sys1["org.nixos.systemd-boot"] =
++        json!({ "sortKey": "nixos", "devicetree": store_path("ccc-dtbs/vendor/board.dtb") });
+     let mut sys2 = boot_json(
+         &store_path("sys2"),
+         "sys2-label",
+@@ -158,6 +168,7 @@ fn populate(base: &Path) {
+     spec["kernelParams"] = json!(["quiet"]);
+     spec["initrdSecrets"] = json!(secrets_script);
+     sys2["org.nixos.extra-initrd.v1"] = json!({ "paths": ["extra/initrd"] });
++    sys2["org.nixos.limine"] = json!({ "devicetree": store_path("ddd-dtbs/vendor/board.dtb") });
+     sys2["org.xenproject.bootspec.v2"] = json!({
+         "efiPath": store_path("xxx-xen/xen.efi"),
+         "multibootPath": store_path("xxx-xen/xen.gz"),
+@@ -204,6 +215,7 @@ fn expected_conf(store: &Path) -> String {
+ protocol: linux
+ kernel_path: boot():/limine/kernels/aaa-linux-bzImage
+ cmdline: init={store}/sys1/init
++dtb_path: boot():/limine/dtbs/ccc-dtbs-vendor-board.dtb
+ module_path: boot():/limine/kernels/aaa-initrd-initrd"
+     );
+     let other = format!(
+@@ -217,6 +229,7 @@ cmdline: init={store}/sys1-other/init"
+ protocol: linux
+ kernel_path: boot():/limine/kernels/bbb-linux-bzImage
+ cmdline: init={store}/sys2/init quiet
++dtb_path: boot():/limine/dtbs/ddd-dtbs-vendor-board.dtb
+ module_path: boot():/limine/kernels/aaa-initrd-initrd
+ module_path: boot():/extra/initrd
+ module_path: boot():/limine/kernels/sys2-secrets"

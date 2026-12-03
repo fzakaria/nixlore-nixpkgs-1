@@ -1,71 +1,18 @@
-From: =?utf-8?q?=C3=89douard_Lopez?= <contact@edouard-lopez.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fishPlugins.fishtape_4: init at 4.1.1
-Date: Thu, 03 Dec 2026 10:47:31 +0000
-Message-ID: <597024.patch.fc8722d83706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.fishtape_4: init at 4.1.1
+Date: Thu, 03 Dec 2026 10:47:44 +0000
+Message-ID: <597024.r6168255736@nixpkgs.nixlore.dev>
 In-Reply-To: <597024@nixpkgs.nixlore.dev>
 References: <597024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024/commits/fc8722d83706254672cee650492665d65245510f
-X-GitHub-Login: edouard-lopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024#pullrequestreview-6168255736
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261203104744.341yyOJXjK8l9TWJ6vANlk6PX2k72nwxtuBPHz_dPU4@z>
 
-* Compare 4.1.1 to 3.0.1 https://github.com/jorgebucaran/fishtape/compare/3.0.1...4.1.1
-* Release notes for 4.0.0
-https://github.com/jorgebucaran/fishtape/releases/tag/4.0.0
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
 
-Hash obtained with:
-docker run --rm nixos/nix sh -c 'nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $(nix-prefetch-url --unpack https://github.com/jorgebucaran/fishtape/archive/refs/tags/4.1.1.tar.gz)'
----
- pkgs/shells/fish/plugins/default.nix    |  1 +
- pkgs/shells/fish/plugins/fishtape_4.nix | 27 +++++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/fishtape_4.nix
-
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index cc62f7e0adff..9fd4b2d90b37 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -44,6 +44,7 @@ lib.makeScope newScope (
-     # but both versions are used in the tests of different other plugins.
-     fishtape = callPackage ./fishtape.nix { };
-     fishtape_3 = callPackage ./fishtape_3.nix { };
-+    fishtape_4 = callPackage ./fishtape_4.nix { };
- 
-     fish-you-should-use = callPackage ./fish-you-should-use.nix { };
- 
-diff --git a/pkgs/shells/fish/plugins/fishtape_4.nix b/pkgs/shells/fish/plugins/fishtape_4.nix
-new file mode 100644
-index 000000000000..ca5b4eedd44b
---- /dev/null
-+++ b/pkgs/shells/fish/plugins/fishtape_4.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildFishPlugin, fetchFromGitHub, }:
-+buildFishPlugin (finalAttrs: {
-+  pname = "fishtape";
-+  version = "4.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "fishtape";
-+    tag = finalAttrs.version;
-+    hash = "sha256-kkbAUDPC+PfqzzgLUEwazK70lBjda8XCh22WSg8Ip+Q=";
-+  };
-+
-+  checkFunctionDirs = [ "./functions" ]; # fishtape is introspective
-+  checkPhase = ''
-+    fishtape tests/*.fish
-+  '';
-+
-+  meta = {
-+    description = "100% pure-Fish test runner";
-+    homepage = "https://github.com/jorgebucaran/fishtape";
-+    license = lib.licenses.mit;
-+    changelog =
-+      "https://github.com/jorgebucaran/fishtape/releases/tag/${finalAttrs.src.tag}";
-+    maintainers = with lib.maintainers; [ edouard-lopez ];
-+
-+  };
-+})
+Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then target the correct branch (probably `release-*` or `master`) instead.

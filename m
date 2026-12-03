@@ -1,35 +1,71 @@
 From: =?utf-8?q?=C3=89douard_Lopez?= <contact@edouard-lopez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add edouard-lopez
-Date: Thu, 03 Dec 2026 10:47:30 +0000
-Message-ID: <597024.patch.bcc8b6835014@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fishPlugins.fishtape_4: init at 4.1.1
+Date: Thu, 03 Dec 2026 10:47:31 +0000
+Message-ID: <597024.patch.fc8722d83706@nixpkgs.nixlore.dev>
 In-Reply-To: <597024@nixpkgs.nixlore.dev>
 References: <597024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024/commits/bcc8b68350146bbd9156bcce6b0fb20e47a95bbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024/commits/fc8722d83706254672cee650492665d65245510f
 X-GitHub-Login: edouard-lopez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+* Compare 4.1.1 to 3.0.1 https://github.com/jorgebucaran/fishtape/compare/3.0.1...4.1.1
+* Release notes for 4.0.0
+https://github.com/jorgebucaran/fishtape/releases/tag/4.0.0
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 110ae4a64860..3cce7da55d0b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8365,6 +8365,12 @@
-     github = "edoars";
-     githubId = 44139791;
-   };
-+  edouard-lopez = {
-+    name = "Édouard Lopez";
-+    github = "edouard-lopez";
-+    githubId = 1212392;
-+    email = "list+nix@edouard-lopez.com";
+Hash obtained with:
+docker run --rm nixos/nix sh -c 'nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $(nix-prefetch-url --unpack https://github.com/jorgebucaran/fishtape/archive/refs/tags/4.1.1.tar.gz)'
+---
+ pkgs/shells/fish/plugins/default.nix    |  1 +
+ pkgs/shells/fish/plugins/fishtape_4.nix | 27 +++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/fishtape_4.nix
+
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index cc62f7e0adff..9fd4b2d90b37 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -44,6 +44,7 @@ lib.makeScope newScope (
+     # but both versions are used in the tests of different other plugins.
+     fishtape = callPackage ./fishtape.nix { };
+     fishtape_3 = callPackage ./fishtape_3.nix { };
++    fishtape_4 = callPackage ./fishtape_4.nix { };
+ 
+     fish-you-should-use = callPackage ./fish-you-should-use.nix { };
+ 
+diff --git a/pkgs/shells/fish/plugins/fishtape_4.nix b/pkgs/shells/fish/plugins/fishtape_4.nix
+new file mode 100644
+index 000000000000..ca5b4eedd44b
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/fishtape_4.nix
+@@ -0,0 +1,27 @@
++{ lib, buildFishPlugin, fetchFromGitHub, }:
++buildFishPlugin (finalAttrs: {
++  pname = "fishtape";
++  version = "4.1.1";
++
++  src = fetchFromGitHub {
++    owner = "jorgebucaran";
++    repo = "fishtape";
++    tag = finalAttrs.version;
++    hash = "sha256-kkbAUDPC+PfqzzgLUEwazK70lBjda8XCh22WSg8Ip+Q=";
 +  };
-   edrex = {
-     email = "ericdrex@gmail.com";
-     github = "edrex";
++
++  checkFunctionDirs = [ "./functions" ]; # fishtape is introspective
++  checkPhase = ''
++    fishtape tests/*.fish
++  '';
++
++  meta = {
++    description = "100% pure-Fish test runner";
++    homepage = "https://github.com/jorgebucaran/fishtape";
++    license = lib.licenses.mit;
++    changelog =
++      "https://github.com/jorgebucaran/fishtape/releases/tag/${finalAttrs.src.tag}";
++    maintainers = with lib.maintainers; [ edouard-lopez ];
++
++  };
++})

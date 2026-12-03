@@ -1,54 +1,50 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] desktopToDarwinBundle: use magick instead of magick convert
-Date: Thu, 03 Dec 2026 07:56:13 +0000
-Message-ID: <596951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] desktopToDarwinBundle: use magick instead of magick convert
+Date: Thu, 03 Dec 2026 07:56:14 +0000
+Message-ID: <596951.patch.bb2b940ba136@nixpkgs.nixlore.dev>
+In-Reply-To: <596951@nixpkgs.nixlore.dev>
+References: <596951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951/commits/bb2b940ba136a5cbf4527f3949b79444cc4434c7
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261203075613.QXbDO546JIp-lgckMRYBCY3_pRuvYaF2vDkGQvDxgWg@z>
 
-Fix this warning when using `desktopToDarwinBundle`:
-```
-WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"
-```
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596951
-base-commit: ca1c0773c97ad4a4da808d53210198f0aea9b576
+ pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+index 6790754f740a..87b89c4294b9 100644
+--- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
++++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+@@ -91,7 +91,7 @@ convertIconTheme() {
+         local dim=$((iconSize * scale))
+ 
+         echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
+-        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
++        magick "$in" -scale "${dim}x${dim}" -units PixelsPerInch -density "$density" "$out"
+         convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
+     }
+ 
+@@ -107,7 +107,7 @@ convertIconTheme() {
+ 
+             echo "desktopToDarwinBundle: rasterizing svg $in to $out, size $dim" >&2
+             rsvg-convert --keep-aspect-ratio --width "$dim" --height "$dim" "$in" --output "$out"
+-            magick convert -density "$density" -units PixelsPerInch "$out" "$out"
++            magick "$out" -units PixelsPerInch -density "$density" "$out"
+             convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
+         else
+             return 1
+@@ -167,7 +167,7 @@ convertIconTheme() {
+                 case $type in
+                     fixed)
+                         local density=$((72 * scale))x$((72 * scale))
+-                        magick convert -density "$density" -units PixelsPerInch "$icon" "$result"
++                        magick "$icon" -units PixelsPerInch -density "$density" "$result"
+                         convertIfUnsupportedIcon "$result" "$iconSize" "$scale"
+                         foundIcon=OTHER
+                         ;;

@@ -1,12 +1,12 @@
 From: "Polyfloyd" <floyd@polyfloyd.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kore: 4.2.3 -> 4.3.0 (#583081)
-Date: Fri, 04 Dec 2026 13:07:28 +0000
-Message-ID: <597494.patch.ad5bc4bf76bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kore: add updateScript
+Date: Fri, 04 Dec 2026 13:07:29 +0000
+Message-ID: <597494.patch.b018d17283ba@nixpkgs.nixlore.dev>
 In-Reply-To: <597494@nixpkgs.nixlore.dev>
 References: <597494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597494/commits/ad5bc4bf76bd1965d9682f97b25897d8201b0513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597494/commits/b018d17283ba53562fdf628b2b4dbabc68b260fe
 X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/ko/kore/package.nix | 22 +++-------------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+ pkgs/by-name/ko/kore/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/ko/kore/package.nix b/pkgs/by-name/ko/kore/package.nix
-index b04a8ffa16cf..667a7dd73922 100644
+index 667a7dd73922..602ad1c12a35 100644
 --- a/pkgs/by-name/ko/kore/package.nix
 +++ b/pkgs/by-name/ko/kore/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   openssl,
+@@ -6,6 +6,7 @@
    curl,
    libpq,
-@@ -11,26 +10,15 @@
+   yajl,
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "kore";
--  version = "4.2.3";
-+  version = "4.3.0";
+@@ -55,6 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "jorisvink";
-     repo = "kore";
--    rev = finalAttrs.version;
--    sha256 = "sha256-p0M2P02xwww5EnT28VnEtj5b+/jkPW3YkJMuK79vp4k=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-w72p9fvHqAsNTcFyg3B/QynxZsMXTU4D74+Z6jc3gGw=";
-   };
+   enableParallelBuilding = true;
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/jorisvink/kore/commit/978cb0ab79c9c939c35996f34f7d835f9c671831.patch";
--      hash = "sha256-uHTWiliM4m2i9/6GQQfnAo31XBXd/2+fzysPeNo2dQ0=";
--    })
--    (fetchpatch {
--      url = "https://github.com/jorisvink/kore/commit/6122affe22bf676eed0f544e421c53699aa7a2e2.patch";
--      hash = "sha256-xaiUOjBJPEgEwwuseXe6VbOTkOCKdQ5tuwDdL7DojHM=";
--    })
--  ];
--
-   buildInputs = [
-     openssl
-     curl
-@@ -52,10 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "DEBUG=1"
-   ];
- 
--  preBuild = ''
--    make platform.h
--  '';
--
-   env.NIX_CFLAGS_COMPILE = toString (
-     [
-       "-Wno-error=deprecated-declarations"
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=^(\\d+\\.\\d+\\.\\d+)$" ];
++  };
++
+   meta = {
+     # last successful hydra build on darwin was in 2025
+     broken = stdenv.hostPlatform.isDarwin;

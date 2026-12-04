@@ -1,47 +1,33 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] mepo: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:16:03 +0000
-Message-ID: <601095.patch.679a6bab2f21@nixpkgs.nixlore.dev>
-In-Reply-To: <601095@nixpkgs.nixlore.dev>
-References: <601095@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
+Date: Fri, 04 Dec 2026 11:43:49 +0000
+Message-ID: <597473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601095/commits/679a6bab2f2117455be925122463798877332ecc
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204114349.LxjJPYgmMOj-fk2Z1hiS2PNl7GaiUvBgkQdfBZIG3oE@z>
+
+This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
+
+##### Important breakages
+_nothing so far :-)_
 
 ---
- pkgs/by-name/me/mepo/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/me/mepo/package.nix b/pkgs/by-name/me/mepo/package.nix
-index d2fc9166a9ce..ba61ed75eda2 100644
---- a/pkgs/by-name/me/mepo/package.nix
-+++ b/pkgs/by-name/me/mepo/package.nix
-@@ -6,6 +6,7 @@
-   SDL2_gfx,
-   SDL2_image,
-   SDL2_ttf,
-+  bashNonInteractive,
-   busybox,
-   curl,
-   geoclue2-with-demo-agent,
-@@ -32,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-1NE8lADvcxWGi01kxYW2tCOhnVee+T76ITvwSj6M5DM=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-   nativeBuildInputs = [
-     pkg-config
-     zig_0_14
-@@ -39,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of mepo_*.sh scripts
-     curl
-     SDL2
-     SDL2_gfx
+GitHub: https://github.com/NixOS/nixpkgs/pull/597473
+base-commit: 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17

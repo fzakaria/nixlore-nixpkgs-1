@@ -1,15 +1,16 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opence-unwrapped: 410 -> 534
-Date: Fri, 11 Dec 2026 22:36:14 +0000
-Message-ID: <601062.patch.6fe295bc25d2@nixpkgs.nixlore.dev>
-In-Reply-To: <601062@nixpkgs.nixlore.dev>
-References: <601062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibcLocales: keep glibc's license
+Date: Fri, 04 Dec 2026 23:19:10 +0000
+Message-ID: <597557.r6198243279@nixpkgs.nixlore.dev>
+In-Reply-To: <597557@nixpkgs.nixlore.dev>
+References: <597557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601062/commits/6fe295bc25d26ba9060b330902f3ea794827c2f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597557#pullrequestreview-6198243279
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204231910.iO6ej3UuIT1km1yio9cvHbAvj3vE7n8wZum9SB0xlYA@z>
 
-[nixlore: commit 6fe295bc25d26ba9060b330902f3ea794827c2f2 is not available, so this message has no patch.]
+Please keep the original checkbox list, including the AI policy which must be validated. Make sure to read it, and makes sure you are satisfying its requirements.

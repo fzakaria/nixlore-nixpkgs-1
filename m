@@ -1,43 +1,54 @@
-From: "Ralph Seichter" <ralph@seichter.de>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stown: 1.2.1 -> 1.3.0
-Date: Fri, 11 Dec 2026 20:14:57 +0000
-Message-ID: <600998.patch.05643d3655d5@nixpkgs.nixlore.dev>
-In-Reply-To: <600998@nixpkgs.nixlore.dev>
-References: <600998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nip4: init at 9.2.3
+Date: Fri, 04 Dec 2026 12:21:26 +0000
+Message-ID: <597477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600998/commits/05643d3655d5115fbb738fedadf9b20bea7b608d
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597477
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204122126.2eYI8nVQwiLqIgEnvCja-3-rUUdn1SVRlIDOaSNJtY4@z>
 
-Update by maintainer, manually triggered.
+Waiting for https://github.com/NixOS/nixpkgs/pull/595694
 
-Signed-off-by: Ralph Seichter <github@seichter.de>
+nip2 was removed in https://github.com/NixOS/nixpkgs/pull/545988
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/st/stown/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/stown/package.nix b/pkgs/by-name/st/stown/package.nix
-index 7c8458f61a50..39b6601050dc 100644
---- a/pkgs/by-name/st/stown/package.nix
-+++ b/pkgs/by-name/st/stown/package.nix
-@@ -7,7 +7,7 @@
-   nix-update-script,
- }:
- let
--  version = "1.2.1";
-+  version = "1.3.0";
- in
- python3Packages.buildPythonApplication {
-   pname = "stown";
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication {
-     owner = "rseichter";
-     repo = "stown";
-     tag = version;
--    hash = "sha256-B3gNFVeMRvN+bqBNCBLU1YqjGVz9wCbHUknWTTU8S6A=";
-+    hash = "sha256-elHWzGIH13Y7UZcSFM5B6+Qs3Ng0Sxgl8BJ92kPxlXw=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/597477
+base-commit: f645963435e32b2c066914b8174c463fe3011723

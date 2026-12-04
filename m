@@ -1,15 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inkscape: fails to launch on aarch64-darwin
-Date: Wed, 04 Nov 2026 22:43:07 +0000
-Message-ID: <383860.closed.1793832187@nixpkgs.nixlore.dev>
-In-Reply-To: <383860@nixpkgs.nixlore.dev>
-References: <383860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitMinimal: fix compilation on OpenBSD
+Date: Fri, 04 Dec 2026 04:37:41 +0000
+Message-ID: <384006.c7401450995@nixpkgs.nixlore.dev>
+In-Reply-To: <384006@nixpkgs.nixlore.dev>
+References: <384006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383860
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384006#issuecomment-7401450995
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+git fixed this upstream a while ago in git/git@35ec1e2

@@ -1,15 +1,33 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.virtualjaguar: 3.13.1 -> 3.15.0
-Date: Fri, 11 Dec 2026 12:08:44 +0000
-Message-ID: <600759.patch.e43d38cbb88f@nixpkgs.nixlore.dev>
-In-Reply-To: <600759@nixpkgs.nixlore.dev>
-References: <600759@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2026-12-04 (not a full one)
+Date: Fri, 04 Dec 2026 11:43:49 +0000
+Message-ID: <597473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600759/commits/e43d38cbb88f66deabe959c1a4dc4be7e932933d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597473
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261204114349.8sZXeZte_1EalgRTmGJxX0eWBzdGdAGZrFi_cHt8NZg@z>
 
-[nixlore: commit e43d38cbb88f66deabe959c1a4dc4be7e932933d is not available, so this message has no patch.]
+This isn't a usual staging-next.  Basically it picks [the last `staging-next-26.11`](https://github.com/NixOS/nixpkgs/pull/592855).  As 26.11 and unstable shouldn't differ by a large amount of rebuilds yet, this should be a relatively cheap way of getting many (security) fixes.
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/588926#issuecomment-7094839905
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/597473
+base-commit: 46d31243a813d1a664d4108a0a13e8c6342541ea

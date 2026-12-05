@@ -1,24 +1,16 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Sat, 05 Dec 2026 23:06:47 +0000
-Message-ID: <595331.rc4813878147@nixpkgs.nixlore.dev>
-In-Reply-To: <595331.patch.5dd3ccb38f4d@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev> <595331.patch.5dd3ccb38f4d@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 23:44:21 +0000
+Message-ID: <595331.c7447802522@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#discussion_r4813878147
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7447802522
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205230647.pS9xcSlh4FhZp16zJ5HMcR3UmqIjLN-hntoPpntiKmI@z>
+Message-ID: <20261205234421.qyKakHvuVEik0uYccYTuG6K0ahBIt5xEqJt2KmiKDr8@z>
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/tg_owt.nix
-> @@ -92,7 +94,9 @@ stdenv.mkDerivation {
->      apple-sdk_15
->    ];
->  
-> -  passthru.updateScript = unstableGitUpdater { };
-> +  passthru.updateScript = unstableGitUpdater {
-
-If there's an updater that could get a commit from a yaml file, getting it from tdesktop's snapcraft.yaml should provide better results, that's what flatpak package does.
+Two more rust dependencies in 7.5.1, tmath an tmarkdown, need to be built as separate dyn libs, this is kinda getting ridiculous....

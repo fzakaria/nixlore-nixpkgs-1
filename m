@@ -1,81 +1,45 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.16 -> 621.73.04
-Date: Sat, 05 Dec 2026 15:11:16 +0000
-Message-ID: <597965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.16 -> 621.73.04
+Date: Sat, 05 Dec 2026 15:11:17 +0000
+Message-ID: <597965.patch.c3e5ba800dac@nixpkgs.nixlore.dev>
+In-Reply-To: <597965@nixpkgs.nixlore.dev>
+References: <597965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597965/commits/c3e5ba800dac5c296ce55840e7449257f14fe854
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205151116.udi5veA2BuKZoESq0QX5_u6s1iSf_ZnZZq6B9rI3iY4@z>
-
-- December 11th, 2026 - Windows 621.61, Linux 621.73.04
-  - Fixes:
-    - Fix bugs and crashes with VK_KHR_pipeline_binary and ray tracing pipelines
-    - Fix a device loss when graphics pipeline libraries recreated from pipeline binaries are link-time optimized with a different pipeline layout
-    - Fix a crash when linking pipeline libraries that use independent-set layouts without an explicit pipeline layout
-    - Fix task and mesh shaders reading the wrong descriptor sets with VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT layouts
-    - Allow VK_IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR with linear tiling
-    - Vulkan Video decode fixes for VP9, H.265 and AV1, including an MMU fault in VP9 decode of streams that change resolution
-    - Video queries now report VK_QUERY_RESULT_STATUS_NOT_READY_KHR for results that are not yet available
-    - Fix some differences in device feature enables causing unnecessary shader cache misses
-    - Improve the performance of shaders that use descriptor heaps
-    - Vulkan Video encode surfaces are compressed by default only on Blackwell and newer GPUs
-- December 4th, 2026 - Windows 621.51, Linux 621.73.03
-  - New:
-    - [VK_KHR_maintenance12](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_KHR_maintenance12.html)
-    - [VK_EXT_cooperative_vector](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_EXT_cooperative_vector.html)
-    - [VK_EXT_shader_early_and_late_fragment_tests](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_EXT_shader_early_and_late_fragment_tests.html)
-    - [VK_EXT_vertex_address_binding_unrestricted](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_EXT_vertex_address_binding_unrestricted.html)
-    - [VK_NV_internal_handle](https://registry.khronos.org/vulkan/specs/latest/man/html/VK_NV_internal_handle.html)
-  - Fixes:
-    - Additional fixes for Vulkan CTS 1.4.7.1
-    - Fix GPU hangs and synchronization issues with barriers, events and back-to-back compute dispatches
-    - Fix vkCmdCopyQueryPoolResults returning stale results when VK_QUERY_RESULT_WAIT_BIT is not used
-    - Improve the stability of descriptor heaps
-    - Fix graphics pipeline library linking and pipeline binary keys
-    - Ray tracing fixes for pipeline libraries, acceleration structure builds and scratch buffer alignment
-    - Improve cooperative matrix performance and correctness
-    - SPIR-V compiler fixes for memory copies, variable pointers, subgroup broadcasts and shader execution reordering
-    - Vulkan Video fixes for H.264, H.265 and AV1 decode and encode
-    - Fix swapchain and present issues
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597965
-base-commit: d40feafe3caf478899a692b2f6f241158c2e2658
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index d26d0a9b27eb..3c2e7d7197c4 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -68,14 +68,14 @@ rec {
+   # Vulkan developer beta driver
+   # See here for more information: https://developer.nvidia.com/vulkan-driver
+   vulkan_beta = generic rec {
+-    version = "595.44.16";
+-    persistencedVersion = "595.45.04";
+-    settingsVersion = "595.45.04";
+-    sha256_64bit = "sha256-yCI8/jom9E2a9kBUK075B0yof+qHqkWBgVhG0l4hazE=";
+-    sha256_aarch64 = "sha256-Bg5wta9AVvk1JAss3fTvU9FJkTr1jcofjF9JDStCt2U=";
+-    openSha256 = "sha256-IuiWF0Sc9BJby7cd4/ThWuXffGPNbqXApTcW/lVbCso=";
+-    settingsSha256 = "sha256-Y45pryyM+6ZTJyRaRF3LMKaiIWxB5gF5gGEEcQVr9nA=";
+-    persistencedSha256 = "sha256-5FoeUaRRMBIPEWGy4Uo0Aho39KXmjzQsuAD9m/XkNpA=";
++    version = "621.73.04";
++    persistencedVersion = "620.85.02";
++    settingsVersion = "620.85.02";
++    sha256_64bit = "sha256-yfRVd5Oqh25vrM1PkwgeLA9IXLCBrDcIeC4lZx6ODk0=";
++    sha256_aarch64 = "sha256-KGlr79FmA2XN/9qhL8oqA9P23CujoyFRDeVfqLTQlHE=";
++    openSha256 = "sha256-sUZ09o6WxoZEsotp1Zda+pzkpFD1TdfcQ9j+jUQCJmU=";
++    settingsSha256 = "sha256-FNI2CPrH4Bwde4lHH4jiR8veuZLkz9mzJqnYfRRkMws=";
++    persistencedSha256 = "sha256-VpnStvOPKS7teaUY3enObBuDSaS4F1p71ZyXBV8T8as=";
+     url = "https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-${stdenv.hostPlatform.parsed.cpu.name}-${version}.run";
+   };
+ 

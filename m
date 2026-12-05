@@ -1,28 +1,18 @@
 From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thrive: init at 1.6.0
-Date: Sat, 05 Dec 2026 16:30:56 +0000
-Message-ID: <521762.rc4812014967@nixpkgs.nixlore.dev>
-In-Reply-To: <521762.rc4810509239@nixpkgs.nixlore.dev>
-References: <521762@nixpkgs.nixlore.dev> <521762.rc4810509239@nixpkgs.nixlore.dev>
+Date: Sat, 05 Dec 2026 16:32:21 +0000
+Message-ID: <521762.c7441389388@nixpkgs.nixlore.dev>
+In-Reply-To: <521762@nixpkgs.nixlore.dev>
+References: <521762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r4812014967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#issuecomment-7441389388
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205163056.BuJdx3GLzuzgRNv-5PVCJ6ANyW62Ze9yN_J-7a4UJl8@z>
+Message-ID: <20261205163221.i5pywp0GV6PEtss29AXTZk4aNjzzgMF1u-4UvGvMCfY@z>
 
-> diff --git a/pkgs/by-name/th/thrive/package.nix b/pkgs/by-name/th/thrive/package.nix
-> @@ -0,0 +1,358 @@
-> [...]
-> +          godot --headless --export-release "${exportPreset}" "builds/${exportOutput}" ${lib.optionalString isDarwin "&& ouch --yes decompress builds/Thrive.zip --dir builds"}
-> +
-> +          # .NET's DllImport resolves against filesystem paths, not the PCK.
-> +          # Collect all platform native libraries from the build tree and create
-> +          # unadorned symlinks so DllImport("thrive_native") etc. work.
-> +          mkdir --parents builds/native
-> +
-> +          nativeExtension=${if isLinux then "so" else "dylib"}
+> I'm not familiar with Godot games packaging but the amount of patching to the build system seems... excessive 
 
-wonderous
+If you have better ideas, let me know! It was dead annoying to work through everything, so all of the lines here have earned their place

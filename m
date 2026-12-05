@@ -1,89 +1,51 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libweaver: 0-unstable-2026-07-25 -> 0-unstable-2026-12-10
-Date: Fri, 23 Oct 2026 02:36:22 +0000
-Message-ID: <559334.c6356031591@nixpkgs.nixlore.dev>
-In-Reply-To: <559334@nixpkgs.nixlore.dev>
-References: <559334@nixpkgs.nixlore.dev>
+Subject: Inventory of Crypto libraries
+Date: Sat, 05 Dec 2026 20:43:10 +0000
+Message-ID: <598096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559334#issuecomment-6356031591
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598096
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261023023622.ovrFamKVhfLF7PIrGwPqIWUr330vfz5AsaKLFgMG2bg@z>
+Message-ID: <20261205204310.1W2XVh0Oo4QKePOVR7aXRI0n3bmntBq-0ILGt36jgDQ@z>
 
-## :x: `nixpkgs-review` result
+Following is a list of cryptographic libraries that are relevant to nixpkgs/NixOS, including maintenance state and PQC support. This is a snapshot in time, and will likely desync very soon, but we need an idea what we are working with. We should aim to have full (hybrid) PQC support next nixos release (27.05). The google timeline is to reject some non-PQC crypto starting mid-march, until then we should get most of these things to support or even default to PQC-safe algorithms like mldsa, mlkem, or ntru.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c11ea10`](https://github.com/Defelo/nixpkgs-review-gha/commit/c11ea10d993c0aab8a71f12b97c35a0c50b771d7))
 
-Command: `nixpkgs-review pr 559334`
-Commit: [`7a47b44afddfd4f748e1e8b5107e4b3a2ac69a46`](https://github.com/NixOS/nixpkgs/commit/7a47b44afddfd4f748e1e8b5107e4b3a2ac69a46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a47b44afddfd4f748e1e8b5107e4b3a2ac69a46..pull/559334/head))
-Merge: [`7c0c23874a58528a802a06e99de2fd72e9c95f78`](https://github.com/NixOS/nixpkgs/commit/7c0c23874a58528a802a06e99de2fd72e9c95f78)
-
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/39889788744/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/4n8kzawwvhdjhyyh88b7jl4wbnx9rm72-libweaver-0-unstable-2026-08-21
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/f0cq5w13zz0k4qpb3d2rvpybys33l0yf-libweaver-0-unstable-2026-08-21
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/6jwd28gihk3c15qaw7r56rny304z4c9v-libweaver-0-unstable-2026-08-21
-```
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- isle-portable
-
-  :white_check_mark: 1 package built:
-
-- libweaver
+| Library              | Version in nixpkgs | Version upstream                                                            | Supports PQC                                                                                       | Prefers/Defaults PQC | Rebuilds (`x86_64-linux`) | EOL date   | Maintenance state                                                                                          |
+| -------------------- | ------------------ | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------- | ------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------- |
+| `openssl`            | 3.5.10             | 3.5.10, [pr](https://github.com/NixOS/nixpkgs/pull/596132)                  | mlkem, mldsa, hybrid+mlkem                                                                         |                      | 64617                     | 2030-04-08 | needs migration to `openssl_4_1`, cc @whispersofthedawn                                                    |
+| `openssl_4_1`        | 4.1.1              | 4.1.1, [pr](https://github.com/NixOS/nixpkgs/pull/596125)                   | mldsa, mlkem, hybrid+mlkem                                                                         |                      | 10                        | 2027-11-23 |                                                                                                            |
+| `openssl_oqs`        | 3.5.9              |                                                                             | yes                                                                                                |                      | 1                         |            | [removal PR](https://github.com/NixOS/nixpkgs/pull/598125)                                                 |
+| `openssl_legacy`     | 3.5.9              |                                                                             |                                                                                                    |                      | 1                         |            | [removal PR](https://github.com/NixOS/nixpkgs/pull/598122)                                                 |
+| `libressl`           | 4.4.1              | 4.4.1                                                                       | mlkem768+X25519                                                                                    | yes                  | 17                        | 2027-10-04 |                                                                                                            |
+| `libressl_4_3`       | 4.3.5              | 4.3.5                                                             | mlkem768+X25519                                                                                    |                      | 1                         | 2027-04-18 | needs drop (no users in tree)                                                                              |
+| `openssh`            | 10.6p2             | 10.6p2                                                                      | hybrid mldsa44+ed25519, mlkem768+X25519, sntrup761+X25519                                          |                      | 2846                      |            |                                                                                                            |
+| `libssh`             | 0.12.2             |                                                                             |                                                                                                    |                      | 6600                      |            | unmaintained                                                                                               |
+| `libssh2`            | 1.11.1             |                                                                             |                                                                                                    |                      | 56260                     |            | unmaintained                                                                                               |
+| `age`                | 1.4.0              | 1.4.0, [pr](https://github.com/NixOS/nixpkgs/pull/596128)                   | hybrid mlkem768+p256                                                                               | yes                  | 3                         |            |                                                                                                            |
+| `rage`               | 0.13.0             | 0.13.0, [pr](https://github.com/NixOS/nixpkgs/pull/596232)                  | hybrid mlkem768+p256                                                                               | yes                  | 2                         |            |                                                                                                            |
+| `age-plugin-yubikey` | 0.6.0              | 0.6.0, [pr](https://github.com/NixOS/nixpkgs/pull/596923)                   | hybrid mlkem768+p256                                                                               |                      | 1                         |            |                                                                                                            |
+| `gnutls`             | 3.8.13             | 3.8.13                                                                      | via leancrypto, [pr](https://github.com/NixOS/nixpkgs/pull/388091)                                 |                      | 33454                     |            |                                                                                                            |
+| `mbedtls`            | 3.6.7              | 3.6.8, [pr](https://github.com/NixOS/nixpkgs/pull/598090), security release | no                                                                                                 |                      | 6569                      | 2027-03-28 | upstream maintenance change, needs migration to `mbedtls_4`                                                |
+| `mbedtls_4`          | 4.2.0              | 4.3.0, [pr](https://github.com/NixOS/nixpkgs/pull/598090), security release | no; mldsa and mlkem is [planned](https://github.com/Mbed-TLS/mbedtls/issues/9803)                  |                      | 22                        |            | upstream maintenance change, missing security fixes in nixpkgs                                             |
+| `gnupg`              | 2.4.9              | deliberately frozen in nixpkgs                                              | no                                                                                                 | N.A.                 | 1319                      |            | Werner Koch special (we have freepg patches)                                                               |
+| `gnupg_2_5`          | N.A.               | 2.5.19, [pr](https://github.com/NixOS/nixpkgs/pull/515601)                  | yes                                                                                                |                      | N.A.                      |            | No freepg patches yet                                                                                      |
+| `libgcrypt`          | 1.12.4             | 1.12.4                                                                      |mldsa, mlkem, sntrup                                                                                                    |                      | 2158                      |            |                                                                                                            |
+| `aws-lc`             | 5.15.0             | 5.15.0 [pr](https://github.com/NixOS/nixpkgs/pull/590170)                   | yes, mlkem (+hybrid)                                                                               | yes                  | 992                       |            |                                                                                                            |
+| `boringssl`          | 0.20261105.0       | 0.20261105.0                                                                | hybrid mlkem768+X25519                                                                             |                      | 6                         |            |                                                                                                            |
+| `wolfssl`            | removed            |                                                                             |                                                                                                    |                      | N.A.                      |            | questionable license details                                                                               |
+| `rustls`             | ????               | 0.23.48                                                                     | yes, via backend (default aws-lc)                                                                  | since 0.23.48        | ????                      |            | needs crate re-locking                                                                                     |
+| `ring`               | ????               | 0.17.14                                                                     | no, [upstream issue](https://github.com/briansmith/ring/issues/2891)                               |                      | ????                      |            | explicitly experimental; [vendors](https://github.com/briansmith/ring/tree/main/crypto) parts of boringssl |
+| go crypto            |                    |                                                                             | mldsa44+ed25519, [upstream PR](https://github.com/golang/go/issues/82315)                          | yes, since 1.24      |                           |            |                                                                                                            |
+| `leancrypto`         | N.A.               | 1.9.1, [pr](https://github.com/NixOS/nixpkgs/pull/388091)                   | mlkem(+25519) ([full list](https://leancrypto.org/leancrypto/cryptographic_algorithms/index.html)) |                      | N.A.                      |            |                                                                                                            |
+| `ntbtls`             | 0.3.2              | 0.3.2                                                                       | almost certainly not                                                                               |                      | 1                         |            | no updates since 2024-01-12, [removal PR](https://github.com/NixOS/nixpkgs/pull/598374)                    |
+| `nettle`             | 3.10.2             | 3.10.2                                                                      | no                                                                                                 |                      | 33534                     |            | migrate to `nettle_4`, [pr](https://github.com/NixOS/nixpkgs/pull/598990)                                                                                      |
+| `nettle_4`           | 4.0                | 4.0                                                                         | no; mlkem768, mlkem1024, sntrup761 only on master                                                  |                      | 1                         |            |                                                                                                            |
+| `botan3`             | 3.14.1             | 3.14.1                                                                      | mldsa, mlkem                                                                                       |                      | 30                        |            |                                                                                                            |
+| `tailscale`          | 1.106.3            | 1.106.4 [pr](https://github.com/NixOS/nixpkgs/pull/597539)                  | mlkem768, since 1.106.3                                                                            |                      | 2                         |            | update needed                                                                                              |
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- isle-portable
-
-  :white_check_mark: 1 package built:
-
-- libweaver
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- isle-portable
-
-  :white_check_mark: 1 package built:
-
-- libweaver
+GitHub: https://github.com/NixOS/nixpkgs/issues/598096

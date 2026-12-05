@@ -1,53 +1,51 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] icmake: enable strictDeps, structuredAttrs, modernize
-Date: Sat, 05 Dec 2026 19:39:40 +0000
-Message-ID: <598075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] icmake: enable strictDeps, structuredAttrs, modernize
+Date: Sat, 05 Dec 2026 19:39:41 +0000
+Message-ID: <598075.patch.1048af87c8c6@nixpkgs.nixlore.dev>
+In-Reply-To: <598075@nixpkgs.nixlore.dev>
+References: <598075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598075/commits/1048af87c8c69bc76ec3fbef8bcd7bcae6d6da8d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205193940.gfYNy372APHtR7o2FOKfRGodUUDJVW31-IN7mNcd_Vc@z>
-
-No change in CA hash of the output (when cherry-picked onto master) because of the first commit.
-Second commit changes the shebangs in the examples.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261205193941.lWWGDAYSsIE-5L-v3GtSmwffuWI0-Yo55_KMZ_F1hv4@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/598075
-base-commit: cd808d879224026945743fff6bad7f4d9432c32e
+ pkgs/by-name/ic/icmake/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ic/icmake/package.nix b/pkgs/by-name/ic/icmake/package.nix
+index 41524d71eafa..6c870a6e5172 100644
+--- a/pkgs/by-name/ic/icmake/package.nix
++++ b/pkgs/by-name/ic/icmake/package.nix
+@@ -12,12 +12,15 @@ stdenv.mkDerivation (finalAttrs: {
+   version = "9.03.01";
+ 
+   src = fetchFromGitLab {
+-    hash = "sha256-XqIwIqgqVuKpee9F0kQue4tbKWh9iXUlxGJDwJNRIBc=";
+-    rev = finalAttrs.version;
+-    repo = "icmake";
+     owner = "fbb-git";
++    repo = "icmake";
++    tag = finalAttrs.version;
++    hash = "sha256-XqIwIqgqVuKpee9F0kQue4tbKWh9iXUlxGJDwJNRIBc=";
+   };
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   setSourceRoot = ''
+     sourceRoot=$(echo */icmake)
+   '';
+@@ -27,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   preConfigure = ''
+     patchShebangs ./
+-    substituteInPlace INSTALL.im --replace "usr/" ""
++    substituteInPlace INSTALL.im --replace-fail "usr/" ""
+   '';
+ 
+   buildPhase = ''

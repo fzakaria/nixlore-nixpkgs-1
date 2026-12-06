@@ -1,18 +1,22 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Sun, 06 Dec 2026 00:58:24 +0000
-Message-ID: <595331.c7448801438@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 02:05:46 +0000
+Message-ID: <595331.c7449678982@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7448801438
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7449678982
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206005824.8sskZDkOEBFaAJyqx7E5m4cO17DJXnQXyHZ3wXdfd_M@z>
+Message-ID: <20261206020546.Y9TYqoxrOPBt51u3rjFkcK_j7XPxQAKS9vYIDHBx5Lk@z>
 
-> , still need help for darwin, regarding the codesign or whatever thing for the widget sandbox
+> > , still need help for darwin, regarding the codesign or whatever thing for the widget sandbox
+> 
+> Can you provide the error?
 
-Can you provide the error?
+https://github.com/telegramdesktop/tdesktop/blob/b6595496ca487b5ab480243de8b7589d26d3769e/Telegram/cmake/widget_helper_identity.py#L59
+
+this part, the `codesign` binary provided by nixpkgs's `darwin.sigtool` does not implement the `--display` flag.

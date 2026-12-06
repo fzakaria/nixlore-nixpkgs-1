@@ -1,16 +1,23 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Sun, 06 Dec 2026 10:16:26 +0000
-Message-ID: <595331.c7455734097@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 20:44:03 +0000
+Message-ID: <595331.c7464610969@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7455734097
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7464610969
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206101626.T9jlv_GpheKK0wBaZrcZ75nteMk3m-3TL1KL5R6BndY@z>
+Message-ID: <20261206204403.dYfQ2t9rDoY0enPLKvJzXZESaNtzbB2VUn2AmNevo4A@z>
 
-can't check build on real hardware right now, no `x86_64-linux` / `aarch64-linux` on hands
+Ok the darwin part should also be fixed, now the only blocker is the missing license for tinylid.
+
+Please test the following features!
+
+1. voice call
+2. asr
+3. markdown/latex rendering
+4. html widgets

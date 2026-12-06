@@ -1,55 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sysdig-cli-scanner: 1.33.0 -> 1.34.0
-Date: Sat, 12 Dec 2026 09:41:29 +0000
-Message-ID: <601221.patch.1aa9ec8be9ad@nixpkgs.nixlore.dev>
-In-Reply-To: <601221@nixpkgs.nixlore.dev>
-References: <601221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyzotero: 1.13.0 -> 1.18.0
+Date: Sun, 06 Dec 2026 04:21:29 +0000
+Message-ID: <598197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601221/commits/1aa9ec8be9ad0b3e76c853578dc3b1a3ea40d97a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598197
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261206042129.WrRSoI0F_BgHurRmkXQRGIg0Y3aCFfXyt0-_mWv9_1w@z>
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../sysdig-cli-scanner.versions.nix            | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/sy/sysdig-cli-scanner/sysdig-cli-scanner.versions.nix b/pkgs/by-name/sy/sysdig-cli-scanner/sysdig-cli-scanner.versions.nix
-index 5c2ccb5d669a..b0c8e78cd6bd 100644
---- a/pkgs/by-name/sy/sysdig-cli-scanner/sysdig-cli-scanner.versions.nix
-+++ b/pkgs/by-name/sy/sysdig-cli-scanner/sysdig-cli-scanner.versions.nix
-@@ -1,23 +1,23 @@
- {
--  version = "1.33.0";
-+  version = "1.34.0";
- 
-   x86_64-linux = {
--    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.33.0/linux/amd64/sysdig-cli-scanner";
--    hash = "sha256-Ue2TeHnUB0ZWZpw1Fi/t2x0ndzVQJZuE0ZLJd35xUWk=";
-+    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.34.0/linux/amd64/sysdig-cli-scanner";
-+    hash = "sha256-FU1AWpznowkra93cu7cSFU84GsDpYherQmJRaZPBTkI=";
-   };
- 
-   aarch64-linux = {
--    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.33.0/linux/arm64/sysdig-cli-scanner";
--    hash = "sha256-w1jnvwq91VV+gGjv31WJEzQqdABl6M3QiYdZVdEqArc=";
-+    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.34.0/linux/arm64/sysdig-cli-scanner";
-+    hash = "sha256-HedVrcGTkQd3sjtVCa5FPvogMnOmXFhlRZVUqqC8WiE=";
-   };
- 
-   x86_64-darwin = {
--    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.33.0/darwin/amd64/sysdig-cli-scanner";
--    hash = "sha256-QiX8MTvFyXlcB9ly2JL28UL3FsR6o84UE8VohjNUw9M=";
-+    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.34.0/darwin/amd64/sysdig-cli-scanner";
-+    hash = "sha256-7kYZ+R/bd7WTAdcMDiAyRjATKd1x7G/Z4KwXQT3+EVE=";
-   };
- 
-   aarch64-darwin = {
--    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.33.0/darwin/arm64/sysdig-cli-scanner";
--    hash = "sha256-/8hkh7Wbo2k7nv0NjZs4JwSCiathnFbFeZcaz4DDowc=";
-+    url = "https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/1.34.0/darwin/arm64/sysdig-cli-scanner";
-+    hash = "sha256-FeazyFrHRDj9oYIO2MoVQQt5yc0yG616GKXx9NtVnhU=";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/598197
+base-commit: 270093f8ad8463f884779091a58522d632edfee6

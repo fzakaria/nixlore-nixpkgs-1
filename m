@@ -1,16 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Sun, 06 Dec 2026 00:55:54 +0000
-Message-ID: <595331.c7448770306@nixpkgs.nixlore.dev>
+Date: Sun, 06 Dec 2026 00:58:24 +0000
+Message-ID: <595331.c7448801438@nixpkgs.nixlore.dev>
 In-Reply-To: <595331@nixpkgs.nixlore.dev>
 References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7448770306
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7448801438
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261206005554.3A9KETAyps9JMQDpuJE0K5Gmsa2vEH9OlpPBkVJuV4k@z>
+Message-ID: <20261206005824.4cJPyuh9o1vTsGUkue0JgWoW5oCyQos6aKMfMTZrxiA@z>
 
-Build still going, but this should at least work on linux now, and won't break the forks, still need help for darwin, regarding the codesign or whatever thing for the widget sandbox.
+> , still need help for darwin, regarding the codesign or whatever thing for the widget sandbox
+
+Can you provide the error?

@@ -1,15 +1,17 @@
-From: "tburny" <tburny@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-away: init module
-Date: Wed, 11 Nov 2026 17:25:09 +0000
-Message-ID: <414594.c6802611227@nixpkgs.nixlore.dev>
-In-Reply-To: <414594@nixpkgs.nixlore.dev>
-References: <414594@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: drop deprecated Yubico packages
+Date: Sun, 06 Dec 2026 21:37:20 +0000
+Message-ID: <414651.c7465408180@nixpkgs.nixlore.dev>
+In-Reply-To: <414651@nixpkgs.nixlore.dev>
+References: <414651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/414594#issuecomment-6802611227
-X-GitHub-Login: tburny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/414651#issuecomment-7465408180
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be really great to get this merged
+Ran into this today. Happy to see that there is already a tracking issue for dropping these packages :)
+
+I opened #598472 to move the udev rules. I have `yubikey-personalization` also still have in my `services.udev.packages`in order to get the new yubikey-manager package to work.

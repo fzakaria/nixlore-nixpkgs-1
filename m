@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "preiter93" <preiter93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] equicord: 2026-11-21 -> 2026-12-05
-Date: Tue, 01 Dec 2026 14:18:18 +0000
-Message-ID: <596124.patch.74fd4273dccb@nixpkgs.nixlore.dev>
-In-Reply-To: <596124@nixpkgs.nixlore.dev>
-References: <596124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wireman: init at 0.6.0
+Date: Sun, 06 Dec 2026 16:20:09 +0000
+Message-ID: <598363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596124/commits/74fd4273dccbc71aeb573063d44c8e3a295cb818
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598363
+X-GitHub-Login: preiter93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261206162009.r9SOct-dxgq6DXV8pfVpeAl1djpAwwjy4cUR04Lenlo@z>
+
+wireman is a terminal UI client for gRPC that supports unary and streaming methods. It also comes with a CLI and an MCP server for AI agents.
+
+Homepage: https://github.com/preiter93/wireman
+
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 ---
- pkgs/by-name/eq/equicord/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
-index b4064446f04e..74a4f711a8d8 100644
---- a/pkgs/by-name/eq/equicord/package.nix
-+++ b/pkgs/by-name/eq/equicord/package.nix
-@@ -20,13 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
-   # the Equicord repository. Dates as tags (and automatic releases) were the compromise
-   # we came to with upstream. Please do not change the version schema (e.g., to semver)
-   # unless upstream changes the tag schema from dates.
--  version = "2026-11-21";
-+  version = "2026-12-05";
- 
-   src = fetchFromGitHub {
-     owner = "Equicord";
-     repo = "Equicord";
-     tag = finalAttrs.version;
--    hash = "sha256-LD0DdtnKFd8ir1CsASH8ghWaDQot9o18FVUOiuDD7IQ=";
-+    hash = "sha256-fxuS3yePPSBgyv/rgQ1k2DVN4egiCoaYPBrnH7/U4eQ=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+GitHub: https://github.com/NixOS/nixpkgs/pull/598363
+base-commit: b33ef3c24597ad408bb7aa2f837815bbafd260aa

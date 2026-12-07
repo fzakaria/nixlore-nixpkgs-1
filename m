@@ -1,21 +1,22 @@
 From: "r1w1s1" <r1w1s1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmono, openmono-nerd, openmono-kinky: init at 1.002
-Date: Fri, 04 Dec 2026 12:22:43 +0000
-Message-ID: <596814.c7411360388@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 21:09:39 +0000
+Message-ID: <596814.c7496209248@nixpkgs.nixlore.dev>
 In-Reply-To: <596814@nixpkgs.nixlore.dev>
 References: <596814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596814#issuecomment-7411360388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596814#issuecomment-7496209248
 X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204122243.i9VSvU8P9kQx5ky_buTVNTcPNOFUdwD-E_1hYFOjv8c@z>
+Message-ID: <20261207210939.MEWK3dAMRJv4H4jdKH1QkeW7fC5KF10e8E8PUT1yKJM@z>
 
-> nit (non-blocking): consider adding `passthru.updateScript` with `nix-update-script` + `--subpackage` so `r-ryantm` can bump all three `openmono` packages together in a single PR:
-> 
-> * Docs: [Automatic package updates](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates)
-> * Example: [`pkgs/by-name/pl/plemoljp/package.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/pl/plemoljp/package.nix)
+Re-ran `nixpkgs-review pr 596814` on `x86_64-linux`. All three packages built successfully:
 
-Thanks for the suggestion!!!
+- `openmono`
+- `openmono-kinky`
+- `openmono-nerd`
+
+No build failures.

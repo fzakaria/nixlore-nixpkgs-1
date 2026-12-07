@@ -1,42 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] imagemagick: 7.1.2-36 -> 7.1.2-37
-Date: Mon, 07 Dec 2026 07:54:31 +0000
-Message-ID: <598650.patch.3d68e153e65d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wand: fix tests with ImageMagick 7.1.2-37
+Date: Mon, 07 Dec 2026 07:54:32 +0000
+Message-ID: <598650.patch.f153b34f7f98@nixpkgs.nixlore.dev>
 In-Reply-To: <598650@nixpkgs.nixlore.dev>
 References: <598650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598650/commits/3d68e153e65d265394d9a275c9847cefd2dda25a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598650/commits/f153b34f7f98eb25042baae82e039d92ff006b6f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207075431.kH1P-ybe2NAHEMorvKqUIMlMvbjUIMA4p2Ym5OYW8DY@z>
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-36...7.1.2-37
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wand/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 941e1e1adadb..489851595e9d 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -69,13 +69,13 @@ assert libraqmSupport -> freetypeSupport;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-36";
-+  version = "7.1.2-37";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-yoyMyk6sDEF2Ee5Q60gZw6G7zKOr59ktE24wbg1KK4o=";
-+    hash = "sha256-pHnh/LzyxTYIkvrBu4L4ZsnWA1ZmnSPNyVjNYSvwLas=";
+diff --git a/pkgs/development/python-modules/wand/default.nix b/pkgs/development/python-modules/wand/default.nix
+index ac352ed8698b..c1bb243bf103 100644
+--- a/pkgs/development/python-modules/wand/default.nix
++++ b/pkgs/development/python-modules/wand/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   imagemagickBig,
+   pytestCheckHook,
+   setuptools,
+@@ -20,6 +21,14 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-Ckoa1d9Nh5tSQVmrcCkI/Xn/dEYaj/6gyMPnmO/Joao=";
    };
  
-   outputs = [
++  patches = [
++    (fetchpatch {
++      name = "imagemagick-7.1.2-37-compat.patch";
++      url = "https://github.com/emcconville/wand/commit/5478d93006ebeaec67cc38f105b3a7a7bb116c6a.patch";
++      hash = "sha256-ycAWZDNNSNYo4Z6To5WH+L3oCFS+pBYxMTVyV1lhkEU=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace wand/api.py --replace-fail \
+       "magick_home = os.environ.get('MAGICK_HOME')" \

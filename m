@@ -1,21 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netboxPlugins.netbox-diode: init at 1.19.2
-Date: Mon, 07 Dec 2026 17:01:09 +0000
-Message-ID: <374361.c7489620708@nixpkgs.nixlore.dev>
+Date: Mon, 07 Dec 2026 17:06:48 +0000
+Message-ID: <374361.c7489787695@nixpkgs.nixlore.dev>
 In-Reply-To: <374361@nixpkgs.nixlore.dev>
 References: <374361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374361#issuecomment-7489620708
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374361#issuecomment-7489787695
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'll also be off until the end of this month, so I'm afraid I won't have the time... I haven't tested modules in a while so I have to think about it some more and find a nice way to streamline it, since I'll be probably testing more of these in the future.
-> 
-> So, it took a bit longer. I guess [the main diode service](https://github.com/netboxlabs/diode/) needs to be packaged as well? That looks like a lot of work, as the service consist of different parts. I mean, the plugin is technically "working" (i.e. doesn't crash at first sight) but I haven't connected it to a diode service (as I currently don't have one running). I'll take a look if I have some spare time, but unfortunately I can't promise anything.
+> As long as we can test it with a diode service (running on debian, docker or whatever) and it's working, I think it's not a strict requirement to package diode for nix. Sure we cannot implement a nixos-test, but that is ok for now.
 
-As long as we can test it with a diode service (running on debian, docker or whatever) and it's working, I think it's not a strict requirement to package diode for nix. Sure we cannot implement a nixos-test, but that is ok for now.
+Well we might implement a rudimentary test to check for plugin to load correctly (as I did with [vcenter](https://github.com/NixOS/nixpkgs/pull/596159/changes/d990d133a2d984a1a6cf590d3667e8ad60676ffc)). I think it's better than nothing and it's a good starting point. Anyway, that can be done later.
 
-If you have the time and are willing to invest it I appreciate it, I currently cannot put any spare time into this one.
+LGTM, seems to be working but I'd bump to `1.19.2`.

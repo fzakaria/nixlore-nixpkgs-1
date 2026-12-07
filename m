@@ -1,60 +1,130 @@
-From: "r1w1s1" <r1w1s1@users.noreply.github.com>
+From: "Ricardson" <ricardsonwilliams@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprscreenshot: init at 0.1.0
-Date: Mon, 07 Dec 2026 23:41:42 +0000
-Message-ID: <599005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprscreenshot: init at 0.1.0
+Date: Mon, 07 Dec 2026 23:41:43 +0000
+Message-ID: <599005.patch.081b2547a3ae@nixpkgs.nixlore.dev>
+In-Reply-To: <599005@nixpkgs.nixlore.dev>
+References: <599005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005/commits/081b2547a3ae828562764f32f396b64997e1dd21
 X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207234142.W5T8tDgHqs5fMESQD-bmVpNJ1Qcf_dZEMsfkYlnyx6o@z>
 
-Add hyprscreenshot 0.1.0, a screenshot utility for Wayland.
-
-Depends on #598915 and #598969.
-
-### Testing
-
-- All 163 upstream tests passed in Release mode, including OCR tests.
-- nixpkgs-review: 1 package built successfully on x86_64-linux.
-- Manually tested on Hyprland, including OCR.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: ChatGPT (GPT-6.2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599005
-base-commit: b33ef3c24597ad408bb7aa2f837815bbafd260aa
+ pkgs/by-name/hy/hyprscreenshot/package.nix | 104 +++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyprscreenshot/package.nix
+
+diff --git a/pkgs/by-name/hy/hyprscreenshot/package.nix b/pkgs/by-name/hy/hyprscreenshot/package.nix
+new file mode 100644
+index 000000000000..bf67bc87c93c
+--- /dev/null
++++ b/pkgs/by-name/hy/hyprscreenshot/package.nix
+@@ -0,0 +1,104 @@
++{
++  lib,
++  gcc16Stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  cairo,
++  hyprtoolkit,
++  hyprutils,
++  libdrm,
++  libpng,
++  libxkbcommon,
++  pixman,
++  makeBinaryWrapper,
++  wl-clipboard,
++  libnotify,
++  tesseract5,
++  gtest,
++  ocrLanguages ? [ ],
++}:
++
++let
++  tesseract = tesseract5.override {
++    enableLanguages = lib.unique ([ "eng" ] ++ ocrLanguages);
++  };
++in
++
++gcc16Stdenv.mkDerivation (finalAttrs: {
++  pname = "hyprscreenshot";
++  version = "0.1.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "hyprwm";
++    repo = "hyprscreenshot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EuAXaDaZKIhgbDkSTRe5HjBANTQlgZPzIkAJ7zqvdDE=";
++  };
++
++  # Allow running tests in Release builds.
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "set(BUILD_TESTING OFF)" ""
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [
++    cairo
++    hyprtoolkit
++    hyprutils
++    libdrm
++    libpng
++    libxkbcommon
++    pixman
++  ];
++
++  checkInputs = [
++    gtest
++  ];
++
++  nativeCheckInputs = [
++    tesseract
++  ];
++
++  doCheck = true;
++
++  preCheck = ''
++    export LD_LIBRARY_PATH="${lib.makeLibraryPath [ tesseract ]}:$LD_LIBRARY_PATH"
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
++  ];
++
++  strictDeps = true;
++
++  postFixup = ''
++    wrapProgram $out/bin/hyprscreenshot \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          wl-clipboard
++          libnotify
++          tesseract
++        ]
++      }
++    # Tesseract is loaded dynamically at runtime.
++    patchelf --add-rpath ${lib.makeLibraryPath [ tesseract ]} $out/bin/.hyprscreenshot-wrapped
++  '';
++
++  meta = {
++    description = "Screenshot utility for Wayland";
++    homepage = "https://github.com/hyprwm/hyprscreenshot";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ r1w1s1 ];
++    teams = [ lib.teams.hyprland ];
++    mainProgram = "hyprscreenshot";
++    platforms = lib.platforms.linux;
++  };
++})

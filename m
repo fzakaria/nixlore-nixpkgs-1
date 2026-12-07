@@ -1,15 +1,15 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hyperscan: replace with `vectorscan`
-Date: Fri, 30 Oct 2026 21:16:20 +0000
-Message-ID: <310772.closed.1793394980@nixpkgs.nixlore.dev>
-In-Reply-To: <310772@nixpkgs.nixlore.dev>
-References: <310772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] betaflight-configurator: fixed app initialization and added multiple version support, added 10.9.0
+Date: Mon, 07 Dec 2026 22:32:13 +0000
+Message-ID: <310811.closed.1796682733@nixpkgs.nixlore.dev>
+In-Reply-To: <310811@nixpkgs.nixlore.dev>
+References: <310811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310772
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310811
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

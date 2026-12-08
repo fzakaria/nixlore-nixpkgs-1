@@ -1,15 +1,15 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: it-tools
-Date: Fri, 17 Jul 2026 06:25:38 +0000
-Message-ID: <348389.closed.1784269538@nixpkgs.nixlore.dev>
-In-Reply-To: <348389@nixpkgs.nixlore.dev>
-References: <348389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certbot-dns-azure: init at 2.5.0
+Date: Tue, 08 Dec 2026 13:13:28 +0000
+Message-ID: <348497.closed.1796735608@nixpkgs.nixlore.dev>
+In-Reply-To: <348497@nixpkgs.nixlore.dev>
+References: <348497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348389
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348497
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.

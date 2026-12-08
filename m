@@ -1,60 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vulners: 4.5.0 -> 4.6.1
-Date: Sat, 12 Dec 2026 10:59:09 +0000
-Message-ID: <601245.patch.5867d3945647@nixpkgs.nixlore.dev>
-In-Reply-To: <601245@nixpkgs.nixlore.dev>
-References: <601245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytensor: 3.3.8 -> 3.4.1; python3Packages.pymc: 6.4.0 -> 6.5.0
+Date: Tue, 08 Dec 2026 09:42:23 +0000
+Message-ID: <599144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601245/commits/5867d3945647f08b0632bc780b197b55bc55c49f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208094223.rnIA5D4PSmxfEoszN14yal5iG7Nv0I3Z6vQSqd2mY3Q@z>
 
-Changelog: https://github.com/vulnersCom/api/blob/refs/tags/v4.6.1/CHANGELOG.md
+- **python3Packages.pytensor: 3.3.8 -> 3.4.1** ([Diff](https://github.com/pymc-devs/pytensor/compare/rel-3.3.8...rel-3.4.1), [Changelog](https://github.com/pymc-devs/pytensor/releases/tag/rel-3.4.1))
+- **python3Packages.pymc: 6.4.0 -> 6.5.0** ([Diff](https://github.com/pymc-devs/pymc/compare/v6.4.0...v6.5.0), [Changelog](https://github.com/pymc-devs/pymc/releases/tag/v6.5.0))
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/vulners/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/vulners/default.nix b/pkgs/development/python-modules/vulners/default.nix
-index 45ea0d4c520b..96f98fb0aef7 100644
---- a/pkgs/development/python-modules/vulners/default.nix
-+++ b/pkgs/development/python-modules/vulners/default.nix
-@@ -8,9 +8,9 @@
-   httpx,
-   ijson,
-   isal,
-+  meteorjson,
-   nix-update-script,
-   opentelemetry-api,
--  orjson,
-   pydantic,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "vulners";
--  version = "4.5.0";
-+  version = "4.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vulnersCom";
-     repo = "api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QA7kcSytvcifF2Tyor4BfcAPGqizP4Fq0s9XDhzYr8k=";
-+    hash = "sha256-4Ntv7mTAR2AGyXYDTrwXQfLkLGOrEtshWR+CppI2acg=";
-   };
- 
-   postPatch = ''
-@@ -53,7 +53,7 @@ buildPythonPackage (finalAttrs: {
-     httpx
-     ijson
-     isal
--    orjson
-+    meteorjson
-     pydantic
-     stream-unzip
-     typing-extensions
+GitHub: https://github.com/NixOS/nixpkgs/pull/599144
+base-commit: 8475a7883491cb02b0dd5f45403512c0ef6c34a9

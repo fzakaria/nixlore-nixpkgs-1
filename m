@@ -1,54 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytensor: 3.3.8 -> 3.4.1
-Date: Tue, 08 Dec 2026 09:42:23 +0000
-Message-ID: <599144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytensor: 3.3.8 -> 3.4.1
+Date: Tue, 08 Dec 2026 09:42:24 +0000
+Message-ID: <599144.patch.5c76184e04d3@nixpkgs.nixlore.dev>
+In-Reply-To: <599144@nixpkgs.nixlore.dev>
+References: <599144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144/commits/5c76184e04d3ba54c96461d0ba87fc8665fc6caf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208094223.rWX-8AmJwa7JjCBzHa7WvmhfnM8QOhDBLdGjlbvuNec@z>
 
 Diff: https://github.com/pymc-devs/pytensor/compare/rel-3.3.8...rel-3.4.1
 
 Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-3.4.1
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599144
-base-commit: 8475a7883491cb02b0dd5f45403512c0ef6c34a9
+ pkgs/development/python-modules/pytensor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index 0195a01abd7d..652d85a56b6d 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -34,7 +34,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytensor";
+-  version = "3.3.8";
++  version = "3.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/pytensor/_version.py
+     '';
+-    hash = "sha256-gAFBjNcKQkKnAwqnNWILgKU7PvXmb6tOQQ/eKN7OuSE=";
++    hash = "sha256-I9JcZNlwtq5enWbWmkbMbYfzmM9kqaJscaOkqn6l070=";
+   };
+ 
+   build-system = [

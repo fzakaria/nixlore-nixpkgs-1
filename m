@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hypridle: only run the service on Hyprland
-Date: Wed, 11 Nov 2026 08:35:53 +0000
-Message-ID: <355416.closed.1794386153@nixpkgs.nixlore.dev>
-In-Reply-To: <355416@nixpkgs.nixlore.dev>
-References: <355416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] of-dl: init at 1.7.83
+Date: Tue, 08 Dec 2026 13:10:41 +0000
+Message-ID: <355262.c7517993318@nixpkgs.nixlore.dev>
+In-Reply-To: <355262@nixpkgs.nixlore.dev>
+References: <355262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355416
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355262#issuecomment-7517993318
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Upstream repo deleted by DMCA

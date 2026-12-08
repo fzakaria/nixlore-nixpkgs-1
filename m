@@ -1,52 +1,60 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taglib: enable structuredAttrs, modernize
-Date: Tue, 08 Dec 2026 11:40:42 +0000
-Message-ID: <599204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taglib: enable structuredAttrs, modernize
+Date: Tue, 08 Dec 2026 11:40:43 +0000
+Message-ID: <599204.patch.a4dc4637edc9@nixpkgs.nixlore.dev>
+In-Reply-To: <599204@nixpkgs.nixlore.dev>
+References: <599204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599204/commits/a4dc4637edc9457467850346d31599f4925442f6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208114042.u8BPKT3J26FQ4hlYm4Rs4VgVNkixuqgQk6GraDOsrQE@z>
-
-No change in CA hash of the output (when cherry-picked onto master, which is still at 2.3.1).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261208114043.ZLQZQb7Gf5xxX1msBPAL_4zVH-NgaQ3AUzhapTUIjgs@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599204
-base-commit: f74dc1b0afbc6f9f8e637cb992d83f8dc7c4a185
+ pkgs/by-name/ta/taglib/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ta/taglib/package.nix b/pkgs/by-name/ta/taglib/package.nix
+index 5ffaa2c167b8..16906b19e996 100644
+--- a/pkgs/by-name/ta/taglib/package.nix
++++ b/pkgs/by-name/ta/taglib/package.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "taglib";
+     repo = "taglib";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-8q7goHzzAfiqjy+l1gtSVhiLIuwzbcKa3qywtnj1f9s=";
+   };
+ 
+@@ -32,7 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
+   ];
+ 
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  passthru.tests = {
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++    cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++  };
++
++  __structuredAttrs = true;
+ 
+   meta = {
+     homepage = "https://taglib.org/";
+@@ -53,6 +62,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "taglib"
+       "taglib_c"
+     ];
++    cmakeConfigModules = [
++      "taglib"
++    ];
+     platforms = lib.platforms.all;
+   };
+ })

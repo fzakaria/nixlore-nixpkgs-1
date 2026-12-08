@@ -1,31 +1,54 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] godot3-mono: inherit updateScript from godot3
-Date: Fri, 11 Dec 2026 12:32:45 +0000
-Message-ID: <600773.patch.f3bd2af6383a@nixpkgs.nixlore.dev>
-In-Reply-To: <600773@nixpkgs.nixlore.dev>
-References: <600773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.9-a.4
+Date: Tue, 08 Dec 2026 12:45:16 +0000
+Message-ID: <599227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600773/commits/f3bd2af6383ab601f9301a3fd54e4dc7c5b07ec2
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208124516.pltmkpcaHbzN7iW4tIyJhstafITQqpiXH6CUA0VmZ68@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Updated iw4x-launcher from version 1.1.6 to 1.1.9-a.4.
+
+This update includes a change in the build pipeline because the project went from rust to the build2 system. Unfortunately, build2 projects are not well supported at the moment and the bdep tool fetch dependencies from the internet so the derivation is quite manual.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/tools/godot/3/mono/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/godot/3/mono/default.nix b/pkgs/development/tools/godot/3/mono/default.nix
-index 5d0490f660c2..f247c0634e9d 100644
---- a/pkgs/development/tools/godot/3/mono/default.nix
-+++ b/pkgs/development/tools/godot/3/mono/default.nix
-@@ -51,6 +51,7 @@
-       installedGodotShortcutDisplayName = "Godot Engine (Mono) 3";
- 
-       passthru = {
-+        inherit (base.passthru) updateScript;
-         make-deps = callPackage ./make-deps.nix { };
-       };
-     }
+GitHub: https://github.com/NixOS/nixpkgs/pull/599227
+base-commit: 054505e67ce321cdfb51cd0e6b8eeb4f3b1b2901

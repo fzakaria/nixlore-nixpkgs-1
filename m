@@ -1,18 +1,28 @@
 From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.8
-Date: Tue, 08 Dec 2026 14:25:48 +0000
-Message-ID: <599227.c7520016387@nixpkgs.nixlore.dev>
-In-Reply-To: <599227@nixpkgs.nixlore.dev>
-References: <599227@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 14:28:08 +0000
+Message-ID: <599227.rc4842270166@nixpkgs.nixlore.dev>
+In-Reply-To: <599227.patch.35ec122296ab@nixpkgs.nixlore.dev>
+References: <599227@nixpkgs.nixlore.dev> <599227.patch.35ec122296ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#issuecomment-7520016387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#discussion_r4842270166
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208142548.SVVEaMgzBz5zg5d3-OjeAh3HTT439wLzdu9Zdjv7PQU@z>
+Message-ID: <20261208142808.OZk8mxgAd0tGbSxW7wPiYADvPzockbSTM7joQVyWUPw@z>
 
-Looking at the package, you should really move that dependency pulling into a seperate file instead of clogging up the package definition with it. It's pretty standard to have a seperate file for dependencies like this
+> diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
+> @@ -1,32 +1,276 @@
+> [...]
+> +    runHook preConfigure
+> +
+> +    bpkg create -d build-dir cc config.cxx="$CXX" config.install.root="$out"
+> +
+> +    runHook postConfigure
+> +  '';
+> +
+> +  # Build phase, where the dependencies need to be injected.
 
-You just also have to remember if you don't want to open a new pr for every update you also need a way to script an auto update
+Why are you commenting describing the build phase?

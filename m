@@ -1,19 +1,55 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus broker errors "ignoring duplicate name"
-Date: Mon, 05 Oct 2026 14:22:59 +0000
-Message-ID: <303078.c5996426817@nixpkgs.nixlore.dev>
-In-Reply-To: <303078@nixpkgs.nixlore.dev>
-References: <303078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytensor: 3.3.8 -> 3.4.1; python3Packages.pymc: 6.4.0 -> 6.5.0
+Date: Tue, 08 Dec 2026 09:42:23 +0000
+Message-ID: <599144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-5996426817
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208094223.Q1tuiZmcOTaBcjmrwaOLE8A3B0USmNQiEoVkQ85_QgM@z>
 
-> since D-Bus is a fairly fundamental library, rebuilding it could potentially trigger rebuilds of quite a few dependent packages as well.
+- **python3Packages.pytensor: 3.3.8 -> 3.4.1** ([Diff](https://github.com/pymc-devs/pytensor/compare/rel-3.3.8...rel-3.4.1), [Changelog](https://github.com/pymc-devs/pytensor/releases/tag/rel-3.4.1))
+- **python3Packages.pymc: 6.4.0 -> 6.5.0** ([Diff](https://github.com/pymc-devs/pymc/compare/v6.4.0...v6.5.0), [Changelog](https://github.com/pymc-devs/pymc/releases/tag/v6.5.0))
 
-(You're right about libdbus being widely used, but dependent packages get that via `pkgs.dbus`, which we don't need to touch: the approach from https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-4698342707 only has to rebuild NixOS's `services.dbus.brokerPackage`, which doesn't cause slow rebuilds. And in the other direction, dbus-broker's dependency tree isn't that large, so rebuilds aren't all that frequent either.
+🤖 PR description updated with [Claude Code](https://claude.com/claude-code)
 
-But yeah, at this point there's no perfect solution: my patch filters out just the actually harmless cases (but has to patch dbus-broker), #549241 needs changes to other NixOS modules to not break functionality and can't fix NixOS / home-manager collisions, while filtering the log message entirely can (in theory, it's not _that_ likely a problem) silence the warning even if it involves two conflicting config files for the same name that are actually different.)
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599144
+base-commit: 8475a7883491cb02b0dd5f45403512c0ef6c34a9

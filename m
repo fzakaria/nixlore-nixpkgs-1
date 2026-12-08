@@ -1,15 +1,15 @@
-From: "srd424" <srd424@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libpsl cannot be cross-compiled on netbsd
-Date: Thu, 27 Aug 2026 09:49:03 +0000
-Message-ID: <344423.c5437287969@nixpkgs.nixlore.dev>
-In-Reply-To: <344423@nixpkgs.nixlore.dev>
-References: <344423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ngs-tools, python312Packages.ngs-tools: init at 1.8.5
+Date: Tue, 08 Dec 2026 13:21:21 +0000
+Message-ID: <344240.c7518276511@nixpkgs.nixlore.dev>
+In-Reply-To: <344240@nixpkgs.nixlore.dev>
+References: <344240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344423#issuecomment-5437287969
-X-GitHub-Login: srd424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344240#issuecomment-7518276511
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OOI, https://github.com/NixOS/nix/blob/aa9d7cdc4a913fc4ced56af5f12cfffbed5141d7/flake.nix#L52-L53 still shows the netbsd as disabled - is it possible to re-enable?
+Also does not meet our guidelines: only 12 GitHub stars, unmaintained upstream for 2 years and not packaged anywhere else https://repology.org/project/python%3Angs-tools/versions

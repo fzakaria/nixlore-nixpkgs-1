@@ -1,55 +1,42 @@
-From: "NyanCatForEver" <NyanCatForEver@users.noreply.github.com>
+From: "Nyan" <graphical.target@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] numworks-udev-rules: unstable-2020-08-31 -> 0-unstable-2026-12-06
-Date: Tue, 08 Dec 2026 17:41:15 +0000
-Message-ID: <599502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] numworks-udev-rules: document manual update process
+Date: Tue, 08 Dec 2026 17:41:16 +0000
+Message-ID: <599502.patch.a22ae4c55745@nixpkgs.nixlore.dev>
+In-Reply-To: <599502@nixpkgs.nixlore.dev>
+References: <599502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599502/commits/a22ae4c557459ec535b8aeae71c8806962fa42e4
 X-GitHub-Login: NyanCatForEver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208174115.KYYnsZ4vspjVb9I02wm46eVUuu1XN1lWW919ppqp9KY@z>
-
-Adds udev rule for the NumWorks scientific calculator (model N0200).
-This is required for firmware updates over WebUSB.
-
-https://www.numworks.com/fr/scientifique/applications/
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599502
-base-commit: c2411ace6972e59c510c89f65d8784707aacadd2
+ pkgs/by-name/nu/numworks-udev-rules/package.nix | 2 ++
+ pkgs/by-name/nu/numworks-udev-rules/update.sh   | 3 ---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+ delete mode 100755 pkgs/by-name/nu/numworks-udev-rules/update.sh
+
+diff --git a/pkgs/by-name/nu/numworks-udev-rules/package.nix b/pkgs/by-name/nu/numworks-udev-rules/package.nix
+index 1903883ca604..572f535000bf 100644
+--- a/pkgs/by-name/nu/numworks-udev-rules/package.nix
++++ b/pkgs/by-name/nu/numworks-udev-rules/package.nix
+@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
+   pname = "numworks-udev-rules";
+   version = "unstable-2020-08-31";
+ 
++  # Updated rules can be found here (requires logging in):
++  # https://my.numworks.com/devices/upgrade
+   udevRules = ./50-numworks-calculator.rules;
+   dontUnpack = true;
+ 
+diff --git a/pkgs/by-name/nu/numworks-udev-rules/update.sh b/pkgs/by-name/nu/numworks-udev-rules/update.sh
+deleted file mode 100755
+index 3949f6fd8f41..000000000000
+--- a/pkgs/by-name/nu/numworks-udev-rules/update.sh
++++ /dev/null
+@@ -1,3 +0,0 @@
+-#!/bin/sh
+-
+-wget -O 50-numworks-calculator.rules "https://workshop.numworks.com/files/drivers/linux/50-numworks-calculator.rules"

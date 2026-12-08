@@ -1,26 +1,28 @@
 From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.9-a.4
-Date: Tue, 08 Dec 2026 14:29:25 +0000
-Message-ID: <599227.rc4842290919@nixpkgs.nixlore.dev>
+Date: Tue, 08 Dec 2026 14:30:14 +0000
+Message-ID: <599227.rc4842304425@nixpkgs.nixlore.dev>
 In-Reply-To: <599227.patch.35ec122296ab@nixpkgs.nixlore.dev>
 References: <599227@nixpkgs.nixlore.dev> <599227.patch.35ec122296ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#discussion_r4842290919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#discussion_r4842304425
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208142925.LP2JHv00RLYT6OJIpi098JwCAEae7i4BbGqIP76eEfM@z>
+Message-ID: <20261208143014.aKUzZiVDaYAd_DyXm5lKt0mNBqut_80B8F9fpXPbyUM@z>
 
 > diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
-> @@ -37,6 +281,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      license = lib.licenses.gpl3Only;
->      maintainers = with lib.maintainers; [ andrewfield ];
->      mainProgram = "iw4x-launcher";
-> -    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-> +    platforms = lib.platforms.linux;
+> @@ -1,32 +1,276 @@
+> [...]
+> +  bpkg,
+> +  fetchurl,
+>  }:
+>  
+> -rustPlatform.buildRustPackage (finalAttrs: {
+> +let
+> +  # Nix operates in a sandbox so we need to fetch each required build2 package archive.
+> +  bpkgArchives = [
 
-You'll need to mark it broken on Darwin instead of removing the support entirely. There could be people using it on Darwin and dropping the support outright is not a good experience.
-
-So either get the support back in, or mark broken
+Please move all the dependencies into a seperate file that nix can reference.

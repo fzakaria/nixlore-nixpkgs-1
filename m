@@ -1,30 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-12-01 -> 0-unstable-2026-12-12
-Date: Sat, 12 Dec 2026 13:33:13 +0000
-Message-ID: <601141.c7652487263@nixpkgs.nixlore.dev>
-In-Reply-To: <601141@nixpkgs.nixlore.dev>
-References: <601141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/auto-upgrade: add live-switch automatic rollback
+Date: Tue, 08 Dec 2026 20:18:53 +0000
+Message-ID: <599560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601141#issuecomment-7652487263
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599560
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261208201853.gjjN_pvosOwBJDdk0K9jB-cWPwexndnQTer1SUYZXEI@z>
 
-@mBornand wants to merge this PR.
+## Summary
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: mBornand is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: mBornand is a maintainer of all touched packages on the master branch.
+Add live-switch automatic rollback to `system.autoUpgrade` via a new `system.autoUpgrade.rollback` submodule:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+- `rollback.enable`: `lib.mkEnableOption "automatic rollback of failed live upgrades"` (default `false`)
+- `rollback.timeout`: systemd time span string (default `"60s"`) within which activation and the health check must succeed
+- `rollback.healthCheck`: `nullOr lines` shell script run after activating the new generation; must exit 0 before `timeout` to commit
+
+An assertion requires `system.autoUpgrade.operation == "switch"` when rollback is enabled. `allowReboot` remains compatible: kernel/initrd/kernel-modules changes still take the existing `boot` + `rebootWindow` + `shutdown -r +1` path, and only non-reboot live switches use the rollback guard.
+
+## Flow
+
+When `rollback.enable` is set, `nixos-upgrade.service`:
+
+1. Builds the target toplevel without mutating `/nix/var/nix/profiles/system` or the bootloader; exits 0 as a no-op if the built path equals the current system.
+2. With `allowReboot`, if kernel/initrd/kernel-modules differ from `/run/booted-system`, follows the existing `boot` + reboot-window + reboot path.
+3. Otherwise arms an independent transient `systemd-run` guard timer (`--on-active=<timeout>`, transient units so `switch-to-configuration`'s `daemon-reload` never cancels it) that reverts via the previous generation's `switch-to-configuration test`.
+4. Activates with the new generation's `switch-to-configuration test` and runs `healthCheck` if configured.
+5. On activation or health-check failure, reverts immediately to the previous generation, disarms the guard, and exits non-zero.
+6. On success, disarms the guard, updates `/nix/var/nix/profiles/system`, and runs `switch-to-configuration boot` to update the bootloader without re-restarting units.
+
+## Design notes
+
+The option surface is deliberately implementation-agnostic (enable/timeout/healthCheck describe *what* happens, not *how*): the service script can later delegate to `nixos-rebuild-ng` if it gains native rollback flags, without changing user configuration. Leaving the options under `rollback.*` also keeps room for a future `rollback.boot.*` extension for boot-time rollback.
+
+## Testing
+
+New VM test `nixosTests.auto-upgrade-rollback` (registered in `nixos/tests/all-tests.nix`), verified locally:
+```
+nix-build -A nixosTests.auto-upgrade-rollback --no-out-link
+```
+Passing scenarios:
+
+- **Failing healthCheck**: v2 activates and runs the health check, then live system and system profile both return to v1; `nixos-upgrade.service` fails.
+- **Hung healthCheck**: exceeds the short test timeout, the transient guard timer fires and reverts live system and profile to v1.
+- **Passing healthCheck**: v2 stays active and becomes the system profile/default generation.
+- **No-op**: already running the target generation exits 0 without changes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/599560
+base-commit: aa927a1a636d8064ab0d0a955d376287ebaad315

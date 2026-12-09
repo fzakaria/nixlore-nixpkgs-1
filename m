@@ -1,43 +1,41 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "tylerstyle" <tylerstyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] redisinsight: 3.6.0 -> 3.10.2
-Date: Sun, 16 Aug 2026 21:10:02 +0000
-Message-ID: <553443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wyrmrss: init at 0.43.1
+Date: Wed, 09 Dec 2026 19:30:56 +0000
+Message-ID: <599991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599991
+X-GitHub-Login: tylerstyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260816211002.Bn4-6yqY1zcD02S2o9V3kG2p5i62DVf7fgVPuq0WWvc@z>
+Message-ID: <20261209193056.ges8TOyZSRfKM-yGJD0BHLcCYjIQ5iOo2KQZsAuzCt0@z>
 
-changelog: https://github.com/redis/RedisInsight/releases/tag/3.10.2
-diff: https://github.com/redis/RedisInsight/compare/3.6.0...3.10.2
+Wyrm is a free, self-hosted RSS and Atom reader for web and mobile, also available as a desktop app. A server can host several accounts, each with its own feeds and settings.
+Project at https://github.com/wyrmrss/WyrmRSS and https://wyrmrss.com
 
-Closes: #574989
+The scope of this PR is the wyrm-server and web frontend, not the desktop app.
+The dev, @kryoseu (see wyrmrss/WyrmRSS#476), will be co-maintainer of this package.
+
+My testing was done on a nixOS Server and multiple clients and the draft for package.nix, the derivation and testing was done with the help of AI, as stated in the commits.
 
 ## Things done
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
 [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
@@ -49,5 +47,5 @@ Closes: #574989
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553443
-base-commit: 31b18fc81da5f4868c7d7da66b185c31cb0748f0
+GitHub: https://github.com/NixOS/nixpkgs/pull/599991
+base-commit: e592d51875b217441b19edbb4a91b15af72e8fd8

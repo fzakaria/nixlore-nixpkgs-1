@@ -1,59 +1,35 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions: store pinned metadata.json as plain text
-Date: Wed, 09 Dec 2026 16:23:23 +0000
-Message-ID: <599905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions: store pinned metadata.json as plain text
+Date: Wed, 09 Dec 2026 16:23:24 +0000
+Message-ID: <599905.patch.e0c6c2d98282@nixpkgs.nixlore.dev>
+In-Reply-To: <599905@nixpkgs.nixlore.dev>
+References: <599905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599905/commits/e0c6c2d98282553320eed797b6083c8f8cc0543b
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209162323.9g-aCUEuHSAEP7dJryxtm64cR4K0bTorlqQAcPCUTNM@z>
 
-Previously, extensions.json would base64-encode the metadata.json contents, which ended up bloating the nixpkgs tarball as base64 encoding reduces the amount of duplication in the file.
+Previously, extensions.json stored the metadata.json contents
+base64-encoded. Base64 hides the redundancy between entries from the
+compressor, which bloats the nixpkgs tarball.
 
-Instead, write the metadata.json's file content using `printf` and `escapeShellArg`. The content stays the same, but it's now in a format more amenable to compression.
+Instead, store the metadata.json content as a plain JSON string and
+write it out using `printf` and `escapeShellArg`.
 
-By my measurements, this change reduces the overall size of the `nixexprs.tar.zstd` file by 212 KiB (~0.5% of the total size).
-Even more savings are possible in combination with https://github.com/NixOS/nixpkgs/pull/599530, as now the inner metadata.json content can be de-duplicated with other JSON files.
-
-Part of #327064
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599905
-base-commit: 1d4c20600f67fc8d2bf87935247bdb7cd0cd5959
+ .../gnome/extensions/buildGnomeExtension.nix  |    4 +-
+ .../desktops/gnome/extensions/extensions.json | 6740 ++++++++---------
+ .../gnome/extensions/update-extensions.py     |   41 +-
+ 3 files changed, 3390 insertions(+), 3395 deletions(-)
+
+[nixlore: this patch is 6501030 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e0c6c2d98282553320eed797b6083c8f8cc0543b.patch

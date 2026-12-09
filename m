@@ -1,34 +1,80 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/35] cosmic-wallpapers: 1.11.0 -> 1.12.0
-Date: Wed, 09 Dec 2026 11:20:52 +0000
-Message-ID: <599787.patch.2f34cf1b6447@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/35] cosmic-theme-bundles: init at 0-unstable-2026-12-10
+Date: Wed, 09 Dec 2026 11:20:53 +0000
+Message-ID: <599787.patch.b66e93f90321@nixpkgs.nixlore.dev>
 In-Reply-To: <599787@nixpkgs.nixlore.dev>
 References: <599787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/2f34cf1b64476f45cfd6cb6bb4864d1fa1b1a7e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/b66e93f90321ad95ff622a786443033afeaa554b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209112052.0VJnUPbvlYCmPxEmGF2-I1hUTU6Trp7WeW8RYQbNbq8@z>
 
-Diff: https://github.com/pop-os/cosmic-wallpapers/compare/epoch-1.11.0...epoch-1.12.0
-(cherry picked from commit b4d46b934f8b84c7ae72ef9613e0df61ee2e6a0f)
 ---
- pkgs/by-name/co/cosmic-wallpapers/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../co/cosmic-theme-bundles/package.nix       | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/co/cosmic-theme-bundles/package.nix
 
-diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-index 0c1a6bcfa41c..05b7d248081c 100644
---- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
-+++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cosmic-wallpapers";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
+diff --git a/pkgs/by-name/co/cosmic-theme-bundles/package.nix b/pkgs/by-name/co/cosmic-theme-bundles/package.nix
+new file mode 100644
+index 000000000000..1e933e30d0d2
+--- /dev/null
++++ b/pkgs/by-name/co/cosmic-theme-bundles/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  just,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "cosmic-theme-bundles";
++  version = "0-unstable-2026-12-10";
++
++  src = fetchFromGitHub {
++    owner = "pop-os";
++    repo = "cosmic-theme-bundles";
++    rev = "c5eb213bb254737c3136c68a6dc32c64269e8c29";
++    fetchLFS = true;
++    hash = "sha256-aKqgMMtFgx4pU1DzuJwktuVfhEXXK0ogRxS7zUlrFM0=";
++  };
++
++  postPatch = ''
++    for schema in resources/default_schema/*.Background/v1/base; do
++      substituteInPlace "$schema" \
++        --replace-fail '/usr/share/backgrounds/cosmic' '${placeholder "out"}/share/backgrounds/cosmic'
++    done
++  '';
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [ just ];
++
++  justFlags = [
++    "--set"
++    "prefix"
++    (placeholder "out")
++  ];
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
++  meta = {
++    description = "Theme bundles for the COSMIC Desktop Environment";
++    homepage = "https://github.com/pop-os/cosmic-theme-bundles";
++    license =
++      with lib.licenses;
++      AND [
++        cc-by-sa-40 # artwork and icon assets
++        gpl3Only # theme configuration and scripts
++      ];
++    teams = [ lib.teams.cosmic ];
++    platforms = lib.platforms.linux;
++  };
++})

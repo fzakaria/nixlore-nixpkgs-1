@@ -1,66 +1,51 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/35] cosmic-files: 1.11.0 -> 1.12.0
-Date: Wed, 09 Dec 2026 11:20:27 +0000
-Message-ID: <599787.patch.b91c508f3b6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/35] cosmic-greeter: 1.11.0 -> 1.12.0
+Date: Wed, 09 Dec 2026 11:20:28 +0000
+Message-ID: <599787.patch.b1dbfae1ac2d@nixpkgs.nixlore.dev>
 In-Reply-To: <599787@nixpkgs.nixlore.dev>
 References: <599787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/b91c508f3b6ee1b5963505be462b77f89a8a0486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/b1dbfae1ac2df5663190ce01133901c29ee962f1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209112027.qMx8yRK0dEInZwKZutZo5PRjSTFgR4peJ19f0er2Zi8@z>
+Message-ID: <20261209112028.mD98UbxdfeQTLe52nxIzCeO5xTge4LWWPB3Nb8ZCHJg@z>
 
-Diff: https://github.com/pop-os/cosmic-files/compare/epoch-1.11.0...epoch-1.12.0
-(cherry picked from commit 529825974a8acea81936e566f4ff2cdaa4e5633d)
+Diff: https://github.com/pop-os/cosmic-greeter/compare/epoch-1.11.0...epoch-1.12.0
+(cherry picked from commit aa91960e723ffd9c0a0b2b1c60129b2cc59f0155)
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-greeter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index 9e656e93dd03..bb60b8319816 100644
---- a/pkgs/by-name/co/cosmic-files/package.nix
-+++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -7,23 +7,24 @@
-   libcosmicAppHook,
-   glib,
-   zstd,
-+  shared-mime-info,
-   nix-update-script,
-   nixosTests,
- }:
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index a0e2df89af32..cb6c4687ed5c 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -24,14 +24,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-files";
+   pname = "cosmic-greeter";
 -  version = "1.11.0";
 +  version = "1.12.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-files";
+     repo = "cosmic-greeter";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-kPiOaFkOqZxy2De3ln3T/chtKLQWkT4469flb62AOoE=";
-+    hash = "sha256-9xl49ICrC+tDcNvvJa4YZxF120Iq0KT2HGBz/qOzHY0=";
+-    hash = "sha256-y6FgP3hvLtx0c0m9w3M4zlJGXFlq4yarCVxYUZTy7Jg=";
++    hash = "sha256-xbC1uF+9wRqvRAo/Lp6T/iESSJqdf9Lj+kf6o7pjTfk=";
    };
  
--  cargoHash = "sha256-W9J736EyQ5o8WlQDYwmE1B4uD0/TgnF+OL5M/oidbnE=";
-+  cargoHash = "sha256-V+bbFnOkaxviQNwMKLpF8taZWjDc9NYfqSyAKdDVYO0=";
+   postPatch = ''
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace src/greeter.rs --replace-fail '/usr/bin/orca' '${lib.getExe orca}'
+   '';
  
-   separateDebugInfo = true;
-   __structuredAttrs = true;
-@@ -41,6 +42,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     zstd
-   ];
+-  cargoHash = "sha256-SolJzpwXhtziALioyBJt6lhLpiwLN2VnepYCSPxvYyQ=";
++  cargoHash = "sha256-RfoquhT9w2OVXDoThf8roImKZ0Sa7rurtEECCRWdZSA=";
  
-+  nativeCheckInputs = [ shared-mime-info ];
-+
-+  preCheck = ''
-+    addToSearchPath "XDG_DATA_DIRS" "${shared-mime-info}/share"
-+  '';
-+
-   dontUseJustBuild = true;
-   dontUseJustCheck = true;
+   buildNoDefaultFeatures = true;
  

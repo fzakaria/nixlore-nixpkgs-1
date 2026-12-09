@@ -1,46 +1,46 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/35] cosmic-app-library: 1.11.0 -> 1.12.0
-Date: Wed, 09 Dec 2026 11:20:22 +0000
-Message-ID: <599787.patch.d87c682c321b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/35] cosmic-applets: 1.11.0 -> 1.12.0
+Date: Wed, 09 Dec 2026 11:20:23 +0000
+Message-ID: <599787.patch.740aa93b14f0@nixpkgs.nixlore.dev>
 In-Reply-To: <599787@nixpkgs.nixlore.dev>
 References: <599787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/d87c682c321b149b364ed94eeec2d88e1d3474bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/740aa93b14f01a341b5bd1d56564b7ad161c6385
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209112022.zf02s-LME8mDOed1TcjzJAM5NYlUK4-xlQkjLcO7M8s@z>
+Message-ID: <20261209112023.35tot2AY6UtWzwvzTt5Da0yXU3cLO37YzUm786Q_jfc@z>
 
-Diff: https://github.com/pop-os/cosmic-app-library/compare/epoch-1.11.0...epoch-1.12.0
-(cherry picked from commit f2bfcd46128bfab6fc903dcb6d0c8829c23810f9)
+Diff: https://github.com/pop-os/cosmic-applets/compare/epoch-1.11.0...epoch-1.12.0
+(cherry picked from commit baa0b4181e212ad1a4b01a97f0ee8411785c3803)
 ---
- pkgs/by-name/co/cosmic-app-library/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-applets/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-app-library/package.nix b/pkgs/by-name/co/cosmic-app-library/package.nix
-index fc18fba012b0..f9bf517a6c5f 100644
---- a/pkgs/by-name/co/cosmic-app-library/package.nix
-+++ b/pkgs/by-name/co/cosmic-app-library/package.nix
-@@ -11,17 +11,17 @@
+diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
+index 33be93925266..0623ed1ce9a7 100644
+--- a/pkgs/by-name/co/cosmic-applets/package.nix
++++ b/pkgs/by-name/co/cosmic-applets/package.nix
+@@ -21,17 +21,17 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-app-library";
+   pname = "cosmic-applets";
 -  version = "1.11.0";
 +  version = "1.12.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-app-library";
+     repo = "cosmic-applets";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-XJotLnVsFrNTYniKh1xf4dmIaW+/qdy0Fpi2+gVr01U=";
-+    hash = "sha256-al20HF9048OZ9hAGNKwsV91jgw8E/6tXGt1+63jGGCI=";
+-    hash = "sha256-wEVchAWTg91cKbNUTJSoGi6Wp+lmUASoyr9DKAlKsxc=";
++    hash = "sha256-cKomlz+eeMpvF26GhZyK1bO1SF/lI8sCs18li/XSMNk=";
    };
  
--  cargoHash = "sha256-6W1jlSmzGPjcbQJYMkFKxFtDpXZUT2Hp1pCZ7lLjSeU=";
-+  cargoHash = "sha256-TGpArjx+gOIXAC36PrS8acrFtRwqJHB6EWzxFOnMElc=";
+-  cargoHash = "sha256-/+ozs3YJEMdPdvOJumufX6/jGCq9N5W8H01Ridn5hfU=";
++  cargoHash = "sha256-F/wTGZH7ojnw39pu0sAMXlE+AN4rcCDmQMhxshtgXk4=";
  
    separateDebugInfo = true;
    __structuredAttrs = true;

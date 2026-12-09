@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbaoPlugins.secrets-oauthapp: 3.4.1 -> 3.4.2
-Date: Sat, 12 Dec 2026 18:17:30 +0000
-Message-ID: <601453.patch.8598d562a3bd@nixpkgs.nixlore.dev>
-In-Reply-To: <601453@nixpkgs.nixlore.dev>
-References: <601453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions: store pinned metadata.json as plain text
+Date: Wed, 09 Dec 2026 16:23:23 +0000
+Message-ID: <599905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601453/commits/8598d562a3bda51807855b81540c370af8b69efb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599905
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209162323.G5Ov5wyAvamLgu2lDi3fQ8luzh8noIDjiy9BKU3nkbg@z>
+
+Previously, extensions.json would base64-encode the metadata.json contents, which ended up bloating the nixpkgs tarball as base64 encoding reduces the amount of duplication in the file.
+
+Instead, write the metadata.json's file content using `printf` and `escapeShellArg`. The content stays the same, but it's now in a format more amenable to compression.
+
+By my measurements, this change reduces the overall size of the `nixexprs.tar.zstd` file by 212 KiB (~0.5% of the total size).
+Even more savings are possible in combination with https://github.com/NixOS/nixpkgs/pull/599530, as now the inner metadata.json content can be de-duplicated with other JSON files.
+It also shrinks the uncompressed size by 475.09 KiB.
+
+Part of #327064
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- .../by-name/op/openbao/plugins/secrets-oauthapp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix b/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix
-index 1347ef4d7e95..68b1de2c48ff 100644
---- a/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix
-+++ b/pkgs/by-name/op/openbao/plugins/secrets-oauthapp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openbao-plugin-secrets-oauthapp";
--  version = "3.4.1";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao-plugin-secrets-oauthapp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/ww6SpHxPWiChbiU1J7b8pd3pxSCUplj7ncju6Dg1ow=";
-+    hash = "sha256-qzlxsEtbUQNOqA7yBsPunTACtPVb0yu2mr9hlT6jxc4=";
-   };
- 
--  vendorHash = "sha256-NpB/ZlXDZ9TRKIK5m5o2QMrjduvR9n2CFc3DKndcNoU=";
-+  vendorHash = "sha256-O/0kHlcMtBxk+QgVEW/WUGgfp0Vz3haOnoxSGH9fD0A=";
- 
-   subPackages = [ "cmd/openbao-plugin-secrets-oauthapp" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/599905
+base-commit: 1d4c20600f67fc8d2bf87935247bdb7cd0cd5959

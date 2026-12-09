@@ -1,63 +1,21 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] {vimPlugins.}teamtype: fix neovim 0.13.0 compatibility
-Date: Wed, 09 Dec 2026 18:48:51 +0000
-Message-ID: <599971.patch.394a3ad2e846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] neovim-unwrapped: 0.12.7 -> 0.13.0
+Date: Wed, 09 Dec 2026 18:55:09 +0000
+Message-ID: <599971.r6267148858@nixpkgs.nixlore.dev>
 In-Reply-To: <599971@nixpkgs.nixlore.dev>
 References: <599971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971/commits/394a3ad2e846152e9777fd3a723e922ec20281aa
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971#pullrequestreview-6267148858
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209185509.1hDkMk5FjlpT6zEe0x6cUJbaZFzQE3cuW0LbKT_t6eg@z>
 
----
- .../vim/plugins/non-generated/teamtype/default.nix    |  3 +++
- pkgs/by-name/te/teamtype/package.nix                  | 11 +++++++++++
- 2 files changed, 14 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix
-index 7c29c2d21447..906754035887 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/teamtype/default.nix
-@@ -7,8 +7,11 @@ vimUtils.buildVimPlugin rec {
-     pname
-     version
-     src
-+    patches
-     meta
-     ;
- 
-   sourceRoot = "${src.name}/nvim-plugin";
-+  # Patches are relative to the repository root
-+  patchFlags = [ "-p2" ];
- }
-diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
-index dbcffe66bc11..20bab79d1ae7 100644
---- a/pkgs/by-name/te/teamtype/package.nix
-+++ b/pkgs/by-name/te/teamtype/package.nix
-@@ -1,5 +1,6 @@
- {
-   fetchFromGitHub,
-+  fetchpatch,
-   lib,
-   stdenv,
-   rustPlatform,
-@@ -23,6 +24,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     hash = "sha256-xuTE9h/4gswm136VeWgaQPqg8SXQSfJNOPY0KbH+7DU=";
-   };
- 
-+  patches = [
-+    # Support neovim 0.13 (vim.lsp.util._get_line_byte_from_position was removed)
-+    # https://github.com/teamtype/teamtype/pull/671
-+    (fetchpatch {
-+      name = "support-neovim-0.13.patch";
-+      url = "https://github.com/teamtype/teamtype/commit/243de392936882a89e6e1f9632e621ce06073ed2.patch";
-+      hash = "sha256-DHIb2jKEh295wpjpr1Bpjvw/b/NYL+cJm8NmI0sZzLA=";
-+    })
-+  ];
-+
-   cargoHash = "sha256-18RE2NsEj5hV14n95c/WDOG951pFWZFYqgX22OH8aSo=";
- 
-   nativeBuildInputs = [
+The PR's base branch is set to `master`, and this PR causes 508 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.

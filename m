@@ -1,46 +1,42 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/35] cosmic-screenshot: 1.11.0 -> 1.12.0
-Date: Wed, 09 Dec 2026 11:20:40 +0000
-Message-ID: <599787.patch.31aa52ecc885@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/35] cosmic-reader: 0-unstable-2026-10-20 -> 0-unstable-2026-11-24
+Date: Wed, 09 Dec 2026 11:20:41 +0000
+Message-ID: <599787.patch.87455b927b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <599787@nixpkgs.nixlore.dev>
 References: <599787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/31aa52ecc885671c69bec910710964fed38b0894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/87455b927b5ce718beaf635080803772f9ab7049
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209112040.71x81k41cZOOGWU8kjkAHrmFJlx2CIuSyCVJPExI17A@z>
+Message-ID: <20261209112041.LsoxwBvMqvRJqgs1UVHeSPYuG8QC-nkXASm6rmWgQbE@z>
 
-Diff: https://github.com/pop-os/cosmic-screenshot/compare/epoch-1.11.0...epoch-1.12.0
-(cherry picked from commit d507ac4cd409a3bacc6d3f50588f40c4ab9fdfde)
+Diff: https://github.com/pop-os/cosmic-reader/compare/208c76f08199c19629efed630ca78aea2149a6e9...34e36871d628cb35db7dcf89d6066593c2568382
+(cherry picked from commit 89134e5a1f730be9c02d80880d95bc5e786cc7eb)
 ---
- pkgs/by-name/co/cosmic-screenshot/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-reader/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
-index 74b9a77201ab..95638fa6bb30 100644
---- a/pkgs/by-name/co/cosmic-screenshot/package.nix
-+++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
-@@ -11,17 +11,17 @@
- 
+diff --git a/pkgs/by-name/co/cosmic-reader/package.nix b/pkgs/by-name/co/cosmic-reader/package.nix
+index 810ff36908c4..b27ba2d8621f 100644
+--- a/pkgs/by-name/co/cosmic-reader/package.nix
++++ b/pkgs/by-name/co/cosmic-reader/package.nix
+@@ -19,13 +19,13 @@
+ }:
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-screenshot";
--  version = "1.11.0";
-+  version = "1.12.0";
+   pname = "cosmic-reader";
+-  version = "0-unstable-2026-10-20";
++  version = "0-unstable-2026-11-24";
  
-   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-screenshot";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-LbKSj+pNY4ysfYJ4nsISo3VEtppNO9HW+dYtRagGkiA=";
-+    hash = "sha256-C7SXk2pH+v5eyCAMINlEuYz7CXx6bnfFvf+mi2urQ8M=";
+     repo = "cosmic-reader";
+-    rev = "208c76f08199c19629efed630ca78aea2149a6e9";
+-    hash = "sha256-GLxwVeQQcqaNHimcCqP/jHN0vna84IzzvqpeZ4Rmu5I=";
++    rev = "34e36871d628cb35db7dcf89d6066593c2568382";
++    hash = "sha256-vKEs0Is2GcLMbLEXeopX1GNJj1waDIjtXksZZh3+3AQ=";
    };
  
--  cargoHash = "sha256-gkXcv57yCtAj1FIAcIIfwzifpTJrQ6jnOnwaaMibyNs=";
-+  cargoHash = "sha256-9qpUoiJaVCG0z/nQ8lOEiay+TzODtCXfhTjIYq3gPCM=";
- 
-   separateDebugInfo = true;
-   __structuredAttrs = true;
+   cargoHash = "sha256-DPGpGWzAgdpHp3qzksLtLnfqk+DJsaukdT2ekFFiGaM=";

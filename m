@@ -1,29 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {linux,kmod}: patches for buidling with `CONFIG_MODULES` disabled
-Date: Sat, 21 Nov 2026 03:04:18 +0000
-Message-ID: <587564.rc4650207030@nixpkgs.nixlore.dev>
-In-Reply-To: <587564.patch.e86230070665@nixpkgs.nixlore.dev>
-References: <587564@nixpkgs.nixlore.dev> <587564.patch.e86230070665@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 14:35:54 +0000
+Message-ID: <587564.rc4858161185@nixpkgs.nixlore.dev>
+In-Reply-To: <587564.patch.04d62c3d4922@nixpkgs.nixlore.dev>
+References: <587564@nixpkgs.nixlore.dev> <587564.patch.04d62c3d4922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564#discussion_r4650207030
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564#discussion_r4858161185
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261121030418.xJdpY6SFnlxBM0UZSMfzaZ-yDDJ5YJ7b20EX9QKtLBQ@z>
+Message-ID: <20261209143554.awYtgw0O1lVWUqk7HUR5tmGiPOHT27mBXFg07wrNs5A@z>
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -160,6 +160,10 @@ lib.makeOverridable (
->  
->      withRust = ((configfile.moduleStructuredConfig.settings.RUST or { }).tristate or null) == "y";
->  
-> +    # `CONFIG_MODULES` is enabled by almost all `*defconfig`s, so unless
-> +    # explicitly disabled, assume that it is enabled.
-> +    withModules = ((configfile.moduleStructuredConfig.settings.MODULES or { }).tristate or null) != "n";
+> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+> @@ -1,7 +1,7 @@
+>  # When no modules are built, the $out/lib/modules directory will not
+>  # exist. Because the rest of the script assumes it does exist, we
+>  # handle this special case first.
 
-Why introduce withModules instead of reusing isModular? 
-
-```suggestion
-    isModular = ((configfile.moduleStructuredConfig.settings.MODULES or { }).tristate or null) != "n";
-```
+The comment should be changed. `aggregateModules` creates `lib/modules` even for kernels that don't have one since 4c2edecc43ffdb7b8d1ae80a2872e436fdd34b67. It's just empty when modules are disabled.

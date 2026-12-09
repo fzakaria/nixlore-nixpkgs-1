@@ -1,50 +1,41 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] syslinux: enable strictDeps, enable structuredAttrs
-Date: Wed, 09 Dec 2026 22:09:36 +0000
-Message-ID: <600051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] syslinux: enable strictDeps, enable structuredAttrs
+Date: Wed, 09 Dec 2026 22:09:37 +0000
+Message-ID: <600051.patch.f9bd0a07e497@nixpkgs.nixlore.dev>
+In-Reply-To: <600051@nixpkgs.nixlore.dev>
+References: <600051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600051/commits/f9bd0a07e497bb90c3f4ee5e364d8e4d7ebcaa86
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209220936.PPotsghlx2ypiKGp1xe34ehBNV8Wt4b9HIXncBmVPn0@z>
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261209220937.0zgDSA7uyXduUkGY7OqsDVlen2Fc3uQO9D6hp_2ifYo@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600051
-base-commit: 9c234680e77605aeed9bd97834276826572d1c95
+ pkgs/by-name/sy/syslinux/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/sy/syslinux/package.nix b/pkgs/by-name/sy/syslinux/package.nix
+index 6d8b5576a88a..c7e330864c6f 100644
+--- a/pkgs/by-name/sy/syslinux/package.nix
++++ b/pkgs/by-name/sy/syslinux/package.nix
+@@ -78,6 +78,8 @@ stdenv.mkDerivation {
+     gnu-efi
+   ];
+ 
++  strictDeps = true;
++
+   # Fails very rarely with 'No rule to make target: ...'
+   enableParallelBuilding = false;
+ 
+@@ -140,6 +142,8 @@ stdenv.mkDerivation {
+ 
+   passthru.tests.biosCdrom = nixosTests.boot.biosCdrom;
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://www.syslinux.org/";
+     description = "Lightweight bootloader";

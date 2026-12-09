@@ -1,87 +1,51 @@
-From: "Guillaume Fournier" <me@guif.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wg-quick: keep configFile copy in RuntimeDirectory
-Date: Fri, 11 Dec 2026 13:45:59 +0000
-Message-ID: <600806.patch.9bd03b5a4f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <600806@nixpkgs.nixlore.dev>
-References: <600806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rocmPackages.rccl: build with MSCCL++
+Date: Wed, 09 Dec 2026 22:43:20 +0000
+Message-ID: <600067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600806/commits/9bd03b5a4f9be44ff1049d6e70f32e0700b618f5
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209224320.MTsPHYQST8cH9GbeC_SnSiQwnixHtKnqARO8KC9PdZQ@z>
 
-The copy of configFile lived in the unit's PrivateTmp, where the default
-10d tmpfiles rule for /tmp ages it out. After 10 days of uptime preStop
-can no longer run `wg-quick down`, the interface stays up and every
-later start fails with "already exists".
 
-Store the copy in RuntimeDirectory instead, which tmpfiles does not age
-and which exists exactly as long as the unit is active.
+## Things done
 
-Fixes #584414
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/networking/wg-quick.nix |  7 ++++---
- nixos/tests/wireguard/wg-quick.nix             | 17 +++++++++++++++++
- 2 files changed, 21 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/networking/wg-quick.nix b/nixos/modules/services/networking/wg-quick.nix
-index 66c77c32f2ca..945f061df6cd 100644
---- a/nixos/modules/services/networking/wg-quick.nix
-+++ b/nixos/modules/services/networking/wg-quick.nix
-@@ -362,8 +362,8 @@ let
-       };
-       configPath =
-         if values.configFile != null then
--          # This uses bind-mounted private tmp folder (/tmp/systemd-private-***)
--          "/tmp/${name}.conf"
-+          # Not /tmp: tmpfiles ages it out after 10 days and preStop then fails (#584414)
-+          "/run/wg-quick-${name}/${name}.conf"
-         else
-           "${configDir}/${name}.conf";
-     in
-@@ -401,7 +401,8 @@ let
- 
-       serviceConfig = {
-         # Used to privately store renamed copies of external config files during activation
--        PrivateTmp = true;
-+        RuntimeDirectory = "wg-quick-${name}";
-+        RuntimeDirectoryMode = "0700";
-       };
- 
-       preStop = ''
-diff --git a/nixos/tests/wireguard/wg-quick.nix b/nixos/tests/wireguard/wg-quick.nix
-index 6a5969c7d216..560e0bfda5d4 100644
---- a/nixos/tests/wireguard/wg-quick.nix
-+++ b/nixos/tests/wireguard/wg-quick.nix
-@@ -51,6 +51,14 @@ in
-             "wg0"
-           ];
-         };
-+
-+        networking.wg-quick.interfaces.wg1.configFile = toString (
-+          builtins.toFile "wg1.conf" ''
-+            [Interface]
-+            PrivateKey = ${wg-snakeoil-keys.peer0.privateKey}
-+            Address = 10.23.43.1/32
-+          ''
-+        );
-       };
-     };
- 
-@@ -97,5 +105,14 @@ in
- 
-     peer1.succeed("ping -c5 fc00::1")
-     peer1.succeed("ping -c5 10.23.42.1")
-+
-+    with subtest("configFile interface stops after /tmp cleanup (#584414)"):
-+        peer0.wait_for_unit("wg-quick-wg1.service")
-+        # emulate the 10d tmpfiles aging of /tmp
-+        peer0.succeed("rm -f /tmp/systemd-private-*-wg-quick-wg1.service-*/tmp/wg1.conf")
-+        peer0.succeed("systemctl stop wg-quick-wg1.service")
-+        peer0.fail("ip link show wg1")
-+        peer0.succeed("systemctl start wg-quick-wg1.service")
-+        peer0.succeed("ip link show wg1")
-   '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/600067
+base-commit: be79497455938e2c4050ad19ae683eccc65909c6

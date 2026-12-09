@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] paperless-mcp: init at 0.7.1
-Date: Wed, 09 Dec 2026 12:42:45 +0000
-Message-ID: <596104.rc4856623298@nixpkgs.nixlore.dev>
-In-Reply-To: <596104@nixpkgs.nixlore.dev>
-References: <596104@nixpkgs.nixlore.dev>
+Date: Wed, 09 Dec 2026 13:16:49 +0000
+Message-ID: <596104.rc4857044636@nixpkgs.nixlore.dev>
+In-Reply-To: <596104.rc4856623298@nixpkgs.nixlore.dev>
+References: <596104@nixpkgs.nixlore.dev> <596104.rc4856623298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596104#discussion_r4856623298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596104#discussion_r4857044636
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209124245.lMMrrrxNoPzEYilturqrjnswLz1fp23NJmmKDbmERII@z>
+Message-ID: <20261209131649.0g9XXIjbncHZl-o6uHkq2JusP2tdkZoF9ZLREM7rmNs@z>
 
 > diff --git a/pkgs/by-name/pa/paperlessMCP/package.nix b/pkgs/by-name/pa/paperlessMCP/package.nix
 > @@ -0,0 +1,52 @@
@@ -25,7 +25,4 @@ Message-ID: <20261209124245.lMMrrrxNoPzEYilturqrjnswLz1fp23NJmmKDbmERII@z>
 > +  doCheck = true;
 > +  # The `versionCheckHook` is not possible because there is no cli
 
-```suggestion
-
-  # versionCheckHook is not possible because there is no cli
-```
+done

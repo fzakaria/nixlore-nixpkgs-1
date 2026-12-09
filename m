@@ -1,81 +1,39 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/mautrix: add eymeric as module maintainer
-Date: Sun, 01 Nov 2026 14:10:11 +0000
-Message-ID: <581772.patch.4f70b23566a0@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nvimpager: skip failing test
+Date: Wed, 09 Dec 2026 18:48:50 +0000
+Message-ID: <599971.patch.e75353cdbbf3@nixpkgs.nixlore.dev>
+In-Reply-To: <599971@nixpkgs.nixlore.dev>
+References: <599971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772/commits/4f70b23566a06b85b83f5bee18b0d0bdc39c43d5
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971/commits/e75353cdbbf38235a401eb153d557dbb748e56c6
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261209184850.8Qj5ejsE-xpdeQ8SJdkbAIgkmsOg8z5sNq4qtdUwfN8@z>
 
+Following neovim update to 0.13.0
+
+https://github.com/teamtype/teamtype/issues/572
 ---
- nixos/modules/services/matrix/mautrix/discord.nix  | 1 +
- nixos/modules/services/matrix/mautrix/meta.nix     | 2 +-
- nixos/modules/services/matrix/mautrix/signal.nix   | 1 +
- nixos/modules/services/matrix/mautrix/telegram.nix | 1 +
- nixos/modules/services/matrix/mautrix/whatsapp.nix | 1 +
- 5 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/nv/nvimpager/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/matrix/mautrix/discord.nix b/nixos/modules/services/matrix/mautrix/discord.nix
-index 742c2484c915..1a4d3fa667fa 100644
---- a/nixos/modules/services/matrix/mautrix/discord.nix
-+++ b/nixos/modules/services/matrix/mautrix/discord.nix
-@@ -58,6 +58,7 @@ common.mkBridge {
-     doc = ./discord.md;
-     maintainers = with lib.maintainers; [
-       mistyttm
-+      eymeric
-     ];
-   };
- }
-diff --git a/nixos/modules/services/matrix/mautrix/meta.nix b/nixos/modules/services/matrix/mautrix/meta.nix
-index 3a608ff9405f..07761f4f6b34 100644
---- a/nixos/modules/services/matrix/mautrix/meta.nix
-+++ b/nixos/modules/services/matrix/mautrix/meta.nix
-@@ -243,5 +243,5 @@ in
-     }
+diff --git a/pkgs/by-name/nv/nvimpager/package.nix b/pkgs/by-name/nv/nvimpager/package.nix
+index a1dae709ab02..3d96eab314c3 100644
+--- a/pkgs/by-name/nv/nvimpager/package.nix
++++ b/pkgs/by-name/nv/nvimpager/package.nix
+@@ -54,10 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
    ];
+   # filter out one test that fails in the sandbox of nix or with neovim v0.10
+   # or on macOS
++  # Also, "parent detection detects git correctly" fails since neovim 0.13.0
+   preCheck = ''
+     checkFlagsArray+=('BUSTED=busted --output TAP --exclude-tags=${
+       "nix,v10" + lib.optionalString stdenv.hostPlatform.isDarwin ",mac"
+-    }')
++    } --filter-out=parent%sdetection%sdetects')
+   '';
  
--  meta.maintainers = [ ];
-+  meta.maintainers = [ lib.maintainers.eymeric ];
- }
-diff --git a/nixos/modules/services/matrix/mautrix/signal.nix b/nixos/modules/services/matrix/mautrix/signal.nix
-index 6dd40d011376..00e1ee6caa57 100644
---- a/nixos/modules/services/matrix/mautrix/signal.nix
-+++ b/nixos/modules/services/matrix/mautrix/signal.nix
-@@ -78,6 +78,7 @@ common.mkBridge {
-     maintainers = with lib.maintainers; [
-       pentane
-       frederictobiasc
-+      eymeric
-     ];
-   };
- }
-diff --git a/nixos/modules/services/matrix/mautrix/telegram.nix b/nixos/modules/services/matrix/mautrix/telegram.nix
-index 777bdae23008..d2186ba08cc4 100644
---- a/nixos/modules/services/matrix/mautrix/telegram.nix
-+++ b/nixos/modules/services/matrix/mautrix/telegram.nix
-@@ -64,6 +64,7 @@ common.mkBridge {
-     maintainers = with lib.maintainers; [
-       euxane
-       vskilet
-+      eymeric
-     ];
-   };
- }
-diff --git a/nixos/modules/services/matrix/mautrix/whatsapp.nix b/nixos/modules/services/matrix/mautrix/whatsapp.nix
-index 03cd82153b1a..a26d351c77da 100644
---- a/nixos/modules/services/matrix/mautrix/whatsapp.nix
-+++ b/nixos/modules/services/matrix/mautrix/whatsapp.nix
-@@ -82,6 +82,7 @@ common.mkBridge {
-     maintainers = with lib.maintainers; [
-       pentane
-       frederictobiasc
-+      eymeric
-     ];
-   };
- }
+   postFixup = ''

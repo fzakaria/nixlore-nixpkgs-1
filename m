@@ -1,46 +1,50 @@
 From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/35] cosmic-comp: 1.11.0 -> 1.12.0
-Date: Wed, 09 Dec 2026 11:20:25 +0000
-Message-ID: <599787.patch.d1a60bafb7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/35] cosmic-edit: 1.11.0 -> 1.12.0
+Date: Wed, 09 Dec 2026 11:20:26 +0000
+Message-ID: <599787.patch.0515993c92f2@nixpkgs.nixlore.dev>
 In-Reply-To: <599787@nixpkgs.nixlore.dev>
 References: <599787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/d1a60bafb7ff6be1c8a76a36726fef7d433ab18e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599787/commits/0515993c92f22b1ad8e5f5e1afe5f50d97757a31
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209112025.dNma3gcd8YmbFz9DLwcdX9bYBi5ygwBpqKG7CwaIL5k@z>
+Message-ID: <20261209112026.2jG4T0cfPm8my-g0p1Tut7SD_gF0gUgEIuf2o44THEs@z>
 
-Diff: https://github.com/pop-os/cosmic-comp/compare/epoch-1.11.0...epoch-1.12.0
-(cherry picked from commit 317601649a3d4d5618ac3d370e9b4489f3b21846)
+Diff: https://github.com/pop-os/cosmic-edit/compare/epoch-1.11.0...epoch-1.12.0
+(cherry picked from commit 31b1133c43befbeff13a2b4b4fe219f6d4ad484c)
 ---
- pkgs/by-name/co/cosmic-comp/package.nix | 6 +++---
+ pkgs/by-name/co/cosmic-edit/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-index cfde85193b26..3d532cb9a0cd 100644
---- a/pkgs/by-name/co/cosmic-comp/package.nix
-+++ b/pkgs/by-name/co/cosmic-comp/package.nix
-@@ -23,17 +23,17 @@
+diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
+index d3e47b2c915c..9d0916e0e1ca 100644
+--- a/pkgs/by-name/co/cosmic-edit/package.nix
++++ b/pkgs/by-name/co/cosmic-edit/package.nix
+@@ -18,21 +18,21 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-comp";
+   pname = "cosmic-edit";
 -  version = "1.11.0";
 +  version = "1.12.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-comp";
+     repo = "cosmic-edit";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-1uQuMd/SUuO7oURiTmQeH8Sxe4rcBxr1surCIZXDjyw=";
-+    hash = "sha256-nQkA1iPz4/qKVTDKYSRKy8l5bq56NNFmhiiNkfhuURc=";
+-    hash = "sha256-zgmzf3xLnL85RJuCRV9ED+fl+t4taNGucTD4Mw+bIVs=";
++    hash = "sha256-z5nkHFcJZS0Kug4mbF7faxQtKKiqhR30Qher1TJW6vI=";
    };
  
--  cargoHash = "sha256-cN0S7UvJQwUDOfF0xcBML0N0q8pWcG/0cOL7JwnlBbQ=";
-+  cargoHash = "sha256-8wGdRDw9lkWZfUoDJlkAYkn3YO03Hpvt7QiONuzFggM=";
+   postPatch = ''
+     substituteInPlace justfile --replace-fail '#!/usr/bin/env' "#!$(command -v env)"
+   '';
  
-   # Only default feature is systemd
-   buildNoDefaultFeatures = !useSystemd;
+-  cargoHash = "sha256-4f9CAYdr/O2xfOzn3Fu0tpTaay4m7+6683ZjaDn3Iiw=";
++  cargoHash = "sha256-RuGN4dQfEj+CR4duXiD/JOMBOu8vJlORq7Ub2juYH80=";
+ 
+   separateDebugInfo = true;
+   __structuredAttrs = true;

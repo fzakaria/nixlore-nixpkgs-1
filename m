@@ -1,34 +1,40 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] openssl: 3.5 -> 4.1
-Date: Thu, 10 Dec 2026 21:05:57 +0000
-Message-ID: <600497.patch.b7e2a8d47771@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/22] socat: add fedora patch for openssl 4
+Date: Thu, 10 Dec 2026 21:05:58 +0000
+Message-ID: <600497.patch.d5276667776b@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/b7e2a8d47771d098cf1d11268be6f75a045fd056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/d5276667776bda76caed35864dbaecc78dee1a9c
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210210557.MEOfjln-a04-pT1Jiz9Rc6UZ3WrDc5SAUyeep-CywdY@z>
+Message-ID: <20261210210558.XJJuSTvujOTs030zXhZkeycG-8Ba5S8sZ74nUBzD9no@z>
 
-overview: https://github.com/openssl/openssl/blob/openssl-4.1/NEWS.md
-changelog: https://github.com/openssl/openssl/blob/openssl-4.1/CHANGES.md
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/so/socat/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff67000371b9..7cb65ed1b8b9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5861,7 +5861,7 @@ with pkgs;
-     libressl_4_4
-     ;
+diff --git a/pkgs/by-name/so/socat/package.nix b/pkgs/by-name/so/socat/package.nix
+index 31b7d228a650..a53931c94b2d 100644
+--- a/pkgs/by-name/so/socat/package.nix
++++ b/pkgs/by-name/so/socat/package.nix
+@@ -19,6 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-JbxkdikrLmFCIJicd7C2/Kh7slJdl0ezGmY5sftgJBg=";
+   };
  
--  openssl = openssl_3_5;
-+  openssl = openssl_4_1;
- 
-   inherit (callPackages ../development/libraries/openssl { })
-     openssl_3_5
++  patches = [
++    # openssl 4.0 makes the asn1 string types opaque, so use the correct
++    # accessor functions instead.
++    (fetchurl {
++      name = "openssl4-compat.patch";
++      url = "https://src.fedoraproject.org/rpms/socat/raw/7f8555fcc934f2ed25b05ed40a5d41c8857ab193/f/socat-1.8.1.0-openssl4.patch";
++      hash = "sha256-ZiWPsbH2UjatjajL+2iUhTVkI+fygNyOUk3AEsEaVoc=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs test.sh
+     substituteInPlace test.sh \

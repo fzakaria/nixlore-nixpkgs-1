@@ -1,105 +1,55 @@
-From: "Skye Soss" <skye@soss.website>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] provenant: init at 1.0.19
-Date: Fri, 04 Dec 2026 16:46:45 +0000
-Message-ID: <597564.patch.e61cb12316f4@nixpkgs.nixlore.dev>
-In-Reply-To: <597564@nixpkgs.nixlore.dev>
-References: <597564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slippi-launcher: init at 2.15.2
+Date: Thu, 10 Dec 2026 13:06:13 +0000
+Message-ID: <600345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597564/commits/e61cb12316f44c2fafde02dfd655eb16b37819cd
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600345
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210130613.LWimm4fPAExk-mSccieUWvAsko1B8lY7JfJJT6WP_1w@z>
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Adds the official Slippi launcher.
+
+https://slippi.gg/
+https://github.com/project-slippi/slippi-launcher
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/pr/provenant/package.nix | 79 +++++++++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/pr/provenant/package.nix
-
-diff --git a/pkgs/by-name/pr/provenant/package.nix b/pkgs/by-name/pr/provenant/package.nix
-new file mode 100644
-index 000000000000..f9daf3f8d9c0
---- /dev/null
-+++ b/pkgs/by-name/pr/provenant/package.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  aws-lc,
-+  pkg-config,
-+  sqlite,
-+  xz,
-+  zstd,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nix-update-script,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+  cacert,
-+  gitMinimal,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "provenant";
-+  version = "1.0.19";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "getprovenant";
-+    repo = "provenant";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-RzlrZTj+/bKou/nNlCSOC1gurIvO6rqBInqa6Y1Yhr4=";
-+  };
-+
-+  cargoHash = "sha256-XUuKl10ULNebZMurSsM73+VnZVkYS0oeaQm/NJmJv6Y=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    aws-lc
-+    sqlite
-+    xz
-+    zstd
-+  ];
-+
-+  # The test suite takes a long time, so run it in passthru.tests
-+  doCheck = false;
-+  nativeCheckInputs = [
-+    cacert
-+    gitMinimal
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  # The tests need log messages enabled
-+  preCheck = ''
-+    unset RUST_LOG
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru = {
-+    tests.cargo = finalAttrs.finalPackage.overrideAttrs (prevAttrs: {
-+      doCheck = true;
-+      doInstallCheck = false;
-+      dontBuild = true;
-+      dontFixup = true;
-+      cargoCheckType = "debug";
-+      installPhase = "touch $out";
-+      passthru = removeAttrs prevAttrs.passthru [ "tests" ];
-+
-+      env = prevAttrs.env or { } // {
-+        CARGO_PROFILE_DEV_DEBUG = "0";
-+      };
-+    });
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Fast scanner for licenses, copyrights, package metadata, SBOMs, and provenance data";
-+    homepage = "https://getprovenant.dev/";
-+    changelog = "https://github.com/getprovenant/provenant/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    mainProgram = "provenant";
-+    maintainers = [ lib.maintainers.skyesoss ];
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/600345
+base-commit: 95f7aeeb6b9080cc833fc9621b264f451ecaad22

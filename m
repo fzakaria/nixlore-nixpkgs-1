@@ -1,382 +1,251 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warpgate: 0.30.6 -> 0.32.0
-Date: Thu, 10 Dec 2026 04:06:08 +0000
-Message-ID: <600143.patch.c0c7e469336f@nixpkgs.nixlore.dev>
-In-Reply-To: <600143@nixpkgs.nixlore.dev>
-References: <600143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw4x-launcher: 1.1.6 -> 1.1.8
+Date: Thu, 10 Dec 2026 21:32:32 +0000
+Message-ID: <599227.r6288672479@nixpkgs.nixlore.dev>
+In-Reply-To: <599227@nixpkgs.nixlore.dev>
+References: <599227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600143/commits/c0c7e469336fcd7164e8e6765e16e7be484a8a53
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599227#pullrequestreview-6288672479
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210213232.fVmdN8aAFLypCDG0C5TOGYfI_2MCJcERiw0ydMYsYkc@z>
 
-(cherry picked from commit 8a70332af0b6a8cf366ad0493288a0f738827d1c)
----
- pkgs/by-name/wa/warpgate/package.nix        |  11 +-
- pkgs/by-name/wa/warpgate/rustc-compat.patch | 310 ++++++++++++++++++++
- 2 files changed, 317 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/wa/warpgate/rustc-compat.patch
+Changes requested.
 
-diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
-index f063b1deb73e..78372a8b5d46 100644
---- a/pkgs/by-name/wa/warpgate/package.nix
-+++ b/pkgs/by-name/wa/warpgate/package.nix
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (
-         ./web-ui-package-json.patch
-       ];
+I have some questions and some suggestions. My main question is: why package the prereleases? I am not familiar with the package, so I do wonder if upstream deliberately does not mark them as alpha/beta.
+
+Another question is: why not use nixpkgs dependencies? I gave this package a try once before, but I parked that because I was not 100% satisfied with the builder changes, plus I'd probably want to package the dependency versions we don't have yet (odb 2.6, quill 10) instead of overriding them.
+
+But I tried using nixpkgs dependencies, the diff is below so you can take a look and check if you think it is worth it trying that approach. I used the stable release so some things need adjustments, let me know if you would like some help to go that way instead of vendoring everything. The OpenSSL 3.3.1 from 2024 is one of my biggest concerns, that series is no longer supported and the launcher downloads over HTTPS with it.
+
+Diff: build against nixpkgs' libraries (1.1.8)
+`dependencies.nix` is removed.
+```diff
+diff --git a/pkgs/by-name/iw/iw4x-launcher/package.nix b/pkgs/by-name/iw/iw4x-launcher/package.nix
+index 6bdf7521cd10..2933fde8a884 100644
+--- a/pkgs/by-name/iw/iw4x-launcher/package.nix
++++ b/pkgs/by-name/iw/iw4x-launcher/package.nix
+@@ -1,90 +1,148 @@
+ {
+   lib,
+-  fetchFromGitHub,
+   stdenv,
+-  build2,
+-  bpkg,
++  fetchFromGitHub,
+   fetchurl,
++  boost,
++  build2,
++  ftxui,
++  libblake3,
++  libodb,
++  libodb-sqlite,
++  makeBinaryWrapper,
++  miniz,
++  nix-update-script,
++  openssl,
++  quill-log,
++  steam,
++  versionCheckHook,
++  writeShellScript,
+ }:
  
--      npmDepsHash = "sha256-jeNoQ884pv3mfigZ7srLSVMFbvE04zXd/2XxqN5t0LI=";
-+      npmDepsHash = "sha256-e81IWZoxLU437Km3Qzqi7UoEok6T0daaUQk6AmmC7mI=";
+ let
+-  bpkgArchives = import ./dependencies.nix { inherit lib fetchurl; };
++  # The pregenerated database code only works with ODB 2.6, bpkg and bdep still need 2.5
++  libodb_2_6 = libodb.overrideAttrs (
++    finalAttrs: _: {
++      version = "2.6.0";
++      src = fetchurl {
++        url = "https://pkg.cppget.org/1/stable/odb/libodb-${finalAttrs.version}.tar.gz";
++        hash = "sha256-2+v3LVCzvCO22vt7JEIlLZ939Lq1Tic91JIgeASOfBo=";
++      };
++    }
++  );
++  libodb-sqlite_2_6 = (libodb-sqlite.override { libodb = libodb_2_6; }).overrideAttrs (
++    finalAttrs: _: {
++      version = "2.6.0";
++      src = fetchurl {
++        url = "https://pkg.cppget.org/1/stable/odb/libodb-sqlite-${finalAttrs.version}.tar.gz";
++        hash = "sha256-0VPZ8KTXhqktH/gLQ3OHqmhvSpnqo+eZoYfnK600CF4=";
++      };
++    }
++  );
++  # Does not build with newer versions
++  quill-log_10 = quill-log.overrideAttrs (
++    finalAttrs: _: {
++      version = "10.1.0";
++      src = fetchFromGitHub {
++        owner = "odygrd";
++        repo = "quill";
++        tag = "v${finalAttrs.version}";
++        hash = "sha256-nCU+7y2ssvV8VDxQ51fjG4d/vsmWRkHpWWoUaXNTQcQ=";
++      };
++    }
++  );
++
++  # Proton and the Companion helper from the game files need a FHS environment
++  fhsEnv = steam.buildRuntimeEnv {
++    name = "iw4x-launcher-env";
++    runScript = writeShellScript "iw4x-launcher-env" ''
++      exec "$@"
++    '';
++    # Used by Wine, Proton does not run in the Steam Linux Runtime here
++    extraLibraries = pkgs: [
++      pkgs.SDL2
++      pkgs.libgcrypt
++      pkgs.libxcomposite
++      pkgs.libxxf86vm
++    ];
++    # The launcher exits after starting the game
++    dieWithParent = false;
++  };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "iw4x-launcher";
+-  version = "1.1.9-a.4";
++  version = "1.1.8";
  
-       nativeBuildInputs = [ openapi-generator-cli ];
+   src = fetchFromGitHub {
+     owner = "iw4x";
+     repo = "launcher";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-b8NCUZ/In5RuIKFLElEoW30118EA/0D8JUoiLtNaJuM=";
++    hash = "sha256-uXYiS0+ZquVxlF53EGDvVQl8EK92q+DHKnQ9X1fAtNw=";
+   };
  
-@@ -41,25 +41,28 @@ rustPlatform.buildRustPackage (
-   in
-   {
-     pname = "warpgate";
--    version = "0.30.6";
-+    version = "0.32.0";
+-  strictDeps = true;
++  sourceRoot = "${finalAttrs.src.name}/launcher";
  
-     src = fetchFromGitHub {
-       owner = "warp-tech";
-       repo = "warpgate";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-XZr/Ikqhr7j27aJlIWp6J7PWxHb9MuIPM/KzoudI51g=";
-+      hash = "sha256-T4IfRoofoZc8WfeR3xOiJUQ4wiKZqYM3zZEUX2DejrY=";
-     };
+-  # At the moment there is a hard requirement for the executable to be in the game directory, which breaks with the nix store.
+-  # Until this has changed upstream, patch out that requirement.
+   postPatch = ''
+-    substituteInPlace launcher/launcher/launcher.cxx \
+-      --replace-fail 'path d (self_path ().parent_path ());' \
+-                     'path d (current_path ());'
++    # Header-only libraries have nothing to link against
++    sed -i -E '/^import .*%lib\{(boost_asio|boost_beast|quill)\}/d' launcher/buildfile
++    substituteInPlace launcher/buildfile \
++      --replace-fail 'libboost-system%lib{boost_system}' 'libboost-filesystem%lib{boost_filesystem}'
++
++    # Do not bind to old glibc symbol versions
++    substituteInPlace launcher/buildfile \
++      --replace-fail "glibc = (\$tsys == 'linux-gnu' && \$tcpu == 'x86_64')" 'glibc = false'
++
++    # The game is in the working directory, not next to the launcher
++    substituteInPlace launcher/launcher.cxx \
++      --replace-fail '  reanchor_cwd ();' "" \
++      --replace-fail 'launcher must be in Modern Warfare 2 directory, ' 'launcher must be run from the Modern Warfare 2 directory, ' \
++      --replace-fail 'next to iw4mp.exe' 'which contains iw4mp.exe'
+   '';
  
--    cargoHash = "sha256-ok5cIjoVlUEm0aMvFoiXaFFkegtlQfOusgQxyEv0R5E=";
-+    cargoHash = "sha256-wP+NJ54PeiALALKaZtJgTY6/AuSOupJYK1zMWuBGdiw=";
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     build2
+-    bpkg
++    makeBinaryWrapper
+   ];
  
-     patches = [
-       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
-+      ./rustc-compat.patch
-     ];
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    bpkg create -d build-dir cc config.cxx="$CXX" config.install.root="$out"
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase =
+-    let
+-      archivePath = archive: "bpkg-packages/${archive.name}";
+-      stageArchive =
+-        archive: "ln -s ${lib.escapeShellArg archive.path} ${lib.escapeShellArg (archivePath archive)}";
+-      # The '?' prefix tells bpkg to build a package only if it is needed.
+-      packageArgument =
+-        archive: (lib.optionalString (archive.dependency or false) "?") + archivePath archive;
+-    in
+-    ''
+-      runHook preBuild
+-
+-      # bpkg expects the original archive names, not the hash-prefixed Nix paths.
+-      mkdir -p bpkg-packages
+-      ${lib.concatMapStringsSep "\n" stageArchive bpkgArchives}
+-
+-      # Give the dependencies as inputs.
+-      bpkg build --yes -d build-dir \
+-        ${lib.escapeShellArgs (map packageArgument bpkgArchives)} \
+-        launcher/
+-
+-      runHook postBuild
+-    '';
+-
+-  doCheck = true;
++  buildInputs = [
++    boost
++    ftxui
++    libblake3
++    libodb_2_6
++    libodb-sqlite_2_6
++    miniz
++    openssl
++    quill-log_10
++  ];
  
-     env = {
-       # uses nightly feature: gethostname, once_cell_try
-       RUSTC_BOOTSTRAP = true;
-       RUSTFLAGS = "--cfg tokio_unstable";
-+      # trim-paths is still unstable in cargo; must be the string "true"
-+      CARGO_UNSTABLE_TRIM_PATHS = "true";
-     };
+-  checkPhase = ''
+-    runHook preCheck
++  shareDocName = "iw4x-launcher";
  
-     nativeBuildInputs = lib.optional withRDPLegacyTLSBackend perl;
-diff --git a/pkgs/by-name/wa/warpgate/rustc-compat.patch b/pkgs/by-name/wa/warpgate/rustc-compat.patch
-new file mode 100644
-index 000000000000..fa6ead4512ba
---- /dev/null
-+++ b/pkgs/by-name/wa/warpgate/rustc-compat.patch
-@@ -0,0 +1,310 @@
-+diff --git a/warpgate-admin/src/api/cluster_proxy.rs b/warpgate-admin/src/api/cluster_proxy.rs
-+index a962103..14053b4 100644
-+--- a/warpgate-admin/src/api/cluster_proxy.rs
-++++ b/warpgate-admin/src/api/cluster_proxy.rs
-+@@ -306,7 +306,7 @@ pub async fn forward_websocket(
-+ fn path_and_query(req: &Request) -> String {
-+     req.original_uri()
-+         .path_and_query()
-+-        .map_or_default(|p| p.as_str().to_string())
-++        .map(|p| p.as_str().to_string()).unwrap_or_default()
-+ }
-+ 
-+ /// Cluster-hop header filter: everything the general proxy deny-list blocks
-+diff --git a/warpgate-admin/src/api/gitops.rs b/warpgate-admin/src/api/gitops.rs
-+index 005f53f..42c6030 100644
-+--- a/warpgate-admin/src/api/gitops.rs
-++++ b/warpgate-admin/src/api/gitops.rs
-+@@ -262,7 +262,7 @@ impl Api {
-+             return Ok(GetGitopsSyncPlanResponse::NotFound);
-+         };
-+         Ok(GetGitopsSyncPlanResponse::Ok(Json(
-+-            row.plan.map_or_default(|plan| plan.0),
-++            row.plan.map(|plan| plan.0).unwrap_or_default(),
-+         )))
-+     }
-+ 
-+diff --git a/warpgate-common/src/config/warnings.rs b/warpgate-common/src/config/warnings.rs
-+index ec2cae6..42e179b 100644
-+--- a/warpgate-common/src/config/warnings.rs
-++++ b/warpgate-common/src/config/warnings.rs
-+@@ -27,8 +27,8 @@ pub fn emit_runtime_warning(message: String) {
-+ }
-+ 
-+ pub fn warnings() -> Vec<String> {
-+-    let mut warnings = CONFIG_WARNINGS.lock().map_or_default(|w| w.clone());
-+-    warnings.extend(RUNTIME_WARNINGS.lock().map_or_default(|w| w.clone()));
-++    let mut warnings = CONFIG_WARNINGS.lock().map(|w| w.clone()).unwrap_or_default();
-++    warnings.extend(RUNTIME_WARNINGS.lock().map(|w| w.clone()).unwrap_or_default());
-+     warnings
-+ }
-+ 
-+diff --git a/warpgate-common/src/helpers/websocket.rs b/warpgate-common/src/helpers/websocket.rs
-+index cab04a2..d375c93 100644
-+--- a/warpgate-common/src/helpers/websocket.rs
-++++ b/warpgate-common/src/helpers/websocket.rs
-+@@ -67,7 +67,7 @@ impl TungsteniteCompatibleWebsocketMessage for reqwest_websocket::Message {
-+                     .map_or(reqwest_websocket::CloseCode::Normal, |data| {
-+                         u16::from(data.code).into()
-+                     }),
-+-                reason: data.map_or_default(|data| data.reason.to_string()),
-++                reason: data.map(|data| data.reason.to_string()).unwrap_or_default(),
-+             },
-+             tungstenite::Message::Frame(_) => unreachable!(),
-+         }
-+diff --git a/warpgate-core/src/config_providers/sso_user.rs b/warpgate-core/src/config_providers/sso_user.rs
-+index fdf2136..fd69c35 100644
-+--- a/warpgate-core/src/config_providers/sso_user.rs
-++++ b/warpgate-core/src/config_providers/sso_user.rs
-+@@ -47,7 +47,7 @@ pub async fn resolve_and_map_sso_user<C: ConfigProvider + Send + ?Sized>(
-+             let mut roles: Vec<String> = if remote_groups.is_empty() {
-+                 Vec::new()
-+             } else {
-+-                mappings.get("*").map_or_default(RoleMapping::roles)
-++                mappings.get("*").map(RoleMapping::roles).unwrap_or_default()
-+             };
-+             for group in &remote_groups {
-+                 if let Some(mapping) = mappings.get(group) {
-+diff --git a/warpgate-core/src/ticket_requests.rs b/warpgate-core/src/ticket_requests.rs
-+index c697b44..f728cc4 100644
-+--- a/warpgate-core/src/ticket_requests.rs
-++++ b/warpgate-core/src/ticket_requests.rs
-+@@ -389,7 +389,7 @@ pub async fn activate_ticket_request(
-+     let username = warpgate_db_entities::User::Entity::find_by_id(user_id)
-+         .one(db_conn)
-+         .await?
-+-        .map_or_default(|user| user.username);
-++        .map(|user| user.username).unwrap_or_default();
-+ 
-+     let txn = begin_write(db_conn).await?;
-+ 
-+diff --git a/warpgate-db-entities/src/Target.rs b/warpgate-db-entities/src/Target.rs
-+index 2074082..a59004c 100644
-+--- a/warpgate-db-entities/src/Target.rs
-++++ b/warpgate-db-entities/src/Target.rs
-+@@ -134,7 +134,7 @@ where
-+         [
-+             t.name.as_str(),
-+             t.description.as_str(),
-+-            group.map_or_default(|g| g.name.as_str()),
-++            group.map(|g| g.name.as_str()).unwrap_or_default(),
-+         ]
-+     })
-+     .iter()
-+diff --git a/warpgate-desktop-ui/src/lib.rs b/warpgate-desktop-ui/src/lib.rs
-+index 2388fd1..5cf89df 100644
-+--- a/warpgate-desktop-ui/src/lib.rs
-++++ b/warpgate-desktop-ui/src/lib.rs
-+@@ -135,19 +135,19 @@ fn render(screen: Screen, tick: u64, text: &str, boxes: Option<CharBoxes>) -> Ve
-+         .max(0);
-+     Image::new(image, Point::new(x0, logo_y))
-+         .draw(&mut fb)
-+-        .into_ok();
-++        .unwrap_or_else(|e| match e {});
-+ 
-+     bouncy_ball::bouncy_ball(tick, cx, cy)
-+         .into_styled(PrimitiveStyle::with_fill(FG))
-+         .draw(&mut fb)
-+-        .into_ok();
-++        .unwrap_or_else(|e| match e {});
-+ 
-+     let style = MonoTextStyle::new(&FONT_10X20, FG);
-+     let mut y = cy + 88;
-+     for line in text.split('\n') {
-+         Text::with_alignment(line, Point::new(cx, y), style, Alignment::Center)
-+             .draw(&mut fb)
-+-            .into_ok();
-++            .unwrap_or_else(|e| match e {});
-+         y += 26;
-+     }
-+ 
-+diff --git a/warpgate-gitops/src/plan.rs b/warpgate-gitops/src/plan.rs
-+index 22d4b4e..fdf44ef 100644
-+--- a/warpgate-gitops/src/plan.rs
-++++ b/warpgate-gitops/src/plan.rs
-+@@ -220,7 +220,7 @@ pub fn plan(provider: ProviderId, desired: &[Resource], current: &Current, prune
-+     for resource in desired {
-+         let kind = ResourceKind::from(resource);
-+         let name = &resource.metadata().name;
-+-        let candidates = rows.get(&kind).map_or_default(Vec::as_slice);
-++        let candidates = rows.get(&kind).map(Vec::as_slice).unwrap_or_default();
-+         let row = references
-+             .row(kind, name)
-+             .and_then(|(id, _)| candidates.iter().find(|row| row.id == id))
-+diff --git a/warpgate-gitops/src/source.rs b/warpgate-gitops/src/source.rs
-+index ad7a50a..d5800e3 100644
-+--- a/warpgate-gitops/src/source.rs
-++++ b/warpgate-gitops/src/source.rs
-+@@ -110,7 +110,7 @@ fn account(username: Option<&str>, password: Option<Secret<String>>) -> Option<A
-+     }
-+     Some(Account {
-+         username: username.unwrap_or(TOKEN_USERNAME).to_owned(),
-+-        password: password.map_or_default(|password| password.expose_secret().clone()),
-++        password: password.map(|password| password.expose_secret().clone()).unwrap_or_default(),
-+         oauth_refresh_token: None,
-+     })
-+ }
-+diff --git a/warpgate-gitops/src/types.rs b/warpgate-gitops/src/types.rs
-+index d6eb266..37a8737 100644
-+--- a/warpgate-gitops/src/types.rs
-++++ b/warpgate-gitops/src/types.rs
-+@@ -38,7 +38,7 @@ impl Resource {
-+         Ok(match kind {
-+             ResourceKind::Target => {
-+                 let mut value = value.clone();
-+-                let references = value.get_mut("spec").map_or_default(OptionReferences::take);
-++                let references = value.get_mut("spec").map(OptionReferences::take).unwrap_or_default();
-+                 let mut manifest: Manifest<TargetSpec> = serde_path_to_error::deserialize(&value)?;
-+                 manifest.spec.references = references;
-+                 Self::Target(manifest)
-+diff --git a/warpgate-protocol-http/src/api/ticket_requests.rs b/warpgate-protocol-http/src/api/ticket_requests.rs
-+index aeffdec..bef341f 100644
-+--- a/warpgate-protocol-http/src/api/ticket_requests.rs
-++++ b/warpgate-protocol-http/src/api/ticket_requests.rs
-+@@ -242,7 +242,7 @@ impl Api {
-+                 .find_related(Target::Entity)
-+                 .one(db)
-+                 .await?
-+-                .map_or_default(|t| t.name);
-++                .map(|t| t.name).unwrap_or_default();
-+             views.push(TicketRequestModel {
-+                 id: req.id,
-+                 user_id: req.user_id,
-+@@ -345,7 +345,7 @@ impl Api {
-+                 .find_related(Target::Entity)
-+                 .one(db)
-+                 .await?
-+-                .map_or_default(|t| t.name);
-++                .map(|t| t.name).unwrap_or_default();
-+             result.push(MyTicketModel {
-+                 id: ticket.id,
-+                 target_name,
-+diff --git a/warpgate-protocol-kubernetes/src/audit.rs b/warpgate-protocol-kubernetes/src/audit.rs
-+index c8080d2..38bf3dd 100644
-+--- a/warpgate-protocol-kubernetes/src/audit.rs
-++++ b/warpgate-protocol-kubernetes/src/audit.rs
-+@@ -354,7 +354,7 @@ pub fn classify_node_run(
-+     // The kubelet runs the first `cmd`, split on single spaces with no quoting.
-+     let cmd = query_pairs(query)
-+         .find(|(key, _)| key == "cmd")
-+-        .map_or_default(|(_, value)| value);
-++        .map(|(_, value)| value).unwrap_or_default();
-+ 
-+     Some(StreamOperation {
-+         pod: PodRef {
-+diff --git a/warpgate-protocol-kubernetes/src/server/handlers.rs b/warpgate-protocol-kubernetes/src/server/handlers.rs
-+index 461091c..e573799 100644
-+--- a/warpgate-protocol-kubernetes/src/server/handlers.rs
-++++ b/warpgate-protocol-kubernetes/src/server/handlers.rs
-+@@ -1005,14 +1005,14 @@ fn requested_websocket_protocols(headers: &http::HeaderMap) -> Vec<String> {
-+     headers
-+         .get(http::header::SEC_WEBSOCKET_PROTOCOL)
-+         .and_then(|value| value.to_str().ok())
-+-        .map_or_default(|value| {
-++        .map(|value| {
-+             value
-+                 .split(',')
-+                 .map(str::trim)
-+                 .filter(|protocol| !protocol.is_empty())
-+                 .map(ToOwned::to_owned)
-+                 .collect()
-+-        })
-++        }).unwrap_or_default()
-+ }
-+ 
-+ #[cfg(test)]
-+diff --git a/warpgate-protocol-ssh/src/server/russh_handler.rs b/warpgate-protocol-ssh/src/server/russh_handler.rs
-+index ac1997b..67cc423 100644
-+--- a/warpgate-protocol-ssh/src/server/russh_handler.rs
-++++ b/warpgate-protocol-ssh/src/server/russh_handler.rs
-+@@ -283,12 +283,12 @@ impl russh::server::Handler for ServerHandler {
-+         response: Option<russh::server::Response<'a>>,
-+     ) -> Result<Auth, Self::Error> {
-+         let user = Secret::new(user.to_string());
-+-        let response = response.map_or_default(|response| {
-++        let response = response.map(|response| {
-+             response
-+                 .filter_map(|b| String::from_utf8(b.to_vec()).ok())
-+                 .map(Secret::new)
-+                 .collect::<Vec<_>>()
-+-        });
-++        }).unwrap_or_default();
-+ 
-+         let (tx, rx) = oneshot::channel();
-+ 
-+diff --git a/warpgate-protocol-ssh/src/server/service_output.rs b/warpgate-protocol-ssh/src/server/service_output.rs
-+index 4d2662e..b59c990 100644
-+--- a/warpgate-protocol-ssh/src/server/service_output.rs
-++++ b/warpgate-protocol-ssh/src/server/service_output.rs
-+@@ -26,7 +26,7 @@ pub(super) fn paint_fg<S: Display>(fg: Color, dimmed: bool, text: S) -> String {
-+     let _ = buf.set_color(ColorSpec::new().set_fg(Some(fg)).set_dimmed(dimmed));
-+     let _ = write!(buf, "{text}");
-+     let _ = buf.reset();
-+-    String::from_utf8_lossy_owned(buf.into_inner())
-++    String::from_utf8_lossy(&buf.into_inner()).into_owned()
-+ }
-+ 
-+ #[derive(Clone)]
-+diff --git a/warpgate-protocol-ssh/src/server/session.rs b/warpgate-protocol-ssh/src/server/session.rs
-+index 7c4f162..bcff538 100644
-+--- a/warpgate-protocol-ssh/src/server/session.rs
-++++ b/warpgate-protocol-ssh/src/server/session.rs
-+@@ -211,7 +211,7 @@ fn format_web_auth_instructions(login_url: Option<Url>, identification_string: &
-+         .map(|c| c.to_string())
-+         .collect::<Vec<_>>()
-+         .join(" ");
-+-    let url_line = login_url.map_or_default(|u| format!("{u}\n"));
-++    let url_line = login_url.map(|u| format!("{u}\n")).unwrap_or_default();
-+     format!(
-+         "-----------------------------------------------------------------------\n\
-+          Please verify the SSH authentication request in your browser.\n\
-+diff --git a/warpgate-protocol-vnc/src/lib.rs b/warpgate-protocol-vnc/src/lib.rs
-+index 047e7c6..20ed69c 100644
-+--- a/warpgate-protocol-vnc/src/lib.rs
-++++ b/warpgate-protocol-vnc/src/lib.rs
-+@@ -1,3 +1,4 @@
-++#![feature(slice_split_once)]
-+ #![recursion_limit = "256"]
-+ use std::fmt::Debug;
-+ 
-+diff --git a/warpgate-protocol-vnc/src/server/protocol.rs b/warpgate-protocol-vnc/src/server/protocol.rs
-+index e793707..920c9a3 100644
-+--- a/warpgate-protocol-vnc/src/server/protocol.rs
-++++ b/warpgate-protocol-vnc/src/server/protocol.rs
-+@@ -377,7 +377,7 @@ where
-+                 }
-+                 let mut text = vec![0u8; len];
-+                 reader.read_exact(&mut text).await?;
-+-                ClientEvent::Clipboard(String::from_utf8_lossy_owned(text))
-++                ClientEvent::Clipboard(String::from_utf8_lossy(&text).into_owned())
-+             }
-+             150 => {
-+                 // EnableContinuousUpdates: enable + x + y + w + h.
-+diff --git a/warpgate-protocol-vnc/src/server/rfb.rs b/warpgate-protocol-vnc/src/server/rfb.rs
-+index 76a4f02..4530e86 100644
-+--- a/warpgate-protocol-vnc/src/server/rfb.rs
-++++ b/warpgate-protocol-vnc/src/server/rfb.rs
-+@@ -268,8 +268,8 @@ where
-+     let mut pass = vec![0u8; pass_len];
-+     stream.read_exact(&mut pass).await?;
-+     Ok((
-+-        String::from_utf8_lossy_owned(user),
-+-        String::from_utf8_lossy_owned(pass),
-++        String::from_utf8_lossy(&user).into_owned(),
-++        String::from_utf8_lossy(&pass).into_owned(),
-+     ))
-+ }
-+ 
-+diff --git a/warpgate/src/commands/client_keys.rs b/warpgate/src/commands/client_keys.rs
-+index cffb9b3..f6b5123 100644
-+--- a/warpgate/src/commands/client_keys.rs
-++++ b/warpgate/src/commands/client_keys.rs
-+@@ -20,7 +20,7 @@ pub async fn command(params: &GlobalParams) -> Result<()> {
-+         let backend = key
-+             .secret_key
-+             .as_reference()
-+-            .map_or_default(|r| format!(" (from secret backend '{}')", r.backend));
-++            .map(|r| format!(" (from secret backend '{}')", r.backend)).unwrap_or_default();
-+         println!("{} {}{default}{backend}", key.public_key, key.label);
-+     }
-+     Ok(())
+-    bpkg test -d build-dir launcher
++  build2ConfigureFlags = [
++    "config.cc.libs+=-lsqlite3"
++  ];
+ 
+-    runHook postCheck
++  postInstall = ''
++    mkdir -p $out/libexec
++    mv $out/bin/iw4x-launcher $out/libexec/iw4x-launcher
++    makeWrapper ${lib.getExe fhsEnv} $out/bin/iw4x-launcher \
++      --add-flags "$out/libexec/iw4x-launcher --no-self-update --no-shortcuts"
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    bpkg install -d build-dir launcher config.install.root="$out"
+-
+-    runHook postInstall
+-  '';
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  # The wrapper cannot run in the sandbox
++  versionCheckProgram = "${placeholder "out"}/libexec/iw4x-launcher";
++
++  passthru.updateScript = nix-update-script {
++    # Skip the alpha and beta releases, they are not marked as prereleases
++    extraArgs = [
++      "--use-github-releases"
++      "--version-regex=^v([0-9.]+)$"
++    ];
++  };
+ 
+   meta = {
+     description = "Official launcher for the IW4x mod";
+@@ -92,10 +150,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://iw4x.io";
+     downloadPage = "https://github.com/iw4x/launcher";
+     changelog = "https://github.com/iw4x/launcher/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl3Only;
++    license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ andrewfield ];
+     mainProgram = "iw4x-launcher";
+-    platforms = lib.platforms.linux;
+-    broken = stdenv.hostPlatform.isDarwin;
++    broken = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64);
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ })
+```

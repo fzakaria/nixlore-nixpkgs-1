@@ -1,45 +1,54 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "lhecker" <lhecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-terminal: 0.17.7 -> 0.19.1
-Date: Fri, 11 Dec 2026 23:19:10 +0000
-Message-ID: <601063.c7638462877@nixpkgs.nixlore.dev>
-In-Reply-To: <601063@nixpkgs.nixlore.dev>
-References: <601063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/firewalld: Fix zones not allowing for target=default
+Date: Thu, 10 Dec 2026 15:56:45 +0000
+Message-ID: <600389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601063#issuecomment-7638462877
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389
+X-GitHub-Login: lhecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261210155645.uwkNEeiTx8FV-J8A6Vqi28fsvKtEsCJmtBJduATFKgU@z>
 
-## :white_check_mark: `nixpkgs-review` result
+`services.firewalld.zones.<name>.target` doesn't allow to omit the target. However, with firewalld this is the only way to generate a `meta l4proto { icmp, ipv6-icmp } accept` block while rejecting all other packets. Notably, omitting the target is firewalld's default and matches the public, external, etc., zones: https://firewalld.org/documentation/man-pages/firewalld.zone.html#zone
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`62148db`](https://github.com/Defelo/nixpkgs-review-gha/commit/62148db44846a3a4705b803c294536a20baa0afb))
+Typically, firewalld users will not notice this issue, because the builtin `allow-host-ipv6` policy permitts sufficient ICMPv6 from ANY to HOST to get IPv6 working. However, it is often advisable to disable the `allow-host-ipv6` policy, blocking e.g. local Docker from accessing the host's network entirely, and only opening up ICMP for specific zones. (Is this a pro-tip for others? :D) After disabling `allow-host-ipv6`, the most convenient way to open up ICMP then is omitting the target, which this PR will now allow for.
 
-Command: `nixpkgs-review pr 601063`
-Commit: [`6e4e4c717e1f8f74076fe796829e62af22662ddb`](https://github.com/NixOS/nixpkgs/commit/6e4e4c717e1f8f74076fe796829e62af22662ddb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e4e4c717e1f8f74076fe796829e62af22662ddb..pull/601063/head))
-Merge: [`a212daaa3148e2374258e8f6eaa3d27637019978`](https://github.com/NixOS/nixpkgs/commit/a212daaa3148e2374258e8f6eaa3d27637019978)
+## Things done
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/48892979283/attempts/1
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- open-terminal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- open-terminal
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/600389
+base-commit: 6daa259a126b71eadb1ac9d1f6e14e2540c1b46d

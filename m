@@ -1,38 +1,33 @@
-From: "qqvoil" <qqvoil@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprshot: fix clipboard wipe and notification on cancelled selection
-Date: Wed, 28 Oct 2026 20:19:37 +0000
-Message-ID: <580220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dotnet: december 2026 releases
+Date: Thu, 10 Dec 2026 13:21:25 +0000
+Message-ID: <600349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580220
-X-GitHub-Login: qqvoil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600349
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261028201937.VwWF7vdc_UeqlqLp8za_VsXPvswA7q0tg23ddqRIH6A@z>
-
-When selection is cancelled via Escape in slurp, geometry is empty. Previously, save_geometry would still execute, piping empty output to wl-copy which cleared the clipboard, and triggering a false 'Screenshot saved' notification.
-
-Upstream PR: https://github.com/Gustash/Hyprshot/pull/156
-Upstream issue: https://github.com/Gustash/Hyprshot/issues/79
+Message-ID: <20261210132125.XSj8QOqvfrqZUEt1Jmm3dxDPFiabLU-ixQFS_uIMego@z>
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -47,7 +42,9 @@ Upstream issue: https://github.com/Gustash/Hyprshot/issues/79
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/580220
-base-commit: b54ec7d1dc34cb951a0ffddd1ed616539db48060
+GitHub: https://github.com/NixOS/nixpkgs/pull/600349
+base-commit: ed2b43fae5fdd71111d34df6630d26ae8470e38a

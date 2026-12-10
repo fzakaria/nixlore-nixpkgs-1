@@ -1,43 +1,39 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] perlPackages.NetSSLeay: 1.92 -> 1.97_01 (prerelease)
-Date: Thu, 10 Dec 2026 21:06:04 +0000
-Message-ID: <600497.patch.2b8051d11346@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] libsForQt5.qtbase: add fedora patch for openssl 4
+Date: Thu, 10 Dec 2026 21:06:05 +0000
+Message-ID: <600497.patch.971a88bdb8ad@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/2b8051d113460e5a561c40b0a3204bb429f41141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/971a88bdb8ad9549f51c5f72b237a90d4f4a699d
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210210604.AllUVXgrZ5Yn4H9RZpsbRXsEgjwgG5BxqFSL67cHpF8@z>
+Message-ID: <20261210210605.ki5nW9_4f_pbu3S04ckNdZzzVpxWeOAaz6kbgSlcYVU@z>
 
-in order to get https://redirect.github.com/radiator-software/p5-net-ssleay/pull/553.
-
-if the official 1.98 release we need isn't out in time, we can upgrade
-to 1.96 and then apply that pr as a patch instead; fedora did the same.
-or if someone looks and the prerelease isn't too bad, maybe it's okay to
-stick to this. let's see where we are a bit down the line.
+openssl 4 makes many types opaque and makes lots of return types
+constant, which needs adjustment in qt 5. fedora already did the work
+with some very straightforward patches, so borrow their work.
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/qt-5/5.15/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 1f8a7aa70a55..e20d67687e87 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -26653,10 +26653,10 @@ with self;
- 
-   NetSSLeay = buildPerlPackage {
-     pname = "Net-SSLeay";
--    version = "1.92";
-+    version = "1.97_01";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-1.92.tar.gz";
--      hash = "sha256-R8LyswDy5xYtcdaZ9jPdajWwYloAy9qMUKwBFEqTlqk=";
-+      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz";
-+      hash = "sha256-G2Rj0KW3NuzaOTMQxeS9BVCDFJNxF7f0m0yQ7PGkbN4=";
-     };
-     buildInputs = [
-       pkgs.openssl
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 5ef17e29aa22..80c4d0a32b3a 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -52,6 +52,12 @@ let
+         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
+         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
+       })
++      # use appropriate accessors for types made opaque and preserve constness
++      (fetchpatch {
++        name = "openssl4-compat.patch";
++        url = "https://src.fedoraproject.org/rpms/qt5-qtbase/raw/5733a2aeafe2753113b4311536cf5a88f90df1ad/f/qtbase-openssl4-opaque-structs.patch";
++        hash = "sha256-o7DDoxYAS+wPcU4JeyGm976Llu49D+NEe2yiBwrPbhQ=";
++      })
+     ];
+     qtdeclarative = [
+       ./qtdeclarative.patch

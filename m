@@ -1,50 +1,48 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/22] sbsigntool: add fedora patch to revert engine support
-Date: Thu, 10 Dec 2026 21:06:17 +0000
-Message-ID: <600497.patch.4eb146ea5e17@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/22] valkey: add upstream patch for openssl 4
+Date: Thu, 10 Dec 2026 21:06:18 +0000
+Message-ID: <600497.patch.6d8ea32a41fb@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/4eb146ea5e1763de54bbcfb5211ad1298399d594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/6d8ea32a41fb7d0888b44145ada8121a22f7e086
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-engines are removed in openssl 4, so the apis to handle them don't exist
-anymore. most of the rest of sbsigntool's functionality is still around
-with this, using the more modern apis.
 ---
- pkgs/by-name/sb/sbsigntool/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/va/valkey/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
-index 03107b8a27bd..da7597c3a2cd 100644
---- a/pkgs/by-name/sb/sbsigntool/package.nix
-+++ b/pkgs/by-name/sb/sbsigntool/package.nix
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index af76100539cf..b5e0817645f7 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
-   fetchgit,
+   fetchFromGitHub,
 +  fetchpatch,
-   autoconf,
-   automake,
+   jemalloc,
    pkg-config,
-@@ -27,7 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-5DInWgl1gThjjfGOsts1H1s1GbMCkd0gjbmG3gA3Fhg=";
+   nixosTests,
+@@ -33,7 +34,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-w64NFcv8n2+gdAOZpc6uWzbd2uoGcevD4ooXS3gh9oY=";
    };
  
--  patches = [ ./autoconf.patch ];
+-  patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
 +  patches = [
-+    ./autoconf.patch
-+    # engines are removed in openssl 4.
++    # valkey builds with -Werror=deprecated-declarations, so grab the
++    # conditional usage of non-deprecated functions in openssl 4+
 +    (fetchpatch {
-+      name = "revert-engine-support.patch";
-+      url = "https://src.fedoraproject.org/rpms/sbsigntools/raw/a915f6a1d3349412fe604a8acc666a0234deac21/f/sbsigntools-no-openssl-engines.patch";
-+      hash = "sha256-aphF8kP+a+85GKFCiYeRmJDPf+fvg5TZVYSI9V5vTO8=";
++      name = "openssl4-compat.patch";
++      url = "https://github.com/valkey-io/valkey/commit/aee49d498e9d3048c79cb708db00f364ce27b89e.patch";
++      hash = "sha256-tkATxFVKdRRMebjDs1//ylT1KT8NdyKuaPPCTRyVgkM=";
 +    })
-+  ];
++  ]
++  ++ lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
  
-   prePatch = "patchShebangs .";
+   nativeBuildInputs = [ pkg-config ];
  

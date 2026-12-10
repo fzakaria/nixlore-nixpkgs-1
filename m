@@ -1,20 +1,28 @@
-From: "Zahrun" <Zahrun@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] speedify: 16.7.0-12928 -> 17.3.0-12956, add updateScript
-Date: Tue, 08 Dec 2026 17:03:08 +0000
-Message-ID: <599033.r6245469090@nixpkgs.nixlore.dev>
+Date: Thu, 10 Dec 2026 21:18:18 +0000
+Message-ID: <599033.c7600753620@nixpkgs.nixlore.dev>
 In-Reply-To: <599033@nixpkgs.nixlore.dev>
 References: <599033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599033#pullrequestreview-6245469090
-X-GitHub-Login: Zahrun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599033#issuecomment-7600753620
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208170308.lBy4_BRFR8etInpEMMp-grXoJZJvCkLJxi0lR2G53qs@z>
+Message-ID: <20261210211818.G4w-4WhLcqXHvtpTQ7A40xY-rDZAGRZEuyDQn4bIwY4@z>
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Zahrun <Zahrun@users.noreply.github.com>
+Command: `nixpkgs-review pr 599033`
+Commit: `32984aeb0c73bc74b60123d5f77e698176a0c2d3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- speedify

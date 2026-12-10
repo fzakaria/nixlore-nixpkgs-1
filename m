@@ -1,39 +1,55 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/22] libsForQt5.qtbase: add fedora patch for openssl 4
-Date: Thu, 10 Dec 2026 21:06:05 +0000
-Message-ID: <600497.patch.971a88bdb8ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/22] libtpms: 0.10.2-unstable-2026-05-06 -> 0.10.3-unstable-2026-12-04
+Date: Thu, 10 Dec 2026 21:06:06 +0000
+Message-ID: <600497.patch.d3a78c7b7c14@nixpkgs.nixlore.dev>
 In-Reply-To: <600497@nixpkgs.nixlore.dev>
 References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/971a88bdb8ad9549f51c5f72b237a90d4f4a699d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497/commits/d3a78c7b7c14e620755a1fa738f9f1e61832070f
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210210605.ki5nW9_4f_pbu3S04ckNdZzzVpxWeOAaz6kbgSlcYVU@z>
+Message-ID: <20261210210606.gQpg5jgbz9GzML9CB4jwB6IgUPHt4Y9PsfshFH_BBMM@z>
 
-openssl 4 makes many types opaque and makes lots of return types
-constant, which needs adjustment in qt 5. fedora already did the work
-with some very straightforward patches, so borrow their work.
+diff: https://github.com/stefanberger/libtpms/compare/521c51073fe6f7c56023db78e56961fcaf7906e8...49284ed738df59ef25716a084d57e9d97c4a2702
+
+necessary for the latest commits on swtpm master.
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/li/libtpms/package.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 5ef17e29aa22..80c4d0a32b3a 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -52,6 +52,12 @@ let
-         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
-         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
-       })
-+      # use appropriate accessors for types made opaque and preserve constness
-+      (fetchpatch {
-+        name = "openssl4-compat.patch";
-+        url = "https://src.fedoraproject.org/rpms/qt5-qtbase/raw/5733a2aeafe2753113b4311536cf5a88f90df1ad/f/qtbase-openssl4-opaque-structs.patch";
-+        hash = "sha256-o7DDoxYAS+wPcU4JeyGm976Llu49D+NEe2yiBwrPbhQ=";
-+      })
-     ];
-     qtdeclarative = [
-       ./qtdeclarative.patch
+diff --git a/pkgs/by-name/li/libtpms/package.nix b/pkgs/by-name/li/libtpms/package.nix
+index 5776681f505c..b05023f18c29 100644
+--- a/pkgs/by-name/li/libtpms/package.nix
++++ b/pkgs/by-name/li/libtpms/package.nix
+@@ -12,25 +12,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libtpms";
+-  version = "0.10.2-unstable-2026-05-06";
++  version = "0.10.3-unstable-2026-12-04";
+ 
+   src = fetchFromGitHub {
+     owner = "stefanberger";
+     repo = "libtpms";
+-    rev = "521c51073fe6f7c56023db78e56961fcaf7906e8";
+-    hash = "sha256-wCipOOr3LnLq1NqDtxw6hq0VTyniDwp18vBxyET/WGM=";
++    rev = "49284ed738df59ef25716a084d57e9d97c4a2702";
++    hash = "sha256-C9huz5Hj9pKnAZsqPjcSI9q0/gYYvVcg4cC6Cgkn0rg=";
+   };
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/stefanberger/libtpms/commit/2d9b00c4e42677cd0a9b67344f4d873ddc409a21.patch?full_index=1";
+-      hash = "sha256-MVHy0sdg8ywKzu9M4ueRjH786uXQK8al21k8f+mAdR0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config

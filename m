@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duplicity: 3.0.7 -> 3.2.2
-Date: Tue, 10 Nov 2026 19:26:34 +0000
-Message-ID: <586336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] headroom: 0.44.0 -> 0.46.0
+Date: Thu, 10 Dec 2026 11:36:09 +0000
+Message-ID: <600301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586336
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600301
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261110192634.lpgwQg0vC2yoXl9LpghidUDkoU8Ed9rPazO5F_b4a5I@z>
+Message-ID: <20261210113609.jyj3H4GPyEM4fo3oIPw42njgaX4K1ohwZzmWw8Asf0g@z>
+
+https://github.com/headroomlabs-ai/headroom/compare/v0.44.0...v0.46.0
 
 ## Things done
 
@@ -20,9 +22,9 @@ Message-ID: <20261110192634.lpgwQg0vC2yoXl9LpghidUDkoU8Ed9rPazO5F_b4a5I@z>
   - [ ] aarch64-linux
   - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -46,5 +48,5 @@ Message-ID: <20261110192634.lpgwQg0vC2yoXl9LpghidUDkoU8Ed9rPazO5F_b4a5I@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/586336
-base-commit: be41b93d86e8deb0bc0b25aa0756eb40eb143add
+GitHub: https://github.com/NixOS/nixpkgs/pull/600301
+base-commit: 61bd5b1ea1a19fabd29fd26c881e13064630c847

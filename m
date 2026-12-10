@@ -1,63 +1,34 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "Benedikt Ritter" <beneritter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gradle_9: 9.9.3 -> 9.9.4
-Date: Thu, 10 Dec 2026 15:29:43 +0000
-Message-ID: <600377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gradle_9: 9.9.3 -> 9.9.4
+Date: Thu, 10 Dec 2026 15:29:44 +0000
+Message-ID: <600377.patch.a31b413e5fcb@nixpkgs.nixlore.dev>
+In-Reply-To: <600377@nixpkgs.nixlore.dev>
+References: <600377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600377/commits/a31b413e5fcb537e4da587995de33b00173f560a
 X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210152943.Wpw3DqFwsd9cRMYJBb6ZCtr6EaM8rvKAR9dbb7oj-Zw@z>
-
-Contains fixes for:
-
-- https://github.com/gradle/gradle/security/advisories/GHSA-586q-8676-p43g
-- https://github.com/gradle/gradle/security/advisories/GHSA-882j-w269-vr32
-
-As well as dependency version bumps for:
-
-- Apache Commons Codec 1.23.0 (CVE-2026-119078)
-- Apache MINA SSHD 2.20.1 (CVE-2026-94002, CVE-2026-94029, CVE-2026-77185, CVE-2026-93994)
-- dd-plist 1.31 (GHSA-xjjv-qfjr-95c3, GHSA-mw7c-28pj-jpmr, GHSA-vqvm-6237-5phf)
-
-See https://docs.gradle.org/9.9.4/release-notes.html for details
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261210152944.baKTr_k6L1-JYzpL6D2unGalQCIMrDhgvLbwhFlh6KM@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600377
-base-commit: 447f4bb3975b5e0fa2984b432625785fce0af481
+ pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index c113855a2da3..3b55930e2d34 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -420,8 +420,8 @@ rec {
+   # https://docs.gradle.org/current/userguide/compatibility.html
+ 
+   gradle_9 = mkGradle {
+-    version = "9.9.3";
+-    hash = "sha256-TyE1t0HycqzIjBaKUiAqCmP87uDNYe51PaeWlM0rHks=";
++    version = "9.9.4";
++    hash = "sha256-sulIhJiiSV0S9JnVXJoW/Eixlh7wUdOE4TJ24zPen5s=";
+     defaultJava = jdk25;
+     updateScriptMajorVersion = "9";
+     extraNativePlatformJars =

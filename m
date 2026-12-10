@@ -1,53 +1,63 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libmbim: enable structuredAttrs, modernize, use bashNonInteractive
-Date: Thu, 10 Dec 2026 11:57:25 +0000
-Message-ID: <600308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libmbim: enable structuredAttrs, modernize
+Date: Thu, 10 Dec 2026 11:57:26 +0000
+Message-ID: <600308.patch.a94966c67e9d@nixpkgs.nixlore.dev>
+In-Reply-To: <600308@nixpkgs.nixlore.dev>
+References: <600308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600308/commits/a94966c67e9dbd48d066b14bcab6e408294c434b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210115725.PTipUGD_IcfXEK6CP_v3kq_zgnyD3FF_iXuCmeovTfg@z>
-
-No change in CA hashes of the outputs before changing `bash` -> `bashNonInteractive` (when cherry-picked onto master).
-After that last change the shebang changes (as expected) and store paths change because of that.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600308
-base-commit: 1c47164a65960bd6812adf107d7db4a8f4c2c41a
+ pkgs/by-name/li/libmbim/package.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libmbim/package.nix b/pkgs/by-name/li/libmbim/package.nix
+index 9a61356c8463..2df106944486 100644
+--- a/pkgs/by-name/li/libmbim/package.nix
++++ b/pkgs/by-name/li/libmbim/package.nix
+@@ -16,6 +16,7 @@
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   withDocs ? stdenv.hostPlatform == stdenv.buildPlatform,
+   gobject-introspection,
++  testers,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -32,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "gitlab.freedesktop.org";
+     owner = "mobile-broadband";
+     repo = "libmbim";
+-    rev = finalAttrs.version;
++    tag = finalAttrs.version;
+     hash = "sha256-NhSjW1ZK4XFv7L/IaoTjN5ojwjTDQa178k73zoaneuE=";
+   };
+ 
+   mesonFlags = [
+-    "-Dudevdir=${placeholder "out"}/lib/udev"
++    (lib.mesonOption "udevdir" "${placeholder "out"}/lib/udev")
+     (lib.mesonBool "introspection" withIntrospection)
+     (lib.mesonBool "man" withDocs)
+   ];
+@@ -70,6 +71,10 @@ stdenv.mkDerivation (finalAttrs: {
+       build-aux/mbim-codegen/mbim-codegen
+   '';
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://www.freedesktop.org/wiki/Software/libmbim/";
+     description = "Library for talking to WWAN modems and devices which speak the Mobile Interface Broadband Model (MBIM) protocol";
+@@ -77,5 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
+     teams = [ lib.teams.freedesktop ];
+     platforms = lib.platforms.linux;
+     license = lib.licenses.gpl2Plus;
++    pkgConfigModules = [ "mbim-glib" ];
+   };
+ })

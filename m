@@ -1,36 +1,31 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "lucasbclarke" <lucasbclarke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 595.44.16 -> 621.73.04
-Date: Sat, 05 Dec 2026 15:18:46 +0000
-Message-ID: <597965.c7440305765@nixpkgs.nixlore.dev>
-In-Reply-To: <597965@nixpkgs.nixlore.dev>
-References: <597965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
+Date: Thu, 10 Dec 2026 19:36:48 +0000
+Message-ID: <600468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597965#issuecomment-7440305765
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468
+X-GitHub-Login: lucasbclarke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261205151846.XMkGMQk-Gkx9lyyYU0uk7biAEZtqcHiiDCxxBsdqr5A@z>
+Message-ID: <20261210193648.ANIa_c5pod_NGycuRbQQevC-ez-G4Qkj9D_JqvpN4Bk@z>
 
-## `nixpkgs-review` result
+Add three new Neovim plugins:
+- [blender.nvim](https://github.com/b0o/blender.nvim)
+- [nui-components.nvim](https://github.com/grapp-dev/nui-components.nvim)
+- [nvim-dap-repl-highlights](https://github.com/LiadOz/nvim-dap-repl-highlights)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`nvim-dap-repl-highlights` includes a custom `buildPhase` to compile the Tree-sitter parser.
 
-Command: `nixpkgs-review pr 597965 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
-Commit: `92d20d3001dd32880c3d28d6bf136f74255bb674`
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Built on platform:
+ - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 
 ---
-### `x86_64-linux`
-
-  ✅ 9 packages built:
-
-- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta_open
-- linuxPackages.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_6_18.nvidia_x11_vulkan_beta_open)
-- linuxKernel.packages.linux_6_12.nvidia_x11_vulkan_beta_open
-- linuxKernel.packages.linux_6_6.nvidia_x11_vulkan_beta_open
-- linuxPackages_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_7_3.nvidia_x11_vulkan_beta_open)
-- linuxPackages_xanmod.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta_open)
-- linuxPackages.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_7_3.nvidia_x11_vulkan_beta, linuxPackages_latest.nvidia_x11_vulkan_beta, linuxPackages_xanmod.nvidia_x11_vulkan_beta, linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta, linuxPackages_zen.nvidia_x11_vulkan_beta, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta)
-- linuxPackages_zen.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta_open)
-- linuxPackages_xanmod_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta_open, linuxPackages_xanmod_stable.nvidia_x11_vulkan_beta_open)
+GitHub: https://github.com/NixOS/nixpkgs/pull/600468
+base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559

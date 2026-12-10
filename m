@@ -1,25 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lego: 5.6.0 -> 5.10.1
-Date: Fri, 11 Dec 2026 17:30:21 +0000
-Message-ID: <600920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] headroom: 0.44.0 -> 0.46.0
+Date: Thu, 10 Dec 2026 11:36:09 +0000
+Message-ID: <600301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600301
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211173021.3OmFFY7PIB-E0vO0M78jp0ApRTGKi33TYz8ROmW-xLo@z>
+Message-ID: <20261210113609.QXRFhVZGWKnO74OYbqm3-bjfHINyGIdB4ba0yKxl3rE@z>
 
-https://github.com/go-acme/lego/releases/tag/v5.7.0
-https://github.com/go-acme/lego/releases/tag/v5.8.0
-https://github.com/go-acme/lego/releases/tag/v5.8.1
-https://github.com/go-acme/lego/releases/tag/v5.8.2
-https://github.com/go-acme/lego/releases/tag/v5.9.0
-https://github.com/go-acme/lego/releases/tag/v5.10.0
-https://github.com/go-acme/lego/releases/tag/v5.10.1
-
-https://github.com/go-acme/lego/compare/v5.6.0...v5.10.1
+https://github.com/headroomlabs-ai/headroom/compare/v0.44.0...v0.46.0
 
 ## Things done
 
@@ -28,11 +20,11 @@ https://github.com/go-acme/lego/compare/v5.6.0...v5.10.1
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -56,5 +48,5 @@ https://github.com/go-acme/lego/compare/v5.6.0...v5.10.1
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600920
-base-commit: ed2b43fae5fdd71111d34df6630d26ae8470e38a
+GitHub: https://github.com/NixOS/nixpkgs/pull/600301
+base-commit: fb0ff4ffb95403bcbf71b70f9a96d524e2218d53

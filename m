@@ -1,84 +1,64 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "GamerBene19" <GamerBene19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.rustaceanvim: 9.2.22 -> 9.2.23
-Date: Fri, 11 Dec 2026 22:44:33 +0000
-Message-ID: <601060.c7637479186@nixpkgs.nixlore.dev>
-In-Reply-To: <601060@nixpkgs.nixlore.dev>
-References: <601060@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_makemkv_2.0.0_=E2=86=92_2.1.0?=
+Date: Fri, 11 Dec 2026 22:45:00 +0000
+Message-ID: <601067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601060#issuecomment-7637479186
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601067
+X-GitHub-Login: GamerBene19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (27.05)
 
-Command: `nixpkgs-review pr 601060`
-Commit: `e4b566ca4bfd176a750f16d8f6343d002cce62e5`
+### Package name
+
+makemkv
+
+### Upstream version
+
+2.1.0
+
+### Nixpkgs version
+
+2.0.0
+
+### Changelog
+
+https://www.makemkv.com/download/history
+
+### Additional context
+
+Seems like -bin is at 2.1.0 while -oss is a 2.1.1 (unsure if it also was like this previously), I get these sha256sums for the downloaded files, but they seem to differ from what nix expects
+```
+[~/Downloads] <> * sha256sum makemkv-*
+4f8b9d23bca6721193faf65be88acfa02513a7a683cb4deaf87cf17170c51b79  makemkv-bin-2.1.0.tar.gz
+96b9ff3a4695544ec420b3b92da188d2e5e12724d287f7a0e5d6fba6f0e2efe5  makemkv-oss-2.1.1.tar.gz
+```
+### Notify maintainers
+
+@jchv
 
 ---
-### `aarch64-linux`
 
-  ❌ 3 packages failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- lua51Packages.rustaceanvim
-- luajitPackages.rustaceanvim
-- vimPlugins.rustaceanvim
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- lua51Packages.rustaceanvim
-- luajitPackages.rustaceanvim
-- vimPlugins.rustaceanvim
-
----
-
-lua51Packages.rustaceanvim
-<pre>Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Running phase: checkPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;checkPhase&quot;}
-Executing bustedCheckPhase
-/nix/store/cwm2200bv3hr1lnm2lq6lg69m5jhvz3f-lua5.1-nlua-0.3.1-1/bin/nlua
-●●●●●●●●●●●●●
-13 successes / 0 failures / 1 error / 0 pending : 59.76961 seconds
-
-Error → spec/integration/lsp_spec.lua @ 250
-RustLsp commands setup
-spec/integration/lsp_spec.lua:115: rust-analyzer did not finish initializing the workspace
-
-stack traceback:
-	spec/integration/lsp_spec.lua:115: in function &#x27;start_client&#x27;
-	spec/integration/lsp_spec.lua:251: in function &lt;spec/integration/lsp_spec.lua:250&gt;
-
-E5113: Lua chunk: [NULL]</pre>
-
-luajitPackages.rustaceanvim
-<pre>Running phase: configurePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;configurePhase&quot;}
-Running phase: buildPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;buildPhase&quot;}
-Running phase: checkPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;checkPhase&quot;}
-Executing bustedCheckPhase
-/nix/store/fh52jsq8yyzvivwr4xdgbp6py3q1xj6a-luajit2.1-nlua-0.3.1-1/bin/nlua
-●●●●●●●●●●●●●
-13 successes / 0 failures / 1 error / 0 pending : 62.005349 seconds
-
-Error → spec/integration/lsp_spec.lua @ 250
-RustLsp commands setup
-spec/integration/lsp_spec.lua:115: rust-analyzer did not finish initializing the workspace
-
-stack traceback:
-	spec/integration/lsp_spec.lua:115: in function &#x27;start_client&#x27;
-	spec/integration/lsp_spec.lua:251: in function &lt;spec/integration/lsp_spec.lua:250&gt;
-
-E5113: Lua chunk: [NULL]</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/601067

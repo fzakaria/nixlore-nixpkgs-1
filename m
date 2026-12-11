@@ -1,41 +1,21 @@
-From: "dmitmel" <dmitmel@users.noreply.github.com>
+From: "rokokol" <rokokol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sjq: init at 0.4.1
-Date: Fri, 27 Nov 2026 15:29:07 +0000
-Message-ID: <594025.c7222113895@nixpkgs.nixlore.dev>
-In-Reply-To: <594025@nixpkgs.nixlore.dev>
-References: <594025@nixpkgs.nixlore.dev>
+Subject: Re: nixos/forgejo: cannot enable the dump service without its timer
+Date: Fri, 11 Dec 2026 19:52:33 +0000
+Message-ID: <598118.c7632709514@nixpkgs.nixlore.dev>
+In-Reply-To: <598118@nixpkgs.nixlore.dev>
+References: <598118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594025#issuecomment-7222113895
-X-GitHub-Login: dmitmel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598118#issuecomment-7632709514
+X-GitHub-Login: rokokol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127152907.NRj0cLqIxRZbywHPKF1s9dLyBgyTD0mdp9tG6C-B8U8@z>
 
-Do you mind also enabling the check phase?
-```diff
-diff --git a/pkgs/by-name/sj/sjq/package.nix b/pkgs/by-name/sj/sjq/package.nix
-index 857a8219c21c..402796baf898 100644
---- a/pkgs/by-name/sj/sjq/package.nix
-+++ b/pkgs/by-name/sj/sjq/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   cmake,
-   simdjson,
-+  python3,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -33,6 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "SJQ_SYSTEM_SIMDJSON" true)
-   ];
- 
-+  nativeCheckInputs = [ python3 ];
-+  doCheck = true;
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
-```
-It is also possible to add `jq` to `nativeCheckInputs` to run the compatibility tests against real jq, but I'm not sure if this is appropriate in our case (sure, the upstream developers do testing against real jq, but that is their concern, if jq suddenly updates independent of this package, this package will break). Regardless, they do have the reference output they are expecting from jq (at v1.8.2 currently) in the so-called "golden tests" checked into the repo ([example](https://github.com/simdjson/sjq/blob/v0.4.0/tests/cases/builtins.test)), which are run by the Python harness by default, running which I think is useful and appropriate for us as packagers.
+That route works for my restic setup, but the problem is broader than restic
+
+`dump.enable` creates `forgejo-dump.service` and `forgejo-dump.timer` under one condition, and interval is a plain `types.str`, so "the service without the schedule" has no supported
+spelling. Anyone who wants a dump on demand — restic reading the directory, restic command, a pre-backup hook, a manual start — then settles the schedule in the same breath, or overrides `systemd.timers.forgejo-dump.wantedBy` with `lib.mkForce [ ];` and keeps a timer that is still defined
+
+interval as `types.nullOr types.str`, with the timer under `mkIf (cfg.dump.enable &&
+cfg.dump.interval != null)`, keeps every existing configuration untouched

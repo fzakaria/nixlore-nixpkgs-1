@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/41] azure-cli-extensions.providerhub: 1.0.0b2 -> 1.0.0b3
-Date: Fri, 11 Dec 2026 20:46:20 +0000
-Message-ID: <601023.patch.63abdeca5544@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/41] azure-cli-extensions.workload-manager: 0.1.0 -> 1.0.0b1
+Date: Fri, 11 Dec 2026 20:46:21 +0000
+Message-ID: <601023.patch.1e0b109bd84f@nixpkgs.nixlore.dev>
 In-Reply-To: <601023@nixpkgs.nixlore.dev>
 References: <601023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601023/commits/63abdeca55449434f0eda8de89bcfca3766e6fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601023/commits/1e0b109bd84f658687bd5174112d3f6ad512eacc
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index 0b08e2e8c295..37405c71d153 100644
+index 37405c71d153..e83c625bbbbe 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -988,9 +988,9 @@
+@@ -1289,9 +1289,9 @@
    },
-   "providerhub": {
-     "pname": "providerhub",
--    "version": "1.0.0b2",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/providerhub-1.0.0b2-py3-none-any.whl",
--    "hash": "sha256-mqrXcCKvAEqWOzQZrBDSM4IO81Jduen2+fx5fhqFmtY=",
-+    "version": "1.0.0b3",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/providerhub-1.0.0b3-py3-none-any.whl",
-+    "hash": "sha256-MoET9dHSJRd4GL7EtLMUqCrippQloaBDih5L7T/PAW0=",
-     "description": "Microsoft Azure Command-Line Tools ProviderHub Extension"
+   "workload-manager": {
+     "pname": "workload-manager",
+-    "version": "0.1.0",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/workload_manager-0.1.0-py3-none-any.whl",
+-    "hash": "sha256-ERCAVJfJXKoSNGNLzhJKVjsqVLxD3lv1EpqJfb3ObkY=",
++    "version": "1.0.0b1",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/workload_manager-1.0.0b1-py3-none-any.whl",
++    "hash": "sha256-jESvd7JxLiSzkRxKsWZuQTaC1ci37MNCcrz+/8NlefA=",
+     "description": "Microsoft Azure Command-Line Tools Workload Manager Extension"
    },
-   "pscloud": {
+   "workloads": {

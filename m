@@ -1,30 +1,39 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.diffimg: remove erroned attribute
+Subject: [PATCH 1/1] python3Packages.hstspreload: 2026.11.1 -> 2026.12.1
 Date: Fri, 11 Dec 2026 23:01:04 +0000
-Message-ID: <601075.patch.27a5b23ed907@nixpkgs.nixlore.dev>
-In-Reply-To: <601075@nixpkgs.nixlore.dev>
-References: <601075@nixpkgs.nixlore.dev>
+Message-ID: <601076.patch.bda03e2ed77b@nixpkgs.nixlore.dev>
+In-Reply-To: <601076@nixpkgs.nixlore.dev>
+References: <601076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601075/commits/27a5b23ed9073bdc66dfacb830351579b6a78eef
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601076/commits/bda03e2ed77b575e03295b9a490aa21c1486b0de
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/diffimg/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diffimg/default.nix b/pkgs/development/python-modules/diffimg/default.nix
-index 2910e6ecf7c5..587cc19d20e8 100644
---- a/pkgs/development/python-modules/diffimg/default.nix
-+++ b/pkgs/development/python-modules/diffimg/default.nix
-@@ -12,7 +12,6 @@ buildPythonPackage {
-   pname = "diffimg";
-   version = "0.3.0"; # github recognized 0.1.3, there's a v0.1.5 tag and setup.py says 0.3.0
+diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
+index eb1cd91bd2bc..1fbdb40a0ffd 100644
+--- a/pkgs/development/python-modules/hstspreload/default.nix
++++ b/pkgs/development/python-modules/hstspreload/default.nix
+@@ -7,14 +7,14 @@
  
--  __structureAttrs = true;
+ buildPythonPackage (finalAttrs: {
+   pname = "hstspreload";
+-  version = "2026.11.1";
++  version = "2026.12.1";
    pyproject = true;
  
    src = fetchFromGitHub {
+     owner = "sethmlarson";
+     repo = "hstspreload";
+     tag = finalAttrs.version;
+-    hash = "sha256-DCoaWr+io5muRDF78sfG6LnTgfASpgVkVrGvTLJaMWQ=";
++    hash = "sha256-W+fT2XKUeXPXoSevM6bHB5qmBCmFvhPeS+1VrB4z95s=";
+   };
+ 
+   build-system = [ setuptools ];

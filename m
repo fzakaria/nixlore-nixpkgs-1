@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lmdevv" <lmdevv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] commafeed: 7.4.1 -> 7.6.2
-Date: Fri, 11 Dec 2026 18:22:59 +0000
-Message-ID: <600926.r6304129849@nixpkgs.nixlore.dev>
-In-Reply-To: <600926@nixpkgs.nixlore.dev>
-References: <600926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-origin-cli: init at `2026.08.18-07-32-40-5c3b379`
+Date: Fri, 11 Dec 2026 18:23:04 +0000
+Message-ID: <553923.c7630480537@nixpkgs.nixlore.dev>
+In-Reply-To: <553923@nixpkgs.nixlore.dev>
+References: <553923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600926#pullrequestreview-6304129849
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553923#issuecomment-7630480537
+X-GitHub-Login: lmdevv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-it builds
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
++1 Have you had a chance to build and run it on Linux, or is anything blocking that?

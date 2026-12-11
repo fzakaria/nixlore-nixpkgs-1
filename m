@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mads256h" <mads256h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gehomesdk: 2026.8.0 -> 2026.12.0
-Date: Fri, 11 Dec 2026 11:51:12 +0000
-Message-ID: <600751.patch.a19e4f0d4764@nixpkgs.nixlore.dev>
-In-Reply-To: <600751@nixpkgs.nixlore.dev>
-References: <600751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps3netsrv-go: init at 0.5.1
+Date: Fri, 11 Dec 2026 11:51:45 +0000
+Message-ID: <600748.c7619492243@nixpkgs.nixlore.dev>
+In-Reply-To: <600748@nixpkgs.nixlore.dev>
+References: <600748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600751/commits/a19e4f0d476488c9bf69ee7d00558613ee0ccf62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600748#issuecomment-7619492243
+X-GitHub-Login: mads256h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gehomesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gehomesdk/default.nix b/pkgs/development/python-modules/gehomesdk/default.nix
-index 6dcb3dcd6c82..23ecd76ce56d 100644
---- a/pkgs/development/python-modules/gehomesdk/default.nix
-+++ b/pkgs/development/python-modules/gehomesdk/default.nix
-@@ -15,12 +15,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gehomesdk";
--  version = "2026.8.0";
-+  version = "2026.12.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-4WGkodI608LmlHpzYfPIrexZBNAsImmj2B55+WJgq2E=";
-+    hash = "sha256-IfY0zELgV/+2LFHAeo4TaCppAk0Yk0Juc/yQjQajjyc=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600748`
+Commit: `53f29e7c8fa24d18c778d860292e322884e6045b`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- ps3netsrv-go

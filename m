@@ -1,42 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "stig" <stig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] neovim-unwrapped: 0.12.7 -> 0.13.0
-Date: Fri, 11 Dec 2026 16:59:56 +0000
-Message-ID: <599971.c7628022490@nixpkgs.nixlore.dev>
-In-Reply-To: <599971@nixpkgs.nixlore.dev>
-References: <599971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: 1.20.0 -> 1.23.0
+Date: Fri, 11 Dec 2026 17:02:17 +0000
+Message-ID: <600693.c7628085018@nixpkgs.nixlore.dev>
+In-Reply-To: <600693@nixpkgs.nixlore.dev>
+References: <600693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971#issuecomment-7628022490
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600693#issuecomment-7628085018
+X-GitHub-Login: stig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211165956.bRnVb8WoisHNW2C_nGRP7tPnxledZx6yugwLvq-CMYA@z>
 
-### nvimpager
-
-`print` now also prints a new line, so it is probably safe to skip the test
-```diff
-diff --git a/pkgs/by-name/nv/nvimpager/package.nix b/pkgs/by-name/nv/nvimpager/package.nix
-index a1dae709ab02..7dced9e0001c 100644
---- a/pkgs/by-name/nv/nvimpager/package.nix
-+++ b/pkgs/by-name/nv/nvimpager/package.nix
-@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
-   preCheck = ''
-     checkFlagsArray+=('BUSTED=busted --output TAP --exclude-tags=${
-       "nix,v10" + lib.optionalString stdenv.hostPlatform.isDarwin ",mac"
--    }')
-+    } --filter-out=parent%sdetection%sdetects')
-   '';
- 
-   postFixup = ''
-```
-### teamtype
-
-https://github.com/teamtype/teamtype/issues/572
-
-### rustaceanvim & orgmode
-
-Flaky (should we turn off the tests?)
-
-Assisted-by: Codex <GPT-6.1 Sol>
+@NixOS/nixpkgs-merge-bot merge

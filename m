@@ -1,62 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] humanbound: 2.16.0 -> 2.17.0
-Date: Fri, 11 Dec 2026 15:52:49 +0000
-Message-ID: <600860.patch.fdf570e950c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] bcachefs-tools: fix riscv64-linux build
+Date: Fri, 11 Dec 2026 15:52:50 +0000
+Message-ID: <600860.patch.acc1df247612@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/fdf570e950c32402b0bcd1569b053c6d044c06ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/acc1df247612d3b7b3502b6052897fc90b2aec5a
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/humanbound/humanbound/blob/refs/tags/v2.17.0/CHANGELOG.md
 ---
- .../python-modules/humanbound/default.nix          | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/humanbound/default.nix b/pkgs/development/python-modules/humanbound/default.nix
-index d79c19addfac..83cc0fbb98d2 100644
---- a/pkgs/development/python-modules/humanbound/default.nix
-+++ b/pkgs/development/python-modules/humanbound/default.nix
-@@ -1,6 +1,11 @@
- {
-   lib,
-   anthropic,
-+  azure-identity,
-+  azure-keyvault-secrets,
-+  azure-mgmt-authorization,
-+  azure-mgmt-resource,
-+  azure-monitor-query,
-   buildPythonPackage,
-   certifi,
-   click,
-@@ -31,19 +36,24 @@
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index ca3d72ea421f..81dfb227985b 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -53,6 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/koverstreet/bcachefs-tools/commit/81ccf018e0d863447d43362e63a9be96eff081a3.diff";
+       hash = "sha256-82/jWfLM0weBExWD9gcM9lMbMJ3gtkitBkcN20zlRrc=";
+     })
++    # Fix build on riscv64
++    (fetchpatch {
++      url = "https://github.com/koverstreet/bcachefs-tools/commit/d19234c43081b1a2fa6d3a730d378645dff65b8d.diff";
++      hash = "sha256-n/ywzcV0JQiYiGvyynMXVn5p/u34yoHPY4iS5M0g35M=";
++    })
+   ];
  
- buildPythonPackage (finalAttrs: {
-   pname = "humanbound";
--  version = "2.16.0";
-+  version = "2.17.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "humanbound";
-     repo = "humanbound";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mBqkuXRw9eS4+tB4KUd+OazaE/9OTV4xydfiWUWOZAg=";
-+    hash = "sha256-NmuzWseLzKXpfOS+gsbibOU7f/XSNlq5M7FYY/jzyWw=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [
-+    azure-identity
-+    azure-mgmt-resource
-+    azure-mgmt-authorization
-+    azure-monitor-query
-+    azure-keyvault-secrets
-     certifi
-     click
-     httpx
+   cargoDeps = rustPlatform.fetchCargoVendor {

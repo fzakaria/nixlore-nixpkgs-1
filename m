@@ -1,27 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 11 Dec 2026 17:22:06 +0000
-Message-ID: <579760.rc4891285192@nixpkgs.nixlore.dev>
-In-Reply-To: <579760.rc4722891936@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev> <579760.rc4722891936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.12.4 -> 1.12.5
+Date: Fri, 11 Dec 2026 17:22:29 +0000
+Message-ID: <599830.r6303209550@nixpkgs.nixlore.dev>
+In-Reply-To: <599830@nixpkgs.nixlore.dev>
+References: <599830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4891285192
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599830#pullrequestreview-6303209550
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/modular-services.md b/nixos/doc/manual/development/modular-services.md
-> @@ -78,6 +78,83 @@ This can be achieved in two ways:
-> [...]
-> +
-> +```nix
-> +{
-> +  system.services.my-app = { config, ... }: {
-> +    # imports = [ ... ];
-> +    services.web = {
-> +      # Run the web instance as the worker sub-service's user.
-> +      identity.sameUser = config.services.example-2;
+Approved.
 
-Doing it with a more explicit reference makes it so that another modular service integration can implement just that option, even if it runs the services on a platform that doesn't have traditional users.
+Built the "greatest hits" successfully and I'm reasonably[^1] confident this won't break anything else.
+
+[^1]: 95.4%
+
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>

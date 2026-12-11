@@ -1,30 +1,15 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cockpit-files, cockpit-machines, cockpit-podman, cockpit-zfs: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:44:06 +0000
-Message-ID: <600989.c7634251565@nixpkgs.nixlore.dev>
-In-Reply-To: <600989@nixpkgs.nixlore.dev>
-References: <600989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] wanderer: fix build with Go 1.27
+Date: Fri, 11 Dec 2026 20:44:11 +0000
+Message-ID: <593294.merged.1797021851@nixpkgs.nixlore.dev>
+In-Reply-To: <593294@nixpkgs.nixlore.dev>
+References: <593294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600989#issuecomment-7634251565
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593294
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600989`
-Commit: `626986391a4cfd0f3c2c321f13fc3a044baebf3a`
-
----
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- cockpit-files
-- cockpit-machines
-- cockpit-podman
-- cockpit-zfs
+Merged into release-26.11 as 89260066f707b7c73f1c049f232a3be80cd60c58.

@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.72.0 -> 0.72.1
-Date: Fri, 11 Dec 2026 20:43:31 +0000
-Message-ID: <601021.patch.67f53deaf24a@nixpkgs.nixlore.dev>
-In-Reply-To: <601021@nixpkgs.nixlore.dev>
-References: <601021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cockpit-files, cockpit-machines, cockpit-podman, cockpit-zfs: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:44:06 +0000
+Message-ID: <600989.c7634251565@nixpkgs.nixlore.dev>
+In-Reply-To: <600989@nixpkgs.nixlore.dev>
+References: <600989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601021/commits/67f53deaf24a1d4fc4e743d46a308c07f4cea653
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600989#issuecomment-7634251565
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fr/frp/package.nix b/pkgs/by-name/fr/frp/package.nix
-index 9eb81e1932f4..544bca2a6620 100644
---- a/pkgs/by-name/fr/frp/package.nix
-+++ b/pkgs/by-name/fr/frp/package.nix
-@@ -10,15 +10,15 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "frp";
--  version = "0.72.0";
-+  version = "0.72.1";
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = "frp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5uN65zB8Gj4IL/o+DGrXfWgy0W90pr8i73iQqEsUcs0=";
-+    hash = "sha256-rvbvOP2IS8RJt0WAo/9P19Ag24cqqa78CJuN7j8U0YE=";
-   };
- 
--  vendorHash = "sha256-+ron+/WjoiTZrsrfZ0GkRFtYphvFGI0hIfkxMhKursk=";
-+  vendorHash = "sha256-DObg7S9J0gYoKkOyleYpq0eWNlays6d1vJtpC0BxI8A=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600989`
+Commit: `626986391a4cfd0f3c2c321f13fc3a044baebf3a`
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- cockpit-files
+- cockpit-machines
+- cockpit-podman
+- cockpit-zfs

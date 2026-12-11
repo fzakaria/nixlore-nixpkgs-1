@@ -1,27 +1,24 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.32.0 -> 0.32.2
-Date: Fri, 11 Dec 2026 16:32:20 +0000
-Message-ID: <600576.c7627300300@nixpkgs.nixlore.dev>
-In-Reply-To: <600576@nixpkgs.nixlore.dev>
-References: <600576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] vivaldi: 8.3.4191.47 -> 8.3.4191.57
+Date: Fri, 11 Dec 2026 16:32:37 +0000
+Message-ID: <600897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600576#issuecomment-7627300300
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #600861.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 600576`
-Commit: `45ae4f1f0e98459fab0b7068ba3141b03f2d9435`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- shellhub-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/600897
+base-commit: 8124beb703d508fa2e8da434c9aaa541bc3a6ebf

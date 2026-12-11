@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] portable `argv` construction
-Date: Fri, 11 Dec 2026 17:44:31 +0000
-Message-ID: <583340.c7629329208@nixpkgs.nixlore.dev>
-In-Reply-To: <583340@nixpkgs.nixlore.dev>
-References: <583340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] gradle: 8.14.8 -> 8.14.9, 9.9.3 -> 9.9.4
+Date: Fri, 11 Dec 2026 17:44:51 +0000
+Message-ID: <600923.merged.1797011091@nixpkgs.nixlore.dev>
+In-Reply-To: <600923@nixpkgs.nixlore.dev>
+References: <600923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#issuecomment-7629329208
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600923
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/modular-services-meeting-14-2026-12-11/81773/1
+Merged into release-26.11 as 0a4da8ee23eee4be562d17530c16fc9da4d86413.

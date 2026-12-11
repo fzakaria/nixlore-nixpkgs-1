@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] innoextract: modernize, change source, adopt
-Date: Fri, 11 Dec 2026 21:21:42 +0000
-Message-ID: <600909.rc4894087867@nixpkgs.nixlore.dev>
-In-Reply-To: <600909.patch.b240362a63a8@nixpkgs.nixlore.dev>
-References: <600909@nixpkgs.nixlore.dev> <600909.patch.b240362a63a8@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 21:21:55 +0000
+Message-ID: <600909.rc4894090872@nixpkgs.nixlore.dev>
+In-Reply-To: <600909.rc4894087867@nixpkgs.nixlore.dev>
+References: <600909@nixpkgs.nixlore.dev> <600909.rc4894087867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909#discussion_r4894087867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909#discussion_r4894090872
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.cmakeBool "USE_LZMA" true)
 > +    (lib.cmakeFeature "USE_LD" "mold")
 
-```suggestion
-    (lib.cmakeFeature "USE_LD" "default")
-```
-
-mold is elf only, won't work on darwin.
+Also remove mold from nativeBuildInputs.

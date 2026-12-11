@@ -1,15 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vg: 1.78.0 -> 1.79.0
-Date: Fri, 11 Dec 2026 16:55:41 +0000
-Message-ID: <600646.merged.1797008141@nixpkgs.nixlore.dev>
-In-Reply-To: <600646@nixpkgs.nixlore.dev>
-References: <600646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] vg: 1.78.0 -> 1.79.0
+Date: Fri, 11 Dec 2026 16:56:09 +0000
+Message-ID: <600907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600646
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600907
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fffff955ed339aa3f68c65330eeba5508b2a6e5a.
+Bot-based backport to `release-26.11`, triggered by a label in #600646.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600907
+base-commit: 7e3d46d901380d45b7d3df4d2837ae463fb4eaaf

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] turbo-unwrapped: 2.11.13 -> 2.11.14
-Date: Fri, 11 Dec 2026 16:46:16 +0000
-Message-ID: <600443.c7627667348@nixpkgs.nixlore.dev>
-In-Reply-To: <600443@nixpkgs.nixlore.dev>
-References: <600443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] modrinth-app-unwrapped: 0.21.6 -> 0.24.0
+Date: Fri, 11 Dec 2026 16:46:17 +0000
+Message-ID: <600678.c7627667798@nixpkgs.nixlore.dev>
+In-Reply-To: <600678@nixpkgs.nixlore.dev>
+References: <600678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600443#issuecomment-7627667348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600678#issuecomment-7627667798
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

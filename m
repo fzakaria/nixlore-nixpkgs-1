@@ -1,15 +1,15 @@
 From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codex: 0.175.0 -> 0.177.1
-Date: Fri, 11 Dec 2026 16:30:38 +0000
-Message-ID: <600896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pi-coding-agent: 1.9.0 -> 1.9.1
+Date: Fri, 11 Dec 2026 16:33:45 +0000
+Message-ID: <600898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600898
 X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211163038.htyUHii2UrAQiVkcYkrmzVi9MmXs10KlZ8lh2b287fc@z>
+Message-ID: <20261211163345.3nV8vaEzWwdqDBjnGfkQIWFxA5vYGcASqRLMpeAQcO4@z>
 
 ## Things done
 
@@ -46,5 +46,5 @@ Message-ID: <20261211163038.htyUHii2UrAQiVkcYkrmzVi9MmXs10KlZ8lh2b287fc@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600896
-base-commit: 2c756f03631f78b4b30e784fc9f163481c176148
+GitHub: https://github.com/NixOS/nixpkgs/pull/600898
+base-commit: 635dc2a3bcbad0376ef8aefe825bd1df8155ceab

@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seer: 2.8 -> 2.8.1
-Date: Fri, 11 Dec 2026 19:31:55 +0000
-Message-ID: <600972.patch.4da8cb753c02@nixpkgs.nixlore.dev>
-In-Reply-To: <600972@nixpkgs.nixlore.dev>
-References: <600972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfcpsim: 1.5.11 -> 1.5.12
+Date: Fri, 11 Dec 2026 19:32:08 +0000
+Message-ID: <600634.c7632227925@nixpkgs.nixlore.dev>
+In-Reply-To: <600634@nixpkgs.nixlore.dev>
+References: <600634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600972/commits/4da8cb753c0279dc4fef4b350f1ed2c68bb95673
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600634#issuecomment-7632227925
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@felbinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/seer/package.nix b/pkgs/by-name/se/seer/package.nix
-index 7c603185f9f9..5e9ed85f4a1e 100644
---- a/pkgs/by-name/se/seer/package.nix
-+++ b/pkgs/by-name/se/seer/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "seer";
--  version = "2.8";
-+  version = "2.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "epasveer";
-     repo = "seer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PlIA9N80EfKe7/EXYw3V3att9Qv6VHsm4mNzG2dyq/o=";
-+    hash = "sha256-oaatu4Dm5U0BVPHFWeS4tvY7w6d6bk10Qu8UuHCjbOY=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felbinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: felbinger is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.

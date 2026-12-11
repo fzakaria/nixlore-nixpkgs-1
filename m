@@ -11,5 +11,6 @@ X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211230000._SnebQduO_8gZxDBinkthbry4Psev1TS4rwLjXzv8KI@z>
 
-They added in a `sentry-sdk` python dependency now.
+Upstream added in a `sentry-sdk` python dependency now: https://github.com/ChrisDKN/Amethyst-Mod-Manager/commit/757868202cf3db2e8b547c3b51edab6d0030ba33

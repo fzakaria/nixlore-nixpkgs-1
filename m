@@ -1,53 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.45.0 -> 0.46.0
-Date: Fri, 11 Dec 2026 13:50:08 +0000
-Message-ID: <600731.c7622548753@nixpkgs.nixlore.dev>
-In-Reply-To: <600731@nixpkgs.nixlore.dev>
-References: <600731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastspec: 0.2.12 -> 0.2.13
+Date: Fri, 11 Dec 2026 13:50:23 +0000
+Message-ID: <600617.r6299759924@nixpkgs.nixlore.dev>
+In-Reply-To: <600617@nixpkgs.nixlore.dev>
+References: <600617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600731#issuecomment-7622548753
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600617#pullrequestreview-6299759924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 600731`
-Commit: `8080a4855ea8208fe19810fc6edeabdddbd28ed8`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.rerun-notebook
-- python314Packages.rerun-notebook
-- rerun
-- python314Packages.rerun-sdk
-- python313Packages.rerun-sdk
-
----
-### `aarch64-linux`
-
-  ✅ 5 packages built:
-
-- python313Packages.rerun-notebook
-- rerun
-- python314Packages.rerun-notebook
-- python314Packages.rerun-sdk
-- python313Packages.rerun-sdk
-
----
-### `aarch64-darwin`
-
-  ✅ 5 packages built:
-
-- python313Packages.rerun-notebook
-- python314Packages.rerun-notebook
-- rerun
-- python313Packages.rerun-sdk
-- python314Packages.rerun-sdk
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,8 +1,8 @@
 From: "mcnesium" <mcnesium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fosrl-pangolin: 1.27.1 -> 1.28.3
-Date: Fri, 11 Dec 2026 14:31:43 +0000
-Message-ID: <600838.closed.1796999503@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 14:32:23 +0000
+Message-ID: <600838.reopened.1796999543@nixpkgs.nixlore.dev>
 In-Reply-To: <600838@nixpkgs.nixlore.dev>
 References: <600838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

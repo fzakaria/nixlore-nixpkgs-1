@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "4JX" <4JX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.31.3 -> 1.32.0
-Date: Fri, 11 Dec 2026 17:11:45 +0000
-Message-ID: <564171.c7628381464@nixpkgs.nixlore.dev>
-In-Reply-To: <564171@nixpkgs.nixlore.dev>
-References: <564171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Fri, 11 Dec 2026 17:12:22 +0000
+Message-ID: <597284.c7628403965@nixpkgs.nixlore.dev>
+In-Reply-To: <597284@nixpkgs.nixlore.dev>
+References: <597284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564171#issuecomment-7628381464
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597284#issuecomment-7628403965
+X-GitHub-Login: 4JX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-@NixOS/nixpkgs-merge-bot merge
+Can you rerun this to catch https://github.com/Rayzeq/quick-settings-audio-panel/issues/140 too? Reached the website/repo [Dec 8](https://extensions.gnome.org/review/79550).

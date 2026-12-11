@@ -1,31 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] footswitch: fix __structuredAttrs attribute
-Date: Fri, 11 Dec 2026 23:12:08 +0000
-Message-ID: <601081.patch.a9ad9ff9821e@nixpkgs.nixlore.dev>
-In-Reply-To: <601081@nixpkgs.nixlore.dev>
-References: <601081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salmon: 1.12.1 -> 2.13.0
+Date: Fri, 11 Dec 2026 23:12:39 +0000
+Message-ID: <601071.c7638294680@nixpkgs.nixlore.dev>
+In-Reply-To: <601071@nixpkgs.nixlore.dev>
+References: <601071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601081/commits/a9ad9ff9821ee21e7e359a94981ef0772a76f80a
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601071#issuecomment-7638294680
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/footswitch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/footswitch/package.nix b/pkgs/by-name/fo/footswitch/package.nix
-index 692f7a779a4c..d97b74ccb1fd 100644
---- a/pkgs/by-name/fo/footswitch/package.nix
-+++ b/pkgs/by-name/fo/footswitch/package.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
-   pname = "footswitch";
-   version = "1.0-unstable-2023-10-10";
- 
--  __finalAttrs = true;
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchFromGitHub {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601071`
+Commit: `fd1396d0201dbd24cb71761d274b19613af046f4`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- salmon

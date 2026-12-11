@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.diffenator2: 0.5.0 -> 0.5.1
-Date: Fri, 11 Dec 2026 13:22:10 +0000
-Message-ID: <600798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.diffenator2: 0.5.0 -> 0.5.1
+Date: Fri, 11 Dec 2026 13:22:11 +0000
+Message-ID: <600798.patch.41896483f01a@nixpkgs.nixlore.dev>
+In-Reply-To: <600798@nixpkgs.nixlore.dev>
+References: <600798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600798/commits/41896483f01a77ba3beefa3af67968e4d3ed6ae9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600761.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit eb45b9cda404cec61b8cdaed6fcc4e9bda67befa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600798
-base-commit: a3d09be3646907be0369a4c9726ba32e24f4f62d
+ pkgs/development/python-modules/diffenator2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/diffenator2/default.nix b/pkgs/development/python-modules/diffenator2/default.nix
+index 3c9723609d19..ad1f23256747 100644
+--- a/pkgs/development/python-modules/diffenator2/default.nix
++++ b/pkgs/development/python-modules/diffenator2/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "diffenator2";
+-  version = "0.5.0";
++  version = "0.5.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "googlefonts";
+     repo = "diffenator2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7c9/D3uiHysvB2XCjlgm5ll71efLDgcQARXyKeGt5D0=";
++    hash = "sha256-3+5FqZMvUStn/VfGL4Nr2R+WC7MedNQGM2Hnae07xmA=";
+   };
+ 
+   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";

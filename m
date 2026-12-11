@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mbim-glib: enable structuredAttrs, modernize, use bashNonInteractive
-Date: Fri, 11 Dec 2026 17:28:27 +0000
-Message-ID: <600308.r6303298141@nixpkgs.nixlore.dev>
-In-Reply-To: <600308@nixpkgs.nixlore.dev>
-References: <600308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] gradle_9: 9.9.2 -> 9.9.3
+Date: Fri, 11 Dec 2026 17:28:54 +0000
+Message-ID: <600913.merged.1797010134@nixpkgs.nixlore.dev>
+In-Reply-To: <600913@nixpkgs.nixlore.dev>
+References: <600913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600308#pullrequestreview-6303298141
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600913
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Package name in nixpkgs is `libmbim` not `mbim-glib`.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into release-26.11 as 3838a570fa8918573a3d5cafde69378a11032445.

@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ws-protocol: init at 1.4.0
-Date: Tue, 27 Oct 2026 15:55:36 +0000
-Message-ID: <393027.closed.1793116536@nixpkgs.nixlore.dev>
-In-Reply-To: <393027@nixpkgs.nixlore.dev>
-References: <393027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit: 1.13.11 -> 1.14.0
+Date: Fri, 11 Dec 2026 17:53:52 +0000
+Message-ID: <600456.r6303667154@nixpkgs.nixlore.dev>
+In-Reply-To: <600456@nixpkgs.nixlore.dev>
+References: <600456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393027
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600456#pullrequestreview-6303667154
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Tested successfully.
+
+Reviewed-by: liamthexpl0rer <liamthexpl0rer@users.noreply.github.com>

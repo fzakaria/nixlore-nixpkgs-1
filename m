@@ -1,27 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "amdlift" <amdlift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.34.1 -> 1.35.0
-Date: Fri, 11 Dec 2026 20:06:02 +0000
-Message-ID: <600965.c7633059015@nixpkgs.nixlore.dev>
-In-Reply-To: <600965@nixpkgs.nixlore.dev>
-References: <600965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lichii: init at 457
+Date: Fri, 11 Dec 2026 20:06:14 +0000
+Message-ID: <596440.rc4893244541@nixpkgs.nixlore.dev>
+In-Reply-To: <596440.rc4877322208@nixpkgs.nixlore.dev>
+References: <596440@nixpkgs.nixlore.dev> <596440.rc4877322208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600965#issuecomment-7633059015
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596440#discussion_r4893244541
+X-GitHub-Login: amdlift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/lichii/package.nix b/pkgs/by-name/li/lichii/package.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +  frozen-containers,
+> +  gamemode,
+> +  glslang,
+> +  httplib,
+> +  libopus,
+> +  libusb1,
+> +  lz4,
+> +  nlohmann_json,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600965`
-Commit: `7196395a56a7b7c6b9a803bafcaa62db0e95bd8f`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- mailpit
+Oaknut is added to buildInputs.

@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aiortc before 1.17.0 Infinite Loop via Zero-Length SCTP Parameter
-Date: Fri, 11 Dec 2026 13:59:00 +0000
-Message-ID: <600820@nixpkgs.nixlore.dev>
+Subject: cloud-init: Administrator password disclosure in instance data on OpenStack config drive instances
+Date: Fri, 11 Dec 2026 13:59:04 +0000
+Message-ID: <600821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600821
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3949)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3950)
 
-## [CVE-2026-149956](https://tracker.security.nixos.org/suggestions/by-id/91453) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-149956))
+## [CVE-2026-122155](https://tracker.security.nixos.org/suggestions/by-id/91470) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-122155))
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,31 +49,24 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**aiortc before 1.17.0 Infinite Loop via Zero-Length SCTP Parameter**
-aiortc before 1.17.0 contains an infinite loop vulnerability in decode_params() that allows remote WebRTC peers to exhaust memory by sending zero-length SCTP chunk parameters. Attackers completing the DTLS handshake can send a single INIT or RE-CONFIG packet with a zero-length parameter to block the asyncio event loop and deny service to all connections.
+**cloud-init: Administrator password disclosure in instance data on OpenStack config drive instances**
+A credential exposure vulnerability in the OpenStack config drive data source in Canonical cloud-init before 26.2.1 allows any local user to read the instance administrator password and gain root privileges where that password is in use, via a world-readable instance data file.
 
 ### References
 
-- [aiortc 1.17.0 Release Notes](https://github.com/aiortc/aiortc/releases/tag/1.17.0) (`release-notes`)
-- [GitHub Security Advisory (GHSA-8mcm-rpf2-v8x9)](https://github.com/aiortc/aiortc/security/advisories/GHSA-8mcm-rpf2-v8x9) (`vendor-advisory`)
-- https://github.com/aiortc/aiortc/commit/822dd8e6e6ce0813991505ee641b4c9629f455e9 (`patch`)
-- https://github.com/aiortc/aiortc/blob/1.16.0/src/aiortc/rtcsctptransport.py#L112-L119 (`technical-description`)
-- [VulnCheck Advisory: aiortc before 1.17.0 Infinite Loop via Zero-Length SCTP Parameter](https://www.vulncheck.com/advisories/aiortc-before-1.17.0-infinite-loop-via-zero-length-sctp-parameter) (`third-party-advisory`)
+- https://github.com/canonical/cloud-init/security/advisories/GHSA-wc3f-vmp9-4rp3 (`vendor-advisory`)
+- https://github.com/canonical/cloud-init/commit/1fdba01a658b21aa9d0779f944a039101152657c (`patch`)
 
 ## Affected packages
 
-- `python313Packages.aiortc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.aiortc+in%3Atitle))
-  - 1.15.0@master
-  - 1.14.0@release-26.05
-  - 1.15.0@release-26.11
-- `python314Packages.aiortc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.aiortc+in%3Atitle))
-  - 1.15.0@master
-  - 1.14.0@release-26.05
-  - 1.15.0@release-26.11
+- `cloud-init` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cloud-init+in%3Atitle))
+  - 26.2@master
+  - 25.2@release-26.05
+  - 26.2@release-26.11
 
 ## Affected package maintainers
 
-@gesperon
+@jfroche, @illustris
 
 # Next steps
 
@@ -81,4 +74,4 @@ aiortc before 1.17.0 contains an infinite loop vulnerability in decode_params() 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/600820
+GitHub: https://github.com/NixOS/nixpkgs/issues/600821

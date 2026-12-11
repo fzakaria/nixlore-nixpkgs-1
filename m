@@ -1,47 +1,24 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.boost: build only boost::python
-Date: Fri, 11 Dec 2026 15:23:21 +0000
-Message-ID: <600851.patch.70a8aa3e8006@nixpkgs.nixlore.dev>
-In-Reply-To: <600851@nixpkgs.nixlore.dev>
-References: <600851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] pretix: 2026.10.0 -> 2026.10.1
+Date: Fri, 11 Dec 2026 15:23:30 +0000
+Message-ID: <600852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/70a8aa3e8006758a42d16db32d4cab6f7dc7f8d0
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This save resources, but also fix issues when both
-pkgs.boost and python3Packages.boost are used,
-and the 2 eg. libboost_serialization.so conflict with each other
-depending on the link order of the different dependencies.
----
- pkgs/development/libraries/boost/generic.nix | 1 +
- pkgs/top-level/python-packages.nix           | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #600844.
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index b33d31a5f3d4..6a654aa3da7c 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -148,6 +148,7 @@ let
-     ++ lib.optional (link != "static") "runtime-link=${runtime-link}"
-     ++ lib.optional (variant == "release") "debug-symbols=off"
-     ++ lib.optional (toolset != null) "toolset=${toolset}"
-+    ++ lib.optional enablePython "--with-python" # this disable the build of other boost libs
-     ++ lib.optional (!enablePython) "--without-python"
-     ++ lib.optional needUserConfig "--user-config=user-config.jam"
-     ++ lib.optional (stdenv.buildPlatform.isDarwin && stdenv.hostPlatform.isLinux) "pch=off"
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 114df0679246..35f4b8e324bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2666,7 +2666,6 @@ self: super: with self; {
-   booleanoperations = callPackage ../development/python-modules/booleanoperations { };
- 
-   # Build boost for this specific Python version
--  # TODO: use separate output for libboost_python.so
-   boost = toPythonModule (
-     pkgs.boost.override {
-       inherit (self) python numpy;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600852
+base-commit: 92194454218d45ed9d46d276a5b0ff5d24020d32

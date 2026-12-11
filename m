@@ -1,27 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pollaris: init at 1.2.3
-Date: Sat, 10 Oct 2026 08:49:08 +0000
-Message-ID: <572421.r5478369612@nixpkgs.nixlore.dev>
-In-Reply-To: <572421@nixpkgs.nixlore.dev>
-References: <572421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] t3code: 0.1.8 -> 0.1.15
+Date: Fri, 11 Dec 2026 12:22:17 +0000
+Message-ID: <589125.r6298513831@nixpkgs.nixlore.dev>
+In-Reply-To: <589125@nixpkgs.nixlore.dev>
+References: <589125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/572421#pullrequestreview-5478369612
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589125#pullrequestreview-6298513831
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261010084908.uRzl-Pwwe8lxOU5rd-3zF28jXbVksjSl643v--WEma0@z>
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
-
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Reviewed-by: znaniye <znaniye@users.noreply.github.com>

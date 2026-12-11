@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.53.287 -> 4.53.292
-Date: Fri, 11 Dec 2026 12:48:20 +0000
-Message-ID: <593721.merged.1796993300@nixpkgs.nixlore.dev>
-In-Reply-To: <593721@nixpkgs.nixlore.dev>
-References: <593721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/movim: finalPackage pattern + minor fixups
+Date: Fri, 11 Dec 2026 12:48:48 +0000
+Message-ID: <591174.rc4887892427@nixpkgs.nixlore.dev>
+In-Reply-To: <591174.rc4886971900@nixpkgs.nixlore.dev>
+References: <591174@nixpkgs.nixlore.dev> <591174.rc4886971900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4887892427
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 876f44090435f993915a3ecb8cab9fcd76b29197.
+> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
+> @@ -609,6 +511,101 @@ in
+> [...]
+> +                  + /* bash */ ''
+> +                    # Symlinking in our state directories
+> +                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
+> +                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
+> +                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
+> +                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
+> +                    ln -s ${cfg.logDir} ${appDir}/log
+> +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
+
+This didn’t work for me. Not sure it’s providing _that_ much value to just explicitly list instead of POSIX expansion.

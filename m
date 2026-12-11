@@ -1,39 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pebble: 2.10.1 -> 2.10.3
-Date: Fri, 11 Dec 2026 17:30:23 +0000
-Message-ID: <600920.patch.7b58c5c375c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/common/acme: fix strict mode enablement
+Date: Fri, 11 Dec 2026 17:30:24 +0000
+Message-ID: <600920.patch.b8fc16c9b88b@nixpkgs.nixlore.dev>
 In-Reply-To: <600920@nixpkgs.nixlore.dev>
 References: <600920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920/commits/7b58c5c375c246195aed0d16b0bdb73a6684bfd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920/commits/b8fc16c9b88bf950df7f5d6ab2432bcac08a28a2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/letsencrypt/pebble/compare/v2.10.1...v2.10.3
+This was never a feature in the JSON config, but instead a flag in the
+argparser.
 ---
- pkgs/by-name/pe/pebble/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/common/acme/server/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pe/pebble/package.nix b/pkgs/by-name/pe/pebble/package.nix
-index 82ca38e865cc..8abe187968d5 100644
---- a/pkgs/by-name/pe/pebble/package.nix
-+++ b/pkgs/by-name/pe/pebble/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pebble";
--  version = "2.10.1";
-+  version = "2.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "letsencrypt";
-     repo = "pebble";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-O9lVC/GhbN3R7RuWZzr1kznbz0ffr+qdNSa/FpVTWzY=";
-+    hash = "sha256-h2ZHs17GemiDhcsMavCfUds4YHPSF/UObHC31Bw8T4o=";
+diff --git a/nixos/tests/common/acme/server/default.nix b/nixos/tests/common/acme/server/default.nix
+index 9622b6487130..43447945e7ea 100644
+--- a/nixos/tests/common/acme/server/default.nix
++++ b/nixos/tests/common/acme/server/default.nix
+@@ -11,7 +11,6 @@
+ # This negates the need for a DNS server for most testing. You can still specify
+ # a custom nameserver/resolver if necessary for other reasons.
+ {
+-  config,
+   pkgs,
+   lib,
+   nodes ? { },
+@@ -30,7 +29,6 @@ let
+     httpPort = 80;
+     tlsPort = 443;
+     ocspResponderURL = "http://${domain}:4002";
+-    strict = true;
    };
  
-   vendorHash = null;
+   pebbleConfFile = pkgs.writeText "pebble.conf" (builtins.toJSON pebbleConf);
+@@ -121,7 +119,12 @@ in
+           # Required to bind on privileged ports.
+           AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+ 
+-          ExecStart = "${pkgs.pebble}/bin/pebble -config ${pebbleConfFile}";
++          ExecStart = lib.escapeShellArgs [
++            (lib.getExe pkgs.pebble)
++            "-strict"
++            "-config"
++            pebbleConfFile
++          ];
+         };
+       };
+     };

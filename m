@@ -1,15 +1,15 @@
-From: "edouard-lopez" <edouard-lopez@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.fishtape_4: init at 4.1.1
-Date: Fri, 11 Dec 2026 21:52:37 +0000
-Message-ID: <597024.c7636079064@nixpkgs.nixlore.dev>
-In-Reply-To: <597024@nixpkgs.nixlore.dev>
-References: <597024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] remmina: fix build on darwin
+Date: Fri, 11 Dec 2026 21:53:25 +0000
+Message-ID: <594962.merged.1797026005@nixpkgs.nixlore.dev>
+In-Reply-To: <594962@nixpkgs.nixlore.dev>
+References: <594962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024#issuecomment-7636079064
-X-GitHub-Login: edouard-lopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594962
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+Merged into release-26.11 as 3ebba9ab60cfd66d7d4630d3b012e6278298d164.

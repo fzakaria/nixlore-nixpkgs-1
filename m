@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.fastspec: 0.2.12 -> 0.2.13
-Date: Fri, 11 Dec 2026 15:52:26 +0000
-Message-ID: <600860.patch.2598ed497db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] adpathfinder: 1.2.1 -> 1.2.2
+Date: Fri, 11 Dec 2026 15:52:27 +0000
+Message-ID: <600860.patch.c3d6e5491da1@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/2598ed497db79bdcdacc954f8b791715939689aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/c3d6e5491da1b9c29255712002baec3a873373bc
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastspec/default.nix | 4 ++--
+ pkgs/by-name/ad/adpathfinder/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastspec/default.nix b/pkgs/development/python-modules/fastspec/default.nix
-index c36db13bcef3..b5c7a17372a0 100644
---- a/pkgs/development/python-modules/fastspec/default.nix
-+++ b/pkgs/development/python-modules/fastspec/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/ad/adpathfinder/package.nix b/pkgs/by-name/ad/adpathfinder/package.nix
+index 0053ac795eca..7776d261858d 100644
+--- a/pkgs/by-name/ad/adpathfinder/package.nix
++++ b/pkgs/by-name/ad/adpathfinder/package.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "fastspec";
--  version = "0.2.12";
-+  version = "0.2.13";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "adpathfinder";
+-  version = "1.2.1";
++  version = "1.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fastspec";
-     tag = finalAttrs.version;
--    hash = "sha256-HYe6+ZB7gAsXVG+ksFAw40lkXBtyFaKZfdUaLbJbNS8=";
-+    hash = "sha256-xh6YjmtgNX7lXRF/MwvPWWINqSXN+40NGz4ru67BxG8=";
+     owner = "NetSPI";
+     repo = "AD-PathFinder";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-n0lxt3KGgrUXiP/wWLou5HxuLCx+m51gECtqOy43Ssg=";
++    hash = "sha256-Xu7CV3xOXsPn2Lmcu4EUM1j6vu4WL3zQV9a9CwI1vm0=";
    };
  
-   build-system = [ setuptools ];
+   build-system = with python3Packages; [ setuptools ];

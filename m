@@ -1,26 +1,49 @@
-From: "edouard-lopez" <edouard-lopez@users.noreply.github.com>
+From: "mcnesium" <mcnesium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.fishtape_4: init at 4.1.1
-Date: Fri, 11 Dec 2026 12:58:58 +0000
-Message-ID: <597024.c7621232267@nixpkgs.nixlore.dev>
-In-Reply-To: <597024@nixpkgs.nixlore.dev>
-References: <597024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fosrl-pangolin: 1.28.2 -> 1.28.3
+Date: Fri, 11 Dec 2026 14:30:39 +0000
+Message-ID: <600838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024#issuecomment-7621232267
-X-GitHub-Login: edouard-lopez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600838
+X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211125858.3M9HdjaoqaxZ6eYb5jUNNqGcoXXCuwrIqrTzj2IFAFM@z>
 
-@pacien I added myself as maintainer
+## Things done
 
-- [x] The new file needs to be registered in pkgs/shells/fish/plugins/default.nix, otherwise it's not reachable.
-- [x] The hash is from the release zip, while the package as written uses fetchFromGitHub, so that probably won't match. (The hash can be omitted from the commit message also.)
-- [x] The changelog should also be put in the meta.changelog attribute of the package.
-  * used `"https://github.com/jorgebucaran/fishtape/releases/tag/${finalAttrs.src.tag}";`
-- [x] The commit subject line should be something like "fishPlugins.fishtape_4: init at 4.1.1" to follow the convention and make the CI happy.
-- [x] Any new package added to nixpkgs needs at least one registered maintainer, so you'll need to either add yourself here, or find someone willing to maintain it (as you mentioned you're not a Nix user). (Sadly, I personally no longer have the time to maintain new packages.)
-  * **added myself as maintainer** I already maintain [docker-fish](https://github.com/pure-fish/docker-fish), [pure](https://github.com/pure-fish/pure/) and [lesspass](https://github.com/lesspass/lesspass/)
-- [x] We also have fishtape (at 2.x) and fishtape_3 currently packaged. If those are no longer in use (I haven't checked), we might as well upgrade those instead of adding a new package.
-  * [`done`](https://github.com/franciscolourenco/done), [`humantime-fish`](https://github.com/jorgebucaran/humantime.fish) use 2.x, and [`pure`](https://github.com/pure-fish/pure/) (I already have a [PR to migrate to 4.x](https://github.com/pure-fish/pure/pull/437)) and [`fzf-fish`](https://github.com/PatrickF1/fzf.fish) use 3.x. The card above asks you to choose.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600838
+base-commit: 28b310ce4316b9f9ad1ff9c549c8900001ed0702

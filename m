@@ -1,21 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "mcnesium" <mcnesium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/66] `rocmPackages_10`: package set init for 10.0
-Date: Fri, 11 Dec 2026 14:38:55 +0000
-Message-ID: <598757.rc4889185933@nixpkgs.nixlore.dev>
-In-Reply-To: <598757.rc4889139801@nixpkgs.nixlore.dev>
-References: <598757@nixpkgs.nixlore.dev> <598757.rc4889139801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fosrl-pangolin: 1.27.1 -> 1.28.3
+Date: Fri, 11 Dec 2026 14:39:22 +0000
+Message-ID: <600838.closed.1796999962@nixpkgs.nixlore.dev>
+In-Reply-To: <600838@nixpkgs.nixlore.dev>
+References: <600838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598757#discussion_r4889185933
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600838
+X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/10/rccl/default.nix b/pkgs/development/rocm-modules/10/rccl/default.nix
-> @@ -9,7 +9,6 @@
->    rocm-core,
->    pkg-config,
->    clr,
-
-Follow up from https://github.com/NixOS/nixpkgs/pull/600067
+Closed without merging.

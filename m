@@ -1,17 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unwritten style guides should be written
-Date: Thu, 03 Dec 2026 14:16:29 +0000
-Message-ID: <387072.c7381173541@nixpkgs.nixlore.dev>
-In-Reply-To: <387072@nixpkgs.nixlore.dev>
-References: <387072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: use nixpkgs Chromium for browser previews
+Date: Fri, 11 Dec 2026 18:56:35 +0000
+Message-ID: <582335.c7631344530@nixpkgs.nixlore.dev>
+In-Reply-To: <582335@nixpkgs.nixlore.dev>
+References: <582335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387072#issuecomment-7381173541
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582335#issuecomment-7631344530
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while its not a "style guide", the `treewide: ...` commit convention is written down nowhere
-
-(context: https://github.com/NixOS/nixpkgs/pull/587816#issuecomment-6920743865)
+I'm fine with merging with `chromium` as the default—right now we're shipping Electron anyway, and if anything I can revisit changing the default in #555814 (the CLI split PR). Left one small suggestion on `enableBrowser` vs `browser = null` below.

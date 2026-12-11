@@ -1,31 +1,17 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] esphome: 2026.11.2 -> 2026.11.3
-Date: Fri, 11 Dec 2026 20:18:08 +0000
-Message-ID: <600956.c7633430902@nixpkgs.nixlore.dev>
-In-Reply-To: <600956@nixpkgs.nixlore.dev>
-References: <600956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-surgeon: init at 0.1.17
+Date: Fri, 11 Dec 2026 20:18:32 +0000
+Message-ID: <528046.c7633443815@nixpkgs.nixlore.dev>
+In-Reply-To: <528046@nixpkgs.nixlore.dev>
+References: <528046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600956#issuecomment-7633430902
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046#issuecomment-7633443815
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Thanks for the review and for sharing your package, @me-and. I’ve pushed an updated commit that runs the Python integration tests in parallel against the installed git-surgeon binary. That removes the debug symlink and the `$(pwd)` call. The tests use `gitMinimal` and a temporary Git config to set `init.defaultBranch` to main, without requiring a writable home directory. At runtime, git-surgeon still uses the Git on `PATH`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
-
-Command: `nixpkgs-review pr 600956`
-Commit: [`f855812dda774373792be6ec916d8ec568218d93`](https://github.com/NixOS/nixpkgs/commit/f855812dda774373792be6ec916d8ec568218d93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f855812dda774373792be6ec916d8ec568218d93..pull/600956/head))
-Merge: [`20fa1bb0b6af3f8571a0e86a3039fd23d114531e`](https://github.com/NixOS/nixpkgs/commit/20fa1bb0b6af3f8571a0e86a3039fd23d114531e)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/48865940991/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- esphome
-- esphome-device-builder
+I also added `installAgentSkills` and `versionCheckHook`, and adapted your patch so automatic update checks are off by default but can be enabled with `GIT_SURGEON_UPDATE_CHECK`. The commit credits you as co-author.

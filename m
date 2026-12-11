@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
-Date: Fri, 11 Dec 2026 17:44:26 +0000
-Message-ID: <579760.c7629327239@nixpkgs.nixlore.dev>
-In-Reply-To: <579760@nixpkgs.nixlore.dev>
-References: <579760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] portable generation of configuration files
+Date: Fri, 11 Dec 2026 17:44:29 +0000
+Message-ID: <577887.c7629328540@nixpkgs.nixlore.dev>
+In-Reply-To: <577887@nixpkgs.nixlore.dev>
+References: <577887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#issuecomment-7629327239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887#issuecomment-7629328540
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

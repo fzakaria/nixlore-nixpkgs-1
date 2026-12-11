@@ -1,29 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Fri, 11 Dec 2026 23:20:48 +0000
-Message-ID: <595331.c7638506079@nixpkgs.nixlore.dev>
-In-Reply-To: <595331@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: use finalAttrs
+Date: Fri, 11 Dec 2026 23:21:11 +0000
+Message-ID: <601034.c7638516166@nixpkgs.nixlore.dev>
+In-Reply-To: <601034@nixpkgs.nixlore.dev>
+References: <601034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7638506079
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601034#issuecomment-7638516166
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilya-fedin I did some more debugging with gemini 4 neon and your patch now works! The trick is
+> but in case version needs to be overridden 
 
-```diff
---- a/Telegram/cmake/telegram_widget_helper.cmake
-+++ b/Telegram/cmake/telegram_widget_helper.cmake
-@@ -124,6 +124,8 @@ if (WIN32)
- elseif (APPLE)
-     include(cmake/widget_helper_hardening.cmake)
-
-+    target_link_options(TelegramWidgetHelper PRIVATE "LINKER:-dead_strip_dylibs")
-+
-     set_target_properties(TelegramWidgetHelper PROPERTIES
-         RUNTIME_OUTPUT_DIRECTORY ${output_folder}
-         XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED NO
-```
+The irony of applying this to a callable generic.nix is not lost on me.

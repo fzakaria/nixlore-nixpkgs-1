@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mir: 2.31.0 -> 2.32.0
-Date: Fri, 11 Dec 2026 22:24:02 +0000
-Message-ID: <601059.patch.69caa3516262@nixpkgs.nixlore.dev>
-In-Reply-To: <601059@nixpkgs.nixlore.dev>
-References: <601059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.30.2 -> 1.31.0
+Date: Fri, 11 Dec 2026 22:24:10 +0000
+Message-ID: <577082.c7636895589@nixpkgs.nixlore.dev>
+In-Reply-To: <577082@nixpkgs.nixlore.dev>
+References: <577082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601059/commits/69caa3516262345ce7d85d98bd98940fd7ffb199
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577082#issuecomment-7636895589
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mir/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > That was a pain to figure out, the CLI now enforces the [password requirements](https://github.com/FreshRSS/FreshRSS/blob/1.31.0/app/Models/FormAuth.php#L5-L23) (now in 1.31) but doesn't log out why it failed just that it failed. The code has a lovely [TODO](https://github.com/FreshRSS/FreshRSS/blob/1.31.0/cli/create-user.php#L88-L91) to someday tell you why it failed.
+> 
+> I was hit by this when I upgraded to NixOS 26.11, because my password was longer than the newly imposted 72 character limit. Not great UX!
 
-diff --git a/pkgs/servers/mir/default.nix b/pkgs/servers/mir/default.nix
-index 051ae7a0ddcf..32a54be7964b 100644
---- a/pkgs/servers/mir/default.nix
-+++ b/pkgs/servers/mir/default.nix
-@@ -5,8 +5,8 @@ let
- in
- {
-   mir = common {
--    version = "2.31.0";
--    hash = "sha256-cBKKTu3Z6/SvE1TAcEHuLdSP9v43sw4v2YQlmFBSwPI=";
-+    version = "2.32.0";
-+    hash = "sha256-gIv45bw1UmrmNTMHZCf13skZT2ucp/fyyzSyEKFIGgo=";
-     cargoHash = "sha256-w4KLBUJBfdNn0zN9bPBM/rCIsK+ofzlCR/C/uYfZU3E=";
-   };
- 
+Ugh sorry you hit that too at least we can commiserate.

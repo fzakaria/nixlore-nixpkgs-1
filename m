@@ -1,32 +1,31 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "mads256h" <mads256h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docling-serve: fix wrong reference to cudaSupport
-Date: Fri, 11 Dec 2026 12:57:29 +0000
-Message-ID: <600786.patch.18a9857eedac@nixpkgs.nixlore.dev>
-In-Reply-To: <600786@nixpkgs.nixlore.dev>
-References: <600786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps3netsrv-go: init at 0.5.1
+Date: Fri, 11 Dec 2026 12:57:41 +0000
+Message-ID: <600748.c7621200446@nixpkgs.nixlore.dev>
+In-Reply-To: <600748@nixpkgs.nixlore.dev>
+References: <600748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600786/commits/18a9857eedac8ca634fb216df0f8931ae4ab27ca
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600748#issuecomment-7621200446
+X-GitHub-Login: mads256h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced in https://github.com/NixOS/nixpkgs/pull/592139
----
- nixos/modules/services/misc/docling-serve.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/misc/docling-serve.nix b/nixos/modules/services/misc/docling-serve.nix
-index 8f4971522697..44062fbdaacc 100644
---- a/nixos/modules/services/misc/docling-serve.nix
-+++ b/nixos/modules/services/misc/docling-serve.nix
-@@ -101,7 +101,7 @@ in
-         PrivateTmp = true;
-         DynamicUser = true;
-         DevicePolicy = "closed";
--        DeviceAllow = lib.optionals config.cudaSupport [
-+        DeviceAllow = lib.optionals config.nixpkgs.config.cudaSupport [
-           "char-nvidia rw"
-           "char-nvidia-uvm rw"
-           "char-nvidia-frontend rw"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600748`
+Commit: `8742331b5e010894842f2bb648a684eca04b8e12`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- libchdr
+- ps3netsrv-go
+- highscore-mednafen
+- vgmtrans
+- highscore

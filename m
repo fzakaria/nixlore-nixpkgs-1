@@ -1,19 +1,29 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.trafilatura: 2.3.1 -> 2.4.0
-Date: Fri, 11 Dec 2026 23:35:38 +0000
-Message-ID: <601086.r6308406481@nixpkgs.nixlore.dev>
-In-Reply-To: <601086@nixpkgs.nixlore.dev>
-References: <601086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxcnc: module init
+Date: Fri, 11 Dec 2026 23:35:58 +0000
+Message-ID: <513364.rc4895329520@nixpkgs.nixlore.dev>
+In-Reply-To: <513364.patch.4723cb28b3b9@nixpkgs.nixlore.dev>
+References: <513364@nixpkgs.nixlore.dev> <513364.patch.4723cb28b3b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086#pullrequestreview-6308406481
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r4895329520
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/li/linuxcnc/package.nix b/pkgs/by-name/li/linuxcnc/package.nix
+> @@ -0,0 +1,397 @@
+> [...]
+> +    "--with-tkConfig=${tk}/lib/tkConfig.sh"
+> +  ]
+> +  ++ lib.optional (!enableGtk2) "--disable-gtk2"
+> +  ++ lib.optional enableUspace "--with-realtime=uspace";
+> +
+> +  __structuredAttrs = true;
+> +  hardeningDisable = [ "all" ];
+> +  enableParalellBuilding = true;
 
-The PR's base branch is set to `master`, but this PR causes 49336 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+```suggestion
+  enableParallelBuilding = true;
+```

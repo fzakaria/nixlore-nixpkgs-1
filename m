@@ -1,49 +1,49 @@
-From: "mcnesium" <mcnesium@users.noreply.github.com>
+From: "mcnesium" <git@mcnesium.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fosrl-pangolin: 1.28.2 -> 1.28.3
-Date: Fri, 11 Dec 2026 14:30:39 +0000
-Message-ID: <600838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fosrl-pangolin: 1.27.1 -> 1.28.2
+Date: Fri, 11 Dec 2026 14:30:40 +0000
+Message-ID: <600838.patch.102d0447771f@nixpkgs.nixlore.dev>
+In-Reply-To: <600838@nixpkgs.nixlore.dev>
+References: <600838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600838/commits/102d0447771f495f8d21dc79a8a2669bc07534e4
 X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/fosrl/pangolin/compare/1.27.1...1.28.2
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Changelog: https://github.com/fosrl/pangolin/releases/tag/1.28.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600838
-base-commit: 28b310ce4316b9f9ad1ff9c549c8900001ed0702
+ pkgs/by-name/fo/fosrl-pangolin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+index db7aa7edd82d..6fba34ab56af 100644
+--- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
++++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+@@ -37,7 +37,7 @@ in
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "pangolin";
+-  version = "1.27.1";
++  version = "1.28.2";
+   __structuredAttrs = true;
+   enableParallelBuilding = true;
+ 
+@@ -45,12 +45,12 @@ buildNpmPackage (finalAttrs: {
+     owner = "fosrl";
+     repo = "pangolin";
+     tag = finalAttrs.version;
+-    hash = "sha256-2D9f2sb93c4eTPIH5k/7h6a5uewnha/8N2i2cH7vDiQ=";
++    hash = "sha256-7kTZuG0gH0LEh+cWk59WjpmDQvn8BG+HXaI/mIG9Q38=";
+   };
+ 
+   nodejs = nodejs_24;
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-seCi8vqvY/uYD3iVQx5FNxd9AsN6rLNl4ROZ3rbdT0U=";
++  npmDepsHash = "sha256-BDHkiXmObCZ/b70+KyhAbY/k6sz5IUllXhIJ/wD+ci0=";
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
+   nativeBuildInputs = [

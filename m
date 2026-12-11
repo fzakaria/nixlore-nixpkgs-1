@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] commafeed: 7.4.1 -> 7.6.2
-Date: Fri, 11 Dec 2026 18:29:28 +0000
-Message-ID: <600926.merged.1797013768@nixpkgs.nixlore.dev>
-In-Reply-To: <600926@nixpkgs.nixlore.dev>
-References: <600926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
+Date: Fri, 11 Dec 2026 18:29:46 +0000
+Message-ID: <600034.c7630656010@nixpkgs.nixlore.dev>
+In-Reply-To: <600034@nixpkgs.nixlore.dev>
+References: <600034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600926
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#issuecomment-7630656010
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as f86d5d07c0926487ef5e4aab4412e8861843eca9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600034 --package mailman-web.tests`
+Commit: `1100eda2efac4d81a56fcf43ee91dda2ddff858e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- mailman-web.tests.mailman

@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] musescore-evolution: 3.7.0-unstable-2026-11-24 -> 3.7.0-unstable-2026-12-11
-Date: Fri, 11 Dec 2026 16:44:03 +0000
-Message-ID: <600902.patch.e423e507e6ff@nixpkgs.nixlore.dev>
-In-Reply-To: <600902@nixpkgs.nixlore.dev>
-References: <600902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/limine: add installDeviceTree option
+Date: Fri, 11 Dec 2026 16:44:47 +0000
+Message-ID: <597007.r6302628992@nixpkgs.nixlore.dev>
+In-Reply-To: <597007@nixpkgs.nixlore.dev>
+References: <597007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600902/commits/e423e507e6ffec65ded3fe63d7662e106fe4ccef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597007#pullrequestreview-6302628992
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/musescore-evolution/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mu/musescore-evolution/package.nix b/pkgs/by-name/mu/musescore-evolution/package.nix
-index b0e3fdeb2210..78d98797ea7c 100644
---- a/pkgs/by-name/mu/musescore-evolution/package.nix
-+++ b/pkgs/by-name/mu/musescore-evolution/package.nix
-@@ -28,13 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "musescore-evolution";
--  version = "3.7.0-unstable-2026-11-24";
-+  version = "3.7.0-unstable-2026-12-11";
- 
-   src = fetchFromGitHub {
-     owner = "Jojo-Schmitz";
-     repo = "MuseScore";
--    rev = "c071413dadbc2855991b01ec1670b4f7f97d19df";
--    hash = "sha256-XjbNSv3YANIbRoVUDEmykL0PGZdtWsEtvf34Z0nkXfo=";
-+    rev = "a6c7a5efe3c430ea8380f3f26107d2e6caa8e3fe";
-+    hash = "sha256-WkRPt3crps9L631XNn6bNPQ738jFCf9XtDdrUDwPFWY=";
-   };
- 
-   patches = [
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

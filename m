@@ -1,30 +1,30 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] glasskube: enable structuredAttrs
-Date: Fri, 11 Dec 2026 20:39:14 +0000
-Message-ID: <601020.patch.3f1b5bc9a674@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] kube-router: enable structuredAttrs
+Date: Fri, 11 Dec 2026 20:39:15 +0000
+Message-ID: <601020.patch.b98531e63fd3@nixpkgs.nixlore.dev>
 In-Reply-To: <601020@nixpkgs.nixlore.dev>
 References: <601020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601020/commits/3f1b5bc9a674b0a10ca1635a56645dafe8e5025b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601020/commits/b98531e63fd3a7bee6a1adbecb4ed9ddd1d4583a
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211203914.TfMUkHIxeJcUYnjR5UlN6fNnPDF0xiqRDbdsd18oBGY@z>
+Message-ID: <20261211203915.NU0cSPf9Jonm5e0CfqrcaFVOT1IxJ4BRuLwlnGfjD-w@z>
 
 ---
- pkgs/by-name/gl/glasskube/package.nix | 1 +
+ pkgs/by-name/ku/kube-router/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/gl/glasskube/package.nix b/pkgs/by-name/gl/glasskube/package.nix
-index 4b93c58d64b2..b432348bb84c 100644
---- a/pkgs/by-name/gl/glasskube/package.nix
-+++ b/pkgs/by-name/gl/glasskube/package.nix
-@@ -45,6 +45,7 @@ buildGoModule rec {
-   src = gitSrc;
+diff --git a/pkgs/by-name/ku/kube-router/package.nix b/pkgs/by-name/ku/kube-router/package.nix
+index 1031e3a04f8a..43517e6702bf 100644
+--- a/pkgs/by-name/ku/kube-router/package.nix
++++ b/pkgs/by-name/ku/kube-router/package.nix
+@@ -18,6 +18,7 @@ buildGoModule (finalAttrs: {
+   };
  
-   vendorHash = "sha256-0cTW01f9yputdqLvpfISaS50Jeolh12OTP+NjsgXncA=";
+   vendorHash = "sha256-XdCqwOfOUAjiNeNNto/x2KqjfdW/mjzSIiHNAdLfFiw=";
 +  __structuredAttrs = true;
  
    env.CGO_ENABLED = 0;

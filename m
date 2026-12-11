@@ -1,50 +1,65 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] session-desktop: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:17:27 +0000
-Message-ID: <601306.patch.5b91be61d570@nixpkgs.nixlore.dev>
-In-Reply-To: <601306@nixpkgs.nixlore.dev>
-References: <601306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] d2: 0.9.0 -> 0.11.0
+Date: Fri, 11 Dec 2026 23:04:44 +0000
+Message-ID: <600987.c7638073428@nixpkgs.nixlore.dev>
+In-Reply-To: <600987@nixpkgs.nixlore.dev>
+References: <600987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601306/commits/5b91be61d5705a965d8b5378c6b6001b47386fd7
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600987#issuecomment-7638073428
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/session-desktop/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/session-desktop/package.nix b/pkgs/by-name/se/session-desktop/package.nix
-index 78ff4b2c8fce..fa1087518789 100644
---- a/pkgs/by-name/se/session-desktop/package.nix
-+++ b/pkgs/by-name/se/session-desktop/package.nix
-@@ -4,6 +4,7 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   stdenv,
-+  bashNonInteractive,
-   makeWrapper,
-   replaceVars,
-   pnpm_10,
-@@ -114,6 +115,8 @@ stdenv.mkDerivation (finalAttrs: {
-     mv package.json.new package.json
-   '';
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-   nativeBuildInputs = [
-     copyDesktopItems
-     makeWrapper
-@@ -129,6 +132,10 @@ stdenv.mkDerivation (finalAttrs: {
-     darwin.autoSignDarwinBinariesHook
-   ];
- 
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of the node_modules/.bin shims
-+  ];
-+
-   env = {
-     npm_config_nodedir = electron.headers;
-     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600987`
+Commit: `5f763f95d61c2e873218624010fc38e0d154b2aa`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- d2
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- d2
+
+---
+### `aarch64-darwin`
+
+  ❌ 1 package failed to build:
+
+- d2
+
+---
+
+d2
+<pre>testing.tRunner.func1.2({0x1031ca7c0, 0x2cfed9a7cd60})
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/testing/testing.go:2128 +0x2c8
+panic({0x1031ca7c0?, 0x2cfed9a7cd60?})
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/runtime/panic.go:859 +0x120
+net/http/httptest.newLocalListener()
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/net/http/httptest/server.go:226 +0xd4
+net/http/httptest.NewUnstartedServer(...)
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/net/http/httptest/server.go:284
+net/http/httptest.NewServer({0x10337e128, 0x2cfed9a72618})
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/net/http/httptest/server.go:267 +0x28
+github.com/d2lang/d2/internal/d2cli.TestMCPImageAccess(0x2cfed9bc6488)
+	/nix/var/nix/builds/nix-65114-1125232214/source/internal/d2cli/mcp_render_test.go:236 +0x5ac
+testing.tRunner(0x2cfed9bc6488, 0x103390da8)
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+	/nix/store/qrmxnhas12vyy551rv07zcwi6w91jykx-go-1.27.4/share/go/src/testing/testing.go:2260 +0x3b8
+FAIL	github.com/d2lang/d2/internal/d2cli	3.704s
+FAIL</pre>

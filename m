@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modrinth-app: stuck compiling and build cache doesnt exist on hydra server
+Subject: Re: [PATCH 0/1] circle-flags: 2.8.0 -> 2.9.0
 Date: Fri, 11 Dec 2026 15:45:59 +0000
-Message-ID: <579149.closed.1797003959@nixpkgs.nixlore.dev>
-In-Reply-To: <579149@nixpkgs.nixlore.dev>
-References: <579149@nixpkgs.nixlore.dev>
+Message-ID: <600741.merged.1797003959@nixpkgs.nixlore.dev>
+In-Reply-To: <600741@nixpkgs.nixlore.dev>
+References: <600741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579149
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600741
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c2b13ea23ab043450325f346724334cc23ecf597.

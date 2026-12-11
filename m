@@ -1,170 +1,24 @@
-From: "Ephemeral" <ephemeral.those316@slmails.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morphe-desktop: 2.6.3 -> 2.7.0
-Date: Fri, 11 Dec 2026 13:30:19 +0000
-Message-ID: <600800.patch.97ccdaf82bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <600800@nixpkgs.nixlore.dev>
-References: <600800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] neural-amp-modeler-lv2: fix build with CMake 4.5
+Date: Fri, 11 Dec 2026 13:31:33 +0000
+Message-ID: <600801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600800/commits/97ccdaf82bd3504c5e8bfc12d8097ebd0a678609
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/morphe-desktop/deps.json   | 66 +++++++++++-----------
- pkgs/by-name/mo/morphe-desktop/package.nix |  4 +-
- 2 files changed, 35 insertions(+), 35 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #592477.
 
-diff --git a/pkgs/by-name/mo/morphe-desktop/deps.json b/pkgs/by-name/mo/morphe-desktop/deps.json
-index e100ee2ccd47..6f34d658352d 100644
---- a/pkgs/by-name/mo/morphe-desktop/deps.json
-+++ b/pkgs/by-name/mo/morphe-desktop/deps.json
-@@ -1,9 +1,9 @@
- {
--  "app_version": "2.6.3",
-+  "app_version": "2.7.0",
-   "x86_64-linux": {
-     "skiko-awt": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
--      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
-+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
-     },
-     "jna": {
-       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
-@@ -14,22 +14,22 @@
-       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
-     },
-     "oshi-core": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
--      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
-+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
-     },
-     "oshi-common": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
--      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
-+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
-     },
-     "skiko-awt-runtime": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.150.2/skiko-awt-runtime-linux-x64-0.150.2.jar",
--      "sha256": "1hn5w4fi4xzq178fk78r6qj6wyrh6mmnlj3frayd0ks66zxgkhf6"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-x64/0.156.1/skiko-awt-runtime-linux-x64-0.156.1.jar",
-+      "sha256": "0c4vaa8lqx1zyy735wla99bw1i0z5x0j3kxyypp79qns1q852hcp"
-     }
-   },
-   "aarch64-linux": {
-     "skiko-awt": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
--      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
-+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
-     },
-     "jna": {
-       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
-@@ -40,22 +40,22 @@
-       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
-     },
-     "oshi-core": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
--      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
-+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
-     },
-     "oshi-common": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
--      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
-+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
-     },
-     "skiko-awt-runtime": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-arm64/0.150.2/skiko-awt-runtime-linux-arm64-0.150.2.jar",
--      "sha256": "0ndsvx8y5jqvfnsv3qv6rn7dghzh95bfid6yw2lxw2z5qrbl04ma"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-linux-arm64/0.156.1/skiko-awt-runtime-linux-arm64-0.156.1.jar",
-+      "sha256": "0wyfb9z577kfyx7hz8cc3rr9ppjyikqfd7f8mchhfpi5zm84rlmg"
-     }
-   },
-   "x86_64-darwin": {
-     "skiko-awt": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
--      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
-+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
-     },
-     "jna": {
-       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
-@@ -66,22 +66,22 @@
-       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
-     },
-     "oshi-core": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
--      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
-+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
-     },
-     "oshi-common": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
--      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
-+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
-     },
-     "skiko-awt-runtime": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-x64/0.150.2/skiko-awt-runtime-macos-x64-0.150.2.jar",
--      "sha256": "15pzrly9yw4r6v2aq773039m2zb90xwf7037cyiankg9fqx1yyzp"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-x64/0.156.1/skiko-awt-runtime-macos-x64-0.156.1.jar",
-+      "sha256": "0s18hg604xwwi6rj4xgw5avr80ipx7xpdvj99zhv2am1bdgh13j8"
-     }
-   },
-   "aarch64-darwin": {
-     "skiko-awt": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.150.2/skiko-awt-0.150.2.jar",
--      "sha256": "0w811shmwqhf6j0d92zim12yj4wxfsgaw8ipvjpb9x9im7csjdkb"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt/0.156.1/skiko-awt-0.156.1.jar",
-+      "sha256": "08l3lcdarfv5jq0ni9w45cb5dwjzbw8vj5ri1r598z0j96va91ks"
-     },
-     "jna": {
-       "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.19.1/jna-5.19.1.jar",
-@@ -92,16 +92,16 @@
-       "sha256": "10ig0nkcbvy8hj1wvq247xb8dc12nqj1b1hn9g1c7sa9nksn8f1v"
-     },
-     "oshi-core": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.0/oshi-core-7.8.0.jar",
--      "sha256": "1lxy46bl9hgb23lpnbdp9118k7d65iv25izlvp7fkcsgylznf53i"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-core/7.8.1/oshi-core-7.8.1.jar",
-+      "sha256": "0hykf049dnabvidxar4mifzp2vxls68h1f3wdjjalzx32pn4vwb9"
-     },
-     "oshi-common": {
--      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.0/oshi-common-7.8.0.jar",
--      "sha256": "0z9asv7rwqjs664mbll2bjpbd2pbw4np08s9fqrkfgpg1zip1mg3"
-+      "url": "https://repo1.maven.org/maven2/com/github/oshi/oshi-common/7.8.1/oshi-common-7.8.1.jar",
-+      "sha256": "06dgx5w33z4jx4dijjygbzgp9r9k0nxsg9dbdfzb7q7i4p0pnph1"
-     },
-     "skiko-awt-runtime": {
--      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-arm64/0.150.2/skiko-awt-runtime-macos-arm64-0.150.2.jar",
--      "sha256": "1v3vdj0bvxc3ib0cmhrx7crwnljqgamw670129a29xqrlngm3smb"
-+      "url": "https://repo1.maven.org/maven2/org/jetbrains/skiko/skiko-awt-runtime-macos-arm64/0.156.1/skiko-awt-runtime-macos-arm64-0.156.1.jar",
-+      "sha256": "1mf15y4wxkfxp91sdc132j0hgwxja0zfimr5b6vsi8w8r7jrc8l9"
-     }
-   }
- }
-diff --git a/pkgs/by-name/mo/morphe-desktop/package.nix b/pkgs/by-name/mo/morphe-desktop/package.nix
-index 4f4d19038f46..210e3b9cf85c 100644
---- a/pkgs/by-name/mo/morphe-desktop/package.nix
-+++ b/pkgs/by-name/mo/morphe-desktop/package.nix
-@@ -19,11 +19,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "morphe-desktop";
--  version = "2.6.3";
-+  version = "2.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/MorpheApp/morphe-desktop/releases/download/v${finalAttrs.version}/morphe-desktop-${finalAttrs.version}-all.jar";
--    hash = "sha256-IfjHo/kqgJ0dDxkn5s0TLrPAtcwEQ0H1WjiSrpAlRig=";
-+    hash = "sha256-fWoopYvXcvgGRvbEqjv1+ueDbe0HAnBXUKW9XWFEtYM=";
-   };
- 
-   __structuredAttrs = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600801
+base-commit: a3d09be3646907be0369a4c9726ba32e24f4f62d

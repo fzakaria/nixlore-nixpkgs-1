@@ -1,17 +1,15 @@
-From: "rutgerputter" <rutgerputter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Euro-Office Desktop Editors: missing aarch64-linux (ARM64) support in NixOS 26.11
-Date: Fri, 11 Dec 2026 15:23:09 +0000
-Message-ID: <597133.c7625208552@nixpkgs.nixlore.dev>
-In-Reply-To: <597133@nixpkgs.nixlore.dev>
-References: <597133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.135.0 -> 1.138.0
+Date: Fri, 11 Dec 2026 15:23:10 +0000
+Message-ID: <600228.merged.1797002590@nixpkgs.nixlore.dev>
+In-Reply-To: <600228@nixpkgs.nixlore.dev>
+References: <600228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597133#issuecomment-7625208552
-X-GitHub-Login: rutgerputter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600228
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/4d32be5ef474bfdd57d7074c70e61e1f029b62af/pkgs/by-name/eu/euro-office-desktopeditors/package.nix#L233
-
-Cloud it be simple enough to add another target here?
+Merged into master as c1d34c0e4f67fa6ad87c25f6fad1f895ea16855b.

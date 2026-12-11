@@ -1,50 +1,49 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] cernlib, dawn, nlojet, pythia and 3 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:23:49 +0000
-Message-ID: <601010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] cernlib: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:23:50 +0000
+Message-ID: <601010.patch.9c470b2dc743@nixpkgs.nixlore.dev>
+In-Reply-To: <601010@nixpkgs.nixlore.dev>
+References: <601010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010/commits/9c470b2dc7436005f84f7e2bf81b7f45a606d2cb
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601010
-base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
+ pkgs/by-name/ce/cernlib/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ce/cernlib/package.nix b/pkgs/by-name/ce/cernlib/package.nix
+index 36a4fb43824e..4d53942a80c6 100644
+--- a/pkgs/by-name/ce/cernlib/package.nix
++++ b/pkgs/by-name/ce/cernlib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  bashNonInteractive,
+   cmake,
+   freetype,
+   gfortran,
+@@ -49,10 +50,16 @@ stdenv.mkDerivation rec {
+     export NIX_CFLAGS_COMPILE="$(echo $NIX_CFLAGS_COMPILE | sed 's|-iframework [^ ]*||g')"
+   '';
+ 
+-  nativeBuildInputs = [ cmake ];
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    cmake
++    gfortran
++  ];
+   buildInputs = [
++    bashNonInteractive # Shebangs of cernlib and paw scripts
+     freetype
+-    gfortran
+     openssl
+     libx11
+     libxaw

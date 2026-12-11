@@ -1,31 +1,17 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] salt-lint: fix nativeCheckInputs attribute
-Date: Fri, 11 Dec 2026 22:57:05 +0000
-Message-ID: <601073.patch.a72577f57e1e@nixpkgs.nixlore.dev>
-In-Reply-To: <601073@nixpkgs.nixlore.dev>
-References: <601073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/mautrix: unify bridge modules
+Date: Fri, 11 Dec 2026 22:57:06 +0000
+Message-ID: <581772.c7637844105@nixpkgs.nixlore.dev>
+In-Reply-To: <581772@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601073/commits/a72577f57e1e27e1afb078c893ffcfcfa93a6207
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7637844105
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/salt-lint/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/sa/salt-lint/package.nix b/pkgs/by-name/sa/salt-lint/package.nix
-index 617d352ccc81..7c3be3be66b7 100644
---- a/pkgs/by-name/sa/salt-lint/package.nix
-+++ b/pkgs/by-name/sa/salt-lint/package.nix
-@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     pyyaml
-   ];
- 
--  nativeInputChecks = [
-+  nativeCheckInputs = [
-     python3Packages.pytestCheckHook
-     versionCheckHook
-   ];
+https://discourse.nixos.org/t/prs-ready-for-review/3032/8165

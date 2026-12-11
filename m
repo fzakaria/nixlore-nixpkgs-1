@@ -1,38 +1,15 @@
-From: "Keenan Weaver" <keenanweaver@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] irori-unwrapped: add `aurelia` to wrapper
-Date: Fri, 11 Dec 2026 15:40:31 +0000
-Message-ID: <600858.patch.37625a95f4a8@nixpkgs.nixlore.dev>
-In-Reply-To: <600858@nixpkgs.nixlore.dev>
-References: <600858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-snowflake-exporter: 0-unstable-2026-11-12 -> 0-unstable-2026-12-07
+Date: Fri, 11 Dec 2026 15:40:39 +0000
+Message-ID: <600180.merged.1797003639@nixpkgs.nixlore.dev>
+In-Reply-To: <600180@nixpkgs.nixlore.dev>
+References: <600180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600858/commits/37625a95f4a817753fb5a0d5df16081e58c08287
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600180
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/irori-unwrapped/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ir/irori-unwrapped/package.nix b/pkgs/by-name/ir/irori-unwrapped/package.nix
-index 683636dcf653..febb516a8fe3 100644
---- a/pkgs/by-name/ir/irori-unwrapped/package.nix
-+++ b/pkgs/by-name/ir/irori-unwrapped/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   aria2,
-+  aurelia,
-   bubblewrap,
-   cabextract,
-   cacert,
-@@ -127,6 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         lib.makeBinPath (
-           [
-             aria2 # BitTorrent downloads
-+            aurelia # Steam installs and Workshop, opt-in
-             bubblewrap # per-game sandbox
-             cabextract # winetricks
-             curl # winetricks
+Merged into master as f839870b6687e187305cc5a0f1da26441f01430e.

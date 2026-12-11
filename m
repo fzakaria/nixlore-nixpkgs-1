@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/41] azure-cli-extensions.multicloud-connector: 1.0.1 -> 1.1.0
-Date: Fri, 11 Dec 2026 20:46:19 +0000
-Message-ID: <601023.patch.99d99b0d18ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/41] azure-cli-extensions.providerhub: 1.0.0b2 -> 1.0.0b3
+Date: Fri, 11 Dec 2026 20:46:20 +0000
+Message-ID: <601023.patch.63abdeca5544@nixpkgs.nixlore.dev>
 In-Reply-To: <601023@nixpkgs.nixlore.dev>
 References: <601023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601023/commits/99d99b0d18caf856a81766538ac058a452da710e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601023/commits/63abdeca55449434f0eda8de89bcfca3766e6fd8
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,19 @@ Signed-off-by: Paul Meyer <katexochen0@gmail.com>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.json b/pkgs/by-name/az/azure-cli/extensions-generated.json
-index c4b604ddbc00..0b08e2e8c295 100644
+index 0b08e2e8c295..37405c71d153 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.json
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.json
-@@ -862,9 +862,9 @@
+@@ -988,9 +988,9 @@
    },
-   "multicloud-connector": {
-     "pname": "multicloud-connector",
--    "version": "1.0.1",
--    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/multicloud_connector-1.0.1-py3-none-any.whl",
--    "hash": "sha256-q5tuqnN94FS1opr9oLx2LHFYuFX6PTDaBmuvrByXTsI=",
-+    "version": "1.1.0",
-+    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/multicloud_connector-1.1.0-py3-none-any.whl",
-+    "hash": "sha256-5sxYZAYh7hqDOsLkrWEbf/55dxezm424UmBs3VMmBrU=",
-     "description": "Microsoft Azure Command-Line Tools MulticloudConnector Extension"
+   "providerhub": {
+     "pname": "providerhub",
+-    "version": "1.0.0b2",
+-    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/providerhub-1.0.0b2-py3-none-any.whl",
+-    "hash": "sha256-mqrXcCKvAEqWOzQZrBDSM4IO81Jduen2+fx5fhqFmtY=",
++    "version": "1.0.0b3",
++    "url": "https://azcliprod.blob.core.windows.net/cli-extensions/providerhub-1.0.0b3-py3-none-any.whl",
++    "hash": "sha256-MoET9dHSJRd4GL7EtLMUqCrippQloaBDih5L7T/PAW0=",
+     "description": "Microsoft Azure Command-Line Tools ProviderHub Extension"
    },
-   "napster": {
+   "pscloud": {

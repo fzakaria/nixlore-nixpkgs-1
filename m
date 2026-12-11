@@ -1,29 +1,60 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.memprof-limits:_mark_as_broken_for_OC?= =?utf-8?q?aml_5.0=E2=80=935.2?=
-Date: Mon, 07 Dec 2026 10:23:15 +0000
-Message-ID: <598694.patch.e014a3021e93@nixpkgs.nixlore.dev>
-In-Reply-To: <598694@nixpkgs.nixlore.dev>
-References: <598694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lego: 5.6.0 -> 5.10.0
+Date: Fri, 11 Dec 2026 17:30:21 +0000
+Message-ID: <600920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598694/commits/e014a3021e93b077d2e6b46adc523d20d6b28233
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211173021.dg-v-4HBYejp4yqlO8Y8mEhkmOMDyxYTJ67sqfkanmE@z>
+
+https://github.com/go-acme/lego/releases/tag/v5.7.0
+https://github.com/go-acme/lego/releases/tag/v5.8.0
+https://github.com/go-acme/lego/releases/tag/v5.8.1
+https://github.com/go-acme/lego/releases/tag/v5.8.2
+https://github.com/go-acme/lego/releases/tag/v5.9.0
+https://github.com/go-acme/lego/releases/tag/v5.10.0
+~~https://github.com/go-acme/lego/releases/tag/v5.10.1~~ pulled due to  https://github.com/go-acme/lego/issues/3490
+
+https://github.com/go-acme/lego/compare/v5.6.0...v5.10.0
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/development/ocaml-modules/memprof-limits/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/ocaml-modules/memprof-limits/default.nix b/pkgs/development/ocaml-modules/memprof-limits/default.nix
-index 93238d5ed187..596ca8551e61 100644
---- a/pkgs/development/ocaml-modules/memprof-limits/default.nix
-+++ b/pkgs/development/ocaml-modules/memprof-limits/default.nix
-@@ -25,5 +25,6 @@ buildDunePackage (finalAttrs: {
-     description = "Memory limits, allocation limits, and thread cancellation for OCaml";
-     license = lib.licenses.lgpl3;
-     maintainers = with lib.maintainers; [ alizter ];
-+    broken = lib.versionAtLeast ocaml.version "5.0" && lib.versionOlder ocaml.version "5.3";
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/600920
+base-commit: c22705d093e7729f88fce9e0c635e8790248cbaf

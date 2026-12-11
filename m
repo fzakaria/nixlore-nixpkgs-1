@@ -1,51 +1,57 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] x11spice: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:26:58 +0000
-Message-ID: <601013.patch.74ec7a219166@nixpkgs.nixlore.dev>
-In-Reply-To: <601013@nixpkgs.nixlore.dev>
-References: <601013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] innoextract: modernize, change source, adopt
+Date: Fri, 11 Dec 2026 20:27:36 +0000
+Message-ID: <600909.c7633741338@nixpkgs.nixlore.dev>
+In-Reply-To: <600909@nixpkgs.nixlore.dev>
+References: <600909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601013/commits/74ec7a2191668c5f6c836c910f741b2175d319dc
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909#issuecomment-7633741338
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/x1/x11spice/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/x1/x11spice/package.nix b/pkgs/by-name/x1/x11spice/package.nix
-index 9dd2f88db283..ffcb1be34baf 100644
---- a/pkgs/by-name/x1/x11spice/package.nix
-+++ b/pkgs/by-name/x1/x11spice/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitLab,
-   autoreconfHook,
-+  bashNonInteractive,
-   pkg-config,
-   libxcb-util,
-   util-macros,
-@@ -24,15 +25,19 @@ stdenv.mkDerivation {
-     hash = "sha256-6N0eIKBMSLdn6R0cr4+wgANsOMybI/xSgQzbTUKPRW0=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-+    util-macros
-   ];
- 
-   buildInputs = [
-+    bashNonInteractive # Shebangs of x11spice_connected_gnome and x11spice_disconnected_gnome
-     libxcb
-     libxcb-util
--    util-macros
-     gtk3
-     spice
-     spice-protocol
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600909`
+Commit: [`b240362a63a813fcad40eb3bcdb95a89a4221743`](https://github.com/NixOS/nixpkgs/commit/b240362a63a813fcad40eb3bcdb95a89a4221743) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b240362a63a813fcad40eb3bcdb95a89a4221743..pull/600909/head))
+Merge: [`455f76f01822cc23a9f2c9b93387cbac905b560c`](https://github.com/NixOS/nixpkgs/commit/455f76f01822cc23a9f2c9b93387cbac905b560c)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/48831955622/attempts/4
+
+---
+### `x86_64-linux`
+:white_check_mark: 9 packages built:
+
+- innoextract
+- gogUnpackHook
+- iscc
+- minigalaxy
+- openrct2
+- vcmi
+- irori-unwrapped
+- wargus
+- irori
+
+---
+### `aarch64-linux`
+:white_check_mark: 7 packages built:
+
+- innoextract
+- gogUnpackHook
+- iscc
+- openrct2
+- vcmi
+- wargus
+- irori-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- gogUnpackHook
+- innoextract

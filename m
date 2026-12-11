@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pa-notify: 1.6.3 -> 1.7.0
-Date: Fri, 11 Dec 2026 16:09:39 +0000
-Message-ID: <600528.r6302091082@nixpkgs.nixlore.dev>
-In-Reply-To: <600528@nixpkgs.nixlore.dev>
-References: <600528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pymysql: 1.2.0 -> 1.2.4
+Date: Fri, 11 Dec 2026 16:10:02 +0000
+Message-ID: <600860.closed.1797005402@nixpkgs.nixlore.dev>
+In-Reply-To: <600860@nixpkgs.nixlore.dev>
+References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600528#pullrequestreview-6302091082
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Now it uses gio instead of libnotify
+Closed without merging.

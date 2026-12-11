@@ -1,30 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdi: 1.9.2 -> 1.13.0
-Date: Fri, 11 Dec 2026 10:58:06 +0000
-Message-ID: <600633.rc4886712984@nixpkgs.nixlore.dev>
-In-Reply-To: <600633.patch.2d568bc88f0f@nixpkgs.nixlore.dev>
-References: <600633@nixpkgs.nixlore.dev> <600633.patch.2d568bc88f0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-surgeon: init at 0.1.17
+Date: Fri, 11 Dec 2026 12:39:32 +0000
+Message-ID: <528046.rc4887793394@nixpkgs.nixlore.dev>
+In-Reply-To: <528046.patch.2df07b04e8a5@nixpkgs.nixlore.dev>
+References: <528046@nixpkgs.nixlore.dev> <528046.patch.2df07b04e8a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600633#discussion_r4886712984
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046#discussion_r4887793394
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211105806.zPfjYeL1ZIumZAESbXD8k4-C_OaWz3mVBucLCxX5dKI@z>
 
-> diff --git a/pkgs/by-name/pd/pdi/package.nix b/pkgs/by-name/pd/pdi/package.nix
-> @@ -72,12 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/gi/git-surgeon/package.nix b/pkgs/by-name/gi/git-surgeon/package.nix
+> @@ -0,0 +1,55 @@
 > [...]
-> +    netcdf
->      spdlog
->    ];
->  
->    cmakeFlags = [
->      # Force using nix gbenchmark instead of vendored version
->      (lib.cmakeFeature "USE_benchmark" "SYSTEM")
-> +    (lib.cmakeFeature "BUILD_NETCDF_PARALLEL" "OFF")
+> +  ];
+> +
+> +  postCheck = ''
+> +    export GIT_CONFIG_GLOBAL=$(mktemp)
+> +    git config --global init.defaultBranch main
+> +    mkdir -p target/debug
+> +    ln -s "$(pwd)/target/${stdenv.hostPlatform.rust.rustcTarget}/release/git-surgeon" target/debug/git-surgeon
+> +    pytest tests/ -x
+
+This runs the tests single-threaded, which means there's no point in having `pytest-xdist` included.
 
 ```suggestion
-    (lib.cmakeBool "BUILD_NETCDF_PARALLEL" false)
+    pytest tests/ -x -n "$NIX_BUILD_CORES"
 ```

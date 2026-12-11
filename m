@@ -1,49 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vimPlugins.nvim-treesitter-legacy: drop
-Date: Fri, 11 Dec 2026 21:12:42 +0000
-Message-ID: <600928.c7635116507@nixpkgs.nixlore.dev>
-In-Reply-To: <600928@nixpkgs.nixlore.dev>
-References: <600928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: fix compatibility with OpenROAD 26Q4
+Date: Fri, 11 Dec 2026 21:13:04 +0000
+Message-ID: <600853.merged.1797023584@nixpkgs.nixlore.dev>
+In-Reply-To: <600853@nixpkgs.nixlore.dev>
+References: <600853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600928#issuecomment-7635116507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600853
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600928`
-Commit: `be1220ae84d27185d300bdf16c9096932d259be2`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-
-  ⏩ 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  ✅ 1 package built:
-
-- nixpkgs-manual
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- nixpkgs-manual
+Merged into master as 114ed502225ffa444948d709b0d3dadab79e0dae.

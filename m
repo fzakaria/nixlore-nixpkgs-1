@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Fri, 11 Dec 2026 18:18:57 +0000
-Message-ID: <600547.c7630375373@nixpkgs.nixlore.dev>
-In-Reply-To: <600547@nixpkgs.nixlore.dev>
-References: <600547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thrive: init at 1.6.0
+Date: Fri, 11 Dec 2026 18:20:15 +0000
+Message-ID: <521762.c7630408695@nixpkgs.nixlore.dev>
+In-Reply-To: <521762@nixpkgs.nixlore.dev>
+References: <521762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7630375373
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#issuecomment-7630408695
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will not be backported: https://wiki.nixos.org/wiki/Home_Assistant#Tracking_the_latest_release
-Feel free to open a PR adding `meteorjson-orjson` to `home-assistant`'s `dependencies` on 26.11.
-Eventually #600461 will be backported.
+Was able to fix it, it WAS because of godot, and please try it one last time!

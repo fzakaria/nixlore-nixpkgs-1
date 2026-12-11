@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pve-tool: init at 0.1.2
-Date: Fri, 21 Aug 2026 07:16:56 +0000
-Message-ID: <415563.merged.1787296616@nixpkgs.nixlore.dev>
-In-Reply-To: <415563@nixpkgs.nixlore.dev>
-References: <415563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
+Date: Fri, 11 Dec 2026 13:05:58 +0000
+Message-ID: <600547.merged.1796994358@nixpkgs.nixlore.dev>
+In-Reply-To: <600547@nixpkgs.nixlore.dev>
+References: <600547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/415563
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c919967baddf9114b401a4f2cb27896991c5bd0.
+Merged into master as cc522ed5c14f19f3aa52a67cdf3d368beee02197.

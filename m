@@ -1,43 +1,24 @@
-From: "nat" <nat@nekopon.pl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] defuddle: 0.19.6 -> 0.19.13
-Date: Fri, 11 Dec 2026 17:31:31 +0000
-Message-ID: <600921.patch.003de649e185@nixpkgs.nixlore.dev>
-In-Reply-To: <600921@nixpkgs.nixlore.dev>
-References: <600921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] libinput: 1.31.3 -> 1.32.0
+Date: Fri, 11 Dec 2026 17:31:37 +0000
+Message-ID: <600922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600921/commits/003de649e1855966788307272cf7d71a525ad321
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenCode:deepseek-v4.1-flash
----
- pkgs/by-name/de/defuddle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.11`, triggered by a label in #564171.
 
-diff --git a/pkgs/by-name/de/defuddle/package.nix b/pkgs/by-name/de/defuddle/package.nix
-index 1019db8116f0..03c9427b0fe6 100644
---- a/pkgs/by-name/de/defuddle/package.nix
-+++ b/pkgs/by-name/de/defuddle/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "defuddle";
--  version = "0.19.6";
-+  version = "0.19.13";
- 
-   src = fetchFromGitHub {
-     owner = "kepano";
-     repo = "defuddle";
-     tag = version;
--    hash = "sha256-PmtS4ryoXapMaA0HAzdBaUl6dzeGnXa0rA0VLdC/VRQ=";
-+    hash = "sha256-8Y2EJdttRZQBsalUjmpWPxkq9JmRbShhsauD3j8x7/g=";
-   };
- 
--  npmDepsHash = "sha256-Tr1GasXqqUEPMt6+fUjBatzymuaVjK49tsCw/ivtXCY=";
-+  npmDepsHash = "sha256-yHBpI9+RIjv5wB20JznNlrKFxLa5d8Bm8CqTuSTfv0Y=";
- 
-   passthru.updateScript = nix-update-script {
-     extraArgs = [ "--version-regex=^([0-9.]+)$" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600922
+base-commit: 3838a570fa8918573a3d5cafde69378a11032445

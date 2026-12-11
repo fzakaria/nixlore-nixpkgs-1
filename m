@@ -1,22 +1,32 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "ismay-tue" <ismay-tue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: Improve meta.position accuracy
-Date: Fri, 11 Dec 2026 13:39:55 +0000
-Message-ID: <594068.rc4888466928@nixpkgs.nixlore.dev>
-In-Reply-To: <594068.rc4727235678@nixpkgs.nixlore.dev>
-References: <594068@nixpkgs.nixlore.dev> <594068.rc4727235678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luciole: init at 1.1.0
+Date: Fri, 11 Dec 2026 13:40:23 +0000
+Message-ID: <589626.c7622297797@nixpkgs.nixlore.dev>
+In-Reply-To: <589626@nixpkgs.nixlore.dev>
+References: <589626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068#discussion_r4888466928
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589626#issuecomment-7622297797
+X-GitHub-Login: ismay-tue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-> @@ -281,6 +286,7 @@ let
->      runCommand name
->        {
->          __structuredAttrs = true;
-> +        pos = builtins.unsafeGetAttrPos "shortdesc" args;
+One thing I was wondering, does this package also ship the desktop portal along with the file browser, similar to the upstream nix config? Because it seems it's not working with a config like:
 
-The package set is generate from outside package metadata and each of thos entries contains a `shortdesc` and the `buildTeXLivePackage` function isn't accessible outside the `let-in` scope it is defined in.
+```nix
+      xdg.portal = {
+        enable = true;
+        config.common = {
+          default = "gtk";
+
+          # https://docs.noctalia.dev/luciole/file-picker/?section=file-picker-on-nixos#file-picker-on-nixos
+          "org.freedesktop.impl.portal.FileChooser" = "luciole";
+        };
+
+        extraPortals = with pkgs; [
+          luciole
+          xdg-desktop-portal-gtk
+        ];
+      };
+```

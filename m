@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Zentheon" <Zentheon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] gradle_9: 9.9.2 -> 9.9.3
-Date: Fri, 11 Dec 2026 17:28:54 +0000
-Message-ID: <600913.merged.1797010134@nixpkgs.nixlore.dev>
-In-Reply-To: <600913@nixpkgs.nixlore.dev>
-References: <600913@nixpkgs.nixlore.dev>
+Subject: Re: `environment.etc` cannot accept a directory as `source` with `mode` not equal to `"symlink"`
+Date: Fri, 11 Dec 2026 17:29:08 +0000
+Message-ID: <200744.c7628918298@nixpkgs.nixlore.dev>
+In-Reply-To: <200744@nixpkgs.nixlore.dev>
+References: <200744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600913
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200744#issuecomment-7628918298
+X-GitHub-Login: Zentheon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3838a570fa8918573a3d5cafde69378a11032445.
+the [`config.system.etc.overlay`](https://search.nixos.org/options?channel=unstable&query=system.etc.overlay&type=options) option is also incompatible. (errors at [this cp command](https://github.com/NixOS/nixpkgs/blob/cf61dc71cb7405550a4ce91d4aa5342347a79c11/nixos/modules/system/etc/etc.nix#L401)). Would be particularly nice for creating writable bind mounts when disabling `mutable`

@@ -1,39 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-dbbackup: 5.4.2 -> 5.4.4
-Date: Fri, 11 Dec 2026 11:59:11 +0000
-Message-ID: <600754.patch.daa2721bbe8c@nixpkgs.nixlore.dev>
-In-Reply-To: <600754@nixpkgs.nixlore.dev>
-References: <600754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sable-next-unwrapped, sable-next: init at 26.12.2
+Date: Fri, 11 Dec 2026 11:59:27 +0000
+Message-ID: <577286.c7619708236@nixpkgs.nixlore.dev>
+In-Reply-To: <577286@nixpkgs.nixlore.dev>
+References: <577286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600754/commits/daa2721bbe8ca3fae70fc2f473dfeabe67dd6e58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577286#issuecomment-7619708236
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-dbbackup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-dbbackup/default.nix b/pkgs/development/python-modules/django-dbbackup/default.nix
-index 11a4482287ed..6729c304ff0c 100644
---- a/pkgs/development/python-modules/django-dbbackup/default.nix
-+++ b/pkgs/development/python-modules/django-dbbackup/default.nix
-@@ -14,14 +14,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "django-dbbackup";
--  version = "5.4.2";
-+  version = "5.4.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Archmonger";
-     repo = "django-dbbackup";
-     tag = finalAttrs.version;
--    hash = "sha256-ew98eIJqM6a3Jrciq00WRa5AZG/8lP7gCRowzzlBcD0=";
-+    hash = "sha256-lpwXiJ1UCqPxMvUltC2bqU15TVFv5cS3qG0yU7Vt7cY=";
-   };
- 
-   build-system = [ hatchling ];
+thank you 😄 
+I am waiting on approvals

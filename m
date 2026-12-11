@@ -1,17 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages.rccl: build with MSCCL++
-Date: Fri, 11 Dec 2026 13:33:46 +0000
-Message-ID: <600067.rc4888398942@nixpkgs.nixlore.dev>
-In-Reply-To: <600067.patch.9d1478d76cb0@nixpkgs.nixlore.dev>
-References: <600067@nixpkgs.nixlore.dev> <600067.patch.9d1478d76cb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-lpmd: limit platforms to linux x86
+Date: Fri, 11 Dec 2026 13:34:47 +0000
+Message-ID: <600612.c7622152653@nixpkgs.nixlore.dev>
+In-Reply-To: <600612@nixpkgs.nixlore.dev>
+References: <600612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067#discussion_r4888398942
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612#issuecomment-7622152653
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/7/rccl/default.nix b/pkgs/development/rocm-modules/7/rccl/default.nix
-
-Have a go building with this enabled. The sanitizer flags interfere with the test compile. For /10 I dropped usebsan side to allow things to compile.
+@imnotpoz pls rename PR title to `intel-lpmd: 0.1.0-unstable-2026-09-23 -> 0.1.1`

@@ -1,54 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] json-glib: fix CVE-2026-120194
-Date: Fri, 11 Dec 2026 22:39:42 +0000
-Message-ID: <601065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badvpn: drop
+Date: Fri, 11 Dec 2026 22:40:45 +0000
+Message-ID: <601011.c7637369316@nixpkgs.nixlore.dev>
+In-Reply-To: <601011@nixpkgs.nixlore.dev>
+References: <601011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601065
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601011#issuecomment-7637369316
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211223942.j24kyAGKS1Px3QatAUcPuXtQwhh2P6keMPYosdHktI8@z>
 
-CVE-2026-120194
-https://github.com/NixOS/nixpkgs/issues/581718
-https://gitlab.gnome.org/GNOME/json-glib/-/issues/96
+Everybody paying attention knows that e.g. Ghostscript has security problems if used in a security-unconscious way. For some reason I have yet to see people to care, and in case of Ghostscript even ended up asking Discourse module maintainers how sure they are that whatever untrusted input gets to Ghostscript is insufficient for a problem. Unlike that, mass application of formal rules is attractive.
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601065
-base-commit: 46d1e991b84a237f82f882367d01127ee818ecb1
+Doesn't make forcing routing between two not-maximally-adversarial subnets to go through an SSH tunnel useless. Yeah, if the SOCKS server is untrusted and not your local SSH client, then it is pretty surely a bad idea on the scale of running LibreOffice unsandboxed on downloaded documents.

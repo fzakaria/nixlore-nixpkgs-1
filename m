@@ -1,56 +1,87 @@
-From: "mads256h" <mads256h@users.noreply.github.com>
+From: "mads256h" <mail@madsmogensen.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ps3netsrv-go: init at 0.5.1
-Date: Fri, 11 Dec 2026 11:45:26 +0000
-Message-ID: <600748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ps3netsrv-go: init at 0.5.1
+Date: Fri, 11 Dec 2026 11:45:27 +0000
+Message-ID: <600748.patch.8742331b5e01@nixpkgs.nixlore.dev>
+In-Reply-To: <600748@nixpkgs.nixlore.dev>
+References: <600748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600748/commits/8742331b5e010894842f2bb648a684eca04b8e12
 X-GitHub-Login: mads256h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211114526.yuYXpu2EDg088d_KnIkRBUp3K43p2fwwK9lN0cn3udU@z>
 
-ps3netsrv-go is an alternative, memory-safe, implementation of ps3netsrv.
-ps3netsrv has a lot of correctness bugs, which makes it crash. Introduce this package to fix these problems.
-I have run this exact package on my server for a while, I want to contribute by upstreaming it.
-
-Should I create a new pull request dropping ps3netsrv?
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Update libchdr to newest git master, because ps3netsrv-go depends on a
+function not available in the current version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600748
-base-commit: 054505e67ce321cdfb51cd0e6b8eeb4f3b1b2901
+ pkgs/by-name/li/libchdr/package.nix      |  6 ++--
+ pkgs/by-name/ps/ps3netsrv-go/package.nix | 38 ++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/ps/ps3netsrv-go/package.nix
+
+diff --git a/pkgs/by-name/li/libchdr/package.nix b/pkgs/by-name/li/libchdr/package.nix
+index 453c20d9382c..a28ccf6c9731 100644
+--- a/pkgs/by-name/li/libchdr/package.nix
++++ b/pkgs/by-name/li/libchdr/package.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "libchdr";
+-  version = "0-unstable-2025-12-27";
++  version = "0-unstable-2026-12-11";
+ 
+   src = fetchFromGitHub {
+     owner = "rtissera";
+     repo = "libchdr";
+-    rev = "07a7dad23378b001f4ab174ef51bd6553f883edd";
+-    hash = "sha256-FCZ442mDF/pO5sNHNcPtWxSOB8o3I0YwwNXzu1B2vVQ=";
++    rev = "72db197125ab29f1ef3bec4066884ec0e10851c8";
++    hash = "sha256-acBxiUhEc/PAaXzXCCBXuwUR3AN3Zh0innN3vyksXac=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/ps/ps3netsrv-go/package.nix b/pkgs/by-name/ps/ps3netsrv-go/package.nix
+new file mode 100644
+index 000000000000..d2441cc93328
+--- /dev/null
++++ b/pkgs/by-name/ps/ps3netsrv-go/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  autoPatchelfHook,
++  chdSupport ? true,
++  libchdr,
++}:
++buildGoModule (finalAttrs: {
++  pname = "ps3netsrv-go";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "xakep666";
++    repo = finalAttrs.pname;
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r5cv8Jdr1oBwo0TsXzTF6+kCVCvmOu2B98xzUiloBVY=";
++  };
++
++  vendorHash = "sha256-L3x6fnwmVoqXRleiC1P2pVAJYdRvWoGbp3PrqRyWHrw=";
++
++  subPackages = [ "cmd/ps3netsrv-go" ];
++
++  nativeBuildInputs = [ autoPatchelfHook ];
++
++  runtimeDependencies = lib.optional chdSupport libchdr;
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Alternative ps3netsrv implementation for installing games over network";
++    mainProgram = finalAttrs.pname;
++    homepage = "https://github.com/xakep666/${finalAttrs.pname}";
++    changelog = "https://github.com/xakep666/${finalAttrs.pname}/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++  };
++})

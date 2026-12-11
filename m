@@ -1,42 +1,42 @@
 From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.oelint-data: 1.6.2 -> 1.7.0
-Date: Fri, 11 Dec 2026 16:16:50 +0000
-Message-ID: <600892.patch.7a1556c00f0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oelint-adv: 9.14.1 -> 9.14.2
+Date: Fri, 11 Dec 2026 16:16:51 +0000
+Message-ID: <600892.patch.2e67b8ef3dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <600892@nixpkgs.nixlore.dev>
 References: <600892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600892/commits/7a1556c00f0cec4942911b7c8e6f442ce7790db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600892/commits/2e67b8ef3dfed51cc0d7c61bc3c07f162aa018cc
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/priv-kweihmann/oelint-data/releases/tag/1.7.0
+Changelog: https://github.com/priv-kweihmann/oelint-adv/releases/tag/9.14.2
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
+ pkgs/by-name/oe/oelint-adv/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index c4d3234d822c..42e92981126b 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
+index 233d49feecf8..c44d42842ef7 100644
+--- a/pkgs/by-name/oe/oelint-adv/package.nix
++++ b/pkgs/by-name/oe/oelint-adv/package.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.6.2";
-+  version = "1.7.0";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "oelint-adv";
+-  version = "9.14.1";
++  version = "9.14.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "priv-kweihmann";
-     repo = "oelint-data";
+     repo = "oelint-adv";
      tag = finalAttrs.version;
--    hash = "sha256-XetO9BS/UEwUu3mYD7m1GgVpxHQf2lF40kXdrBXB3YY=";
-+    hash = "sha256-X3T6lMAfDoG+U2ri53Eiwi+Q+0SlKzni62IVPbd6HSw=";
+-    hash = "sha256-fwiQLyedgvht9GEDJRl5EHXhAE0yqI+TNfb0E05Mpgc=";
++    hash = "sha256-llheZpVu1vEkMWTAJgLfgdnkQzvuQ3LHrBRV7kRgcxE=";
    };
  
-   build-system = [
+   postPatch = ''

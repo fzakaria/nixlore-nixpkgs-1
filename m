@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/nixos: fix postgres version in manual text
-Date: Fri, 11 Dec 2026 14:09:17 +0000
-Message-ID: <597648.c7623070602@nixpkgs.nixlore.dev>
-In-Reply-To: <597648@nixpkgs.nixlore.dev>
-References: <597648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add withUpki option
+Date: Fri, 11 Dec 2026 14:09:29 +0000
+Message-ID: <578400.c7623076456@nixpkgs.nixlore.dev>
+In-Reply-To: <578400@nixpkgs.nixlore.dev>
+References: <578400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597648#issuecomment-7623070602
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578400#issuecomment-7623076456
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should reword this to "changes to the major version as indicated by the package name" or something like this, I can already see this being forgotten next year again tbh.
+> upki depends on openssl, but openssl with upki support depends on upki
+
+I think only [upki-openssl](https://github.com/rustls/upki/tree/main/upki-openssl) depends on `openssl`, and we presumably wouldn't need to package that if OpenSSL is supporting upki directly with the `upki.h` integration point. Does that make sense or am I overlooking something?

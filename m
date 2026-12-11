@@ -1,38 +1,36 @@
-From: "pgattic" <pgattic@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon: init at 0.2.87 & 2026-12-07
-Date: Fri, 11 Dec 2026 23:19:36 +0000
-Message-ID: <580999.rc4895184936@nixpkgs.nixlore.dev>
-In-Reply-To: <580999@nixpkgs.nixlore.dev>
-References: <580999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.11] esphome: 2026.11.2 -> 2026.11.3
+Date: Fri, 11 Dec 2026 23:20:00 +0000
+Message-ID: <601056.c7638484461@nixpkgs.nixlore.dev>
+In-Reply-To: <601056@nixpkgs.nixlore.dev>
+References: <601056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580999#discussion_r4895184936
-X-GitHub-Login: pgattic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601056#issuecomment-7638484461
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/horizon-launcher/package.nix b/pkgs/by-name/ho/horizon-launcher/package.nix
-> @@ -0,0 +1,177 @@
-> [...]
-> +      hash = "sha256-vOUyT+ujaEpHPUK7t8xICuXsIEoQv3ENxIp14m1tmaw=";
-> +    };
-> +
-> +    cargoRoot = "launcher";
-> +    buildAndTestSubdir = "launcher";
-> +
-> +    cargoHash = "sha256-/G8XR0GHfeIeD0liU6XqfmimWF9gwJG6ftliyVu+6sY=";
-> +
+## `nixpkgs-review` result
 
-I know the relevant logic was moved to a different file since the last time I suggested this, so I understand if you don't want to maintain the patch anymore, but this is how we would prevent it from creating desktop entries in the user's home directory as of the latest updates. Up to you if we do it still or not.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
+Command: `nixpkgs-review pr 601056 --additional-package esphome.tests`
+Commit: `3468c5f71f17dc3eecba37d988b134587edfa7ad`
 
-    # Nix installs the desktop entries and icons. Do not create per-user copies
-    # at startup; keep explicit desktop-entry commands available.
-    postPatch = ''
-      substituteInPlace launcher/src/launcher_setup.rs \
-        --replace-fail 'let _ = horizon_launcher::desktop::repair(backend::exe_path());' \
-          '// Desktop integration is provided by the Nix package.'
-    '';
-```
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- esphome.tests.esphome
+
+  ✅ 6 packages built:
+
+- python313Packages.meteorjson
+- python313Packages.meteorjson-orjson
+- python314Packages.meteorjson
+- python314Packages.meteorjson-orjson
+- esphome
+- esphome-device-builder

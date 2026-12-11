@@ -1,30 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oelint-adv: 9.14.1 -> 9.14.2
-Date: Fri, 11 Dec 2026 16:23:33 +0000
-Message-ID: <600892.c7627069745@nixpkgs.nixlore.dev>
-In-Reply-To: <600892@nixpkgs.nixlore.dev>
-References: <600892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgraph: add known vulnerability CVE-2026-142181
+Date: Fri, 11 Dec 2026 16:24:25 +0000
+Message-ID: <600027.merged.1797006265@nixpkgs.nixlore.dev>
+In-Reply-To: <600027@nixpkgs.nixlore.dev>
+References: <600027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600892#issuecomment-7627069745
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600027
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600892`
-Commit: `2e67b8ef3dfed51cc0d7c61bc3c07f162aa018cc`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.oelint-data
-- python313Packages.oelint-data
-- oelint-adv
-- bitbake-language-server
+Merged into master as d3d414c658007b98bfd996345dfa3f7b0ce8f916.

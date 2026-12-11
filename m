@@ -1,51 +1,32 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_nixos/display-managers:_drop_strictDeps_for_account?= =?utf-8?q?-servic=E2=80=A6?=
-Date: Fri, 11 Dec 2026 16:43:20 +0000
-Message-ID: <600901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/display-managers: drop strictDeps for account-service-util
+Date: Fri, 11 Dec 2026 16:43:21 +0000
+Message-ID: <600901.patch.1e0898988876@nixpkgs.nixlore.dev>
+In-Reply-To: <600901@nixpkgs.nixlore.dev>
+References: <600901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600901/commits/1e0898988876eefc54d24abcef6ad6b38ccfdd11
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strictDeps is on by default for Python packages
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+enabled by default for Python packages
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600901
-base-commit: 4e060523c7f6f89458e176a23e22fb6294ef6975
+ .../services/x11/display-managers/account-service-util.nix      | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/account-service-util.nix b/nixos/modules/services/x11/display-managers/account-service-util.nix
+index c6396e66a7f9..247b4f971c01 100644
+--- a/nixos/modules/services/x11/display-managers/account-service-util.nix
++++ b/nixos/modules/services/x11/display-managers/account-service-util.nix
+@@ -16,8 +16,6 @@ python3.pkgs.buildPythonApplication {
+ 
+   dontUnpack = true;
+ 
+-  strictDeps = true;
+-
+   nativeBuildInputs = [
+     wrapGAppsNoGuiHook
+     gobject-introspection

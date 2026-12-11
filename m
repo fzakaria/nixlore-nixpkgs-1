@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] python3Packages.multipart: 2.0.1 -> 2.0.2
-Date: Fri, 11 Dec 2026 21:51:10 +0000
-Message-ID: <601045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.multipart: 2.0.1 -> 2.0.2
+Date: Fri, 11 Dec 2026 21:51:11 +0000
+Message-ID: <601045.patch.6536d155ee4c@nixpkgs.nixlore.dev>
+In-Reply-To: <601045@nixpkgs.nixlore.dev>
+References: <601045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601045/commits/6536d155ee4c5313e9cf73ebbc979bd54912ed53
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #600141.
+Diff: https://github.com/defnull/multipart/compare/v2.0.1...v2.0.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/defnull/multipart/releases/tag/v2.0.2
+(cherry picked from commit 2c3c8aa383790bfc282a08ea2ce33675b2060e37)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601045
-base-commit: 6df61d67d5b3eeb296f69ea15f41d1ae31dc580d
+ pkgs/development/python-modules/multipart/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/multipart/default.nix b/pkgs/development/python-modules/multipart/default.nix
+index 691fbf5b4687..ac92e3030eff 100644
+--- a/pkgs/development/python-modules/multipart/default.nix
++++ b/pkgs/development/python-modules/multipart/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "multipart";
+-  version = "2.0.1";
++  version = "2.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "defnull";
+     repo = "multipart";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Klo2HaIBo3xrCzQT2BxVpRCdaaKqCT1vtITMPABE6s0=";
++    hash = "sha256-9aHAcuOTDdkK6cXg9uOhm3rvEi14hnain6F3crEv6JM=";
+   };
+ 
+   build-system = [ flit-core ];

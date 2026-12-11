@@ -1,49 +1,76 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] omp: 19.1.1 -> 19.2.1
-Date: Fri, 11 Dec 2026 14:15:19 +0000
-Message-ID: <600830.patch.c3e124d8e74d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] omp: 19.2.1 -> 19.4.0
+Date: Fri, 11 Dec 2026 14:15:20 +0000
+Message-ID: <600830.patch.67ee72b84208@nixpkgs.nixlore.dev>
 In-Reply-To: <600830@nixpkgs.nixlore.dev>
 References: <600830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600830/commits/c3e124d8e74d5f485a3d924047c3987524f0c83a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600830/commits/67ee72b8420843c35deac45de5244b3306864cf3
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.2.1
+Diff: https://github.com/can1357/oh-my-pi/compare/v19.2.1...v19.4.0
 
-(cherry picked from commit 42676ba6273e3ccc55a5c7a2865a923f359872e3)
+Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.4.0
+
+Assisted-By: OpenAI GPT-6.2 Sol in omp/19.2.1
+
+(cherry picked from commit 5a476f48277154838162ef589abb5ad31cd6d416)
 ---
- pkgs/by-name/om/omp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/om/omp/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index 2fe34462487e..13d92d333ad3 100644
+index 13d92d333ad3..431d1e5529bb 100644
 --- a/pkgs/by-name/om/omp/package.nix
 +++ b/pkgs/by-name/om/omp/package.nix
 @@ -34,7 +34,7 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "omp";
--  version = "19.1.1";
-+  version = "19.2.1";
+-  version = "19.2.1";
++  version = "19.4.0";
  
    strictDeps = true;
    __structuredAttrs = true;
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -43,18 +43,25 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "can1357";
      repo = "oh-my-pi";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-NcYk0wu54+NmwsumDgRgDrsh5ZlbaQ2NJHgS90cxskw=";
-+    hash = "sha256-eAS8dfeVmTOG/4vhVtK1ATblh2TfSdp8JTPWZ1Y0Siw=";
+-    hash = "sha256-eAS8dfeVmTOG/4vhVtK1ATblh2TfSdp8JTPWZ1Y0Siw=";
++    hash = "sha256-vzQog5Z5s9HjeGSumhxQkq363bowagyXDq7ztUB8eR0=";
    };
  
    cargoDeps = rustPlatform.fetchCargoVendor {
      inherit (finalAttrs) src;
--    hash = "sha256-i3KsqsSJHAGbamHfsF/FVdvXkXN9B/qoKcgAjz9TJ9I=";
-+    hash = "sha256-JgeCMcBV1TMYJ6uJh5iA9UR8/hduPGL+Y/gOCDGOPLs=";
+-    hash = "sha256-JgeCMcBV1TMYJ6uJh5iA9UR8/hduPGL+Y/gOCDGOPLs=";
++    hash = "sha256-NtIxxnixHUzuFbym3QcNgLkUxXbh38umuWSiKDrSVRY=";
    };
  
    postPatch = ''
+     substituteInPlace packages/coding-agent/src/cli.ts \
+       --replace-fail 'if (Bun.semver.order(Bun.version, MIN_BUN_VERSION) < 0)' 'if (false)'
+-
++  ''
++  # Cargo 1.102 stabilizes profile.trim-paths.
++  + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.102") ''
++    substituteInPlace .cargo/config.toml \
++      --replace-fail 'embed-metadata = false' "" \
++      --replace-fail 'checksum-freshness = true' "" \
++      --replace-fail 'fingerprint = "content"' "" \
++      --replace-fail 'trim-paths = "all"' ""
+   ''
+   + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.101") ''
+     substituteInPlace Cargo.toml \
+@@ -106,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Prevents breaking symlinks in node_modules
+     dontFixup = true;
+ 
+-    outputHash = "sha256-vaHHl+2xGbMCJcV5PGhYx0EbMBJ6BdCwYt3OWXEB9Ls=";
++    outputHash = "sha256-gRWIgz0saD5o4QxmbxGytNmQUz0IhBi8rcMTjjB0xIk=";
+     outputHashMode = "recursive";
+   };
+ 

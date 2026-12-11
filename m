@@ -1,15 +1,15 @@
 From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wg-quick: keep configFile copy in RuntimeDirectory
-Date: Fri, 11 Dec 2026 14:06:03 +0000
-Message-ID: <600806.merged.1796997963@nixpkgs.nixlore.dev>
-In-Reply-To: <600806@nixpkgs.nixlore.dev>
-References: <600806@nixpkgs.nixlore.dev>
+Subject: Re: nixos/wg-quick: configFile interfaces fail to stop after 10 days of uptime
+Date: Fri, 11 Dec 2026 14:06:05 +0000
+Message-ID: <584414.closed.1796997965@nixpkgs.nixlore.dev>
+In-Reply-To: <584414@nixpkgs.nixlore.dev>
+References: <584414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/584414
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c17c296058ffb87719221b378d318a4adc6e3405.
+Closed.

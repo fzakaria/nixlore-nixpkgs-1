@@ -1,73 +1,86 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.django-cms: 5.0.6 -> 5.1.3
-Date: Fri, 11 Dec 2026 15:09:02 +0000
-Message-ID: <600849.patch.a1b79390d1cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.djangocms-text: init at 1.1.1
+Date: Fri, 11 Dec 2026 15:09:03 +0000
+Message-ID: <600849.patch.2e5b9e220539@nixpkgs.nixlore.dev>
 In-Reply-To: <600849@nixpkgs.nixlore.dev>
 References: <600849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600849/commits/a1b79390d1cddbebc67e4cd0807b7f349015bf7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600849/commits/2e5b9e220539a16a9124da8efc4e6ac81cc0cc4d
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211150902.mIGIuLl_dCzjY0986wDPqflOmHeeP-avnnVR1y_9K28@z>
-
-Pin django-treebeard to 5.3.1 because django-cms requires
-django-treebeard<6. Treebeard 7 fails django-cms's manager
-setup (PageManager does not subclass MP_NodeManager).
 
 Assisted-by: OpenCode with SubQ Savant 1.4
 ---
- .../python-modules/django-cms/default.nix     | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ .../python-modules/djangocms-text/default.nix | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/djangocms-text/default.nix
 
-diff --git a/pkgs/development/python-modules/django-cms/default.nix b/pkgs/development/python-modules/django-cms/default.nix
-index 6c1adec9ab8b..92f979406655 100644
---- a/pkgs/development/python-modules/django-cms/default.nix
-+++ b/pkgs/development/python-modules/django-cms/default.nix
-@@ -16,27 +16,40 @@
-   django-cms,
-   gettext,
-   iptools,
-+  setuptools-scm,
- }:
- 
-+let
-+  # django-cms requires django-treebeard<6
-+  django-treebeard' = django-treebeard.overridePythonAttrs (old: {
-+    version = "5.3.1";
-+    src = old.src.override {
-+      hash = "sha256-s2s/cN1daeST9YxvjwJSH4mbT/gg5/J3n4F6g+S15Rc=";
-+    };
-+  });
-+in
- buildPythonPackage rec {
-   pname = "django-cms";
--  version = "5.0.6";
-+  version = "5.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "django-cms";
-     repo = "django-cms";
-     tag = version;
--    hash = "sha256-pYxIW/GGBIKzsQs2QJiRkScDPzSf3YXC+HkDsfAgg/w=";
-+    hash = "sha256-CIP1tlo4dtbWiBYbw6PYCTGwC0s2kPp9XZSv9jCg/pA=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
+diff --git a/pkgs/development/python-modules/djangocms-text/default.nix b/pkgs/development/python-modules/djangocms-text/default.nix
+new file mode 100644
+index 000000000000..961924ffad8b
+--- /dev/null
++++ b/pkgs/development/python-modules/djangocms-text/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  django-cms,
++  lxml,
++  nh3,
++  packaging,
++  pillow,
++}:
++
++buildPythonPackage rec {
++  pname = "djangocms-text";
++  version = "1.1.1";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit version;
++    pname = "djangocms_text";
++    hash = "sha256-OcwFhvtRuTFG8BETdBYgB/uSJpeyq35Ypzo1r6A8+kk=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    django-cms
++    lxml
++    nh3
++    packaging
++    pillow
 +  ];
++
++  # Upstream tests require JS/playwright tooling
++  doCheck = false;
++
++  pythonImportsCheck = [ "djangocms_text" ];
++
++  meta = {
++    description = "Rich Text Plugin for django CMS";
++    homepage = "https://github.com/django-cms/djangocms-text";
++    changelog = "https://github.com/django-cms/djangocms-text/releases/tag/${version}";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b0efae879445..dfd1fc494c07 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5086,6 +5086,8 @@ self: super: with self; {
  
-   dependencies = [
-     django
-     django-classy-tags
-     django-formtools
--    django-treebeard
-+    django-treebeard'
-     django-sekizai
-     djangocms-admin-style
-   ];
+   djangocms-alias = callPackage ../development/python-modules/djangocms-alias { };
+ 
++  djangocms-text = callPackage ../development/python-modules/djangocms-text { };
++
+   djangocms-text-ckeditor = callPackage ../development/python-modules/djangocms-text-ckeditor { };
+ 
+   djangoql = callPackage ../development/python-modules/djangoql { };

@@ -1,15 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/programs.hyprland: brightness doesn't work by default
-Date: Sun, 01 Nov 2026 03:53:32 +0000
-Message-ID: <378681.closed.1793505212@nixpkgs.nixlore.dev>
-In-Reply-To: <378681@nixpkgs.nixlore.dev>
-References: <378681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.borb: fix build with stale disabledTestPaths
+Date: Fri, 11 Dec 2026 20:46:38 +0000
+Message-ID: <593303.merged.1797021998@nixpkgs.nixlore.dev>
+In-Reply-To: <593303@nixpkgs.nixlore.dev>
+References: <593303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378681
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593303
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-26.11 as 3242837dbca7f1c33adf6b61ecca2ca95585dc51.

@@ -9,11 +9,11 @@ X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211214302.eNzOsWhMWz9XR4rxUO4BJO04MGnCwC0hW3idgSCdXug@z>
+Message-ID: <20261211214302.k4l4_zOnJ8NAJAnWE1kFsLIb1XEwnMxM0jfe78xqADA@z>
 
 A followup on #600787 to make VSCodium able to use Copilot, using the method in https://github.com/VSCodium/vscodium/discussions/1487#discussioncomment-17121495.
 
-Test by trying this package:
+Test by trying this package (I tried on both Linux and Darwin):
 ```nix
 {
   vscode-with-extensions,
@@ -31,7 +31,7 @@ You may see an error:
 > An error occurred while setting up chat. Would you like to try again?
 > The extension 'GitHub.copilot-chat' cannot be installed because it was not found.
 
-This is a UI bug (coder/code-server#7660).
+This is a UI bug (coder/code-server#7660). The extension is still usable.
 
 Assisted-by: codex / gpt-6.1-sol
 
@@ -42,7 +42,7 @@ Assisted-by: codex / gpt-6.1-sol
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].

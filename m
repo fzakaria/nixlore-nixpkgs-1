@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] portable generation of configuration files
-Date: Fri, 11 Dec 2026 17:44:29 +0000
-Message-ID: <577887.c7629328540@nixpkgs.nixlore.dev>
-In-Reply-To: <577887@nixpkgs.nixlore.dev>
-References: <577887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] portable `argv` construction
+Date: Fri, 11 Dec 2026 17:44:31 +0000
+Message-ID: <583340.c7629329208@nixpkgs.nixlore.dev>
+In-Reply-To: <583340@nixpkgs.nixlore.dev>
+References: <583340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577887#issuecomment-7629328540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583340#issuecomment-7629329208
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,18 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/mautrix: unify bridge modules
-Date: Fri, 11 Dec 2026 11:01:33 +0000
-Message-ID: <581772.c7618318564@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libical: backport CVE-2026-136199
+Date: Fri, 11 Dec 2026 21:58:56 +0000
+Message-ID: <599081.r6307270845@nixpkgs.nixlore.dev>
+In-Reply-To: <599081@nixpkgs.nixlore.dev>
+References: <599081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7618318564
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599081#pullrequestreview-6307270845
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211110133.yNDKMwgGHzh8Q81eJfstd84GZGXAQb-iwHthb5hWKis@z>
 
-I totally agree with this. I worked on enhancing it because, for my personal nixpkgs patching workflow, it's simpler to keep everything in this PR for now. 
-I did this first to see if it would require any changes needed in this PR itself. 
-I'm still tweaking a few things while it's a draft before opening it up for wider review.
+Approved.
+
+Reviewed-by: polyfloyd <polyfloyd@users.noreply.github.com>

@@ -1,51 +1,53 @@
-From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
+From: =?utf-8?q?Adomas_Jatu=C5=BEis?= <adomixaszvers@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver-bin: use openjdk25
-Date: Fri, 11 Dec 2026 17:33:41 +0000
-Message-ID: <600925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver-bin: use openjdk25
+Date: Fri, 11 Dec 2026 17:33:42 +0000
+Message-ID: <600925.patch.cae243ca04aa@nixpkgs.nixlore.dev>
+In-Reply-To: <600925@nixpkgs.nixlore.dev>
+References: <600925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600925/commits/cae243ca04aa09ae089437d8d14e72ef02cac59d
 X-GitHub-Login: adomixaszvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the jdk used to launch dbeaver and fixes #600917
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600925
-base-commit: 4c9e3e363f2c4f170d9047376d41af36923d9b78
+ pkgs/by-name/db/dbeaver-bin/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+index afb59dfe707a..2abeaf06b5c5 100644
+--- a/pkgs/by-name/db/dbeaver-bin/package.nix
++++ b/pkgs/by-name/db/dbeaver-bin/package.nix
+@@ -5,7 +5,7 @@
+   fetchurl,
+   undmg,
+   makeWrapper,
+-  openjdk21,
++  openjdk25,
+   gnused,
+   autoPatchelfHook,
+   darwin,
+@@ -88,8 +88,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         mkdir -p $out/opt/dbeaver $out/bin
+         cp -r * $out/opt/dbeaver
+         makeWrapper $out/opt/dbeaver/dbeaver $out/bin/dbeaver \
+-          --prefix PATH : "${openjdk21}/bin" \
+-          --set JAVA_HOME "${openjdk21.home}" \
++          --prefix PATH : "${openjdk25}/bin" \
++          --set JAVA_HOME "${openjdk25.home}" \
+           --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
+           --prefix LD_LIBRARY_PATH : "$out/lib:${
+             lib.makeLibraryPath [
+@@ -121,8 +121,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+         mkdir -p $out/{Applications/dbeaver.app,bin}
+         cp -R . $out/Applications/dbeaver.app
+         wrapProgram $out/Applications/dbeaver.app/Contents/MacOS/dbeaver \
+-          --prefix PATH : "${openjdk21}/bin" \
+-          --set JAVA_HOME "${openjdk21.home}"
++          --prefix PATH : "${openjdk25}/bin" \
++          --set JAVA_HOME "${openjdk25.home}"
+         makeWrapper $out/{Applications/dbeaver.app/Contents/MacOS/dbeaver,bin/dbeaver}
+ 
+         runHook postInstall

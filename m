@@ -1,34 +1,50 @@
-From: "Gaulent" <Gaulent@users.noreply.github.com>
+From: "dmfrpro" <dmfrpro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] subtitleedit: re-add at 5.2.0
-Date: Thu, 10 Dec 2026 15:00:21 +0000
-Message-ID: <568903.c7590252856@nixpkgs.nixlore.dev>
-In-Reply-To: <568903@nixpkgs.nixlore.dev>
-References: <568903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bear: 4.2.4 -> 4.3.1
+Date: Fri, 11 Dec 2026 12:26:16 +0000
+Message-ID: <600769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568903#issuecomment-7590252856
-X-GitHub-Login: Gaulent
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600769
+X-GitHub-Login: dmfrpro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211122616.VOhE8w7wIzUXG6BKgwr6nnZYF6PYdqCCOkViXz6xY4U@z>
 
-I was working on my own package for this before I found this PR, so I just wanted to share something I noticed: there's no need to pull in the full `tesseract` package. Subtitle Edit downloads its own language models on demand (into `~/.config/Subtitle Edit/Tesseract/tessdata`) and always calls tesseract with `--tessdata-dir` pointing there, so it never uses the language data from nixpkgs. Right now this adds about 1 GiB to the closure that is never used.
+## Things done
 
-You can drop the language data like this:
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-```nix
-makeWrapperArgs = [
-  "--prefix PATH : ${
-    lib.makeBinPath [
-      ffmpeg
-      # Subtitle Edit downloads its own tessdata and passes --tessdata-dir,
-      # so only the binary is needed (saves ~1 GiB of language data)
-      (tesseract.override { enableLanguages = [ ]; })
-    ]
-  }"
-];
-```
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I tested it with an exported Blu-ray `.sup`: Tesseract is detected, the language model is downloaded from within the app, and OCR works fine.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Upstream reference: https://github.com/SubtitleEdit/subtitleedit/blob/v5.4.0/src/ui/Features/Ocr/Engines/TesseractOcr.cs
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600769
+base-commit: 054505e67ce321cdfb51cd0e6b8eeb4f3b1b2901

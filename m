@@ -1,43 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nlojet: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:23:52 +0000
-Message-ID: <601010.patch.6bbabc2914b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pythia: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:23:53 +0000
+Message-ID: <601010.patch.4c8d761f6429@nixpkgs.nixlore.dev>
 In-Reply-To: <601010@nixpkgs.nixlore.dev>
 References: <601010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010/commits/6bbabc2914b0206398b16cf611ba5055e7a6725a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010/commits/4c8d761f642963c3dc51aec62c5ef43b9c4bbd08
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nl/nlojet/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/py/pythia/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/nl/nlojet/package.nix b/pkgs/by-name/nl/nlojet/package.nix
-index 6b4dd3e43a41..abfb9d3ab115 100644
---- a/pkgs/by-name/nl/nlojet/package.nix
-+++ b/pkgs/by-name/nl/nlojet/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/py/pythia/package.nix b/pkgs/by-name/py/pythia/package.nix
+index cbb0fa60c5dc..edaf9e4c61e0 100644
+--- a/pkgs/by-name/py/pythia/package.nix
++++ b/pkgs/by-name/py/pythia/package.nix
+@@ -1,6 +1,7 @@
+ {
    lib,
    stdenv,
-   fetchFromGitLab,
 +  bashNonInteractive,
- }:
- 
- stdenv.mkDerivation (finalAttrs: rec {
-@@ -16,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: rec {
-     hash = "sha256-tVWjCX+O1ZtefxtyzKU7hfBodIeFDBRyqAcwLama9YE=";
+   fetchurl,
+   boost,
+   fastjet,
+@@ -26,8 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-GuVR0U2sSV3f5rNEeSA16+QQ/mxgBNRKM14Ozg50Wt8=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebang of bin/create-nlojet-user
-+  buildInputs = [ bashNonInteractive ];
-+
-   env.CXXFLAGS = "-std=c++11";
- 
-   meta = {
+   nativeBuildInputs = [ rsync ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
+   buildInputs = [
++    bashNonInteractive # Shebangs of pythia8-config and runmains
+     boost
+     fastjet
+     hepmc

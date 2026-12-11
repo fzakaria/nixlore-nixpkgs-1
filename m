@@ -1,43 +1,17 @@
-From: "mcnesium" <git@mcnesium.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fosrl-pangolin: 1.28.2 -> 1.28.3
-Date: Fri, 11 Dec 2026 14:30:41 +0000
-Message-ID: <600838.patch.8f112f581aa8@nixpkgs.nixlore.dev>
-In-Reply-To: <600838@nixpkgs.nixlore.dev>
-References: <600838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 8.12.1 -> 8.12.2
+Date: Fri, 11 Dec 2026 14:30:45 +0000
+Message-ID: <600322.r6300410812@nixpkgs.nixlore.dev>
+In-Reply-To: <600322@nixpkgs.nixlore.dev>
+References: <600322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600838/commits/8f112f581aa8602d95985eb938db4cb11577e93c
-X-GitHub-Login: mcnesium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600322#pullrequestreview-6300410812
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fosrl/pangolin/compare/1.28.2...1.28.3
+Approved.
 
-Changelog: https://github.com/fosrl/pangolin/releases/tag/1.28.3
----
- pkgs/by-name/fo/fosrl-pangolin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-index 6fba34ab56af..f561d15a0d24 100644
---- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
-+++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-@@ -37,7 +37,7 @@ in
- 
- buildNpmPackage (finalAttrs: {
-   pname = "pangolin";
--  version = "1.28.2";
-+  version = "1.28.3";
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
- 
-@@ -45,7 +45,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "fosrl";
-     repo = "pangolin";
-     tag = finalAttrs.version;
--    hash = "sha256-7kTZuG0gH0LEh+cWk59WjpmDQvn8BG+HXaI/mIG9Q38=";
-+    hash = "sha256-27THDPIXM0wryoZPDtxYxjakDE5JpSWeXHWYqYPHH4c=";
-   };
- 
-   nodejs = nodejs_24;
+Reviewed-by: debtquity <debtquity@users.noreply.github.com>

@@ -1,29 +1,32 @@
-From: "Moraxyc" <i@qaq.li>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/doc/rl-2705: mention boot.loader.limine.installDeviceTree
-Date: Thu, 03 Dec 2026 09:45:25 +0000
-Message-ID: <597007.patch.30086d83dad9@nixpkgs.nixlore.dev>
-In-Reply-To: <597007@nixpkgs.nixlore.dev>
-References: <597007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsd: replace with opengsd 1.23.0
+Date: Fri, 11 Dec 2026 16:45:02 +0000
+Message-ID: <581972.c7627634605@nixpkgs.nixlore.dev>
+In-Reply-To: <581972@nixpkgs.nixlore.dev>
+References: <581972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597007/commits/30086d83dad9f49fa4a79303abf778e9b4acd09d
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-7627634605
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211164502.TtjIdl074wt9o2idcfUlXVMHclOzAS_M0qUx4hDPqEY@z>
 
-Assisted-by: Claude Opus 5.5
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581972`
+Commit: `df806a00fa043e85c29371d0db880d4ed14a9ef3`
+
 ---
- nixos/doc/manual/release-notes/rl-2705.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 7e9db9d9c7fd..7165d778fb33 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -51,3 +51,5 @@
- - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
- 
- - GARM can be configured declaratively with [services.garm.provision](#opt-services.garm.provision.enable), which applies its admin user, credentials, repositories, pools and scale sets with [garm-reconcile](https://github.com/katexochen/garm-reconcile).
-+
-+- The new option {option}`boot.loader.limine.installDeviceTree` passes the devicetree blob set by {option}`hardware.deviceTree.name` to Linux, like {option}`boot.loader.systemd-boot.installDeviceTree`.
+  ❌ 1 package failed to build:
+
+- opengsd
+
+The current master Rust setup disables vendored libgit2. This run found that the native engine lacked a system `libgit2` dependency. The dependency fix is under validation.
+
+Assisted-by: Codex (gpt-6.1-sol)

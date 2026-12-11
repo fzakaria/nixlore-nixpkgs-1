@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: 8.14.8 -> 8.14.9, 9.9.3 -> 9.9.4
-Date: Fri, 11 Dec 2026 17:06:58 +0000
-Message-ID: <600377.c7628215538@nixpkgs.nixlore.dev>
-In-Reply-To: <600377@nixpkgs.nixlore.dev>
-References: <600377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headroom: 0.44.0 -> 0.46.0
+Date: Fri, 11 Dec 2026 17:07:15 +0000
+Message-ID: <600301.c7628225252@nixpkgs.nixlore.dev>
+In-Reply-To: <600301@nixpkgs.nixlore.dev>
+References: <600301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600377#issuecomment-7628215538
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600301#issuecomment-7628225252
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-600377-to-release-26.11 origin/release-26.11
-cd .worktree/backport-600377-to-release-26.11
-git switch --create backport-600377-to-release-26.11
-git cherry-pick -x a31b413e5fcb537e4da587995de33b00173f560a 794860a66223ef1c118aa6051bf4e7206b4010f8
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600301`
+Commit: `1a190844575f471a148b700ed80820f4011cc12e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- headroom

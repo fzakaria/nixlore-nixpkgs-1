@@ -1,17 +1,26 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/wg-quick: keep configFile copy in RuntimeDirectory
-Date: Fri, 11 Dec 2026 14:34:01 +0000
-Message-ID: <600837.r6300467226@nixpkgs.nixlore.dev>
-In-Reply-To: <600837@nixpkgs.nixlore.dev>
-References: <600837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: Improve meta.position accuracy
+Date: Fri, 11 Dec 2026 14:34:03 +0000
+Message-ID: <594068.rc4889123406@nixpkgs.nixlore.dev>
+In-Reply-To: <594068.rc4727231599@nixpkgs.nixlore.dev>
+References: <594068@nixpkgs.nixlore.dev> <594068.rc4727231599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600837#pullrequestreview-6300467226
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068#discussion_r4889123406
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
+> @@ -23,9 +23,11 @@
+>        ...
+>      }@attrs:
+>      let
+> +      pos = builtins.unsafeGetAttrPos "src" attrs;
+>        drv = stdenv.mkDerivation (
+>          attrs
+>          // {
+> +          inherit pos;
 
-Reviewed-by: giomf <giomf@users.noreply.github.com>
+I went through all of them except for `vscode-utils.nix` where attrs was a fixed set of attributes (neither carrying position information). The `attrs` capture exists only to retrieve the position of the original attribute declaration. Nothing is being shadowed there.

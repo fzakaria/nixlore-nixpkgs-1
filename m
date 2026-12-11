@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchgit: miscellaneous tidying
-Date: Fri, 11 Dec 2026 15:53:17 +0000
-Message-ID: <595660.r6301831536@nixpkgs.nixlore.dev>
-In-Reply-To: <595660@nixpkgs.nixlore.dev>
-References: <595660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boring: 0.18.2 -> 0.18.3
+Date: Fri, 11 Dec 2026 15:53:31 +0000
+Message-ID: <600055.merged.1797004411@nixpkgs.nixlore.dev>
+In-Reply-To: <600055@nixpkgs.nixlore.dev>
+References: <600055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660#pullrequestreview-6301831536
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600055
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
+Merged into master as 85dc9185940f2a24eddf2c1b50f9b99863025252.

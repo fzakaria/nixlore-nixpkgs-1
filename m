@@ -1,15 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.3.4191.47 -> 8.3.4191.57
-Date: Fri, 11 Dec 2026 16:32:05 +0000
-Message-ID: <600861.merged.1797006725@nixpkgs.nixlore.dev>
-In-Reply-To: <600861@nixpkgs.nixlore.dev>
-References: <600861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.32.0 -> 0.32.2
+Date: Fri, 11 Dec 2026 16:32:20 +0000
+Message-ID: <600576.c7627300300@nixpkgs.nixlore.dev>
+In-Reply-To: <600576@nixpkgs.nixlore.dev>
+References: <600576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600861
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600576#issuecomment-7627300300
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20bad45cbee654cf130ad9d175b7c6f80eea99d7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600576`
+Commit: `45ae4f1f0e98459fab0b7068ba3141b03f2d9435`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- shellhub-agent

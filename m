@@ -1,27 +1,47 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "caverav" <caverav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salmon: 1.12.1 -> 2.13.0
-Date: Fri, 11 Dec 2026 23:12:39 +0000
-Message-ID: <601071.c7638294680@nixpkgs.nixlore.dev>
-In-Reply-To: <601071@nixpkgs.nixlore.dev>
-References: <601071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: remove invalid dontPatchElf attribute
+Date: Fri, 11 Dec 2026 23:14:38 +0000
+Message-ID: <601061.c7638345450@nixpkgs.nixlore.dev>
+In-Reply-To: <601061@nixpkgs.nixlore.dev>
+References: <601061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601071#issuecomment-7638294680
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601061#issuecomment-7638345450
+X-GitHub-Login: caverav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 601071`
-Commit: `fd1396d0201dbd24cb71761d274b19613af046f4`
+Command: `nixpkgs-review pr 601061`
+Commit: [`15e66e86e7c513a3ccb5b988b274e3901efc69b6`](https://github.com/NixOS/nixpkgs/commit/15e66e86e7c513a3ccb5b988b274e3901efc69b6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15e66e86e7c513a3ccb5b988b274e3901efc69b6..pull/601061/head))
+Merge: [`3d9d5ddbd5519ad259c5491f632bd7a9886ee61b`](https://github.com/NixOS/nixpkgs/commit/3d9d5ddbd5519ad259c5491f632bd7a9886ee61b)
+
+Logs: https://github.com/caverav/nixpkgs-review-gha/actions/runs/48893358902
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 2 packages built:
 
-- salmon
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gemini-cli
+- vscode-extensions.Google.gemini-cli-vscode-ide-companion

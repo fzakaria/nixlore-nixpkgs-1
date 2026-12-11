@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keeper-security-commander: init at 17.1.14
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.11.3 -> 2.11.4
 Date: Fri, 11 Dec 2026 13:54:50 +0000
-Message-ID: <460391.closed.1796997290@nixpkgs.nixlore.dev>
-In-Reply-To: <460391@nixpkgs.nixlore.dev>
-References: <460391@nixpkgs.nixlore.dev>
+Message-ID: <600780.c7622672330@nixpkgs.nixlore.dev>
+In-Reply-To: <600780@nixpkgs.nixlore.dev>
+References: <600780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460391
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600780#issuecomment-7622672330
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+so many patch releases

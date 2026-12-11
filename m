@@ -1,17 +1,38 @@
-From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pelican-panel: update + pelican-wings: update
-Date: Fri, 11 Dec 2026 12:38:10 +0000
-Message-ID: <600723.r6298742241@nixpkgs.nixlore.dev>
-In-Reply-To: <600723@nixpkgs.nixlore.dev>
-References: <600723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_1: load default web interface and spam filter rules from store
+Date: Fri, 11 Dec 2026 12:38:44 +0000
+Message-ID: <590402.c7620698609@nixpkgs.nixlore.dev>
+In-Reply-To: <590402@nixpkgs.nixlore.dev>
+References: <590402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600723#pullrequestreview-6298742241
-X-GitHub-Login: oskardotglobal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590402#issuecomment-7620698609
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think using their provisioniong API with #552103 is a better approach. That doesn't require patching the binary and the webui is just a configuration switch that can even be exchanged during runtime. I've this snippet for that in my test configuration:
 
-Reviewed-by: oskardotglobal <oskardotglobal@users.noreply.github.com>
+```nix
+{
+  services.stalwart.provision.objects.Application = {
+            reconcile = true;
+            match = [ "description" ];
+            objects = {
+              webui = {
+                resourceUrl = "file://${config.services.stalwart.package.webui}/webui.zip";
+                enable = true;
+                description = "Stalwart Web Interface";
+                urlPrefix = [
+                  "/admin"
+                  "/account"
+                ];
+                oauthScopes = [ ];
+              };
+            };
+          };
+}
+```
+
+We probably have to figure out how to default to that without requiring the provisioning api in all setups, or perhaps that is the best path forward?

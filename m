@@ -1,17 +1,17 @@
-From: "dshatz" <dshatz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin-cli: 0.14.1 -> 0.15.0
-Date: Fri, 11 Dec 2026 15:56:40 +0000
-Message-ID: <599912.r6301883204@nixpkgs.nixlore.dev>
-In-Reply-To: <599912@nixpkgs.nixlore.dev>
-References: <599912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] govulncheck: 1.10.0 -> 1.11.0
+Date: Fri, 11 Dec 2026 15:57:18 +0000
+Message-ID: <600592.r6301892549@nixpkgs.nixlore.dev>
+In-Reply-To: <600592@nixpkgs.nixlore.dev>
+References: <600592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599912#pullrequestreview-6301883204
-X-GitHub-Login: dshatz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600592#pullrequestreview-6301892549
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dshatz <dshatz@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

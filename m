@@ -1,61 +1,74 @@
-From: "gncnpk" <gncnpk@users.noreply.github.com>
+From: "Gavin Phratsachack" <37220586+gncnpk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iis-honeypot: init at 1.0.1
-Date: Fri, 11 Dec 2026 19:35:55 +0000
-Message-ID: <600976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iis-honeypot: init at 1.0.1
+Date: Fri, 11 Dec 2026 19:35:56 +0000
+Message-ID: <600976.patch.f1f973a3b5f0@nixpkgs.nixlore.dev>
+In-Reply-To: <600976@nixpkgs.nixlore.dev>
+References: <600976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600976/commits/f1f973a3b5f0ebf43b4d05d5f8fdb96242662044
 X-GitHub-Login: gncnpk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New package iis-honeypot 1.0.1, low-interaction IIS honeypot for defensive research and detection.
-
-Upstream: https://github.com/gncnpk/nemesiis-honeypot
-License: MIT
-Maintainer: myself, upstream author, added to maintainer list in this PR.
-
-Emulates a default IIS site, no Windows/.NET/code execution, logs JSON, flags likely exploit attempts, reporting off by default. Python standard library only, wrapper around script, image/config/man installed.
-
-Disclosure: package definition was prepared with AI assistance and reviewed by me. I am responsible for the submission and will maintain the package.
-
-Tested via upstream Nix flake CI, PyPI install, and other distro package builds. No local Nix workstation, nixpkgs-review/ofborg requested.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600976
-base-commit: bccbeb6eee406ef02ec26bbcdcb564302e959ad1
+ pkgs/by-name/ii/iis-honeypot/package.nix | 49 ++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ii/iis-honeypot/package.nix
+
+diff --git a/pkgs/by-name/ii/iis-honeypot/package.nix b/pkgs/by-name/ii/iis-honeypot/package.nix
+new file mode 100644
+index 000000000000..c37cb1fb60b0
+--- /dev/null
++++ b/pkgs/by-name/ii/iis-honeypot/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  python3,
++  makeWrapper,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "iis-honeypot";
++  version = "1.0.1";
++
++  src = fetchurl {
++    url = "https://github.com/gncnpk/nemesiis-honeypot/archive/refs/tags/v${finalAttrs.version}.tar.gz";
++    hash = "sha256-XTkrNk2lwDwHFMjhWfron80nRxIn5XSEIjz570o81Fg=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 iis-honeypot.py $out/bin/iis-honeypot.py
++    install -Dm644 iisstart.png $out/share/iis-honeypot/iisstart.png
++    install -Dm644 iisstart.png $out/bin/iisstart.png
++    install -Dm644 iis-honeypot.conf.example $out/share/iis-honeypot/iis-honeypot.conf.example
++    install -Dm644 iis-honeypot.1 $out/share/man/man1/iis-honeypot.1
++    makeWrapper ${lib.getExe python3} $out/bin/iis-honeypot \
++      --add-flags $out/bin/iis-honeypot.py
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Low-interaction IIS honeypot for defensive research and detection";
++    longDescription = ''
++      Low-interaction honeypot that emulates a default Microsoft IIS site.
++      It does not run Windows, .NET, or IIS, and it never executes request
++      content. It logs every request as JSON, flags likely exploit attempts,
++      and can optionally report attacker IP addresses to AbuseIPDB and
++      Spamhaus. Reporting is off by default.
++    '';
++    homepage = "https://github.com/gncnpk/nemesiis-honeypot";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gncnpk ];
++    mainProgram = "iis-honeypot";
++    platforms = lib.platforms.all;
++  };
++})

@@ -1,28 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqruff: 0.40.0 -> 0.44.0
-Date: Fri, 11 Dec 2026 22:16:58 +0000
-Message-ID: <599639.rc4894644751@nixpkgs.nixlore.dev>
-In-Reply-To: <599639.patch.e499f2ba9767@nixpkgs.nixlore.dev>
-References: <599639@nixpkgs.nixlore.dev> <599639.patch.e499f2ba9767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badvpn: drop
+Date: Fri, 11 Dec 2026 22:18:55 +0000
+Message-ID: <601011.c7636748965@nixpkgs.nixlore.dev>
+In-Reply-To: <601011@nixpkgs.nixlore.dev>
+References: <601011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599639#discussion_r4894644751
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601011#issuecomment-7636748965
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211221658.XvgbjLsKDSG-tkQd7-uoYLYEWhNFlxzt4xNm0ivDJcw@z>
 
-> diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
-> @@ -2,46 +2,26 @@
-> [...]
-> -      crates/cli/tests/ui_json.rs \
-> -      crates/cli/tests/ui.rs \
-> -      --replace-fail \
-> -      '"../../target/{}/sqruff"' \
-> -      '"../../target/${stdenv.hostPlatform.rust.cargoShortTarget}/{}/sqruff"'
-> -  '';
-> -
->    nativeCheckInputs = [ versionCheckHook ];
+I must say i very much doubt that this package doesn't have security problems somewhere.
+But i'm also not willing to spend time finding them just to prove that point.
 
-nativeInstallCheckInputs
+And an archived project is IMHO in itself an problem because that means there is no issue tracker (or mailing list or whatever) where there is an reasonable low-threshold way to coordinate around problems.

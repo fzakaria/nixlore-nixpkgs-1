@@ -1,37 +1,40 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] comical: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:20:48 +0000
-Message-ID: <601005.patch.59af71922e83@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] freedv: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:20:49 +0000
+Message-ID: <601005.patch.1079d11bf575@nixpkgs.nixlore.dev>
 In-Reply-To: <601005@nixpkgs.nixlore.dev>
 References: <601005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601005/commits/59af71922e832048fc97f4bcf6ee558360ec03e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601005/commits/1079d11bf5750d32319c0e51dea1761372fe8707
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/comical/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/fr/freedv/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/co/comical/package.nix b/pkgs/by-name/co/comical/package.nix
-index 789288f68988..1cffd391c249 100644
---- a/pkgs/by-name/co/comical/package.nix
-+++ b/pkgs/by-name/co/comical/package.nix
-@@ -20,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ./wxgtk-3.2.patch
-   ];
+diff --git a/pkgs/by-name/fr/freedv/package.nix b/pkgs/by-name/fr/freedv/package.nix
+index dc95f7c1e2f4..c45ae8ece971 100644
+--- a/pkgs/by-name/fr/freedv/package.nix
++++ b/pkgs/by-name/fr/freedv/package.nix
+@@ -121,6 +121,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -i "/codesign/d;/hdiutil/d" src/CMakeLists.txt
+   '';
  
-+  postPatch = ''
-+    substituteInPlace Makefile src/Makefile \
-+      --replace-fail '`wx-config' '`${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}'
-+  '';
-+
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     hexdump
+     autoconf
+     automake
+@@ -172,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "USE_STATIC_DEPS" false)
+     (lib.cmakeBool "UNITTEST" true)
+     (lib.cmakeBool "USE_NATIVE_AUDIO" (with stdenv.hostPlatform; isLinux || isDarwin))
++    (lib.cmakeFeature "wxWidgets_CONFIG_EXECUTABLE" "${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}")
    ];
+ 
+   env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (

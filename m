@@ -1,30 +1,16 @@
-From: "poz" <poz@poz.pet>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/intel-lpmd: add Arrow Lake-H config
-Date: Fri, 11 Dec 2026 03:49:51 +0000
-Message-ID: <600612.patch.7afaba8f1fe4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-lpmd: 0.1.0-unstable-2026-09-23 -> 0.1.1
+Date: Fri, 11 Dec 2026 06:47:31 +0000
+Message-ID: <600612.r6294280329@nixpkgs.nixlore.dev>
 In-Reply-To: <600612@nixpkgs.nixlore.dev>
 References: <600612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612/commits/7afaba8f1fe4d7de0679f0c5f7de900fe0216c62
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612#pullrequestreview-6294280329
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211064731.-ExQX3UidsiG9dk98siqHxgL2NtCOaAWbngMAWgyZXo@z>
 
----
- nixos/modules/services/hardware/intel-lpmd.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/hardware/intel-lpmd.nix b/nixos/modules/services/hardware/intel-lpmd.nix
-index 76e2128ecf3a..f45936c4a5ca 100644
---- a/nixos/modules/services/hardware/intel-lpmd.nix
-+++ b/nixos/modules/services/hardware/intel-lpmd.nix
-@@ -12,6 +12,7 @@ let
-     "intel_lpmd_config_F6_M170.xml"
-     "intel_lpmd_config_F6_M181.xml"
-     "intel_lpmd_config_F6_M189.xml"
-+    "intel_lpmd_config_F6_M197.xml"
-     "intel_lpmd_config_F6_M204.xml"
-     "intel_lpmd_config_F6_M213.xml"
-     "process_cpuset.xml"
+@imnotpoz Evaluating lib.lists.intersectLists lib.platforms.linux lib.platforms.x86 gives [ "x86_64-linux" "i686-linux" ]. Since i686 is presumably not an intended target, I'd prefer hardcoding [ "x86_64-linux" ].

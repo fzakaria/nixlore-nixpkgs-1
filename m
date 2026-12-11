@@ -1,52 +1,32 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] intel-lpmd: limit platforms to linux x86
-Date: Fri, 11 Dec 2026 03:49:48 +0000
-Message-ID: <600612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] intel-lpmd: limit platforms to only x86_64-linux
+Date: Fri, 11 Dec 2026 03:49:49 +0000
+Message-ID: <600612.patch.cdcbb9adcbff@nixpkgs.nixlore.dev>
+In-Reply-To: <600612@nixpkgs.nixlore.dev>
+References: <600612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612/commits/cdcbb9adcbff2a34cc6437182275a2d74d8f8093
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211034948.ydQwy2lZzL1kwvSf9KkRmndnoHKPd-cXyNqJFaMqro4@z>
-
-this will not work on aarch64-linux and hydra still tries to build it
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261211034949.81u6Xz6pw56wWtBJkwkV3sYysMj4oEKbxkEmMLb6PWo@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600612
-base-commit: 2bc504b2cf3c38e881e4b47f12d5c6a772647028
+ pkgs/by-name/in/intel-lpmd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/in/intel-lpmd/package.nix b/pkgs/by-name/in/intel-lpmd/package.nix
+index 026df11167b7..dbc77518cce0 100644
+--- a/pkgs/by-name/in/intel-lpmd/package.nix
++++ b/pkgs/by-name/in/intel-lpmd/package.nix
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+       power-efficient CPUs and disabling the rest, and restores the system from
+       Low Power Mode by activating all CPUs.
+     '';
+-    platforms = lib.platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     license = lib.licenses.gpl2Plus;
+     maintainers = [ lib.maintainers.merrkry ];
+     mainProgram = "intel_lpmd";

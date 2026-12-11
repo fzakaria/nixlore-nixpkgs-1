@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-d2: 0.3.10 -> 0.3.11
-Date: Fri, 11 Dec 2026 19:24:28 +0000
-Message-ID: <600788.merged.1797017068@nixpkgs.nixlore.dev>
-In-Reply-To: <600788@nixpkgs.nixlore.dev>
-References: <600788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfcpsim: 1.5.11 -> 1.5.12
+Date: Fri, 11 Dec 2026 10:41:41 +0000
+Message-ID: <600634.c7617811532@nixpkgs.nixlore.dev>
+In-Reply-To: <600634@nixpkgs.nixlore.dev>
+References: <600634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600788
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600634#issuecomment-7617811532
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3de79df22ab00a9170caf2c938ca085c6507a6ad.
+@NixOS/nixpkgs-merge-bot merge

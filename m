@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: delete deepin screenshot
-Date: Fri, 11 Dec 2026 16:34:44 +0000
-Message-ID: <600579.merged.1797006884@nixpkgs.nixlore.dev>
-In-Reply-To: <600579@nixpkgs.nixlore.dev>
-References: <600579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 3.25.0 -> 3.26.0
+Date: Fri, 11 Dec 2026 16:35:22 +0000
+Message-ID: <600588.merged.1797006922@nixpkgs.nixlore.dev>
+In-Reply-To: <600588@nixpkgs.nixlore.dev>
+References: <600588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600588
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d23a16ead76f4d1b5b82202b75a8c01aa2e46a9e.
+Merged into master as 9fc93705ef986188cac6cfac1567cd65bd58aa57.

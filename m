@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wowup-cf: 2.25.5 -> 2.26.0
-Date: Fri, 11 Dec 2026 18:35:15 +0000
-Message-ID: <600955.patch.3ad228acaa1d@nixpkgs.nixlore.dev>
-In-Reply-To: <600955@nixpkgs.nixlore.dev>
-References: <600955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Fri, 11 Dec 2026 18:35:48 +0000
+Message-ID: <579760.rc4892160809@nixpkgs.nixlore.dev>
+In-Reply-To: <579760.rc4407190167@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev> <579760.rc4407190167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600955/commits/3ad228acaa1d6f85818bd221648fa714e8cca1cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#discussion_r4892160809
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wowup-cf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/testers/modular-service-compliance.nix b/pkgs/build-support/testers/modular-service-compliance.nix
+> @@ -207,6 +421,22 @@ let
+> [...]
+> +    dir="${sharedDir}/$id"
+> +    mkdir -p "$dir"
+> +    ${coreutils}/bin/id -un > "$dir/own-user"
+> +    ${coreutils}/bin/id -gn > "$dir/own-group"
+> +    echo "$$" > "$dir/pid"
+> +    exec "${coreutils}/bin/sleep" infinity
+> +  '';
+> +
 
-diff --git a/pkgs/by-name/wo/wowup-cf/package.nix b/pkgs/by-name/wo/wowup-cf/package.nix
-index fa2829521bf1..542830d846fa 100644
---- a/pkgs/by-name/wo/wowup-cf/package.nix
-+++ b/pkgs/by-name/wo/wowup-cf/package.nix
-@@ -5,12 +5,12 @@
- }:
- 
- let
--  version = "2.25.5";
-+  version = "2.26.0";
-   pname = "wowup-cf";
- 
-   src = fetchurl {
-     url = "https://github.com/WowUp/WowUp.CF/releases/download/v${version}/WowUp-CF-${version}.AppImage";
--    hash = "sha256-OHeSxDwTWd3DXmeBAAoG/w/Dj7VXhdwCmn2X9PE6SDk=";
-+    hash = "sha256-rJkYrVLZxqo06dvYH4MDQjiMmi0egqdpStIiHe3eDU4=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+So basically leave it up to the module configuration frameworks to implement this? I don't know if this is a bad idea, but I can sense one that is for sure.

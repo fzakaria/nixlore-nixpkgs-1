@@ -1,18 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: add withUpki option
-Date: Fri, 11 Dec 2026 12:05:09 +0000
-Message-ID: <578400.c7619859879@nixpkgs.nixlore.dev>
-In-Reply-To: <578400@nixpkgs.nixlore.dev>
-References: <578400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dcw-gmt, geographiclib, geoserver, mapserver and 5 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 12:05:52 +0000
+Message-ID: <600706.merged.1796990752@nixpkgs.nixlore.dev>
+In-Reply-To: <600706@nixpkgs.nixlore.dev>
+References: <600706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578400#issuecomment-7619859879
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600706
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenSSL has [decided](https://openssl-communities.org/d/ErURI8i1/outcome-upki-design-meeting-11-dec-2026) to add upki integration directly in 4.2.
-It will directly link to the upki shared library (so no `dlopen`).
-
-This will still require some major nixpkgs changes, as there's a circular dependency here (`upki` depends on openssl, but openssl with upki support depends on upki). We may need to do something like introduce `opensslMinimal` if we want to enable this globally.
+Merged into master as 46d31243a813d1a664d4108a0a13e8c6342541ea.

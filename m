@@ -1,19 +1,30 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: 1.30.2 -> 1.31.0
-Date: Fri, 11 Dec 2026 22:24:10 +0000
-Message-ID: <577082.c7636895589@nixpkgs.nixlore.dev>
-In-Reply-To: <577082@nixpkgs.nixlore.dev>
-References: <577082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-unstable: 2.27.5 -> 2.27.6
+Date: Fri, 11 Dec 2026 22:25:07 +0000
+Message-ID: <601009.c7636922413@nixpkgs.nixlore.dev>
+In-Reply-To: <601009@nixpkgs.nixlore.dev>
+References: <601009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577082#issuecomment-7636895589
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601009#issuecomment-7636922413
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > That was a pain to figure out, the CLI now enforces the [password requirements](https://github.com/FreshRSS/FreshRSS/blob/1.31.0/app/Models/FormAuth.php#L5-L23) (now in 1.31) but doesn't log out why it failed just that it failed. The code has a lovely [TODO](https://github.com/FreshRSS/FreshRSS/blob/1.31.0/cli/create-user.php#L88-L91) to someday tell you why it failed.
-> 
-> I was hit by this when I upgraded to NixOS 26.11, because my password was longer than the newly imposted 72 character limit. Not great UX!
+@eclairevoyant wants to merge this PR.
 
-Ugh sorry you hit that too at least we can commiserate.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: eclairevoyant is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: eclairevoyant is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

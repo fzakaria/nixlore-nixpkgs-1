@@ -1,22 +1,22 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages.gendarme: 0.6 -> 0.7
-Date: Fri, 11 Dec 2026 19:48:26 +0000
-Message-ID: <600981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] d2: 0.9.0 -> 0.11.0
+Date: Fri, 11 Dec 2026 19:55:53 +0000
+Message-ID: <600987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600981
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600987
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211194826.TrStePk4ACi-MJankgdR_lYhuQ4Es9SHq1s-uCxRi9U@z>
+Message-ID: <20261211195553.uXAMV1mBknpHw3b0Ai6siBsnBu9-qSV-2GCapn8mNTQ@z>
 
-Fixing https://github.com/NixOS/nixpkgs/pull/600946
+Many changes to D2 recently, this includes:
+- https://github.com/d2lang/d2/releases#release-v0.11.0
+- https://github.com/d2lang/d2/releases#release-v0.10.1
+- https://github.com/d2lang/d2/releases#release-v0.10.0
 
-Diff: https://github.com/bensmrs/gendarme/compare/0.6...0.7
-Changelog: https://github.com/bensmrs/gendarme/releases/0.7
-
-Previous pr: https://github.com/NixOS/nixpkgs/pull/484748
+I also added the installAgentSkills hook, as the repo now includes agent skills.
 
 ## Things done
 
@@ -24,11 +24,11 @@ Previous pr: https://github.com/NixOS/nixpkgs/pull/484748
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -53,5 +53,5 @@ Previous pr: https://github.com/NixOS/nixpkgs/pull/484748
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600981
-base-commit: 11a9e709ce08e467dd3cd08588a2e18c71d00a58
+GitHub: https://github.com/NixOS/nixpkgs/pull/600987
+base-commit: 2a625ac9f619986278bde539e6ce27ac32ef3613

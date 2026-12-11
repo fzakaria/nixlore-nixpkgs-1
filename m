@@ -1,39 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.docling-ibm-models: 4.0.4 -> 4.0.5
-Date: Fri, 11 Dec 2026 15:51:57 +0000
-Message-ID: <600860.patch.7a04c4248f01@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] fping: 5.5 -> 5.6
+Date: Fri, 11 Dec 2026 15:51:58 +0000
+Message-ID: <600860.patch.69a090ad40b9@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/7a04c4248f010a24b8b8a25c6ef34e5e6f6d56cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/69a090ad40b971ebbe422037d6cf3bd87b7ea01e
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/docling-ibm-models/default.nix | 4 ++--
+ pkgs/by-name/fp/fping/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
-index d86953e5b7b8..76fb356e85f3 100644
---- a/pkgs/development/python-modules/docling-ibm-models/default.nix
-+++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/by-name/fp/fping/package.nix b/pkgs/by-name/fp/fping/package.nix
+index 2fe6932db5aa..fd4b8a2eb887 100644
+--- a/pkgs/by-name/fp/fping/package.nix
++++ b/pkgs/by-name/fp/fping/package.nix
+@@ -6,11 +6,11 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "docling-ibm-models";
--  version = "4.0.4";
-+  version = "4.0.5";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fping";
+-  version = "5.5";
++  version = "5.6";
  
-   src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-ibm-models";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ELMMnDGXPfq6S7EFwuHI2Zb9PnvcBrQcfAC8ek2VCJE=";
-+    hash = "sha256-k8TYpe5bkMtfgZ4UARokkO9XJZ/K45WJKJF0FZosRck=";
+   src = fetchurl {
+     url = "https://www.fping.org/dist/fping-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-FcTjK2xV/xBbr+A+jJHHyhsu2jG/mnEnMmu4eIfuGP4=";
++    hash = "sha256-+1oV4a1c6PKHOD2YW6GIGMg9JGDHpd9PZbI2IwADXZM=";
    };
  
-   # No [build-system] table upstream, so it falls back to setuptools
+   configureFlags = [

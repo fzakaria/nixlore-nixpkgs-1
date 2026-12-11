@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle_9: 9.9.2 -> 9.9.3
-Date: Fri, 11 Dec 2026 17:15:50 +0000
-Message-ID: <594967.c7628528437@nixpkgs.nixlore.dev>
-In-Reply-To: <594967@nixpkgs.nixlore.dev>
-References: <594967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.8.2 -> 3.8.4
+Date: Fri, 11 Dec 2026 17:16:43 +0000
+Message-ID: <597881.merged.1797009403@nixpkgs.nixlore.dev>
+In-Reply-To: <597881@nixpkgs.nixlore.dev>
+References: <597881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594967#issuecomment-7628528437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597881
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #600913
+Merged into master as abb746f40a028c80be9b5eec906a15b0891565c6.

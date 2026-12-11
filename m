@@ -1,31 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.eliot: 1.18.0 -> 1.18.1
-Date: Fri, 11 Dec 2026 13:59:58 +0000
-Message-ID: <600823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librelane: fix compatibility with OpenROAD 26Q4
+Date: Fri, 11 Dec 2026 15:25:50 +0000
+Message-ID: <600853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600823
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600853
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211135958.tSsbO0DAxUZxhsyf8i8irWo1j4tLPOSjDFE1dDeegZ8@z>
+Message-ID: <20261211152550.L4RWYwF_eyVK4c0y_eFgSN6XVusmSrkFfXmTVTKEtcQ@z>
 
+OpenROAD 26Q4 changes force Librelane to adapt.
+The upstream commit: https://github.com/librelane/librelane/commit/750a6cf15bfc
+I expect this to go away with the next Librelane release 3.0.18 or 3.1.0.
 
-Diff: https://github.com/itamarst/eliot/compare/1.18.0...1.18.1
-Changelog: https://github.com/itamarst/eliot/blob/1.18.1/docs/source/news.rst
-
+`librelane --smoke-test` on master:
+```
+[INFO DPL-0009] Utilization: 217.9%
+[DPL-0038] Utilization greater than 100%, impossible to legalize
+```
+With this PR:
+```
+Smoke test passed.
+```
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -50,5 +59,5 @@ Changelog: https://github.com/itamarst/eliot/blob/1.18.1/docs/source/news.rst
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600823
+GitHub: https://github.com/NixOS/nixpkgs/pull/600853
 base-commit: 7d9f6343c652b7aaa28e7bc10cf8f435f25f131d

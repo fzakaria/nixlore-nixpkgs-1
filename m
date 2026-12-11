@@ -1,19 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 8.12.1 -> 8.12.2
-Date: Fri, 11 Dec 2026 23:17:23 +0000
-Message-ID: <600322.r6308186974@nixpkgs.nixlore.dev>
-In-Reply-To: <600322@nixpkgs.nixlore.dev>
-References: <600322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] neovim-unwrapped: 0.12.7 -> 0.13.0
+Date: Fri, 11 Dec 2026 23:18:12 +0000
+Message-ID: <599971.merged.1797031092@nixpkgs.nixlore.dev>
+In-Reply-To: <599971@nixpkgs.nixlore.dev>
+References: <599971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600322#pullrequestreview-6308186974
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Simple version bump, approved by two redis team members. Seems good to me. Thanks :)
-
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Merged into master as 0b794b6c1ec28212be76e0e2ad54936dbbb69fb4.

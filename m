@@ -1,35 +1,15 @@
-From: "Gavin Phratsachack" <37220586+gncnpk@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add gncnpk
-Date: Fri, 11 Dec 2026 19:35:57 +0000
-Message-ID: <600976.patch.e111c5b05613@nixpkgs.nixlore.dev>
-In-Reply-To: <600976@nixpkgs.nixlore.dev>
-References: <600976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] github-copilot-app: 1.1.32 -> 1.6.2
+Date: Fri, 11 Dec 2026 19:36:01 +0000
+Message-ID: <592113.c7632319687@nixpkgs.nixlore.dev>
+In-Reply-To: <592113@nixpkgs.nixlore.dev>
+References: <592113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600976/commits/e111c5b0561332c5e7efefbbfc505c975b5cc2e5
-X-GitHub-Login: gncnpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592113#issuecomment-7632319687
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6601f7eca369..34e328c5e843 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10910,6 +10910,12 @@
-     github = "gmacon";
-     githubId = 238853;
-   };
-+  gncnpk = {
-+    email = "me@gnpk.zip";
-+    github = "gncnpk";
-+    githubId = 37220586;
-+    name = "Gavin Phratsachack";
-+  };
-   gnxlxnxx = {
-     email = "gnxlxnxx@web.de";
-     github = "gnxlxnxx";
+There is no need to request my review if the PR is not ready

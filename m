@@ -1,45 +1,29 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "rseichter" <rseichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] ytfzf: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:14:51 +0000
-Message-ID: <600997.patch.f83bb1f7bd0d@nixpkgs.nixlore.dev>
-In-Reply-To: <600997@nixpkgs.nixlore.dev>
-References: <600997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stown: 1.2.1 -> 1.3.0
+Date: Fri, 11 Dec 2026 20:14:56 +0000
+Message-ID: <600998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997/commits/f83bb1f7bd0d3b5aabaf34492841a51f01441237
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600998
+X-GitHub-Login: rseichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yt/ytfzf/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Version bump for latest [upstream feature release](https://github.com/rseichter/stown/releases/tag/1.3.0).
 
-diff --git a/pkgs/by-name/yt/ytfzf/package.nix b/pkgs/by-name/yt/ytfzf/package.nix
-index 2b39e1eb476d..c3bb3bac6a12 100644
---- a/pkgs/by-name/yt/ytfzf/package.nix
-+++ b/pkgs/by-name/yt/ytfzf/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   makeWrapper,
-+  bashNonInteractive,
-   coreutils,
-   curl,
-   dmenu,
-@@ -25,8 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-rwCVOdu9UfTArISt8ITQtLU4Gj2EZd07bcFKvxXQ7Bc=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Shebangs of the wrapped ytfzf and the addons
-+  buildInputs = [ bashNonInteractive ];
-+
-   dontBuild = true;
- 
-   installFlags = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600998
+base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559

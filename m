@@ -1,38 +1,16 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.grain: skip failing test
-Date: Fri, 11 Dec 2026 12:05:57 +0000
-Message-ID: <600757.patch.8ea9e7a38920@nixpkgs.nixlore.dev>
-In-Reply-To: <600757@nixpkgs.nixlore.dev>
-References: <600757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
+Date: Fri, 11 Dec 2026 19:34:02 +0000
+Message-ID: <473285.c7632272929@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600757/commits/8ea9e7a389203434f94c1085d31d25f43500ca69
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-7632272929
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211193402.uUM_Z_fr0tqRq8ItCAfw8R8CI6bMRn3dGjsqRfAD_m8@z>
 
----
- pkgs/development/python-modules/grain/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/grain/default.nix b/pkgs/development/python-modules/grain/default.nix
-index 391320793967..918c8cd68583 100644
---- a/pkgs/development/python-modules/grain/default.nix
-+++ b/pkgs/development/python-modules/grain/default.nix
-@@ -99,9 +99,14 @@ buildPythonPackage (finalAttrs: {
-     # Requires tensorflow
-     "${placeholder "out"}/${python.sitePackages}/grain/_src/core/tf_import_smoke_test.py"
-   ];
-+  # https://github.com/google/grain/blob/v0.2.19/grain/_src/python/dataset/dataset_test.py#L1431
-+  # these tests should fail with:
-+  # AssertionError: no logs of level INFO or higher triggered on root
-   disabledTests = [
--    # AssertionError: no logs of level INFO or higher triggered on root
-+    "test_execution_summary_with_logging"
-     "test_execution_summary_with_no_logging"
-+    "test_message_is_kept"
-+    "test_prefix_is_part_of_message"
-   ];
- 
-   # profiler_test binds local ports
+@M0streng0 do you plan to update with the feedback from @SuperSandro2000 ?

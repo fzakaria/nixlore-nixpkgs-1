@@ -1,52 +1,16 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sunshine: split update script with update-script-combinators
-Date: Thu, 19 Nov 2026 13:06:22 +0000
-Message-ID: <590460@nixpkgs.nixlore.dev>
+Subject: Re: modrinth-app: stuck compiling and build cache doesnt exist on hydra server
+Date: Fri, 11 Dec 2026 15:45:58 +0000
+Message-ID: <579149.c7625977288@nixpkgs.nixlore.dev>
+In-Reply-To: <579149@nixpkgs.nixlore.dev>
+References: <579149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590460
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/579149#issuecomment-7625977288
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261119130622.Bk_Y41L0USl61qbhNm95JBrOXp5R9lPW9uykdS1J1Is@z>
+Message-ID: <20261211154558.yS01WM9y6uKU1UZA2RxQT4BJsgkvDNRGC0nGCvI1jIs@z>
 
-Replace most of `updater.sh` with `nix-update-script`; `updater.sh` now only updates the prebuilt ffmpeg
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/590460
-base-commit: f00f45bbb8f5b5eba34c1e3e1f8eabb6e24f5a39
+The Modrinth App [builds fine](https://hydra.nix-community.org/job/nixpkgs/unfree-redist/modrinth-app.x86_64-linux) on the Nix Community Hydra instance that builds unfree redistributable software (the app from the release-26.05 branch also builds fine on my device). If you don't want to compile it yourself / your device isn't powerful enough to do so, you can use those builds from the [Nix Community cache](https://nix-community.org/cache/). RFC 185 also wants to build those packages on our instance since we are allowed to redistribute them. There hasn't been much progress towards implementing it though, so this isn't happening any time soon.

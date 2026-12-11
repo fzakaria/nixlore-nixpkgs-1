@@ -1,89 +1,70 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] versitygw: 1.11.0 -> 1.12.0
-Date: Fri, 11 Dec 2026 15:52:09 +0000
-Message-ID: <600860.patch.b9efb0a7bea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] garm-reconcile: init at 0.1.0
+Date: Fri, 11 Dec 2026 15:52:10 +0000
+Message-ID: <600860.patch.3c7699635e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/b9efb0a7bea86fcda509dc78dc39d15b2a16bfe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/3c7699635e5f91ecc56b7bd6d53c18fa58206b44
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/versity/versitygw/compare/v1.11.0...v1.12.0
-
-Changelog: https://github.com/versity/versitygw/releases/tag/v1.12.0
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/ve/versitygw/package.nix | 43 ++++-----------------------
- 1 file changed, 5 insertions(+), 38 deletions(-)
+ pkgs/by-name/ga/garm-reconcile/package.nix | 44 ++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ga/garm-reconcile/package.nix
 
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-index f34f2398d6af..b535bac95369 100644
---- a/pkgs/by-name/ve/versitygw/package.nix
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "versitygw";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "versity";
-     repo = "versitygw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s6AMOQzPOGvBCtkqi24s3iqhHmO36yLlFaCnqyoNj24=";
-+    hash = "sha256-q0Wb0UMO9NiqKw8rwV9omDJ9zE3/IYrKUvZ+Wgly89E=";
-   };
- 
--  vendorHash = "sha256-Lknd6Bp5ESJQoPjZbPqn+NpgUheEroMIq6uXVP3GXhM=";
-+  vendorHash = "sha256-8V+8MKvV5KXFBUYSd7ZvRcTnRA/VO0zIyryXZkYe8VU=";
- 
-   excludedPackages = [
-     # depends on cgo/cuda
-@@ -39,41 +39,8 @@ buildGoModule (finalAttrs: {
- 
-   env.CGO_ENABLED = "0";
- 
--  checkFlags =
--    let
--      skippedTests = [
--        # requires real s3
--        "^TestIntegration$"
--
--        # filesystem dependent
--        "^TestFallocSkipsCachedBucket$"
--
--        # requires extended attributes
--        "^TestObjectPublishLockHonorsContextWhileWaiting$"
--        "^TestFsyncPutObject"
--        "^TestFsyncFailureFailsThePut$"
--        "^TestListObjectsV2ContinuationTokenEcho$"
--        "^TestObjectLockModeNoneRejectsConditionalWrites$"
--        "^TestListObjectsExcludeDirsFileNotSkipped$"
--        "^TestListObjectsNestedMetaTmpDir$"
--        "^TestExcludeDirsCaseAgrees$"
--        "^TestExcludedDirKeysReserved$"
--        "^TestExcludeDirsEmptyKeysAllowed$"
--        "^TestGetObjectRemovedBeforeOpen$"
--        "^TestGetObjectPreReadOrder$"
--        "^TestGetObjectPreReadVersion$"
--        "^TestGetObjectPreReadDirObject$"
--        "^TestListBucketsVisibilityBackendCalls$"
--        "^TestListObjectsSkipsEntryWhoseDirIsGone$"
--        "^TestFileToObjSkipsEntryWhoseInfoIsGone$"
--        "^TestLiveObjVersionIdObjectRemoved$"
--        "^TestHeadObjectDeleteMarker$"
--
--        # any skips after this will be ignored
--        "/xattr$"
--      ];
--    in
--    [ "-skip=${builtins.concatStringsSep "|" skippedTests}" ];
-+  # every release brings new failing tests, disabling to streamline updating
-+  doCheck = false;
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+diff --git a/pkgs/by-name/ga/garm-reconcile/package.nix b/pkgs/by-name/ga/garm-reconcile/package.nix
+new file mode 100644
+index 000000000000..84a89413ff09
+--- /dev/null
++++ b/pkgs/by-name/ga/garm-reconcile/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  garm,
++  nix-update-script,
++  nixosTests,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "garm-reconcile";
++  version = "0.1.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "katexochen";
++    repo = "garm-reconcile";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-l9qrfIZvLsNENJNAAYy7iUcdHtwsGDNyPAqL2qzg/Ng=";
++  };
++
++  vendorHash = "sha256-BSVasuE8ugpdKkNoLoQ+f0dtTBon0IKtRIp9Ua0Geto=";
++
++  ldflags = [ "-s" ];
++
++  nativeCheckInputs = [ garm ];
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) garm-incus;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Declarative configuration for GARM";
++    homepage = "https://github.com/katexochen/garm-reconcile";
++    changelog = "https://github.com/katexochen/garm-reconcile/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ katexochen ];
++    mainProgram = "garm-reconcile";
++    platforms = lib.platforms.linux;
++  };
++})

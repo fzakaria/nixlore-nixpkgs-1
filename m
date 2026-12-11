@@ -1,19 +1,30 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/switchable-system: move switch inhibitors to Rust
-Date: Fri, 11 Dec 2026 15:20:02 +0000
-Message-ID: <599980.c7625110098@nixpkgs.nixlore.dev>
-In-Reply-To: <599980@nixpkgs.nixlore.dev>
-References: <599980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iloader: 2.4.2 -> 2.4.4
+Date: Fri, 11 Dec 2026 15:20:21 +0000
+Message-ID: <600747.c7625120269@nixpkgs.nixlore.dev>
+In-Reply-To: <600747@nixpkgs.nixlore.dev>
+References: <600747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599980#issuecomment-7625110098
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600747#issuecomment-7625120269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, but even then you will still need more custom patches to actually get rid of the activation script. Most likely your systems still have one? Or do you call nixos-init straight from stc somehow?
+@ern775 wants to merge this PR.
 
-Yeah, sort of. My `$out/activate` is just a symlink to nixos-init's activate, with a small patch so it handles etc itself. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ern775 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ern775 is a maintainer of all touched packages on the master branch.
 
-I'd assumed moving this stuff into stc was the end goal, but if it's not, then I'm fine with closing this PR.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

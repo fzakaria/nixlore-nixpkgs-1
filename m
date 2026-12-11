@@ -1,30 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "FreyaAX400" <FreyaAX400@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wang-fonts: init at 1.3.0
-Date: Fri, 11 Dec 2026 21:20:21 +0000
-Message-ID: <600243.rc4894068875@nixpkgs.nixlore.dev>
-In-Reply-To: <600243.patch.f2d6cb3ba659@nixpkgs.nixlore.dev>
-References: <600243@nixpkgs.nixlore.dev> <600243.patch.f2d6cb3ba659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add FreyaAX400
+Date: Fri, 11 Dec 2026 21:29:01 +0000
+Message-ID: <600919.c7635520525@nixpkgs.nixlore.dev>
+In-Reply-To: <600919@nixpkgs.nixlore.dev>
+References: <600919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600243#discussion_r4894068875
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600919#issuecomment-7635520525
+X-GitHub-Login: FreyaAX400
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wang-fonts/package.nix b/pkgs/by-name/wa/wang-fonts/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  meta = {
-> +    description = "Chinese TrueType fonts by Dr. Hann-Tzong Wang";
-> +    homepage = "https://code.google.com/archive/p/wangfonts/";
-> +    license = lib.licenses.gpl2Plus;
-> +    maintainers = with lib.maintainers; [ sheep ];
-> +    platforms = lib.platforms.all;
-> +  };
-> +}
-
-following
-```suggestion
-})
-```
+I will be adding myself to as a co maintainer for hyprscreenshot when it is merged into nixpkgs

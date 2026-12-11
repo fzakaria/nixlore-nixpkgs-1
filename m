@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samemrecebi" <samemrecebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-terminal: 0.17.7 -> 0.19.1
-Date: Fri, 11 Dec 2026 23:10:13 +0000
-Message-ID: <601063.merged.1797030613@nixpkgs.nixlore.dev>
-In-Reply-To: <601063@nixpkgs.nixlore.dev>
-References: <601063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 1.0.3
+Date: Fri, 11 Dec 2026 23:10:23 +0000
+Message-ID: <598820.c7638232230@nixpkgs.nixlore.dev>
+In-Reply-To: <598820@nixpkgs.nixlore.dev>
+References: <598820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601063
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598820#issuecomment-7638232230
+X-GitHub-Login: samemrecebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2997624cff19852e29ac52b4e0a84e286070dbe8.
+I am assuming you forgot to check the box for built platform on the pr.

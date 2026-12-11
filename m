@@ -1,23 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: disallow LLMs for translations of prose
-Date: Fri, 11 Dec 2026 21:51:54 +0000
-Message-ID: <599954.rc4894396534@nixpkgs.nixlore.dev>
-In-Reply-To: <599954.rc4872949241@nixpkgs.nixlore.dev>
-References: <599954@nixpkgs.nixlore.dev> <599954.rc4872949241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail6: 6.21.03 -> 6.21.04
+Date: Fri, 11 Dec 2026 21:52:06 +0000
+Message-ID: <600562.merged.1797025926@nixpkgs.nixlore.dev>
+In-Reply-To: <600562@nixpkgs.nixlore.dev>
+References: <600562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599954#discussion_r4894396534
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600562
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-
-> There's two bold assumptions in this sentence,
-
-Nah, experimental observations
-
-> especially now that I possess autotranslation tools, and so can afford this experience
-
-Well, nothing touched by LLMs not reviewed by someone who actually knows what's going on is to be believed, isn't that the policy?
+Merged into master as 022e01c7a0464f2239dc9e9ad23621343af5c08d.

@@ -1,44 +1,38 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lftp: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:36:01 +0000
-Message-ID: <601018.patch.e1a860a5a732@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] spek: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:36:02 +0000
+Message-ID: <601018.patch.1a02ef0cd212@nixpkgs.nixlore.dev>
 In-Reply-To: <601018@nixpkgs.nixlore.dev>
 References: <601018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601018/commits/e1a860a5a732c4081c3e5456f057bf3dfebaaedc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601018/commits/1a02ef0cd2125c99599269e8367de83ec95b3444
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lf/lftp/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/sp/spek/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/lf/lftp/package.nix b/pkgs/by-name/lf/lftp/package.nix
-index 5c6f64733857..3126f833face 100644
---- a/pkgs/by-name/lf/lftp/package.nix
-+++ b/pkgs/by-name/lf/lftp/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  bashNonInteractive,
-   openssl,
-   pkg-config,
-   readline,
-@@ -25,9 +26,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-lucZnXk1vjPPaxFh6VWyqrQKt37N8qGc6k/BGT9Fftw=";
-   };
+diff --git a/pkgs/by-name/sp/spek/package.nix b/pkgs/by-name/sp/spek/package.nix
+index 735242cd96f4..461c0f1f64d3 100644
+--- a/pkgs/by-name/sp/spek/package.nix
++++ b/pkgs/by-name/sp/spek/package.nix
+@@ -28,11 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
+     ./ffmpeg8-compat.patch
+   ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ pkg-config ];
+   nativeBuildInputs = [
+     autoreconfHook
+     intltool
+     pkg-config
+     wrapGAppsHook3
++    wxwidgets_3_2 # AM_PATH_WXCONFIG
+   ];
  
    buildInputs = [
-+    bashNonInteractive # Shebangs of lftpget and the scripts in share/lftp
-     openssl
-     readline
-     zlib

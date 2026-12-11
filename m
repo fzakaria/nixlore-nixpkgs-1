@@ -1,40 +1,51 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zstd: migrate to pyproject
-Date: Fri, 11 Dec 2026 22:12:22 +0000
-Message-ID: <531451.r6307444713@nixpkgs.nixlore.dev>
-In-Reply-To: <531451@nixpkgs.nixlore.dev>
-References: <531451@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] nixos/mautrix: hardening
+Date: Fri, 11 Dec 2026 22:12:46 +0000
+Message-ID: <601053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531451#pullrequestreview-6307444713
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601053
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-```
---- /nix/store/kf9kcjvz2x1lz4mj8gi4wdxpw008ya19-python3.14-zstd-1.5.7.3
-+++ /nix/store/dwgkmb0ikm8vg31irh3ywj47zllsskyh-python3.14-zstd-1.5.7.3
-│   --- /nix/store/kf9kcjvz2x1lz4mj8gi4wdxpw008ya19-python3.14-zstd-1.5.7.3/lib
-├── +++ /nix/store/dwgkmb0ikm8vg31irh3ywj47zllsskyh-python3.14-zstd-1.5.7.3/lib
-│ │   --- /nix/store/kf9kcjvz2x1lz4mj8gi4wdxpw008ya19-python3.14-zstd-1.5.7.3/lib/python3.14
-│ ├── +++ /nix/store/dwgkmb0ikm8vg31irh3ywj47zllsskyh-python3.14-zstd-1.5.7.3/lib/python3.14
-│ │ │   --- /nix/store/kf9kcjvz2x1lz4mj8gi4wdxpw008ya19-python3.14-zstd-1.5.7.3/lib/python3.14/site-packages
-│ │ ├── +++ /nix/store/dwgkmb0ikm8vg31irh3ywj47zllsskyh-python3.14-zstd-1.5.7.3/lib/python3.14/site-packages
-│ │ │ │   --- /nix/store/kf9kcjvz2x1lz4mj8gi4wdxpw008ya19-python3.14-zstd-1.5.7.3/lib/python3.14/site-packages/zstd-1.5.7.3.dist-info
-│ │ │ ├── +++ /nix/store/dwgkmb0ikm8vg31irh3ywj47zllsskyh-python3.14-zstd-1.5.7.3/lib/python3.14/site-packages/zstd-1.5.7.3.dist-info
-│ │ │ │ │   --- /nix/store/kf9kcjvz2x1lz4mj8gi4wdxpw008ya19-python3.14-zstd-1.5.7.3/lib/python3.14/site-packages/zstd-1.5.7.3.dist-info/RECORD
-│ │ │ │ ├── +++ /nix/store/dwgkmb0ikm8vg31irh3ywj47zllsskyh-python3.14-zstd-1.5.7.3/lib/python3.14/site-packages/zstd-1.5.7.3.dist-info/RECORD
-│ │ │ │ │ @@ -1,6 +1,6 @@
-│ │ │ │ │  zstd-1.5.7.3.dist-info/METADATA,sha256=L1FzGYQ-po0i_5uLMzYSGsDCFR6utH-nZGEsJCgpUm0,29487
-│ │ │ │ │  zstd-1.5.7.3.dist-info/RECORD,,
-│ │ │ │ │  zstd-1.5.7.3.dist-info/WHEEL,sha256=sKJkxx9kzGnS2AMgqhPd2mLAXHg9xh02rMSdVE3hE9A,104
-│ │ │ │ │  zstd-1.5.7.3.dist-info/licenses/LICENSE,sha256=A_byUM9rQx6EXwW0ZpyOoWagiM-m96eBsAQlTo2z6iw,1320
-│ │ │ │ │  zstd-1.5.7.3.dist-info/top_level.txt,sha256=DhQX04hbm3dWgbCywpue8ejkkSuxZjpZGkVlo8ca-jM,5
-│ │ │ │ │ -zstd.cpython-314-x86_64-linux-gnu.so,sha256=vsKSnmIxizMQ-QJGmZZZXzADoVQnGnOljFKckJwDIfQ,76160
-│ │ │ │ │ +zstd.cpython-314-x86_64-linux-gnu.so,sha256=bCAaTQZt87L-dMYvt8VRFp2vTBFXDwPbHdbhtWWAjgs,76160
-```
+Following #581772 currently WIP
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601053
+base-commit: 07b86c9a8afd560ccbccacf173b136e10748c787

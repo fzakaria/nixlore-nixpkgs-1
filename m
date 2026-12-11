@@ -1,49 +1,32 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] bzip3: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:14:42 +0000
-Message-ID: <600997.patch.f34bcae572a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] cutemaze: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:14:43 +0000
+Message-ID: <600997.patch.be37114acfe4@nixpkgs.nixlore.dev>
 In-Reply-To: <600997@nixpkgs.nixlore.dev>
 References: <600997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997/commits/f34bcae572a17a90338f3c48d2b59b323fe420d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997/commits/be37114acfe410253cfa6a3916fb65fc2664ccba
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bz/bzip3/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/cu/cutemaze/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/bz/bzip3/package.nix b/pkgs/by-name/bz/bzip3/package.nix
-index e2b626cace43..897d0fff4693 100644
---- a/pkgs/by-name/bz/bzip3/package.nix
-+++ b/pkgs/by-name/bz/bzip3/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   autoreconfHook,
-   pkg-config,
-   testers,
-@@ -32,11 +33,18 @@ stdenv.mkDerivation (finalAttrs: {
-     rm .gitignore
-   '';
+diff --git a/pkgs/by-name/cu/cutemaze/package.nix b/pkgs/by-name/cu/cutemaze/package.nix
+index cd2f662ad724..f6d3fbaff714 100644
+--- a/pkgs/by-name/cu/cutemaze/package.nix
++++ b/pkgs/by-name/cu/cutemaze/package.nix
+@@ -15,6 +15,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-iaT55oVw5j3ttAiWW5y6QlQDsoUKRppDtNSLKUBNr2E=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
-   ];
- 
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of bz3cat, bz3grep and the other scripts
-+  ];
-+
-   configureFlags = [
-     "--disable-arch-native"
-   ]
+     cmake
+     qt6.qttools

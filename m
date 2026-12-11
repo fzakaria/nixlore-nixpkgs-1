@@ -1,31 +1,30 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] nfpm: allow local networking on darwin
-Date: Fri, 11 Dec 2026 20:17:37 +0000
-Message-ID: <600999.patch.47d267169cda@nixpkgs.nixlore.dev>
-In-Reply-To: <600999@nixpkgs.nixlore.dev>
-References: <600999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] vg: 1.78.0 -> 1.79.0
+Date: Fri, 11 Dec 2026 20:17:38 +0000
+Message-ID: <600907.c7633413931@nixpkgs.nixlore.dev>
+In-Reply-To: <600907@nixpkgs.nixlore.dev>
+References: <600907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600999/commits/47d267169cda81ee176d6ad466ccfb97ea942ab6
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600907#issuecomment-7633413931
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nf/nfpm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/nf/nfpm/package.nix b/pkgs/by-name/nf/nfpm/package.nix
-index c50432cca235..17ac369b22f0 100644
---- a/pkgs/by-name/nf/nfpm/package.nix
-+++ b/pkgs/by-name/nf/nfpm/package.nix
-@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
- 
-   __structuredAttrs = true;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Simple deb and rpm packager written in Go";
-     homepage = "https://github.com/goreleaser/nfpm";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)

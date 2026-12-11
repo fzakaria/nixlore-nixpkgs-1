@@ -1,80 +1,52 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-terminal: 0.17.7 -> 0.19.1
-Date: Fri, 11 Dec 2026 22:37:34 +0000
-Message-ID: <601063.patch.6e4e4c717e1f@nixpkgs.nixlore.dev>
-In-Reply-To: <601063@nixpkgs.nixlore.dev>
-References: <601063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.inventree,inventree-part-import: fix pythonImportsCheck attr
+Date: Fri, 11 Dec 2026 22:40:04 +0000
+Message-ID: <601066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601063/commits/6e4e4c717e1f8f74076fe796829e62af22662ddb
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601066
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211223734.0jvOo2Bdi6VCiTy9xqa97K-XejvUejVsF-8rOxhVIVo@z>
+Message-ID: <20261211224004.UTwIW3NImSSJOpSakryfZmZywZREYfOggqL6v6UfCP8@z>
+
+## Things done
+
+- An instance of https://github.com/NixOS/nixpkgs/issues/532401
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/op/open-terminal/package.nix | 26 ++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/op/open-terminal/package.nix b/pkgs/by-name/op/open-terminal/package.nix
-index d108f27d9910..d1ec3c3cea2e 100644
---- a/pkgs/by-name/op/open-terminal/package.nix
-+++ b/pkgs/by-name/op/open-terminal/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "open-terminal";
--  version = "0.17.7";
-+  version = "0.19.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-terminal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qi0Gme+8267nHRfXvvwQIDmtX8vIBXfN2vivud/PngU=";
-+    hash = "sha256-QL9dK6ArTfYBVbS66FfrHtyCeaNqFQoHw23fbG4RA/g=";
-   };
- 
-   build-system = with python3Packages; [ hatchling ];
-@@ -24,20 +24,36 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     [
-       aiofiles
-       click
-+      dbus-next
-       fastapi
-       httpx
--      ipykernel
--      nbclient
-+      mss
-       openpyxl
-+      pillow
-+      psutil
-+      pyautogui
-+      pyperclip
-       pypdf
-       python-docx
-       python-multipart
-       python-pptx
-       striprtf
-       uvicorn
-+      watchfiles
-+      websockets
-       xlrd
-     ]
--    ++ uvicorn.optional-dependencies.standard;
-+    ++ uvicorn.optional-dependencies.standard
-+    ++ finalAttrs.passthru.optional-dependencies.notebooks;
-+
-+  pythonRelaxDeps = [ "pyautogui" ];
-+
-+  optional-dependencies = with python3Packages; {
-+    notebooks = [
-+      ipykernel
-+      nbclient
-+    ];
-+  };
- 
-   # No python tests nor --version flag
-   doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/601066
+base-commit: 79d3b34d705ea458925c58f8aa77733d6707ccf7

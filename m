@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfcpsim: 1.5.11 -> 1.5.12
-Date: Fri, 11 Dec 2026 19:38:15 +0000
-Message-ID: <600634.merged.1797017895@nixpkgs.nixlore.dev>
-In-Reply-To: <600634@nixpkgs.nixlore.dev>
-References: <600634@nixpkgs.nixlore.dev>
+Subject: Re: nixos/forgejo: cannot enable the dump service without its timer
+Date: Fri, 11 Dec 2026 19:38:16 +0000
+Message-ID: <598118.c7632373452@nixpkgs.nixlore.dev>
+In-Reply-To: <598118@nixpkgs.nixlore.dev>
+References: <598118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600634
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598118#issuecomment-7632373452
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e900a19192995ef794149de4b7e62a8d25434604.
+Since the service seems to just execute `forgejo dump` under the hood I think it would be better for your use case to just execute the command yourself, especially since restic can read the resulting file directly from stdin without saving it to disk first with `--stdin-from-command`.

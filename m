@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{changelog-d,dconf2nix}: Propagate maintainers
-Date: Fri, 11 Dec 2026 13:31:31 +0000
-Message-ID: <594070.r6299495886@nixpkgs.nixlore.dev>
-In-Reply-To: <594070@nixpkgs.nixlore.dev>
-References: <594070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runs-on-cli: 3.7.0 -> 3.8.0
+Date: Fri, 11 Dec 2026 13:31:41 +0000
+Message-ID: <600763.merged.1796995901@nixpkgs.nixlore.dev>
+In-Reply-To: <600763@nixpkgs.nixlore.dev>
+References: <600763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070#pullrequestreview-6299495886
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600763
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer attribute could also be inserted into the expressions directly using `cabal2nix`'s `--maintainer` flag. Maybe that's feasible, especially if an update script exists.
+Merged into master as e1a2c727626e23f5f83114ce1ecfb8db100aeac5.

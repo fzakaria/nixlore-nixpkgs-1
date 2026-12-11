@@ -1,23 +1,20 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktopToDarwinBundle: use magick instead of magick convert
-Date: Fri, 11 Dec 2026 13:04:04 +0000
-Message-ID: <596951.rc4888073452@nixpkgs.nixlore.dev>
-In-Reply-To: <596951.rc4888027426@nixpkgs.nixlore.dev>
-References: <596951@nixpkgs.nixlore.dev> <596951.rc4888027426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] warpgate: 0.30.6 -> 0.32.0
+Date: Fri, 11 Dec 2026 13:04:57 +0000
+Message-ID: <600143.c7621385961@nixpkgs.nixlore.dev>
+In-Reply-To: <600143@nixpkgs.nixlore.dev>
+References: <600143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951#discussion_r4888073452
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600143#issuecomment-7621385961
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-> @@ -91,7 +91,7 @@ convertIconTheme() {
->          local dim=$((iconSize * scale))
->  
->          echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
-> -        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
-> +        magick -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
+Hi,
 
-Should the input be moved in front for all other `magick` commands too?
+Thank you @GaetanLepage for the merge.
+And sorry for the inconvenience.
+
+Best Regards

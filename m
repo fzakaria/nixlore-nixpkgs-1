@@ -1,17 +1,15 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyln-proto: build against bitstring 4.4.0
-Date: Fri, 11 Dec 2026 22:08:13 +0000
-Message-ID: <601051.c7636453781@nixpkgs.nixlore.dev>
-In-Reply-To: <601051@nixpkgs.nixlore.dev>
-References: <601051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] netbootxyz-efi: 2.0.88 -> 3.0.3
+Date: Fri, 11 Dec 2026 22:08:21 +0000
+Message-ID: <596216.merged.1797026901@nixpkgs.nixlore.dev>
+In-Reply-To: <596216@nixpkgs.nixlore.dev>
+References: <596216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601051#issuecomment-7636453781
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596216
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak Are you okay with being included as a maintainer as well?
-
-@bjornfor Would you like to be included too?
+Merged into release-26.11 as 27a4944a89bcb2b689f67ea9aa481d7766651e1c.

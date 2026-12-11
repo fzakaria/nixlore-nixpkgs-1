@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] copybara: 20261123 -> 20261207
-Date: Fri, 11 Dec 2026 13:37:23 +0000
-Message-ID: <600804.patch.3a454813b640@nixpkgs.nixlore.dev>
-In-Reply-To: <600804@nixpkgs.nixlore.dev>
-References: <600804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] intel-lpmd: 0.1.0-unstable-2026-09-23 -> 0.1.1
+Date: Fri, 11 Dec 2026 13:37:40 +0000
+Message-ID: <600612.c7622227682@nixpkgs.nixlore.dev>
+In-Reply-To: <600612@nixpkgs.nixlore.dev>
+References: <600612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600804/commits/3a454813b6400c31de8172ff0133de995a4c6077
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612#issuecomment-7622227682
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/copybara/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/copybara/package.nix b/pkgs/by-name/co/copybara/package.nix
-index 300577d3ad6c..887b787cba06 100644
---- a/pkgs/by-name/co/copybara/package.nix
-+++ b/pkgs/by-name/co/copybara/package.nix
-@@ -14,14 +14,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "copybara";
--  version = "20261123";
-+  version = "20261207";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "https://github.com/google/copybara/releases/download/v${finalAttrs.version}/copybara_deploy.jar";
--    hash = "sha256-EZUpn848uhWafJhd+wibVZmV16pv0hgg+Grpaw57CQQ=";
-+    hash = "sha256-GPqsXxlZJ856aqe4MANuVEDS7ypHhT+JDBnqd11lryM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 600612`
+Commit: [`83e50238c095721f5e23f23a965ec16e05a66bbb`](https://github.com/NixOS/nixpkgs/commit/83e50238c095721f5e23f23a965ec16e05a66bbb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/83e50238c095721f5e23f23a965ec16e05a66bbb..pull/600612/head))
+Merge: [`a0448840de27bddaa28bb5e9d1c98dba07db36a0`](https://github.com/NixOS/nixpkgs/commit/a0448840de27bddaa28bb5e9d1c98dba07db36a0)
+
+Triggered by @dmfrpro (45668671)
+Logs: https://github.com/dmfrpro/nixpkgs-review-gha/actions/runs/48793545810/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- intel-lpmd

@@ -1,15 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] sdrangel: 7.27.2 -> 8.1.0
-Date: Fri, 11 Dec 2026 22:11:31 +0000
-Message-ID: <596333.merged.1797027091@nixpkgs.nixlore.dev>
-In-Reply-To: <596333@nixpkgs.nixlore.dev>
-References: <596333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zstd: migrate to pyproject
+Date: Fri, 11 Dec 2026 22:12:19 +0000
+Message-ID: <531451.rc4894599812@nixpkgs.nixlore.dev>
+In-Reply-To: <531451.patch.078caf3f4d93@nixpkgs.nixlore.dev>
+References: <531451@nixpkgs.nixlore.dev> <531451.patch.078caf3f4d93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596333
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531451#discussion_r4894599812
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3736835ab1de91ffea1aa6d50f55a550d2478c17.
+> diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
+> @@ -3,18 +3,21 @@
+> [...]
+> -buildPythonPackage rec {
+> +buildPythonPackage (finalAttrs: {
+>    pname = "zstd";
+>    version = "1.5.7.3";
+> -  format = "setuptools";
+> +  pyproject = true;
+> +
+> +  __structuredAttrs = true;
+
+```suggestion
+```
+redundant now

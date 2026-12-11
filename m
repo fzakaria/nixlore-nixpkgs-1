@@ -1,15 +1,17 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-26.11] omp: 19.1.1 -> 19.4.11
-Date: Fri, 11 Dec 2026 15:16:22 +0000
-Message-ID: <600830.c7624997768@nixpkgs.nixlore.dev>
-In-Reply-To: <600830@nixpkgs.nixlore.dev>
-References: <600830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20261205032744 -> 20261210040053
+Date: Fri, 11 Dec 2026 15:16:32 +0000
+Message-ID: <600233.r6301204848@nixpkgs.nixlore.dev>
+In-Reply-To: <600233@nixpkgs.nixlore.dev>
+References: <600233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600830#issuecomment-7624997768
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600233#pullrequestreview-6301204848
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-makes sense :)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

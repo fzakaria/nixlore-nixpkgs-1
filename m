@@ -1,22 +1,22 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocmPackages.rccl: build with MSCCL++
-Date: Fri, 11 Dec 2026 13:39:36 +0000
-Message-ID: <600067.rc4888463344@nixpkgs.nixlore.dev>
-In-Reply-To: <600067.patch.9d1478d76cb0@nixpkgs.nixlore.dev>
-References: <600067@nixpkgs.nixlore.dev> <600067.patch.9d1478d76cb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: Improve meta.position accuracy
+Date: Fri, 11 Dec 2026 13:39:55 +0000
+Message-ID: <594068.rc4888466928@nixpkgs.nixlore.dev>
+In-Reply-To: <594068.rc4727235678@nixpkgs.nixlore.dev>
+References: <594068@nixpkgs.nixlore.dev> <594068.rc4727235678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067#discussion_r4888463344
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068#discussion_r4888466928
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/7/rccl/default.nix b/pkgs/development/rocm-modules/7/rccl/default.nix
-> @@ -9,7 +9,8 @@
->    rocm-core,
->    pkg-config,
->    clr,
-> -  mscclpp,
+> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+> @@ -281,6 +286,7 @@ let
+>      runCommand name
+>        {
+>          __structuredAttrs = true;
+> +        pos = builtins.unsafeGetAttrPos "shortdesc" args;
 
-Add a warn to the base package for removal? It's `0.5.2-unstable-2024-12-13` and only consumed here. I didn't attempt to bring it along for /10.
+The package set is generate from outside package metadata and each of thos entries contains a `shortdesc` and the `buildTeXLivePackage` function isn't accessible outside the `let-in` scope it is defined in.

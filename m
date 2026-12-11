@@ -1,18 +1,24 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jfmt-java: limit platforms to linux x86_64
-Date: Fri, 11 Dec 2026 16:09:07 +0000
-Message-ID: <600616.r6302078037@nixpkgs.nixlore.dev>
-In-Reply-To: <600616@nixpkgs.nixlore.dev>
-References: <600616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] calamares-nixos-extensions: delete deepin screenshot
+Date: Fri, 11 Dec 2026 16:55:05 +0000
+Message-ID: <600906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616#pullrequestreview-6302078037
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211160907.aAFnzzUouInMdzTuyqi50X0qfvnPLu_BQtFgcrqQM9M@z>
 
-Changes requested.
+Bot-based backport to `release-26.11`, triggered by a label in #600579.
 
-I think the comment could be clarified.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600906
+base-commit: 7e3d46d901380d45b7d3df4d2837ae463fb4eaaf

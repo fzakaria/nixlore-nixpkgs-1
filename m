@@ -1,24 +1,23 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.tbs: sign modules before compression
-Date: Fri, 11 Dec 2026 17:35:40 +0000
-Message-ID: <600927@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] vimPlugins.nvim-treesitter-legacy: drop
+Date: Fri, 11 Dec 2026 17:36:26 +0000
+Message-ID: <600928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600927
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600928
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211173540.8KxrZ1-SOx4i9a63lsG-7Z36YYKng39ZSv0Pk4iHHso@z>
 
-fix #600381
+I honestly thought we did this already
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [x] Follows the [automation/AI policy]. No AI used
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -48,5 +47,5 @@ fix #600381
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600927
+GitHub: https://github.com/NixOS/nixpkgs/pull/600928
 base-commit: a72f6714e42caf3af0382bc36a030598e6b347c1

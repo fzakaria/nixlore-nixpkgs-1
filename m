@@ -1,18 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: 1.27.1 -> 1.32.0
-Date: Tue, 01 Dec 2026 17:22:15 +0000
-Message-ID: <547208.r6136365927@nixpkgs.nixlore.dev>
-In-Reply-To: <547208@nixpkgs.nixlore.dev>
-References: <547208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modular-services: add user creation/spec support
+Date: Fri, 11 Dec 2026 17:44:26 +0000
+Message-ID: <579760.c7629327239@nixpkgs.nixlore.dev>
+In-Reply-To: <579760@nixpkgs.nixlore.dev>
+References: <579760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547208#pullrequestreview-6136365927
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579760#issuecomment-7629327239
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201172215.DED8ou0a6VT7eNZgctJReXIwwNw2GreqF15aQ8bWJX0@z>
 
-Upstream repo 404s. Apparently this has been the case for the past ~2 weeks now: https://github.com/onnx/onnx/issues/8842. Blocking to avoid an accidental merge in case anyone has a cached version of the source.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/microsoft/onnxruntime
+https://discourse.nixos.org/t/modular-services-meeting-14-2026-12-11/81773/1

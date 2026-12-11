@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fence: 0.1.67 -> 0.1.69
-Date: Fri, 11 Dec 2026 16:27:32 +0000
-Message-ID: <600895.patch.c912affeb576@nixpkgs.nixlore.dev>
-In-Reply-To: <600895@nixpkgs.nixlore.dev>
-References: <600895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.smp: 4.1.0 -> 4.3.0; python3Packages.smpclient: 7.0.1 -> 7.5.0; smpmgr: 0.18.1 -> 0.20.3
+Date: Fri, 11 Dec 2026 16:27:34 +0000
+Message-ID: <596191.c7627175193@nixpkgs.nixlore.dev>
+In-Reply-To: <596191@nixpkgs.nixlore.dev>
+References: <596191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600895/commits/c912affeb576d542a11e52bb2039c73cd1cbd501
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596191#issuecomment-7627175193
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/fence/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/fence/package.nix b/pkgs/by-name/fe/fence/package.nix
-index f4384068cc65..2428c7aa6423 100644
---- a/pkgs/by-name/fe/fence/package.nix
-+++ b/pkgs/by-name/fe/fence/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "fence";
--  version = "0.1.67";
-+  version = "0.1.69";
- 
-   src = fetchFromGitHub {
-     owner = "fencesandbox";
-     repo = "fence";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Vl9xKiDpm4CC1LcYiOeQKawgxM69BzILXflNnpMRhH8=";
-+    hash = "sha256-V52dlVPIB1rVeF/3+d8gJsJIHV8RMbuoZZfADvhhMGo=";
-   };
- 
--  vendorHash = "sha256-Dn6nc2i/tmm6Zrqge1r1ezi+WY/I8GU9m7x1cBKeY80=";
-+  vendorHash = "sha256-b2706BO/xALZM2eQyRQX6vhNJ1kiaCJQiU3Y7r08FWU=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 596191`
+Commit: `5df1cb2c15b8df41d498aa43451fb9230aabfe6d`
+
+---
+### `x86_64-linux`
+
+  ✅ 7 packages built:
+
+- python314Packages.smp
+- python313Packages.smp
+- smpmgr
+- python314Packages.smpclient
+- python313Packages.smpclient
+- esphome
+- esphome-device-builder

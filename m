@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mako: 1.4.1 -> 1.4.3 (#569074)
-Date: Fri, 11 Dec 2026 23:31:27 +0000
-Message-ID: <600030.r6308354439@nixpkgs.nixlore.dev>
-In-Reply-To: <600030@nixpkgs.nixlore.dev>
-References: <600030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kin-openapi: 0.153.0 -> 0.154.0
+Date: Fri, 11 Dec 2026 23:32:07 +0000
+Message-ID: <600012.r6308362977@nixpkgs.nixlore.dev>
+In-Reply-To: <600012@nixpkgs.nixlore.dev>
+References: <600012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600030#pullrequestreview-6308354439
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600012#pullrequestreview-6308362977
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Reviewed-by: 6543 <6543@users.noreply.github.com>

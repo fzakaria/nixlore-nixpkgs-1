@@ -1,15 +1,28 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/jf/jfmt-java/package.nix
-Date: Fri, 11 Dec 2026 04:09:37 +0000
-Message-ID: <600616.patch.2a25783386f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jfmt-java: limit platforms to linux x86_64
+Date: Fri, 11 Dec 2026 15:51:42 +0000
+Message-ID: <600616.c7626187640@nixpkgs.nixlore.dev>
 In-Reply-To: <600616@nixpkgs.nixlore.dev>
 References: <600616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616/commits/2a25783386f58756034f7e6c16fc5d14fd058fa3
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600616#issuecomment-7626187640
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211155142.1207MzrSeHuP5EmJKqUkPd5sur6ETTJGLnf2J4NcJcM@z>
 
-[nixlore: commit 2a25783386f58756034f7e6c16fc5d14fd058fa3 is not available, so this message has no patch.]
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600616`
+Commit: `c37d37b260f27646b63550895470206fc855d3a1`
+
+---
+### `aarch64-linux`
+
+  ⏩ 1 package marked as broken and skipped:
+
+- jfmt-java

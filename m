@@ -1,30 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: Improve meta.position accuracy
+Subject: Re: [PATCH 0/1] src-cli: 8.2.0 -> 8.3.0
 Date: Fri, 11 Dec 2026 16:12:40 +0000
-Message-ID: <594068.rc4890419344@nixpkgs.nixlore.dev>
-In-Reply-To: <594068.rc4727231599@nixpkgs.nixlore.dev>
-References: <594068@nixpkgs.nixlore.dev> <594068.rc4727231599@nixpkgs.nixlore.dev>
+Message-ID: <600505.r6302138455@nixpkgs.nixlore.dev>
+In-Reply-To: <600505@nixpkgs.nixlore.dev>
+References: <600505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068#discussion_r4890419344
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600505#pullrequestreview-6302138455
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/utils/build-vim-plugin.nix
-> @@ -23,9 +23,11 @@
->        ...
->      }@attrs:
->      let
-> +      pos = builtins.unsafeGetAttrPos "src" attrs;
->        drv = stdenv.mkDerivation (
->          attrs
->          // {
-> +          inherit pos;
+Approved.
 
-There isn't anything right now, but what if someone in the future sets it? I would like to save someone hours of debugging with a one-line change
-
-```suggestion
-          pos = attrs.pos or pos;
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

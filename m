@@ -1,60 +1,18 @@
-From: "mads256h" <mail@madsmogensen.dk>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ps3netsrv-go: init at 0.5.1
-Date: Fri, 11 Dec 2026 11:45:27 +0000
-Message-ID: <600748.patch.ef4b172482e4@nixpkgs.nixlore.dev>
-In-Reply-To: <600748@nixpkgs.nixlore.dev>
-References: <600748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add withUpki option
+Date: Fri, 11 Dec 2026 12:05:09 +0000
+Message-ID: <578400.c7619859879@nixpkgs.nixlore.dev>
+In-Reply-To: <578400@nixpkgs.nixlore.dev>
+References: <578400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600748/commits/ef4b172482e46608cea63dc6c26f47813afdf389
-X-GitHub-Login: mads256h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578400#issuecomment-7619859879
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/ps3netsrv-go/package.nix | 35 ++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ps/ps3netsrv-go/package.nix
+OpenSSL has [decided](https://openssl-communities.org/d/ErURI8i1/outcome-upki-design-meeting-11-dec-2026) to add upki integration directly in 4.2.
+It will directly link to the upki shared library (so no `dlopen`).
 
-diff --git a/pkgs/by-name/ps/ps3netsrv-go/package.nix b/pkgs/by-name/ps/ps3netsrv-go/package.nix
-new file mode 100644
-index 000000000000..609f2f327160
---- /dev/null
-+++ b/pkgs/by-name/ps/ps3netsrv-go/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  chdSupport ? true,
-+  libchdr,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "ps3netsrv-go";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "xakep666";
-+    repo = finalAttrs.pname;
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r5cv8Jdr1oBwo0TsXzTF6+kCVCvmOu2B98xzUiloBVY=";
-+  };
-+
-+  vendorHash = "sha256-L3x6fnwmVoqXRleiC1P2pVAJYdRvWoGbp3PrqRyWHrw=";
-+
-+  subPackages = [ "cmd/ps3netsrv-go" ];
-+
-+  runtimeDeps = lib.optional chdSupport libchdr;
-+
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Alternative ps3netsrv implementation for installing games over network";
-+    mainProgram = finalAttrs.pname;
-+    homepage = "https://github.com/xakep666/${finalAttrs.pname}";
-+    changelog = "https://github.com/xakep666/${finalAttrs.pname}/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+  };
-+})
+This will still require some major nixpkgs changes, as there's a circular dependency here (`upki` depends on openssl, but openssl with upki support depends on upki). We may need to do something like introduce `opensslMinimal` if we want to enable this globally.

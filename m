@@ -1,51 +1,66 @@
-From: "samemrecebi" <samemrecebi@users.noreply.github.com>
+From: "Emre Cebi" <emre@cebi.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tunnelblick-bin: init at 10.0.3
-Date: Fri, 11 Dec 2026 22:38:55 +0000
-Message-ID: <601064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tunnelblick-bin: init at 10.0.3
+Date: Fri, 11 Dec 2026 22:38:56 +0000
+Message-ID: <601064.patch.ec018fc86595@nixpkgs.nixlore.dev>
+In-Reply-To: <601064@nixpkgs.nixlore.dev>
+References: <601064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601064/commits/ec018fc86595378c7ef35925b9090c93d3f99d75
 X-GitHub-Login: samemrecebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added tunnelblick OpenVPN client binary package. The need for this package for me at least is that there is no package for EduVPN client for darwin on nix and the only supported way to install that on darwin is with MAS. I haven't fully figured out how to do from source yet as I am not sure how to set up nix and xcode togater to compile the package from scratch.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601064
-base-commit: 79d3b34d705ea458925c58f8aa77733d6707ccf7
+ pkgs/by-name/tu/tunnelblick-bin/package.nix | 41 +++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/tu/tunnelblick-bin/package.nix
+
+diff --git a/pkgs/by-name/tu/tunnelblick-bin/package.nix b/pkgs/by-name/tu/tunnelblick-bin/package.nix
+new file mode 100644
+index 000000000000..b790b92d94d6
+--- /dev/null
++++ b/pkgs/by-name/tu/tunnelblick-bin/package.nix
+@@ -0,0 +1,41 @@
++{
++  stdenvNoCC,
++  lib,
++  fetchurl,
++  _7zz,
++  makeBinaryWrapper,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "tunnelblick-bin";
++  version = "10.0.3";
++  build = "6610";
++
++  src = fetchurl {
++    url = "https://github.com/Tunnelblick/Tunnelblick/releases/download/v${finalAttrs.version}/Tunnelblick_${finalAttrs.version}_build_${finalAttrs.build}.dmg";
++    hash = "sha256-i7Dzi0TGmmwKtKOVnWCR5dNoKvQBnpnEt5Iz/cTqfNw=";
++  };
++
++  nativeBuildInputs = [
++    _7zz
++    makeBinaryWrapper
++  ];
++  sourceRoot = "Tunnelblick";
++
++  dontFixup = true;
++
++  postInstall = ''
++    mkdir -p $out/Applications
++    mv Tunnelblick.app $out/Applications/
++    makeWrapper $out/Applications/Tunnelblick.app/Contents/MacOS/Tunnelblick $out/bin/tunnelblick
++  '';
++
++  meta = {
++    description = "Graphical user interface for OpenVPN on macOS";
++    homepage = "https://tunnelblick.net";
++    mainProgram = "tunnelblick";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    platforms = lib.platforms.darwin;
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.samemrecebi ];
++  };
++})

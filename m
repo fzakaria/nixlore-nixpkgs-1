@@ -1,46 +1,23 @@
-From: "otakutyrant" <otakutyrant@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libass: enable libunibreak
-Date: Fri, 11 Dec 2026 14:38:19 +0000
-Message-ID: <600841.patch.8123876eb210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libass: enable libunibreak
+Date: Fri, 11 Dec 2026 14:38:38 +0000
+Message-ID: <600841.r6300548675@nixpkgs.nixlore.dev>
 In-Reply-To: <600841@nixpkgs.nixlore.dev>
 References: <600841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841/commits/8123876eb210bc31e2229335a910dae28968a3d4
-X-GitHub-Login: otakutyrant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841#pullrequestreview-6300548675
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211143838.nYe8Ga2fSsDmcDMGO9iA5qkw4jt-MYemrNF9xo6olts@z>
 
----
- pkgs/by-name/li/libass/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/li/libass/package.nix b/pkgs/by-name/li/libass/package.nix
-index ac1199162deb..4d0d51f1ea01 100644
---- a/pkgs/by-name/li/libass/package.nix
-+++ b/pkgs/by-name/li/libass/package.nix
-@@ -7,6 +7,7 @@
-   freetype,
-   fribidi,
-   harfbuzz,
-+  libunibreak,
-   fontconfigSupport ? true,
-   fontconfig ? null, # fontconfig support
-   largeTilesSupport ? false, # Use larger tiles in the rasterizer
-@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   configureFlags = [
-+    "--enable-libunibreak" # Ensure proper Unicode/CJK line-breaking support
-     (lib.enableFeature fontconfigSupport "fontconfig")
-     (lib.enableFeature largeTilesSupport "large-tiles")
-   ];
-@@ -43,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     freetype
-     fribidi
-     harfbuzz
-+    libunibreak
-   ]
-   ++ lib.optional fontconfigSupport fontconfig;
- 
+The PR's base branch is set to `staging`, but 29 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 46d31243a813d1a664d4108a0a13e8c6342541ea ca1c0773c97ad4a4da808d53210198f0aea9b576
+  git push --force-with-lease
+  ```

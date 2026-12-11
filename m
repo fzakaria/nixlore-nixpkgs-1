@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] dgraph: add known vulnerability CVE-2026-142181
-Date: Fri, 11 Dec 2026 16:25:01 +0000
-Message-ID: <600893@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dgraph: mark as insecure per CVE-2026-142181
+Date: Fri, 11 Dec 2026 16:25:02 +0000
+Message-ID: <600893.patch.b6321456520d@nixpkgs.nixlore.dev>
+In-Reply-To: <600893@nixpkgs.nixlore.dev>
+References: <600893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600893/commits/b6321456520d8299ec24d21cd10dec6ec432d2ec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600027.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 30de79ff4e4a0dca557b5e79b147a9e286463697)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600893
-base-commit: 280b1d140d74086bed4fbd06436e16d512286d20
+ pkgs/by-name/dg/dgraph/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/dg/dgraph/package.nix b/pkgs/by-name/dg/dgraph/package.nix
+index 0d8e375dbcbd..38d4d4eb78b1 100644
+--- a/pkgs/by-name/dg/dgraph/package.nix
++++ b/pkgs/by-name/dg/dgraph/package.nix
+@@ -58,5 +58,10 @@ buildGoModule (finalAttrs: {
+     # Apache 2.0 because we use only build "oss"
+     license = lib.licenses.asl20;
+     mainProgram = "dgraph";
++
++    knownVulnerabilities = [
++      # https://github.com/nixos/nixpkgs/issues/599312
++      "CVE-2026-142181"
++    ];
+   };
+ })

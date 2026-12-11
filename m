@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/mautrix: unify bridge modules
-Date: Fri, 11 Dec 2026 22:57:06 +0000
-Message-ID: <581772.c7637844105@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opence-unwrapped: 410 -> 534
+Date: Fri, 11 Dec 2026 22:57:51 +0000
+Message-ID: <601062.merged.1797029871@nixpkgs.nixlore.dev>
+In-Reply-To: <601062@nixpkgs.nixlore.dev>
+References: <601062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7637844105
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8165
+Merged into master as a99d7ab0ae1289b84b99d0852795d78f4e411dd2.

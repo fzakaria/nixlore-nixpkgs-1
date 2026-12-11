@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: fix riscv64-linux build
-Date: Fri, 11 Dec 2026 14:10:42 +0000
-Message-ID: <600686.c7623113498@nixpkgs.nixlore.dev>
-In-Reply-To: <600686@nixpkgs.nixlore.dev>
-References: <600686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
+Date: Fri, 11 Dec 2026 14:10:58 +0000
+Message-ID: <598884.rc4888840079@nixpkgs.nixlore.dev>
+In-Reply-To: <598884.rc4884456611@nixpkgs.nixlore.dev>
+References: <598884@nixpkgs.nixlore.dev> <598884.rc4884456611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600686#issuecomment-7623113498
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#discussion_r4888840079
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/cc/cc-switch-cli/package.nix b/pkgs/by-name/cc/cc-switch-cli/package.nix
+> @@ -84,14 +96,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>      # flaky: concurrency bug depends on the builder cores
+>      "--skip=parser_results_are_delivered_in_completion_order"
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.11
-git worktree add -d .worktree/backport-600686-to-release-26.11 origin/release-26.11
-cd .worktree/backport-600686-to-release-26.11
-git switch --create backport-600686-to-release-26.11
-git cherry-pick -x acc1df247612d3b7b3502b6052897fc90b2aec5a
-```
+There are 3 failing tests. Your PR addressed one transient failure but did NOT fix these two failures. That leaves two `--skip`s remaining here.
+
+Feel free to PR upstream and wait for merges.

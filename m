@@ -1,30 +1,38 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.namu-nvim: init at 0.8.0
-Date: Fri, 11 Dec 2026 18:32:47 +0000
-Message-ID: <600951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] esphome: 2026.11.2 -> 2026.11.3
+Date: Fri, 11 Dec 2026 18:38:18 +0000
+Message-ID: <600956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600951
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600956
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211183247.3oy1P8TKL480MC9i0y-XmQS2FOxfkh-ds4XbLeo3fxY@z>
 
-Added the neovim package [namu.nvim](https://github.com/bassamsdata/namu.nvim
-), which provides an interface (similar to / inspired by Zed's "search buffer symbols") for navigating code based on symbols provided by the LSP server.
+Diff: https://github.com/esphome/esphome/compare/2026.11.2...2026.11.3
+
+Changelog: https://github.com/esphome/esphome/releases/tag/2026.11.3
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -41,5 +49,5 @@ Added the neovim package [namu.nvim](https://github.com/bassamsdata/namu.nvim
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600951
+GitHub: https://github.com/NixOS/nixpkgs/pull/600956
 base-commit: c9d1119fae3eaf004945deddf5a974e381ff4af3

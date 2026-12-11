@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-diode: init at 1.19.2
-Date: Mon, 07 Dec 2026 18:49:34 +0000
-Message-ID: <374361.merged.1796669374@nixpkgs.nixlore.dev>
-In-Reply-To: <374361@nixpkgs.nixlore.dev>
-References: <374361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages: Frameworks 6.32 -> 6.33
+Date: Fri, 11 Dec 2026 19:37:37 +0000
+Message-ID: <600971.r6305235705@nixpkgs.nixlore.dev>
+In-Reply-To: <600971@nixpkgs.nixlore.dev>
+References: <600971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374361
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600971#pullrequestreview-6305235705
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211193737.xAj27No3-VJgUMK1sZirHwdnbxCBxxII-a9pM-CTqHc@z>
 
-Merged into master as acff12f44add6b8e315077402ff7f64753b3cfe4.
+The PR's base branch is set to `master`, and this PR causes 771 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.

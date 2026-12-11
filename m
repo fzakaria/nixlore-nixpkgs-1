@@ -1,36 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rocmPackages.mscclpp: deprecate
-Date: Wed, 09 Dec 2026 22:43:24 +0000
-Message-ID: <600067.patch.90ce27f8a924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages.rccl: build with MSCCL++
+Date: Fri, 11 Dec 2026 13:32:49 +0000
+Message-ID: <600067.c7622102774@nixpkgs.nixlore.dev>
 In-Reply-To: <600067@nixpkgs.nixlore.dev>
 References: <600067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067/commits/90ce27f8a924816b831bbb66b73bb340441597d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067#issuecomment-7622102774
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211133249.H684WPxJa4X5zWB4j8rzwwHGUTkqfIkB_OKk-m-qwto@z>
 
-Assisted-by: Claude Code (claude-opus-5-5)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600067`
+Commit: `9d1478d76cb064f1b2ea75f3df366efaf7e6ec2c`
+
 ---
- pkgs/development/rocm-modules/7/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/rocm-modules/7/default.nix b/pkgs/development/rocm-modules/7/default.nix
-index 6ef44a108b01..96a24835515d 100644
---- a/pkgs/development/rocm-modules/7/default.nix
-+++ b/pkgs/development/rocm-modules/7/default.nix
-@@ -113,7 +113,11 @@ let
- 
-       rocfft = self.callPackage ./rocfft { };
- 
--      mscclpp = self.callPackage ./mscclpp { };
-+      # Added 2026-12-11
-+      mscclpp =
-+        lib.warnOnInstantiate
-+          "'rocmPackages.mscclpp' is deprecated and will be removed, rccl now builds its own vendored MSCCL++"
-+          (self.callPackage ./mscclpp { });
- 
-       rccl = self.callPackage ./rccl { };
- 
+  ✅ 6 packages built:
+
+- rocmPackages.rccl (rocmPackages_7.rccl)
+- rocmPackages.rocprofiler-sdk (rocmPackages_7.rocprofiler-sdk)
+- python314Packages.torchWithRocm
+- opensplatWithRocm
+- python313Packages.torchWithRocm
+- novalist

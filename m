@@ -1,17 +1,15 @@
-From: "Korny666" <Korny666@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] mixing-station: 3.2.1 -> 3.2.4
-Date: Mon, 30 Nov 2026 08:33:35 +0000
-Message-ID: <595110.c7273057011@nixpkgs.nixlore.dev>
-In-Reply-To: <595110@nixpkgs.nixlore.dev>
-References: <595110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycli: Fix build
+Date: Fri, 11 Dec 2026 19:30:04 +0000
+Message-ID: <600724.merged.1797017404@nixpkgs.nixlore.dev>
+In-Reply-To: <600724@nixpkgs.nixlore.dev>
+References: <600724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595110#issuecomment-7273057011
-X-GitHub-Login: Korny666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600724
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261130083335.-SCvqDZMOfKfKc-RgXEKqVS6FuT1_B0YsginCkIFd-s@z>
 
-Thank you for pointing out an alternative 💪
-I am in contact with the devs I hope until the end of the week there will be a new URL
+Merged into master as b4f2a5f5bf4e85f66a00dc92dcd96de0ec23b7be.

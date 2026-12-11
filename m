@@ -1,23 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bash-supergenpass, cht-sh, domination, hivelytracker and 6 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 14:46:04 +0000
-Message-ID: <600691.rc4889278922@nixpkgs.nixlore.dev>
-In-Reply-To: <600691.patch.6139e453c74b@nixpkgs.nixlore.dev>
-References: <600691@nixpkgs.nixlore.dev> <600691.patch.6139e453c74b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] ja2-stracciatella: 0.21.0 -> 0.22.1
+Date: Fri, 11 Dec 2026 14:46:19 +0000
+Message-ID: <600839.merged.1797000379@nixpkgs.nixlore.dev>
+In-Reply-To: <600839@nixpkgs.nixlore.dev>
+References: <600839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600691#discussion_r4889278922
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600839
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rr/rrootage/package.nix b/pkgs/by-name/rr/rrootage/package.nix
-> @@ -48,8 +48,13 @@ stdenv.mkDerivation {
->      substituteInPlace "src/screen.c" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
->      substituteInPlace "src/soundmanager.c" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
->      substituteInPlace "src/barragemanager.cc" --replace "/usr/share/games/rrootage" "$out/share/games/rrootage"
-> +    substituteInPlace src/makefile.lin \
-> +      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
-
-wont't it be found automatically if we put it in nativeBuildInputs?
+Merged into release-26.11 as 65de05f50e948ef9a7a92040a9ead27ecbfd35f9.

@@ -1,59 +1,62 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/crowdsec-firewall-bouncer: fix nftables reload
-Date: Fri, 11 Dec 2026 14:09:55 +0000
-Message-ID: <600829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/crowdsec-firewall-bouncer: fix nftables reload
+Date: Fri, 11 Dec 2026 14:09:56 +0000
+Message-ID: <600829.patch.c66404ad30a3@nixpkgs.nixlore.dev>
+In-Reply-To: <600829@nixpkgs.nixlore.dev>
+References: <600829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600829/commits/c66404ad30a3a933e0caaecc766ac4d52be36cc3
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211140955.T2XWClBGuhFgbNAcmkDHJwLNEyt5qCbdNBUyIiDaW5E@z>
 
-When nftables.service reloads (for example due to a config change) then all tables will be removed.
-Crowdsec only adds all entries once in the beginning, afterwards it only adds/removes new entries hence
-`nftables` doesn't include the `crowdsec` entries anymore.
-
-**NOTE**:
-<s>I have no clue how tables are managed in the [other firewall backends](https://search.nixos.org/options?channel=26.11&query=networking.firewall&type=options#show=option%253Anetworking.firewall.backend) than `nftables`. Would be nice if someone could check the behavior of the other backends :eyes:</s>
-
-Ok, after a quick [lookup](https://wiki.archlinux.org/title/Firewalld) it seems that `firewalld` uses `nftables` by default. So I'm going to let the firewall-bouncer restart as well if `firewalld` gets restarted. However, I have no clue how this behaves with `iptables` :eyes:
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+When nftables.service reloads (for example due to a config change)
+then all tables will be removed.
+`crowdsec-firewall-bouncer` only adds all entries once in the beginning,
+afterwards it only adds/removes new entries.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600829
-base-commit: 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17
+ .../security/crowdsec-firewall-bouncer.nix        | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
+index 5223fc39df38..602748c5d7e1 100644
+--- a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
++++ b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
+@@ -235,6 +235,8 @@ in
+       services =
+         let
+           apiKeyFile = "/var/lib/crowdsec-firewall-bouncer-register/api-key.cred";
++          isIptables = (cfg.settings.mode == "iptables") || (cfg.settings.mode == "ipset");
++          isNftables = cfg.settings.mode == "nftables";
+         in
+         {
+           crowdsec-firewall-bouncer-register = lib.mkIf cfg.registerBouncer.enable rec {
+@@ -329,8 +331,6 @@ in
+                 ${lib.getExe pkgs.replace-secret} '@API_KEY_FILE@' "$CREDENTIALS_DIRECTORY/API_KEY_FILE" ${final-config-file}
+               '';
+ 
+-              isIptables = (cfg.settings.mode == "iptables") || (cfg.settings.mode == "ipset");
+-              isNftables = cfg.settings.mode == "nftables";
+             in
+             rec {
+               description = "CrowdSec Firewall Bouncer";
+@@ -412,6 +412,17 @@ in
+                 UMask = "0077";
+               };
+             };
++
++          # nftables removes all tables when reloading.
++          # The firewall bouncer only applies new rules to it after first initialisation so all current entries will be missing.
++          nftables.serviceConfig.ExecReload = lib.mkAfter [
++            "+systemctl try-restart --no-block crowdsec-firewall-bouncer.service"
++          ];
++          firewalld.serviceConfig.ExecReload = lib.mkIf isIptables (
++            lib.mkAfter [
++              "+systemctl try-restart --no-block crowdsec-firewall-bouncer.service"
++            ]
++          );
+         };
+     };
+   };

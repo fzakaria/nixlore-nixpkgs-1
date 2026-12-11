@@ -1,31 +1,31 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] phrase-cli: allow local networking on darwin
-Date: Fri, 11 Dec 2026 20:17:41 +0000
-Message-ID: <600999.patch.1b7b31394948@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] pyroscope: allow local networking on darwin
+Date: Fri, 11 Dec 2026 20:17:42 +0000
+Message-ID: <600999.patch.a50713ec1e20@nixpkgs.nixlore.dev>
 In-Reply-To: <600999@nixpkgs.nixlore.dev>
 References: <600999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600999/commits/1b7b31394948a4aa81d21f79e7c65b6f0e732ed1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600999/commits/a50713ec1e20137ed5d006fcef5749c2aac7a768
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ph/phrase-cli/package.nix | 2 ++
+ pkgs/by-name/py/pyroscope/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
-index 1abab7ff6339..bb7cee538186 100644
---- a/pkgs/by-name/ph/phrase-cli/package.nix
-+++ b/pkgs/by-name/ph/phrase-cli/package.nix
-@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
-     ln -s $out/bin/phrase-cli $out/bin/phrase
-   '';
+diff --git a/pkgs/by-name/py/pyroscope/package.nix b/pkgs/by-name/py/pyroscope/package.nix
+index 7a2033a8ff27..c0fafb83ef5e 100644
+--- a/pkgs/by-name/py/pyroscope/package.nix
++++ b/pkgs/by-name/py/pyroscope/package.nix
+@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
+     "-X=github.com/grafana/pyroscope/v2/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
+   ];
  
 +  __darwinAllowLocalNetworking = true;
 +
-   meta = {
-     homepage = "http://docs.phraseapp.com";
-     description = "PhraseApp API v2 Command Line Client";
+   # We're overriding the version in 'ldFlags', so we should check that the
+   # derivation 'version' string is found in 'pyroscope --version'.
+   nativeInstallCheckInputs = [ versionCheckHook ];

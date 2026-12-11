@@ -1,30 +1,17 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "Tenzer" <Tenzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.{changelog-d,dconf2nix}: Propagate maintainers
-Date: Fri, 27 Nov 2026 13:20:45 +0000
-Message-ID: <594070.rc4719894000@nixpkgs.nixlore.dev>
-In-Reply-To: <594070.patch.ff1d73e2a7b8@nixpkgs.nixlore.dev>
-References: <594070@nixpkgs.nixlore.dev> <594070.patch.ff1d73e2a7b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: 1.30.2 -> 1.31.0
+Date: Fri, 11 Dec 2026 13:13:06 +0000
+Message-ID: <577082.c7621596844@nixpkgs.nixlore.dev>
+In-Reply-To: <577082@nixpkgs.nixlore.dev>
+References: <577082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594070#discussion_r4719894000
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/577082#issuecomment-7621596844
+X-GitHub-Login: Tenzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261127132045.0WxzldHh8Up9fBgU59HjO4MrxCTfU4aXqHVrFHFIaG8@z>
 
-> diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
-> @@ -22,9 +22,13 @@ in
-> [...]
-> -  changelog-d = self.callPackage ../misc/haskell/changelog-d { };
-> +  changelog-d = haskellLib.overrideCabal (oldAttrs: {
-> +    maintainers = (oldAttrs.maintainers or [ ]) ++ [ lib.maintainers.roberth ];
-> +  }) (self.callPackage ../misc/haskell/changelog-d { });
->  
-> -  dconf2nix = self.callPackage ../tools/haskell/dconf2nix/dconf2nix.nix { };
-> +  dconf2nix = haskellLib.overrideCabal (oldAttrs: {
-> +    maintainers = (oldAttrs.maintainers or [ ]) ++ [ lib.maintainers.gvolpe ];
+> That was a pain to figure out, the CLI now enforces the [password requirements](https://github.com/FreshRSS/FreshRSS/blob/1.31.0/app/Models/FormAuth.php#L5-L23) (now in 1.31) but doesn't log out why it failed just that it failed. The code has a lovely [TODO](https://github.com/FreshRSS/FreshRSS/blob/1.31.0/cli/create-user.php#L88-L91) to someday tell you why it failed.
 
-I'm no longer the maintainer of this package, see: https://github.com/nix-community/dconf2nix/blob/dd1dacf17ed97be48d459e6c72524872fd0e6ab6/dconf2nix.cabal#L11
-
-cc @jtojnar
+I was hit by this when I upgraded to NixOS 26.11, because my password was longer than the newly imposted 72 character limit. Not great UX!

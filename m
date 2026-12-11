@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dekko: init at 0.4.1
-Date: Wed, 25 Mar 2026 21:37:48 +0000
-Message-ID: <369062.closed.1774474668@nixpkgs.nixlore.dev>
-In-Reply-To: <369062@nixpkgs.nixlore.dev>
-References: <369062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyln-proto: build against bitstring 4.4.0
+Date: Fri, 11 Dec 2026 22:04:33 +0000
+Message-ID: <601051.r6307344629@nixpkgs.nixlore.dev>
+In-Reply-To: <601051@nixpkgs.nixlore.dev>
+References: <601051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369062
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601051#pullrequestreview-6307344629
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: seberm <seberm@users.noreply.github.com>

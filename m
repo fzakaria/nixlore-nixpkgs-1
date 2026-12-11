@@ -1,51 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gemini-cli: remove invalid dontPatchElf attribute
-Date: Fri, 11 Dec 2026 22:31:26 +0000
-Message-ID: <601061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gemini-cli: remove invalid dontPatchElf attribute
+Date: Fri, 11 Dec 2026 22:31:27 +0000
+Message-ID: <601061.patch.15e66e86e7c5@nixpkgs.nixlore.dev>
+In-Reply-To: <601061@nixpkgs.nixlore.dev>
+References: <601061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601061/commits/15e66e86e7c513a3ccb5b988b274e3901efc69b6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- an instance of https://github.com/NixOS/nixpkgs/issues/532401: should have been `dontPatchELF`, hence has no effect as-is.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601061
-base-commit: cbf7ca16500c1af8e05b29cb3517bce409b588f8
+ pkgs/by-name/ge/gemini-cli/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/by-name/ge/gemini-cli/package.nix b/pkgs/by-name/ge/gemini-cli/package.nix
+index 2d9d3561760b..094e621edf8e 100644
+--- a/pkgs/by-name/ge/gemini-cli/package.nix
++++ b/pkgs/by-name/ge/gemini-cli/package.nix
+@@ -28,8 +28,6 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsHash = "sha256-Df1EVzKYWo5o2cvP3kFGcNKEuDu3fZno4OTKBe37IK8=";
+ 
+-  dontPatchElf = stdenv.hostPlatform.isDarwin;
+-
+   nativeBuildInputs = [
+     jq
+     pkg-config

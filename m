@@ -1,15 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: 0.44.0 -> 0.46.0
-Date: Fri, 11 Dec 2026 17:10:18 +0000
-Message-ID: <600301.c7628331201@nixpkgs.nixlore.dev>
-In-Reply-To: <600301@nixpkgs.nixlore.dev>
-References: <600301@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: removing deprecated gold linker from binutils
+Date: Fri, 11 Dec 2026 17:10:23 +0000
+Message-ID: <450815.c7628334618@nixpkgs.nixlore.dev>
+In-Reply-To: <450815@nixpkgs.nixlore.dev>
+References: <450815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600301#issuecomment-7628331201
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/450815#issuecomment-7628334618
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failing test calls `ps` on Darwin only, I'll see if I can get it to pass without disabling it.
+https://github.com/NixOS/nixpkgs/pull/595942 is merged to staging -- there are a few stragglers which use gold which I opened PRs for but otherwise I'll try to un-draft my "drop gold" PR this weekend.

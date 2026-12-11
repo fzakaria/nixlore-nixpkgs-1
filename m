@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/30] python3Packages.docling-ibm-models: 4.0.4 -> 4.0.5
-Date: Fri, 11 Dec 2026 14:38:23 +0000
-Message-ID: <600841.patch.7a04c4248f01@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/30] talosctl: 1.14.7 -> 1.14.8
+Date: Fri, 11 Dec 2026 14:38:24 +0000
+Message-ID: <600841.patch.9c4e7c53a836@nixpkgs.nixlore.dev>
 In-Reply-To: <600841@nixpkgs.nixlore.dev>
 References: <600841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841/commits/7a04c4248f010a24b8b8a25c6ef34e5e6f6d56cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841/commits/9c4e7c53a836ace677b0766db2e525027824459a
 X-GitHub-Login: otakutyrant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/docling-ibm-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/talosctl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
-index d86953e5b7b8..76fb356e85f3 100644
---- a/pkgs/development/python-modules/docling-ibm-models/default.nix
-+++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
+index 27f11d1bdb46..bb52d2d2d0cd 100644
+--- a/pkgs/by-name/ta/talosctl/package.nix
++++ b/pkgs/by-name/ta/talosctl/package.nix
+@@ -12,16 +12,16 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "docling-ibm-models";
--  version = "4.0.4";
-+  version = "4.0.5";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "talosctl";
+-  version = "1.14.7";
++  version = "1.14.8";
  
    src = fetchFromGitHub {
-     owner = "docling-project";
-     repo = "docling-ibm-models";
+     owner = "siderolabs";
+     repo = "talos";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ELMMnDGXPfq6S7EFwuHI2Zb9PnvcBrQcfAC8ek2VCJE=";
-+    hash = "sha256-k8TYpe5bkMtfgZ4UARokkO9XJZ/K45WJKJF0FZosRck=";
+-    hash = "sha256-Jf+wyrMXejK4gSsGJNMcCBnN9NjjPkvcx4q0YQ8fGC4=";
++    hash = "sha256-yqBc9gJVZm8LSK3v3yM4EBCyrZftYV3IE2NA0bgWwKo=";
    };
  
-   # No [build-system] table upstream, so it falls back to setuptools
+-  vendorHash = "sha256-jNii0LfgsVizzirRM2lByX4lXuGCORmnEahhLebq+Ow=";
++  vendorHash = "sha256-VvsVu9l/U4J9I1zgiEq/AN1tCWL+Ak9JCXTTtO3V+Po=";
+ 
+   postPatch = lib.optionalString withQemu ''
+     substituteInPlace pkg/provision/providers/qemu/arch.go \

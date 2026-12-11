@@ -1,90 +1,52 @@
-From: "kpbaks" <kristoffer.pbs@gmail.com>
+From: "Korny666" <Korny666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sjq: init at 0.4.1
-Date: Fri, 27 Nov 2026 08:59:37 +0000
-Message-ID: <594025.patch.d83c155cb969@nixpkgs.nixlore.dev>
-In-Reply-To: <594025@nixpkgs.nixlore.dev>
-References: <594025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mixing-station: 3.2.1 -> 3.3.0
+Date: Fri, 11 Dec 2026 19:33:36 +0000
+Message-ID: <600973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594025/commits/d83c155cb9697a2468f5b320ab52a2c757048db4
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600973
+X-GitHub-Login: Korny666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211193336.o93S8nkVMpVZq4lJthNiNuuH_lZcWXe2YdDY4RQp5vw@z>
 
-https://github.com/simdjson/sjq
+update mixing-station: 3.2.1 -> 3.3.0
 
-Assisted-by: nix-init
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/sj/sjq/package.nix | 62 +++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/sj/sjq/package.nix
-
-diff --git a/pkgs/by-name/sj/sjq/package.nix b/pkgs/by-name/sj/sjq/package.nix
-new file mode 100644
-index 000000000000..b91b9df1ceac
---- /dev/null
-+++ b/pkgs/by-name/sj/sjq/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  simdjson,
-+  python3,
-+  jq,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sjq";
-+  version = "0.4.1";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "simdjson";
-+    repo = "sjq";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-O+dKEj9sJGsAWLBL9ssFBhRcz2x6eR4o9WO3GWoXUzQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+  ];
-+
-+  buildInputs = [
-+    simdjson
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "SJQ_SYSTEM_SIMDJSON" true)
-+  ];
-+
-+  nativeCheckInputs = [
-+    python3
-+    jq
-+  ];
-+  doCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast JSON processing from the command line with simdjson";
-+    homepage = "https://simdjson.github.io/sjq/";
-+    downloadPage = "https://github.com/simdjson/sjq";
-+    changelog = "https://github.com/simdjson/sjq/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ kpbaks ];
-+    mainProgram = "sjq";
-+    platforms = lib.platforms.all;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/600973
+base-commit: 11a9e709ce08e467dd3cd08588a2e18c71d00a58

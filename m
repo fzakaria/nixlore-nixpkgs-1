@@ -1,60 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tayga: introduce RFC42 settings option
-Date: Wed, 25 Nov 2026 07:28:35 +0000
-Message-ID: <591242.rc4691686989@nixpkgs.nixlore.dev>
-In-Reply-To: <591242.patch.afb481bead82@nixpkgs.nixlore.dev>
-References: <591242@nixpkgs.nixlore.dev> <591242.patch.afb481bead82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101056
+Date: Fri, 11 Dec 2026 11:28:05 +0000
+Message-ID: <599792.c7618927563@nixpkgs.nixlore.dev>
+In-Reply-To: <599792@nixpkgs.nixlore.dev>
+References: <599792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591242#discussion_r4691686989
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599792#issuecomment-7618927563
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261125072835.9vHrVdLmSZ4outC55UdYuBQRUJaER71dRNWDkyFtUd0@z>
+Message-ID: <20261211112805.OsPiyhLM3srNvASEnoMffeePcW9jBkdaRMWobh7oR_4@z>
 
-> diff --git a/nixos/modules/services/networking/tayga.nix b/nixos/modules/services/networking/tayga.nix
-> @@ -12,24 +12,26 @@ let
-> [...]
-> -    ${optionalString (cfg.ipv6.address != null) "ipv6-addr ${cfg.ipv6.address}"}
-> -
-> -    prefix ${strAddr cfg.ipv6.pool}
-> -    dynamic-pool ${strAddr cfg.ipv4.pool}
-> -    data-dir ${cfg.dataDir}
-> -
-> -    ${concatStringsSep "\n" (mapAttrsToList (ipv4: ipv6: "map " + ipv4 + " " + ipv6) cfg.mappings)}
-> +  renderValue =
+Accidentally broke the branch history and the PR got closed, I'll open a new one
 
-I think you could use one of the `pkgs.formats`. Try something like this:
-```nix
-with import <nixpkgs> { };
+----
 
-let
+Since I made this PR, Discord has officially released Discord Phoenix for Nitro users _(and new/eligible accounts can currently claim free Nitro trial)_, so this PR should now be testable by everyone
 
-  taygaConf = pkgs.formats.keyValue {
-    listsAsDuplicateKeys = true;
-    mkKeyValue = lib.generators.mkKeyValueDefault {
-      mkValueString =
-        v:
-        if v == true then
-          "yes"
-        else if v == false then
-          "no"
-        else
-          lib.generators.mkValueStringDefault { } v;
-    } " ";
-  };
+> If I were you, I would propose an update to the discord and mark it as draft. Until it becomes public
 
-in
+I thought about adding it on top of the main `discord` package, but I'm still not too sure about it. I think it might be better to hold off until it becomes stable and the de jure main client, and then make the Electron one optional or entirely deprecated if Discord drops it
 
-taygaConf.generate "tayga.conf" {
-  tun-device = "nat64";
-  ipv4-addr = "192.168.255.1";
-  wkpf-strict = false;
-  map = [
-    "192.168.5.42 2001:db8:1:4444::1"
-    "192.168.5.43 2001:db8:1:4444::2"
-    "192.168.255.2 2001:db8:1:569::143"
-  ];
-}
-```
+> I would even suggest **converting this pr into pr with an update** and would remove the mention of the patcher
+
+I'm not sure what you mean by that first part, and I'm also not sure why mentioning the patcher is a problem. I think it would only be an issue if I were to bundle it here with Discord Phoenix _(which I don't)_, and now it's practically a dead project anyway

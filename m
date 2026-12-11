@@ -1,39 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] exploitdb: 2026-12-06 -> 2026-12-09
-Date: Fri, 11 Dec 2026 15:52:30 +0000
-Message-ID: <600860.patch.a515932aa001@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] cnspec: 14.17.0 -> 14.20.1
+Date: Fri, 11 Dec 2026 15:52:31 +0000
+Message-ID: <600860.patch.32766b6aff4f@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/a515932aa001fa50bef2a5e472a044a64cff2848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/32766b6aff4f1fd98c1b5fecee6d21f198de8b27
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-12-06...2026-12-09
----
- pkgs/by-name/ex/exploitdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/mondoohq/cnspec/compare/v14.17.0...v14.20.1
 
-diff --git a/pkgs/by-name/ex/exploitdb/package.nix b/pkgs/by-name/ex/exploitdb/package.nix
-index 4d1893348636..4b035f5ffe93 100644
---- a/pkgs/by-name/ex/exploitdb/package.nix
-+++ b/pkgs/by-name/ex/exploitdb/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "exploitdb";
--  version = "2026-12-06";
-+  version = "2026-12-09";
+Changelog: https://github.com/mondoohq/cnspec/releases/tag/v14.20.1
+---
+ pkgs/by-name/cn/cnspec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
+index fedf01439c20..1f8089f7f339 100644
+--- a/pkgs/by-name/cn/cnspec/package.nix
++++ b/pkgs/by-name/cn/cnspec/package.nix
+@@ -9,18 +9,18 @@
  
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     tag = finalAttrs.version;
--    hash = "sha256-17jQyZ+mZDlQ5LqVtmtpgou4Z6AuGx5LMsjPE0zFVHU=";
-+    hash = "sha256-5otl+X1vp9BNZldHmTAATKdnqHDdOCUClR/RCnlnDFM=";
+ buildGo127Module (finalAttrs: {
+   pname = "cnspec";
+-  version = "14.17.0";
++  version = "14.20.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mondoohq";
+     repo = "cnspec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-utd3amwczzLleVu4gLT2yQDhlau6LrehhQlOhRTmJQY=";
++    hash = "sha256-BfWIGLXfKdU2YMVaeuXrgXh3wKenw7ff6fPDbc++fOI=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-8bcTH53y4pal60hKbcyzYMxqJCgweU7SrrzTOKhgMVE=";
++  vendorHash = "sha256-IRmdfLO49v7B16EqUwQbaCVQB50uBVpaMPgQfqR+Iio=";
+ 
+   subPackages = [ "apps/cnspec" ];
+ 

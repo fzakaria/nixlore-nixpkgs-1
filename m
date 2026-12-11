@@ -1,40 +1,55 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] sacrifice: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:23:54 +0000
-Message-ID: <601010.patch.d820ea6933e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] sherpa: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:23:55 +0000
+Message-ID: <601010.patch.2c867e69a912@nixpkgs.nixlore.dev>
 In-Reply-To: <601010@nixpkgs.nixlore.dev>
 References: <601010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010/commits/d820ea6933e46b06081b880dc12e7a321515a65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601010/commits/2c867e69a912e2176209efad382e40bdf31bf837
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/sacrifice/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/sh/sherpa/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/sa/sacrifice/package.nix b/pkgs/by-name/sa/sacrifice/package.nix
-index 08284533a678..0fc90728cf1e 100644
---- a/pkgs/by-name/sa/sacrifice/package.nix
-+++ b/pkgs/by-name/sa/sacrifice/package.nix
-@@ -18,6 +18,9 @@ stdenv.mkDerivation {
-     sha256 = "10bvpq63kmszy1habydwncm0j1dgvam0fkrmvkgbkvf804dcjp6g";
-   };
+diff --git a/pkgs/by-name/sh/sherpa/package.nix b/pkgs/by-name/sh/sherpa/package.nix
+index a46a794617b0..a8c7252873f1 100644
+--- a/pkgs/by-name/sh/sherpa/package.nix
++++ b/pkgs/by-name/sh/sherpa/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
++  bashNonInteractive,
+   cmake,
+   gfortran,
+   libzip,
+@@ -24,12 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -i -e '/sys\/sysctl.h/d' ATOOLS/Org/Run_Parameter.C
+   '';
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   buildInputs = [
-     boost
-     hepmc2
-@@ -41,6 +44,7 @@ stdenv.mkDerivation {
-   configureFlags = [
-     "--with-HepMC=${hepmc2}"
-     "--with-pythia=${pythia}"
-+    "--with-LHAPDF=${lhapdf}"
+   nativeBuildInputs = [
+     cmake
+     gfortran
    ];
  
-   postInstall =
+   buildInputs = [
++    bashNonInteractive # Shebangs of installed scripts
+     libzip
+     lhapdf
+   ];
+@@ -38,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Needed to initialize a valid SHERPA_LIBRARY_PATH
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     (lib.cmakeFeature "CMAKE_INSTALL_NAME_DIR" "${placeholder "out"}/lib/SHERPA-MC")
++    (lib.cmakeFeature "LHAPDF_CONFIG_EXE" (lib.getExe' lhapdf "lhapdf-config"))
+   ];
+ 
+   passthru.tests.version = testers.testVersion {

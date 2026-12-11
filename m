@@ -1,75 +1,59 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dnsmasq 2.93 Signal Handler Race Condition in DNSSEC TCP Child Pipe
-Date: Fri, 11 Dec 2026 16:06:50 +0000
-Message-ID: <600887@nixpkgs.nixlore.dev>
+Subject: Rsyslog: rsyslog7: rsyslog: template option.json/sql/stdsql disclose memory for messages containing a nul byte
+Date: Fri, 11 Dec 2026 16:06:52 +0000
+Message-ID: <600888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600888
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3976)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-3977)
 
-## [CVE-2026-149676](https://tracker.security.nixos.org/suggestions/by-id/92076) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-149676))
+## [CVE-2026-146712](https://tracker.security.nixos.org/suggestions/by-id/92137) ([NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-146712))
 
-**9.2 CRITICAL** | CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**dnsmasq 2.93 Signal Handler Race Condition in DNSSEC TCP Child Pipe**
-dnsmasq 2.93 contains a signal handler race condition that allows remote attackers to corrupt memory by interleaving PIPE_OP_KILLED messages with child-to-parent pipe data during DNSSEC TCP validation. Attackers controlling an authoritative DNS server can stall TCP exchanges past CHILD_LIFETIME so cache_recv_insert() parses packet bytes as framing, poisoning the cache and enabling code execution as the dnsmasq user.
+**Rsyslog: rsyslog7: rsyslog: template option.json/sql/stdsql disclose memory for messages containing a nul byte**
+A flaw was found in rsyslog. An attacker capable of submitting log inputs containing null bytes can trigger an out-of-bounds memory read when template-level escaping options are enabled. This issue occurs because the template processor incorrectly handles null bytes, reading past the string boundary and appending internal process memory to output log records. As a result, an attacker with access to the log destination can view sensitive process heap memory, leading to information disclosure.
 
 ### References
 
-- https://thekelleys.org.uk/gitweb/?p=dnsmasq.git%3Ba=blob%3Bf=src/cache.c%3Bhb=v2.93#l986 (`technical-description`)
-- https://thekelleys.org.uk/gitweb/?p=dnsmasq.git%3Ba=blob%3Bf=src/dnsmasq.c%3Bhb=v2.93#l1357 (`technical-description`)
-- https://thekelleys.org.uk/gitweb/?p=dnsmasq.git%3Ba=commit%3Bh=295d5467055ecdbad118748fde788c13d2966887 (`patch`)
-- https://thekelleys.org.uk/gitweb/?p=dnsmasq.git%3Ba=commit%3Bh=c090f1d17b280c98630914334d341a2fa3318117 (`technical-description`)
-- [VulnCheck Advisory: dnsmasq 2.93 Signal Handler Race Condition in DNSSEC TCP Child Pipe](https://www.vulncheck.com/advisories/dnsmasq-2.93-signal-handler-race-condition-in-dnssec-tcp-child-pipe) (`third-party-advisory`)
+- [RHBZ#2591216](https://bugzilla.redhat.com/show_bug.cgi?id=2591216) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://access.redhat.com/security/cve/CVE-2026-146712 (`x_refsource_REDHAT`, `vdb-entry`)
+- http://www.openwall.com/lists/oss-security/2026/12/08/6
+- http://www.openwall.com/lists/oss-security/2026/12/08/12
+- https://github.com/rsyslog/rsyslog/security/advisories/GHSA-qr2x-3mj6-4rwf
 
 ## Affected packages
 
-- `dnsmasq` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+dnsmasq+in%3Atitle))
-  - 2.93@master
-  - 2.93@release-26.05
-  - 2.93@release-26.11
-
-## Affected package maintainers
-
-@fpletz
+- `rsyslog` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rsyslog+in%3Atitle))
+  - 8.2610.0@master
+  - 8.2610.0@release-26.05
+  - 8.2610.0@release-26.11
+- `rsyslog-light` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rsyslog-light+in%3Atitle))
+  - 8.2610.0@master
+  - 8.2610.0@release-26.05
+  - 8.2610.0@release-26.11
 
 # Next steps
 
@@ -77,4 +61,4 @@ dnsmasq 2.93 contains a signal handler race condition that allows remote attacke
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/600887
+GitHub: https://github.com/NixOS/nixpkgs/issues/600888

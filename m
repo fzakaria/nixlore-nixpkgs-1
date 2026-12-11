@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmpd: 0.19.0 -> 0.19.1
-Date: Fri, 11 Dec 2026 17:09:48 +0000
-Message-ID: <600451.c7628314570@nixpkgs.nixlore.dev>
-In-Reply-To: <600451@nixpkgs.nixlore.dev>
-References: <600451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circleci-cli: 1.20.0 -> 1.23.0
+Date: Fri, 11 Dec 2026 17:09:49 +0000
+Message-ID: <600693.c7628315135@nixpkgs.nixlore.dev>
+In-Reply-To: <600693@nixpkgs.nixlore.dev>
+References: <600693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600451#issuecomment-7628314570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600693#issuecomment-7628315135
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@savyajha wants to merge this PR.
+@stig wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: savyajha is a maintainer of all touched packages on the master branch.
+- :white_check_mark: stig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: stig is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

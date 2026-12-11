@@ -1,18 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zabbix60.*: Drop
-Date: Tue, 24 Nov 2026 14:16:21 +0000
-Message-ID: <591252.c7134108412@nixpkgs.nixlore.dev>
+Date: Fri, 11 Dec 2026 08:20:36 +0000
+Message-ID: <591252.c7614448776@nixpkgs.nixlore.dev>
 In-Reply-To: <591252@nixpkgs.nixlore.dev>
 References: <591252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591252#issuecomment-7134108412
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591252#issuecomment-7614448776
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261124141621.mOzJcgHMvfbHJSFO5iC7WpXT7Hsvh3rQ7bDo1XdP1TE@z>
+Message-ID: <20261211082036.UTCWO1J1hWEapOp0dpMG9PzUq4YUfrwnAzDhCmjZ3Qg@z>
 
-> Unless these packages are not maintained right now, there's not a huge reason to drop ahead of time.
-
-is that something that changed recently? generally `nixpkgs` maintainers aggressively drop software which will be EOL during a release, and the security team has definitely supported such a policy... :thinking:
+I think we can drop it, at least it will prompt users to migrate before it is really EOL.

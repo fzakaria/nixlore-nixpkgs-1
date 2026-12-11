@@ -1,53 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomi: 1.13.0 -> 1.14.1
-Date: Fri, 11 Dec 2026 12:23:22 +0000
-Message-ID: <600767.patch.8c0b3dbdbfae@nixpkgs.nixlore.dev>
-In-Reply-To: <600767@nixpkgs.nixlore.dev>
-References: <600767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.14.7 -> 1.14.8
+Date: Fri, 11 Dec 2026 12:24:02 +0000
+Message-ID: <599968.c7620323980@nixpkgs.nixlore.dev>
+In-Reply-To: <599968@nixpkgs.nixlore.dev>
+References: <599968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600767/commits/8c0b3dbdbfae495abbc0ec56f5dd26b6c578498c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599968#issuecomment-7620323980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomi/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@johanot wants to merge this PR.
 
-diff --git a/pkgs/by-name/go/gomi/package.nix b/pkgs/by-name/go/gomi/package.nix
-index 136774c8da30..70ed3a91c9cc 100644
---- a/pkgs/by-name/go/gomi/package.nix
-+++ b/pkgs/by-name/go/gomi/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomi";
--  version = "1.13.0";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "babarot";
-     repo = "gomi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iJidB0NX0bifGsh8q7HM5J2mOP9/1OU5H8c8wP+vnI8=";
-+    hash = "sha256-sf4zjyagdgo39rVXqGn7YvVP3SBbtwTX1dc47eWZpv8=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -24,12 +24,12 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-V2K9N7lbQuhk2bbRO0rGr3D/EV5Z34u2N8qbW4OhfwI=";
-+  vendorHash = "sha256-NkrLUwxk57WsF9vWZqMFDX6DeBOA7gkNEIdFMsW1Iy0=";
- 
-   subPackages = [ "." ];
- 
-   # Add version information fetched from the repository to ldflags.
--  # https://github.com/babarot/gomi/blob/v1.13.0/.goreleaser.yaml#L20-L22
-+  # https://github.com/babarot/gomi/blob/v1.14.1/.goreleaser.yaml#L20-L22
-   ldflags = [
-     "-X main.version=v${finalAttrs.version}"
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: johanot is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: johanot is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

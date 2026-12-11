@@ -1,12 +1,12 @@
 From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] nixos/mautrix-telegram: guard legacy database upgrades
-Date: Fri, 11 Dec 2026 22:12:58 +0000
-Message-ID: <601053.patch.997424b5a5ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] nixos/mautrix: document hardening upgrade requirements
+Date: Fri, 11 Dec 2026 22:12:59 +0000
+Message-ID: <601053.patch.7efd560f0df2@nixpkgs.nixlore.dev>
 In-Reply-To: <601053@nixpkgs.nixlore.dev>
 References: <601053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601053/commits/997424b5a5ab0b4764353c97264102905330dbbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601053/commits/7efd560f0df24ea82cad689c36f1d0666cb8ff5b
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,205 +16,46 @@ Assisted-by: opencode (GPT-6.1 Sol)
 Assisted-by: Antigravity (Gemini 4 Neon)
 Assisted-by: OpenCode (GPT-6.2 Sol)
 ---
- .../services/matrix/mautrix/telegram.md       |   7 +-
- .../services/matrix/mautrix/telegram.nix      | 143 +++++++++++-------
- nixos/tests/matrix/mautrix.nix                |  12 ++
- 3 files changed, 104 insertions(+), 58 deletions(-)
+ .../manual/release-notes/rl-2705.section.md   | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/matrix/mautrix/telegram.md b/nixos/modules/services/matrix/mautrix/telegram.md
-index 9bc1f60e0862..fa13211687bc 100644
---- a/nixos/modules/services/matrix/mautrix/telegram.md
-+++ b/nixos/modules/services/matrix/mautrix/telegram.md
-@@ -32,9 +32,10 @@ Go releases starting with 26.10 cannot migrate the Python database.
- 
- Port the migrated settings to NixOS: use `settings.network` for MTProto
- credentials and `settings.database` for the database connection. Preserve the
--original encryption pickle key if encryption was enabled. The Go module uses
--`config.yaml`, not the old `config.json`. Archive the old configuration
--securely after verifying the migration; moving it does not migrate the database.
-+original encryption pickle key if encryption was enabled. Archive the old
-+`config.json` outside the bridge's data directory after verifying the migration;
-+the module refuses to start the Go bridge while that file remains. Moving the
-+file alone does not migrate the database.
- 
- Existing Telegram and Matrix messages are not erased by migration. In a
- multi-user bridge, only one user keeps the original portal for a Telegram group
-diff --git a/nixos/modules/services/matrix/mautrix/telegram.nix b/nixos/modules/services/matrix/mautrix/telegram.nix
-index 777bdae23008..e09ba19a286a 100644
---- a/nixos/modules/services/matrix/mautrix/telegram.nix
-+++ b/nixos/modules/services/matrix/mautrix/telegram.nix
-@@ -6,64 +6,97 @@
- }:
- let
-   common = import ./common.nix { inherit lib pkgs; };
-+  cfg = config.services.mautrix-telegram;
- in
--common.mkBridge {
--  nixosConfig = config;
--  name = "telegram";
--  description = "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
--  extraPackages = [ pkgs.lottieconverter ];
--  defaultSettings = {
--    network.displayname_template = "{{ if .Deleted }}Deleted account {{ .UserID }}{{ else }}{{ .FullName }}{{ end }}";
--    bridge = {
--      command_prefix = "!tg";
--      relay.enabled = true;
--      permissions."*" = "relay";
--    };
--    appservice = {
--      port = 29317;
--      id = "telegram";
--      bot = {
--        username = "telegrambot";
--        displayname = "Telegram Bridge Bot";
--      };
--      username_template = "telegram_{{.}}";
--    };
--  };
--  settingsDescription = ''
--    {file}`config.yaml` configuration as a Nix attribute set.
--    Configuration options should match those described in the example configuration.
--    Get an example configuration by executing `mautrix-telegram -c example.yaml --generate-example-config`.
--    Secret tokens (including MTProto API credentials `network.api_id` and `network.api_hash`)
--    should be specified using {option}`environmentFiles` instead of this world-readable
--    attribute set. Reference the API ID with `json::$TELEGRAM_API_ID` to read
--    it as an integer, and the API hash with `$TELEGRAM_API_HASH` to keep it a string.
--  '';
--  settingsExample = lib.literalExpression ''
--    {
--      homeserver = {
--        address = "http://localhost:8008";
--        domain = "example.com";
--      };
--      bridge.permissions = {
--        "example.com" = "user";
--        "@admin:example.com" = "admin";
-+{
-+  imports = [
-+    (common.mkBridge {
-+      nixosConfig = config;
-+      name = "telegram";
-+      description = "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
-+      extraPackages = [ pkgs.lottieconverter ];
-+      extraAssertions = [
-+        {
-+          assertion =
-+            !(cfg.settings ? telegram)
-+            && !(cfg.settings ? bridge.relaybot)
-+            && !(builtins.isString (cfg.settings.appservice.database or null));
-+          message = ''
-+            services.mautrix-telegram.settings still contains Python bridge options
-+            (telegram, bridge.relaybot, or a string appservice.database). Migrate the
-+            database with mautrix-telegram 26.04–26.09 before starting 26.11 and
-+            configure the Go bridge using network and database.{type,uri}.
-+          '';
-+        }
-+      ];
-+      defaultSettings = {
-+        network.displayname_template = "{{ if .Deleted }}Deleted account {{ .UserID }}{{ else }}{{ .FullName }}{{ end }}";
-+        bridge = {
-+          command_prefix = "!tg";
-+          relay.enabled = true;
-+          permissions."*" = "relay";
-+        };
-+        appservice = {
-+          port = 29317;
-+          id = "telegram";
-+          bot = {
-+            username = "telegrambot";
-+            displayname = "Telegram Bridge Bot";
-+          };
-+          username_template = "telegram_{{.}}";
-+        };
-       };
--      network = {
--        api_id = "json::$TELEGRAM_API_ID";
--        api_hash = "$TELEGRAM_API_HASH";
-+      settingsDescription = ''
-+        {file}`config.yaml` configuration as a Nix attribute set.
-+        Configuration options should match those described in the example configuration.
-+        Get an example configuration by executing `mautrix-telegram -c example.yaml --generate-example-config`.
-+        Secret tokens (including MTProto API credentials `network.api_id` and `network.api_hash`)
-+        should be specified using {option}`environmentFiles` instead of this world-readable
-+        attribute set. Reference the API ID with `json::$TELEGRAM_API_ID` to read
-+        it as an integer, and the API hash with `$TELEGRAM_API_HASH` to keep it a string.
-+      '';
-+      settingsExample = lib.literalExpression ''
-+        {
-+          homeserver = {
-+            address = "http://localhost:8008";
-+            domain = "example.com";
-+          };
-+          bridge.permissions = {
-+            "example.com" = "user";
-+            "@admin:example.com" = "admin";
-+          };
-+          network = {
-+            api_id = "json::$TELEGRAM_API_ID";
-+            api_hash = "$TELEGRAM_API_HASH";
-+          };
-+        }
-+      '';
-+      settingsDefaultText = lib.literalMD ''
-+        Default `sqlite3-fk-wal` database under `dataDir`, appservice listening on
-+        `127.0.0.1:29317` (`http://127.0.0.1:<port>`), stdout logging, and
-+        `bridge.permissions."*" = "relay"`.
-+      '';
-+      meta = {
-+        doc = ./telegram.md;
-+        maintainers = with lib.maintainers; [
-+          eymeric
-+          euxane
-+          vskilet
-+        ];
-       };
--    }
--  '';
--  settingsDefaultText = lib.literalMD ''
--    Default `sqlite3-fk-wal` database under `dataDir`, appservice listening on
--    `127.0.0.1:29317` (`http://127.0.0.1:<port>`), stdout logging, and
--    `bridge.permissions."*" = "relay"`.
--  '';
--  meta = {
--    doc = ./telegram.md;
--    maintainers = with lib.maintainers; [
--      euxane
--      vskilet
-+    })
-+  ];
+diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
+index c264f81884e9..d6e47c03e6e7 100644
+--- a/nixos/doc/manual/release-notes/rl-2705.section.md
++++ b/nixos/doc/manual/release-notes/rl-2705.section.md
+@@ -44,14 +44,30 @@
+   (`$VAR`, `${VAR}`, `$$` escaping, `json::` values, and
+   `MAUTRIX_<BRIDGE>_BRIDGE_LOGIN_SHARED_SECRET` / `MAUTRIX_BRIDGE_LOGIN_SHARED_SECRET`).
+   - `environmentFile` is deprecated in favor of `environmentFiles` (existing configs continue to work with a warning).
++    These files are loaded only by the registration service unless you opt into the Go bridge's native environment overrides with `settings.env_config_prefix`. The daemon still receives substituted settings through its runtime configuration file. Move any unrelated daemon environment variables to the daemon's systemd configuration.
++  - An explicit `settings.bridge.permissions` replaces the module's default permissions. If you previously added individual users or domains and also want relay access for everyone else, include `"*" = "relay";` explicitly.
+   - Secret substitution now fails if a referenced `$VAR` or `${VAR}` environment variable is unset (previously `envsubst` replaced unset variables with an empty string), and `$$` now expands to a literal `$`.
++    Substitution applies to string values, not attribute names: replace any variables in keys (such as a homeserver domain in a permissions map) with their actual names. Only `json::` in the configuration template requests JSON parsing; a secret that starts with those characters remains a string.
+   - Registrations now live under `/var/lib/mautrix-registrations/<service>/`. Local Synapse registration follows the new path automatically. If you copy registrations to another homeserver, update your source path to the bridge's `registrationFile`. The registration service imports existing tokens and the sender localpart on first start. Include the new directory in backups.
+   - Synapse gets read access to the registration rather than membership in the bridge's data group. Bridge services run with `UMask = "0077"` for new files; permissions on existing databases are unchanged. Registrations default to `rate_limited = false`, configurable via `rateLimited`.
+-  - The default advertised appservice address uses a loopback IP instead of `localhost` for the default listeners. Meta now binds `127.0.0.1` instead of `localhost`. Telegram now listens on `127.0.0.1:29317` instead of `0.0.0.0:8080`; update reverse proxies or override the listener if the homeserver runs on another host.
+-  - For `services.mautrix-signal` and `services.mautrix-whatsapp`, `settings.homeserver.address` no longer defaults to `http://localhost:8448`; it is auto-detected from a local Synapse or Conduit service and must otherwise be set explicitly.
+-  - For `services.mautrix-signal`, SQLite databases now use `sqlite3-fk-wal` by default (enabling WAL mode and foreign key enforcement).
+-  - For `services.mautrix-meta`, each instance now runs with its own group (`mautrix-meta-<name>`) instead of the shared `mautrix-meta` group, and `dataDir` now defaults to an absolute path (`/var/lib/mautrix-meta-<name>`, with relative paths deprecated).
+-  - Before enabling `services.mautrix-telegram` with an existing Python bridge database, migrate it with an intermediate Go release. The packaged Go bridge (26.11) cannot migrate it directly. Update the old Python settings (`telegram`, `bridge.relaybot`, and string `appservice.database`) to the Go schema. See [Migrate from the Python bridge](#module-services-mautrix-telegram-migrate) for the setup and migration steps.
++  - All five bridges now bind `127.0.0.1` by default. Discord, Signal and WhatsApp previously listened on wildcard addresses; Telegram also changes port from `8080` to `29317`. If the homeserver or reverse proxy is on another host, explicitly set `settings.appservice.hostname` to a reachable interface and `settings.appservice.address` to the URL the homeserver should use.
++  - For `services.mautrix-signal` and `services.mautrix-whatsapp`, `settings.homeserver.address` no longer defaults to `http://localhost:8448`. The modules detect a local Conduit address or a single loopback HTTP client endpoint on a workerless Synapse. For worker deployments, TLS-only or UNIX-socket-only listeners, or multiple candidate endpoints, set the homeserver client API URL explicitly.
++  - For `services.mautrix-signal`, the default database type is now spelled `sqlite3-fk-wal`. The packaged bridge already normalized `sqlite3` to this value; no database conversion is needed for this change.
++  - If you set a custom `dataDir`, provision a dedicated directory owned by the bridge user before starting the service. The module creates only the default state directory; it no longer changes ownership or permissions of a custom path. Do not share or nest data directories between bridges.
 +
-+  # The old NixOS module generated this file for SQLite and PostgreSQL alike.
-+  # Do not open the database to determine whether the operator migrated it.
-+  systemd.services.mautrix-telegram = lib.mkIf cfg.enable {
-+    serviceConfig.ExecCondition = [
-+      (pkgs.writeShellScript "mautrix-telegram-check-migration" ''
-+        if [ -e config.json ]; then
-+          echo "Found legacy $PWD/config.json. Back up the bridge and migrate the Python database using mautrix-telegram 26.04–26.09. After verifying the migration, archive config.json outside the data directory and start the service again." >&2
-+          exit 1
-+        fi
-+      '')
-     ];
-   };
- }
-diff --git a/nixos/tests/matrix/mautrix.nix b/nixos/tests/matrix/mautrix.nix
-index 2c7d163b6dc6..5bd49a6d2594 100644
---- a/nixos/tests/matrix/mautrix.nix
-+++ b/nixos/tests/matrix/mautrix.nix
-@@ -246,5 +246,17 @@ in
-           assert ping_status(bridge_ping, hs_token) == "200"
-           assert ping_status(bridge_ping, old_hs) in ("401", "403")
-     ''
-+    + lib.optionalString (bridgeType == "telegram") ''
++- **Before upgrading an encrypted Mautrix-Meta instance**, configure its existing
++  `settings.encryption.pickle_key`. If the instance used the old module default,
++  that value is `mautrix.bridge.e2ee`. New instances need their own persistent
++  key. See the [Mautrix-Meta module](#module-services-mautrix-meta).
++  Each instance now runs with its own group (`mautrix-meta-<name>`) instead of
++  the shared `mautrix-meta` group. `dataDir` now defaults to an absolute path
++  (`/var/lib/mautrix-meta-<name>`); relative paths are deprecated.
 +
-+      with subtest("a legacy NixOS installation is stopped before opening the database"):
-+          machine.succeed("systemctl stop ${unit}.service")
-+          before = machine.succeed("sha256sum ${dataDir}/${unit}.db")
-+          machine.succeed("install -m0600 -o ${unit} /dev/null ${dataDir}/config.json")
-+          machine.succeed("systemctl start ${unit}.service")
-+          assert machine.succeed("systemctl show -p Result --value ${unit}.service").strip() == "exec-condition"
-+          assert machine.succeed("sha256sum ${dataDir}/${unit}.db") == before
-+          # A migrated DB with the old config archived starts normally.
-+          machine.succeed("mv ${dataDir}/config.json /root/ && systemctl start ${unit}.service")
-+          ping_bridge()
-     '';
- }
++- **Before upgrading the Python Mautrix-Telegram bridge**, migrate its database
++  with an intermediate Go release. The packaged Go bridge (26.11) cannot
++  migrate the Python database directly. Update the settings to the Go schema
++  and archive the old `config.json` only after verifying the migration. See
++  [Migrate from the Python bridge](#module-services-mautrix-telegram-migrate).
+ 
+ ## Other Notable Changes {#sec-release-27.05-notable-changes}
+ 

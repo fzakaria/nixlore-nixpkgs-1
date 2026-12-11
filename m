@@ -1,53 +1,61 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shellhub-agent: 0.32.0 -> 0.32.2
-Date: Fri, 11 Dec 2026 01:16:44 +0000
-Message-ID: <600576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] robotframework-tidy: disable test broken by click 8.5 message change
+Date: Fri, 11 Dec 2026 12:20:18 +0000
+Message-ID: <600765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600765
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211011644.CwyuoIKr2yBcpGXxbwIY8L8kX8_IEaqaKeBZvzqbXPA@z>
+Message-ID: <20261211122018.64yX4_lYJKOhI9E3SqN3-ZvfZHFc6WzIh9N9SCZ1bAY@z>
 
-Update shellhub-agent from 0.32.0 to 0.32.2.
+click 8.5 changed the `NoSuchOption` message from `No such option: x` to `No such option 'x'.`. `test_read_invalid_option_config` asserts the old text, so the check phase fails on master and release-26.11:
 
-Changelog: https://github.com/shellhub-io/shellhub/releases/tag/v0.32.1, https://github.com/shellhub-io/shellhub/releases/tag/v0.32.2
-Diff: https://github.com/shellhub-io/shellhub/compare/v0.32.0...v0.32.2
+- https://hydra.nixos.org/job/nixpkgs/unstable/robotframework-tidy.x86_64-linux
+- https://hydra.nixos.org/job/nixos/release-26.11/nixpkgs.robotframework-tidy.x86_64-linux
 
-Agent changes are fixes only:
-- v0.32.1: on a redirect, the agent does not send its device token to another hostname, over a protocol downgrade, or after the third redirect (shellhub-io/shellhub#8125).
-- v0.32.1: when an SSH connection closes, the agent kills the whole process group of the session (shellhub-io/shellhub#8136).
-- v0.32.2: one keepalive loop per SSH connection; `KEEPALIVE_INTERVAL=0` no longer crashes the agent (shellhub-io/shellhub#8163).
+The option validation still works; only the asserted text is different. Upstream has no newer release than 4.18.0.
 
-The breaking items in the v0.32.1 notes (`/mcp` auth, `PATCH /api/devices/{uid}` removal) are server API changes and do not apply to the agent. Thus this is safe to backport to release-26.11.
+The cherry-pick applies cleanly on release-26.11 and builds there, as click is 8.5.1 on both branches.
 
-A new test (`TestDisconnect_KillsTheCommandsBackgroundChildren`) runs `sleep` and `mv` in the session shell. `preCheck` points them to `coreutils`, as for the other host mode tests, so all tests run.
+This change was prepared with AI assistance (Claude Code) and reviewed by me. Tested on x86_64-linux only.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. The commit has an `Assisted-by:` trailer.
-- Built on platform (tested on x86_64-linux only):
+- [x] Follows the [automation/AI policy].
+- Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600576
-base-commit: cb8c685a3fb996c5dbe6617188db196dd5889af9
+GitHub: https://github.com/NixOS/nixpkgs/pull/600765
+base-commit: 20bad45cbee654cf130ad9d175b7c6f80eea99d7

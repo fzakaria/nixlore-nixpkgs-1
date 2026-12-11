@@ -1,27 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] binutils: remove gold
-Date: Fri, 04 Dec 2026 21:12:46 +0000
-Message-ID: <597660.r6196908022@nixpkgs.nixlore.dev>
-In-Reply-To: <597660@nixpkgs.nixlore.dev>
-References: <597660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-lpmd: 0.1.0-unstable-2026-09-23 -> 0.1.1
+Date: Fri, 11 Dec 2026 14:05:48 +0000
+Message-ID: <600612.r6300002788@nixpkgs.nixlore.dev>
+In-Reply-To: <600612@nixpkgs.nixlore.dev>
+References: <600612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660#pullrequestreview-6196908022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612#pullrequestreview-6300002788
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204211246.upDY987JHPulQj2xqitnVRuinaQpiZu5eCJ3AqZkQzg@z>
+Message-ID: <20261211140548.mNw71waXGHqFOBCQ7YHQEo7D2-xoWyx_vVSkkmrQGas@z>
 
-Thanks for contributing to the documentation.
+Changes requested.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Thanks for the quick update!
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
-
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Some further adaptation might be needed.
+```
+diff --git a/nixos/modules/services/hardware/intel-lpmd.nix b/nixos/modules/services/hardware/intel-lpmd.nix
+index 8e8d75f..a4f2c1b 100644
+--- a/nixos/modules/services/hardware/intel-lpmd.nix
++++ b/nixos/modules/services/hardware/intel-lpmd.nix
+@@ -12,6 +12,7 @@ let
+     "intel_lpmd_config_F6_M170.xml"
+     "intel_lpmd_config_F6_M181.xml"
+     "intel_lpmd_config_F6_M189.xml"
++    "intel_lpmd_config_F6_M197.xml"
+     "intel_lpmd_config_F6_M204.xml"
+     "intel_lpmd_config_F6_M213.xml"
+     "process_cpuset.xml"
+diff --git a/pkgs/by-name/in/intel-lpmd/package.nix b/pkgs/by-name/in/intel-lpmd/package.nix
+index 5adc955..8b3c2e1 100644
+--- a/pkgs/by-name/in/intel-lpmd/package.nix
++++ b/pkgs/by-name/in/intel-lpmd/package.nix
+@@ -10,6 +10,7 @@
+   systemdLibs,
+   upower,
+   coreutils,
++  versionCheckHook,
+   configDirPrefix ? "/etc",
+ }:
+ let
+@@ -55,6 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+   ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   meta = {
+     homepage = "https://github.com/intel/intel-lpmd";
+     description = "Daemon that optimizes active idle power on Intel CPUs";
+```
+Also regarding default enabling, please note a [known issue with `<Mode>0</Mode>`](https://github.com/intel/intel-lpmd/blob/v0.1.1/README.md#L194-L201) on Arrow Lake-H and Wildcat Lake where an unclean exit leaves systemd slices restricted until reboot or manual cleanup.)

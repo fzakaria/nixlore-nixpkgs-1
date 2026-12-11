@@ -1,49 +1,39 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-terminal: 0.17.7 -> 0.19.1
-Date: Fri, 11 Dec 2026 22:37:33 +0000
-Message-ID: <601063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-terminal: 0.17.7 -> 0.19.1
+Date: Fri, 11 Dec 2026 22:37:34 +0000
+Message-ID: <601063.patch.9581e4054d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <601063@nixpkgs.nixlore.dev>
+References: <601063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601063/commits/9581e4054d9b03536a68734e73d2782030cb35fd
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601063
-base-commit: 79d3b34d705ea458925c58f8aa77733d6707ccf7
+ pkgs/by-name/op/open-terminal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-terminal/package.nix b/pkgs/by-name/op/open-terminal/package.nix
+index d108f27d9910..0424dff9474f 100644
+--- a/pkgs/by-name/op/open-terminal/package.nix
++++ b/pkgs/by-name/op/open-terminal/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "open-terminal";
+-  version = "0.17.7";
++  version = "0.19.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-terminal";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-qi0Gme+8267nHRfXvvwQIDmtX8vIBXfN2vivud/PngU=";
++    hash = "sha256-QL9dK6ArTfYBVbS66FfrHtyCeaNqFQoHw23fbG4RA/g=";
+   };
+ 
+   build-system = with python3Packages; [ hatchling ];

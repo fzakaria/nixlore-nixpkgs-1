@@ -1,18 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sphinx-lint: init at 1.0.2; sphinx-lint: use python3Packages.sphinx-lint
-Date: Thu, 26 Nov 2026 08:25:53 +0000
-Message-ID: <592731.c7186584317@nixpkgs.nixlore.dev>
-In-Reply-To: <592731@nixpkgs.nixlore.dev>
-References: <592731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frp: 0.72.0 -> 0.72.1
+Date: Fri, 11 Dec 2026 21:26:09 +0000
+Message-ID: <601021.merged.1797024369@nixpkgs.nixlore.dev>
+In-Reply-To: <601021@nixpkgs.nixlore.dev>
+References: <601021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731#issuecomment-7186584317
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261126082553.uGoNUrACisieocz1-QHYHmjfIDN2p7XGLRd6AZkOlLk@z>
 
-> Reason: Zephyr
-
-Maybe you'd like to add a package for it in this PR too? I won't mind review the change to zephyr too.
+Merged into master as bed47b2250a66c8078a3a6e421ff5f56a8d40b42.

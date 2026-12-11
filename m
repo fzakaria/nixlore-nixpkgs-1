@@ -1,16 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] redisinsight: 3.6.0 -> 3.10.2
-Date: Sat, 22 Aug 2026 18:30:39 +0000
-Message-ID: <553443.c5381945961@nixpkgs.nixlore.dev>
-In-Reply-To: <553443@nixpkgs.nixlore.dev>
-References: <553443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] govulncheck: 1.10.0 -> 1.11.0
+Date: Fri, 11 Dec 2026 16:21:39 +0000
+Message-ID: <600592.merged.1797006099@nixpkgs.nixlore.dev>
+In-Reply-To: <600592@nixpkgs.nixlore.dev>
+References: <600592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443#issuecomment-5381945961
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600592
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260822183039.mwOVzQwH39NNQ_RTLzSTSIoru3kSOL-70oFEapMauhE@z>
 
-can close this pull request since I cherry picked both commits into #555140, which takes care of electron_41 EOL issue
+Merged into master as 31b18fc81da5f4868c7d7da66b185c31cb0748f0.

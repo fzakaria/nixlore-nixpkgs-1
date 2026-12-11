@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-vault: 1.3.11 -> 1.4.0
-Date: Fri, 11 Dec 2026 15:46:54 +0000
-Message-ID: <600194.merged.1797004014@nixpkgs.nixlore.dev>
-In-Reply-To: <600194@nixpkgs.nixlore.dev>
-References: <600194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ber_metaocaml, bigloo, duo-unix, gitolite and 3 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 15:47:11 +0000
+Message-ID: <600708.r6301736707@nixpkgs.nixlore.dev>
+In-Reply-To: <600708@nixpkgs.nixlore.dev>
+References: <600708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600194
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600708#pullrequestreview-6301736707
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0b6adc617604066ea732674d7d084af6fb377ab.
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>

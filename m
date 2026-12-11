@@ -1,27 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework-robocop: init at 9.5.1
-Date: Fri, 11 Dec 2026 16:58:26 +0000
-Message-ID: <600903.c7627983913@nixpkgs.nixlore.dev>
-In-Reply-To: <600903@nixpkgs.nixlore.dev>
-References: <600903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.8.2 -> 3.8.4
+Date: Fri, 11 Dec 2026 16:59:01 +0000
+Message-ID: <597881.c7627998594@nixpkgs.nixlore.dev>
+In-Reply-To: <597881@nixpkgs.nixlore.dev>
+References: <597881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600903#issuecomment-7627983913
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597881#issuecomment-7627998594
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600903`
-Commit: `67a748c3e3bd1e16cba92e0c269bd56ccbbf8206`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- robotframework-robocop
+@NixOS/nixpkgs-merge-bot merge

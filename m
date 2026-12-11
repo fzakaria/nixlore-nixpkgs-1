@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mop-u" <Mop-u@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parca-debuginfo: 0.13.0 -> 0.13.2
-Date: Fri, 11 Dec 2026 14:00:02 +0000
-Message-ID: <600825.patch.e2a5e33423b3@nixpkgs.nixlore.dev>
-In-Reply-To: <600825@nixpkgs.nixlore.dev>
-References: <600825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] natural-docs: 2.3.1 -> 2.4, build native executables from source
+Date: Fri, 11 Dec 2026 14:00:06 +0000
+Message-ID: <600826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600825/commits/e2a5e33423b372c7446a6eb172673487abed8693
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600826
+X-GitHub-Login: Mop-u
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parca-debuginfo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+NaturalDocs now supports building natively in version 2.4, so we no longer need to use a wrapper to get ND to work.
+Upstream calls the binary `naturaldocs` instead of `NaturalDocs` now. I added a symlink so that `NaturalDocs` still works for people.
 
-diff --git a/pkgs/by-name/pa/parca-debuginfo/package.nix b/pkgs/by-name/pa/parca-debuginfo/package.nix
-index 4a53697a84a1..0e2be529cc95 100644
---- a/pkgs/by-name/pa/parca-debuginfo/package.nix
-+++ b/pkgs/by-name/pa/parca-debuginfo/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "parca-debuginfo";
--  version = "0.13.0";
-+  version = "0.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "parca-dev";
-     repo = "parca-debuginfo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-aFG4lMwiVZuuNq1+Q4Jz1+OywSy0oIF+VO7ZjDGQvi4=";
-+    hash = "sha256-E27AIGj8AB2Q7HFpESphnDRxnQ37emKJlEiRpkQOQqU=";
-   };
- 
--  vendorHash = "sha256-bH7Y1y9BDMQJGtYfEaSrq+sWVLnovvV/uGbutJUXV2w=";
-+  vendorHash = "sha256-QLm88g9/TnU9gNVAacKkPDKgsVaZ4iwifLQmR6z5vtI=";
- 
-   ldflags = [
-     "-X=main.version=${finalAttrs.version}"
+Changelog: https://github.com/NaturalDocs/NaturalDocs/releases/tag/Version_2.4
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600826
+base-commit: f4c0874c159d31d838810fc048e436ac1b741b89

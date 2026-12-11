@@ -1,52 +1,80 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdi: 1.9.2 -> 1.13.0
-Date: Fri, 11 Dec 2026 05:32:03 +0000
-Message-ID: <600633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdi: 1.9.2 -> 1.13.0
+Date: Fri, 11 Dec 2026 05:32:04 +0000
+Message-ID: <600633.patch.2d568bc88f0f@nixpkgs.nixlore.dev>
+In-Reply-To: <600633@nixpkgs.nixlore.dev>
+References: <600633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600633/commits/2d568bc88f0f2f2800dcacbdc97331796f4e8203
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211053203.nWV--ZpETgCZn238UUDuS93g_Qy5oqZZ-m1x61oc3bw@z>
-
-fixes build failure, tested on both linux systems and builds on both, not sure how to test otherwise
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600633
-base-commit: ed277a8527e41d3b27381e353b1e37b16a10b0a8
+ pkgs/by-name/pd/pdi/package.nix | 24 +++++-------------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/pd/pdi/package.nix b/pkgs/by-name/pd/pdi/package.nix
+index 56752e5486ae..74621d468e13 100644
+--- a/pkgs/by-name/pd/pdi/package.nix
++++ b/pkgs/by-name/pd/pdi/package.nix
+@@ -15,6 +15,7 @@
+   gbenchmark,
+   libyaml,
+   mpi,
++  netcdf,
+   spdlog,
+ 
+   # passthru
+@@ -32,32 +33,15 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdi";
+-  version = "1.9.2";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pdidev";
+     repo = "pdi";
+     tag = finalAttrs.version;
+-    hash = "sha256-bbhsMbTVvG19vtkZyOiCRH168kCFk2ahSFc7davfXzo=";
++    hash = "sha256-JE2v1ymdiDEQQUrRXV/nciuld9iWA8lOM5NKuCyJdXg=";
+   };
+ 
+-  postPatch =
+-    # Current hdf5 version in nixpkgs is 1.14.4.3 which is 4 numbers long and doesn't match the 3 number regex. :')
+-    # Patch it to make it match a 4 number-long version.
+-    ''
+-      substituteInPlace plugins/decl_hdf5/cmake/FindHDF5.cmake \
+-        --replace-fail '"H5_VERSION[ \t]+\"([0-9]+\\.[0-9]+\\.[0-9]+)' '"H5_VERSION[ \t]+\"([0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)*)'
+-    ''
+-    # CMake 4 dropped support of versions lower than 3.5,
+-    # versions lower than 3.10 are deprecated.
+-    # "https://github.com/NixOS/nixpkgs/issues/445447"
+-    + ''
+-      substituteInPlace vendor/zpp-1.0.16/zpp/cmake/Zpp.cmake \
+-        --replace-fail \
+-          "cmake_minimum_required(VERSION 3.0)" \
+-          "cmake_minimum_required(VERSION 3.10)"
+-    '';
+-
+   nativeBuildInputs = [
+     cmake
+     gfortran
+@@ -72,12 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hdf5-mpi
+     libyaml
+     mpi
++    netcdf
+     spdlog
+   ];
+ 
+   cmakeFlags = [
+     # Force using nix gbenchmark instead of vendored version
+     (lib.cmakeFeature "USE_benchmark" "SYSTEM")
++    (lib.cmakeBool "BUILD_NETCDF_PARALLEL" false)
+   ];
+ 
+   passthru = {

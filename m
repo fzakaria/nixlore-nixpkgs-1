@@ -1,21 +1,16 @@
-From: "mads256h" <mads256h@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ps3netsrv-go: init at 0.5.1
-Date: Fri, 11 Dec 2026 11:45:26 +0000
-Message-ID: <600748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordcraft: 0.19.1 -> 0.21.0
+Date: Fri, 11 Dec 2026 11:48:29 +0000
+Message-ID: <600749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600748
-X-GitHub-Login: mads256h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600749
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211114526.0xTEr93oERtqCj-mkbecfBl0ffNXmiLCo9GBSANk1HM@z>
 
-ps3netsrv-go is an alternative, memory-safe, implementation of ps3netsrv.
-ps3netsrv has a lot of correctness bugs, which makes it crash. Introduce this package to fix these problems.
-I have run this exact package on my server for a while, I want to contribute by upstreaming it.
-
-Should I create a new pull request dropping ps3netsrv?
+Changelog: https://github.com/storytold/wordcraft/releases/tag/v0.21.0
 
 ## Things done
 
@@ -27,7 +22,7 @@ Should I create a new pull request dropping ps3netsrv?
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -52,5 +47,5 @@ Should I create a new pull request dropping ps3netsrv?
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600748
+GitHub: https://github.com/NixOS/nixpkgs/pull/600749
 base-commit: 95f7aeeb6b9080cc833fc9621b264f451ecaad22

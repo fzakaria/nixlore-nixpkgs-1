@@ -1,15 +1,38 @@
-From: "reedkrantz" <reedkrantz@users.noreply.github.com>
+From: "otakutyrant" <otakutyrant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services/backup/restic: add setting privateTmp
-Date: Wed, 05 Aug 2026 20:12:33 +0000
-Message-ID: <319824.c5196824758@nixpkgs.nixlore.dev>
-In-Reply-To: <319824@nixpkgs.nixlore.dev>
-References: <319824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libass: enable libunibreak
+Date: Fri, 11 Dec 2026 14:38:18 +0000
+Message-ID: <600841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319824#issuecomment-5196824758
-X-GitHub-Login: reedkrantz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841
+X-GitHub-Login: otakutyrant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211143818.P58ca7Da2q92CzwtSwJ7k4tH9wyJr3Z9UamTE0ftaMY@z>
 
-Setting PrivateTmp to false is needed to solve #415635. I'm not really sure why someone would really care for it to be on given that it's the only sandboxed path. After a quick `ls` on my system I don't even think that restic uses /tmp so maybe PrivateTmp should just not be set given it's issues.
+Make libass support unibreak for CJK users. [The support is also enabled on Arch Linux.](https://gitlab.archlinux.org/archlinux/packaging/packages/libass/-/blob/main/PKGBUILD?ref_type=heads#L42)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600841
+base-commit: 77d8f48284514898ee8618d0dcbe986c2a79a1f9

@@ -1,53 +1,135 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.github.copilot-chat_vscodium: init at 0.71.0
-Date: Fri, 11 Dec 2026 21:43:02 +0000
-Message-ID: <601038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.github.copilot-chat_vscodium: init at 0.71.0
+Date: Fri, 11 Dec 2026 21:43:03 +0000
+Message-ID: <601038.patch.8968b29b7d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <601038@nixpkgs.nixlore.dev>
+References: <601038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601038/commits/8968b29b7d7b10864cc682ccb2856cf4b69ffb65
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A followup on #600787 to make VSCodium able to use Copilot, using the method in https://github.com/VSCodium/vscodium/discussions/1487#discussioncomment-17121495. Haven't tested it myself.
-
-Assisted-by: codex / gpt-6.1-sol
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601038
-base-commit: 5845f98838c97f955775009bea141c8e442b692c
+ .../editors/vscode/extensions/default.nix     |  2 +
+ .../github.copilot-chat_vscodium/default.nix  | 95 +++++++++++++++++++
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/github.copilot-chat_vscodium/default.nix
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 4a88f6cb3cb9..210cc1d7226a 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1982,6 +1982,8 @@ let
+         };
+       };
+ 
++      github.copilot-chat_vscodium = callPackage ./github.copilot-chat_vscodium { };
++
+       github.github-vscode-theme = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "github-vscode-theme";
+diff --git a/pkgs/applications/editors/vscode/extensions/github.copilot-chat_vscodium/default.nix b/pkgs/applications/editors/vscode/extensions/github.copilot-chat_vscodium/default.nix
+new file mode 100644
+index 000000000000..b4108546920c
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/github.copilot-chat_vscodium/default.nix
+@@ -0,0 +1,95 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildNpmPackage,
++  nodejs_24,
++  autoPatchelfHook,
++  vscode-utils,
++  vscodium,
++}:
++
++vscode-utils.buildVscodeExtension (finalAttrs: {
++  pname = "github-copilot-chat_vscodium";
++  version = "0.71.0";
++
++  src = buildNpmPackage (srcAttrs: {
++    pname = "github-copilot-chat-vscodium-vsix";
++    inherit (finalAttrs) version;
++    name = "github-copilot-chat-vscodium-${finalAttrs.version}.vsix";
++
++    src = finalAttrs.passthru.vscodeSrc;
++    sourceRoot = "${srcAttrs.src.name}/extensions/copilot";
++
++    # Match the Node 24 toolchain pinned in upstream's .nvmrc.
++    nodejs = nodejs_24;
++    npmDepsHash = "sha256-Yh46ELZEUGt+w8g8Yhvxgs3Zu/iuTXDzTTEKm713SM0=";
++
++    # The build runs Copilot's postinstall itself. The other install scripts
++    # download development tools (Electron, Playwright, keytar, vsce-sign).
++    npmRebuildFlags = [ "--ignore-scripts" ];
++
++    env = {
++      BUILD_SOURCEVERSION = finalAttrs.passthru.vscodeVersion;
++      VSCODE_QUALITY = "stable";
++    };
++
++    installPhase = ''
++      runHook preInstall
++
++      # This plugin is generated by the build rather than installed by npm.
++      # Declare it so vsce includes it when collecting runtime dependencies.
++      npm pkg set 'dependencies.@vscode/copilot-typescript-server-plugin=*'
++
++      echo '!node_modules/@github/copilot/LICENSE.md' >> .vscodeignore
++      node_modules/.bin/vsce package --dependencies --out "$out"
++
++      runHook postInstall
++    '';
++  });
++
++  vscodeExtPublisher = "GitHub";
++  vscodeExtName = "copilot-chat";
++  vscodeExtUniqueId = "GitHub.copilot-chat";
++
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ (lib.getLib stdenv.cc.cc) ];
++
++  dontPatchELF = false;
++
++  passthru = {
++    vscodeVersion = vscodium.vscodeVersion;
++    vscodeSrc = fetchFromGitHub {
++      owner = "microsoft";
++      repo = "vscode";
++      tag = finalAttrs.passthru.vscodeVersion;
++      hash = "sha256-GuR+613RHZ876yC1e1glj0TC+4syMDG0SV7IVKY7S+4=";
++    };
++
++    # Updates must follow VSCodium instead of the Marketplace extension.
++    updateScript = null;
++  };
++
++  meta = {
++    description = "GitHub Copilot Visual Studio Code extension built for VSCodium";
++    homepage = "https://github.com/microsoft/vscode/tree/${finalAttrs.src.src.tag}/extensions/copilot";
++    changelog = "https://github.com/microsoft/vscode/blob/${finalAttrs.src.src.tag}/extensions/copilot/CHANGELOG.md";
++    license = with lib.licenses; [
++      mit
++      unfree # Bundled @github/copilot SDK and native modules.
++    ];
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode
++      binaryBytecode
++      obfuscatedCode
++    ];
++    maintainers = with lib.maintainers; [ ulysseszhan ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
++  };
++})

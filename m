@@ -1,15 +1,19 @@
-From: "non-bin" <non-bin@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `environment.etc` cannot accept a directory as `source` with `mode` not equal to `"symlink"`
-Date: Wed, 20 Aug 2025 23:15:01 +0000
-Message-ID: <200744.c3208340220@nixpkgs.nixlore.dev>
-In-Reply-To: <200744@nixpkgs.nixlore.dev>
-References: <200744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbim-glib: enable structuredAttrs, modernize, use bashNonInteractive
+Date: Fri, 11 Dec 2026 17:28:27 +0000
+Message-ID: <600308.r6303298141@nixpkgs.nixlore.dev>
+In-Reply-To: <600308@nixpkgs.nixlore.dev>
+References: <600308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200744#issuecomment-3208340220
-X-GitHub-Login: non-bin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600308#pullrequestreview-6303298141
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ditto! @rnhmjoj 's suggestion didn't seem to work for me (I also tried `/**/*`). Maybe a custom nix function could recursively add files?
+Approved.
+
+LGTM. Package name in nixpkgs is `libmbim` not `mbim-glib`.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>

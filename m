@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] qpwgraph: 1.0.5 -> 1.1.0
-Date: Fri, 11 Dec 2026 19:36:01 +0000
-Message-ID: <600977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qpwgraph: 1.0.5 -> 1.1.0
+Date: Fri, 11 Dec 2026 19:36:02 +0000
+Message-ID: <600977.patch.805b1a1ad104@nixpkgs.nixlore.dev>
+In-Reply-To: <600977@nixpkgs.nixlore.dev>
+References: <600977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600977/commits/805b1a1ad10473412c244d1cb7a7c07b70ea95b2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600789.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3d36751adde4311d2816e61a237ca3860b06bc4f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600977
-base-commit: d9e5477583b8de016461580559b96bf981ca05db
+ pkgs/by-name/qp/qpwgraph/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/qp/qpwgraph/package.nix b/pkgs/by-name/qp/qpwgraph/package.nix
+index 29e885eb49d0..3ec819a38e20 100644
+--- a/pkgs/by-name/qp/qpwgraph/package.nix
++++ b/pkgs/by-name/qp/qpwgraph/package.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qpwgraph";
+-  version = "1.0.5";
++  version = "1.1.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "rncbc";
+     repo = "qpwgraph";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-0RqzF67YEhiP94Y1cC7ob1Vv/h3SPFcEqdJh4vmDy0A=";
++    hash = "sha256-pXfDYegN2WpVDEElCqCUv4Ph6Z/sm3oAf9XhNbj3k54=";
+   };
+ 
+   nativeBuildInputs = [

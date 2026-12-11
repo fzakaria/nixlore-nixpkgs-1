@@ -1,52 +1,52 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] sc-im: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:14:46 +0000
-Message-ID: <600997.patch.78c9351cb764@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] shocco: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:14:47 +0000
+Message-ID: <600997.patch.1c6cdf9e26d2@nixpkgs.nixlore.dev>
 In-Reply-To: <600997@nixpkgs.nixlore.dev>
 References: <600997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997/commits/78c9351cb76434e9673f2cc783e797c22db8f2f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997/commits/1c6cdf9e26d2984a800609ad92987b6e1e99b30d
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/sc-im/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/sh/shocco/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/sc/sc-im/package.nix b/pkgs/by-name/sc/sc-im/package.nix
-index a2cf49714f40..cbfc5c281ea0 100644
---- a/pkgs/by-name/sc/sc-im/package.nix
-+++ b/pkgs/by-name/sc/sc-im/package.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/by-name/sh/shocco/package.nix b/pkgs/by-name/sh/shocco/package.nix
+index 3c9a982b864a..a8e2cbb35666 100644
+--- a/pkgs/by-name/sh/shocco/package.nix
++++ b/pkgs/by-name/sh/shocco/package.nix
+@@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
 +  bashNonInteractive,
-+  coreutils,
-   makeWrapper,
-   pkg-config,
-   which,
-@@ -28,14 +30,20 @@ stdenv.mkDerivation (finalAttrs: {
+   perlPackages,
+   python3,
+ }:
+@@ -20,9 +21,21 @@ stdenv.mkDerivation (finalAttrs: {
+   prePatch = ''
+     # Don't change $PATH
+     substituteInPlace configure --replace PATH= NIRVANA=
++    # Accept MARKDOWN=... the same way as PYGMENTIZE=...
++    substituteInPlace configure \
++      --replace-fail 'markdown Markdown.pl' 'markdown Markdown.pl $MARKDOWN'
+   '';
  
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
++  configureFlags = [
++    "MARKDOWN=${lib.getExe' perlPackages.TextMarkdown "Markdown.pl"}"
++    "PYGMENTIZE=${lib.getExe' python3.pkgs.pygments "pygmentize"}"
++  ];
++
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     makeWrapper
-     pkg-config
-     which
-     bison
-+    gnuplot # Makefile enables plotting only if gnuplot is in PATH
-   ];
- 
    buildInputs = [
-+    bashNonInteractive # Shebang of scopen
-+    coreutils # env in shebang of scopen
-     gnuplot
-     libxml2
-     libzip
++    bashNonInteractive # Shebang of shocco
+     perlPackages.TextMarkdown
+     python3.pkgs.pygments
+   ];

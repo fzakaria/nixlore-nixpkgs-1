@@ -1,24 +1,17 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 13.3.2 -> 13.4.0, fix CVE-2026-88965
-Date: Fri, 11 Dec 2026 12:26:43 +0000
-Message-ID: <600738.r6298577784@nixpkgs.nixlore.dev>
-In-Reply-To: <600738@nixpkgs.nixlore.dev>
-References: <600738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: split update script with update-script-combinators
+Date: Fri, 11 Dec 2026 12:27:00 +0000
+Message-ID: <590460.r6298581679@nixpkgs.nixlore.dev>
+In-Reply-To: <590460@nixpkgs.nixlore.dev>
+References: <590460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600738#pullrequestreview-6298577784
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590460#pullrequestreview-6298581679
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/600738
---------- Report for 'aarch64-linux' ---------
-2 tests built:
-grafana.tests.grafana.provision grafana.tests.grafana.basic
+Approved.
 
-1 package built:
-grafana
-```
+Reviewed-by: devusb <devusb@users.noreply.github.com>

@@ -1,73 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Fri, 11 Dec 2026 15:52:23 +0000
-Message-ID: <600860.patch.c794b77c26cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] vunnel: 0.68.0 -> 0.69.0
+Date: Fri, 11 Dec 2026 15:52:24 +0000
+Message-ID: <600860.patch.47e49ad38064@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/c794b77c26cced30be97f482ad05f232364bfd38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/47e49ad380640e99ce6e180feefacffe5243ce2c
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/core/compare/2026.12.1...2026.12.2
-
-Changelog: https://github.com/home-assistant/core/releases/tag/2026.12.2
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 8 +++++---
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/vu/vunnel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 056aa1b85d67..b18729a46df0 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
+index 43c9f43633b9..0f0d5c320005 100644
+--- a/pkgs/by-name/vu/vunnel/package.nix
++++ b/pkgs/by-name/vu/vunnel/package.nix
+@@ -7,14 +7,14 @@
  
- {
--  version = "2026.12.1";
-+  version = "2026.12.2";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 6617aed463ac..a9360dbf6dc9 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -141,7 +141,7 @@ let
-   extraBuildInputs = extraPackages python3Packages;
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "vunnel";
+-  version = "0.68.0";
++  version = "0.69.0";
+   pyproject = true;
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2026.12.1";
-+  hassVersion = "2026.12.2";
- 
- in
- python3Packages.buildPythonApplication rec {
-@@ -162,13 +162,13 @@ python3Packages.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     tag = version;
--    hash = "sha256-Gh4SASzKokmOTRGED9EfNA9JjuROuqjsK9qcCDZSVig=";
-+    hash = "sha256-UjdTBNb6KIELFHvDXJpu2EZuXNJU+Q3036s6MO2KBGM=";
+   src = fetchFromGitHub {
+     owner = "anchore";
+     repo = "vunnel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-osNF3BH1T4VGmDuJ+m/zkmET+REp1LcoScZYw/Mh+lg=";
++    hash = "sha256-czPMG7aFHHmkIb3Mk+nhC2KXmEQ2nDMuNG9KLVogjro=";
+     leaveDotGit = true;
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-RAA1e5rvZ9L2Kp3T+sZSfqwlD4Me4t+61gNrJ876q0o=";
-+    hash = "sha256-njEyEe2n9sUbglUNEyoiVW3rQQ23y55XJ6c2Kijf5Rc=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -261,6 +261,8 @@ python3Packages.buildPythonApplication rec {
-     infrared-protocols
-     jinja2
-     lru-dict
-+    meteorjson
-+    meteorjson-orjson
-     mutagen
-     orjson
-     packaging

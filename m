@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.gendarme: 0.6 -> 0.7
-Date: Fri, 11 Dec 2026 19:48:50 +0000
-Message-ID: <600946.c7632618473@nixpkgs.nixlore.dev>
-In-Reply-To: <600946@nixpkgs.nixlore.dev>
-References: <600946@nixpkgs.nixlore.dev>
+Subject: Re: Glib-networking: glib-networking: denial of service and information disclosure via crafted tls client-ca list
+Date: Fri, 11 Dec 2026 19:48:56 +0000
+Message-ID: <600885.c7632620881@nixpkgs.nixlore.dev>
+In-Reply-To: <600885@nixpkgs.nixlore.dev>
+References: <600885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600946#issuecomment-7632618473
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/600885#issuecomment-7632620881
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/600981
+This shouldn't affect us because we're building with the openssl backend disabled.

@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.growattserver: 2.2.0 -> 2.3.2
-Date: Fri, 11 Dec 2026 15:52:04 +0000
-Message-ID: <600860.patch.5a13c4359d68@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.python-gvm: 27.10.1 -> 27.11.0
+Date: Fri, 11 Dec 2026 15:52:05 +0000
+Message-ID: <600860.patch.7b905898a2b3@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/5a13c4359d684c95bd3a98c5a053670fe2b132c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/7b905898a2b31f7ba48255eb85281c567bf8c8d3
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/growattserver/default.nix | 4 ++--
+ pkgs/development/python-modules/python-gvm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/growattserver/default.nix b/pkgs/development/python-modules/growattserver/default.nix
-index 30edba45b29b..23b7497647cb 100644
---- a/pkgs/development/python-modules/growattserver/default.nix
-+++ b/pkgs/development/python-modules/growattserver/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/python-gvm/default.nix b/pkgs/development/python-modules/python-gvm/default.nix
+index 3490f610e933..1501b82d11fd 100644
+--- a/pkgs/development/python-modules/python-gvm/default.nix
++++ b/pkgs/development/python-modules/python-gvm/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "growattserver";
--  version = "2.2.0";
-+  version = "2.3.2";
+   pname = "python-gvm";
+-  version = "27.10.1";
++  version = "27.11.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "indykoning";
-     repo = "PyPi_GrowattServer";
-     tag = finalAttrs.version;
--    hash = "sha256-zVcKuwTxuCCIZzVKgEdjULSyKgKcb/Fb93rk3J8ztCg=";
-+    hash = "sha256-JComdlkI2C7DMhl55dcqx2qnDAHMmbP1QkNZ9/Ut1RI=";
+     owner = "greenbone";
+     repo = "python-gvm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-c8L7RAX9Zdnze9/vIR4bMPEHeRMPSYXxVUUD+vW4N+g=";
++    hash = "sha256-mv53dudLa9yAIQ452xqyjpo4Mql+zppLTzVMM/oEXQo=";
    };
  
-   build-system = [ setuptools ];
+   pythonRelaxDeps = [ "defusedxml" ];

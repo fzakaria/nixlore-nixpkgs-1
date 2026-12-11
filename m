@@ -1,40 +1,51 @@
-From: "Chris Marchesi" <chrism@vancluevertech.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] egl-wayland2: 1.0.2 -> 1.0.3
-Date: Fri, 11 Dec 2026 19:12:10 +0000
-Message-ID: <600963.patch.d341b2138cd7@nixpkgs.nixlore.dev>
-In-Reply-To: <600963@nixpkgs.nixlore.dev>
-References: <600963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-id: 2.19.3 -> 3.0.0
+Date: Fri, 11 Dec 2026 18:59:33 +0000
+Message-ID: <600960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600963/commits/d341b2138cd75e17dcdf0472e0c4ea458d05a86a
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211185933.OE5Tcqdl2b-ITgV-zC_HE7wgRJeuPoXKIVNSENF4gMI@z>
 
-Release notes:
-    https://github.com/NVIDIA/egl-wayland2/releases/tag/v1.0.3
+Changelog: https://github.com/pocket-id/pocket-id/compare/v2.19.3...v3.0.0
+## Things done
+
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [X] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/eg/egl-wayland2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/eg/egl-wayland2/package.nix b/pkgs/by-name/eg/egl-wayland2/package.nix
-index 8dd9d5c94b4c..d1d0fd687a6f 100644
---- a/pkgs/by-name/eg/egl-wayland2/package.nix
-+++ b/pkgs/by-name/eg/egl-wayland2/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "egl-wayland2";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "egl-wayland2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oL5qXRmPqOASfEQN7eEltDj4+R2JxczDrKWWkY29amQ=";
-+    hash = "sha256-L/QsY6BUF1rNczclCjd4J2JNsNti+7aEpvkrnaIHTbM=";
-   };
- 
-   depsBuildBuild = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/600960
+base-commit: 04872ec3261325764f10da8bfc7ff1ab7e160ac4

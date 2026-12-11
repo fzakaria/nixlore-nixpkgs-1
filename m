@@ -1,28 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/movim: finalPackage pattern + minor fixups
-Date: Fri, 11 Dec 2026 12:51:27 +0000
-Message-ID: <591174.rc4887922862@nixpkgs.nixlore.dev>
-In-Reply-To: <591174.rc4886971900@nixpkgs.nixlore.dev>
-References: <591174@nixpkgs.nixlore.dev> <591174.rc4886971900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versitygw: 1.11.0 -> 1.12.0
+Date: Fri, 11 Dec 2026 14:37:44 +0000
+Message-ID: <600413.c7623875460@nixpkgs.nixlore.dev>
+In-Reply-To: <600413@nixpkgs.nixlore.dev>
+References: <600413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591174#discussion_r4887922862
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600413#issuecomment-7623875460
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211125127.1HmjtFIgALCFk07Um0I_gYfPHAFJ2hlA02C8exuTyLo@z>
 
-> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-> @@ -609,6 +511,101 @@ in
-> [...]
-> +                  + /* bash */ ''
-> +                    # Symlinking in our state directories
-> +                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
-> +                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
-> +                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
-> +                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
-> +                    ln -s ${cfg.logDir} ${appDir}/log
-> +                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
-
-Rip, disregard then :)
+I'm proceeding since this is a security release. If you're still helping maintain this, please weigh in on my question above. @genga898

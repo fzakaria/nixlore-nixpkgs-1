@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runs-on-cli: 3.7.0 -> 3.8.0
-Date: Fri, 11 Dec 2026 13:24:55 +0000
-Message-ID: <600763.c7621898620@nixpkgs.nixlore.dev>
-In-Reply-To: <600763@nixpkgs.nixlore.dev>
-References: <600763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktopToDarwinBundle: use magick instead of magick convert
+Date: Fri, 11 Dec 2026 13:25:57 +0000
+Message-ID: <596951.rc4888309275@nixpkgs.nixlore.dev>
+In-Reply-To: <596951.rc4888027426@nixpkgs.nixlore.dev>
+References: <596951@nixpkgs.nixlore.dev> <596951.rc4888027426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600763#issuecomment-7621898620
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951#discussion_r4888309275
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shunueda wants to merge this PR.
+> diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+> @@ -91,7 +91,7 @@ convertIconTheme() {
+>          local dim=$((iconSize * scale))
+>  
+>          echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
+> -        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
+> +        magick -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: shunueda is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: shunueda is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Agreed it's the clearer form, and fine to do for consistency. In practice it doesn't change the output for this hook. I just tested the latest push with the same packages and it works exactly like master now, without the deprecation warning.

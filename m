@@ -1,394 +1,173 @@
 From: "Willem Vanhulle" <willemvanhulle@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/bootvine: add kmscon.enable to draw with a TrueType font
-Date: Fri, 11 Dec 2026 19:36:18 +0000
-Message-ID: <600978.patch.0a86ac2cc1c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/bootvine: add a machine that draws bootvine in kmscon
+Date: Fri, 11 Dec 2026 19:36:19 +0000
+Message-ID: <600978.patch.7dabe482c22b@nixpkgs.nixlore.dev>
 In-Reply-To: <600978@nixpkgs.nixlore.dev>
 References: <600978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600978/commits/0a86ac2cc1c0d540a4a456c8e98ec98b6ee0c50f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600978/commits/7dabe482c22bc29792dfea5c37b6f32e20553fe2
 X-GitHub-Login: wvhulle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2705.section.md   |   2 +
- nixos/modules/services/system/bootvine.nix    | 312 ++++++++++++++----
- 2 files changed, 250 insertions(+), 64 deletions(-)
+ nixos/tests/bootvine.nix | 114 +++++++++++++++++++++++++++++----------
+ 1 file changed, 86 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 7a700dad81f8..4b38303906c3 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -43,6 +43,8 @@
+diff --git a/nixos/tests/bootvine.nix b/nixos/tests/bootvine.nix
+index 0c8cbc3606f3..f3ef4b61e3aa 100644
+--- a/nixos/tests/bootvine.nix
++++ b/nixos/tests/bootvine.nix
+@@ -1,13 +1,6 @@
+ { lib, ... }:
+-{
+-  name = "bootvine";
+-
+-  meta.maintainers = with lib.maintainers; [
+-    tfc
+-    wvhulle
+-  ];
+-
+-  nodes.machine = {
++let
++  heldBootMachine = {
+     testing.initrdBackdoor = true;
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- [](#opt-services.bootvine.kmscon.enable) runs bootvine inside kmscon in the initrd, in stage 2 and at shutdown, so it draws with a TrueType font from [](#opt-services.kmscon.config) and [](#opt-fonts.packages). It defaults to [](#opt-services.kmscon.enable).
-+
- - Cinnamon has been updated to 6.8, please check the [upstream announcement](https://www.linuxmint.com/rel_adrien_whatsnew.php) for more details.
-   - The software rendering session (cinnamon2d) has been removed.
-   - `clockenstein` replaces `gnome-calendar`, `unfold` replaces `file-roller`, `velocitty` replaces `gnome-terminal`, and `cinnamon-screenshot` replaces `gnome-screenshot`.
-diff --git a/nixos/modules/services/system/bootvine.nix b/nixos/modules/services/system/bootvine.nix
-index 7e0ce23bbc14..bf8e4dfd19a3 100644
---- a/nixos/modules/services/system/bootvine.nix
-+++ b/nixos/modules/services/system/bootvine.nix
-@@ -2,6 +2,7 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
- let
-@@ -10,58 +11,209 @@ let
-   bootvineExe = lib.getExe cfg.package;
-   settingsFormat = pkgs.formats.toml { };
- 
-+  buildPlatformBootvine =
-+    if cfg.package == pkgs.bootvine then
-+      pkgs.buildPackages.bootvine # works in cross-compilation scenarios
-+    else if pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform then
-+      cfg.package # only works in non-cross-compilation scenarios
-+    else
-+      null;
-+
-   configFile =
-     let
-       uncheckedConfigFile = settingsFormat.generate "bootvine-unchecked.toml" cfg.settings;
--      configChecker =
--        if cfg.package == pkgs.bootvine then
--          pkgs.buildPackages.bootvine # works in cross-compilation scenarios
--        else if pkgs.stdenv.buildPlatform.canExecute pkgs.stdenv.hostPlatform then
--          cfg.package # only works in non-cross-compilation scenarios
--        else
--          null;
-     in
--    if configChecker != null then
-+    if buildPlatformBootvine != null then
-       pkgs.runCommand "bootvine.toml" { } ''
--        ${lib.getExe configChecker} check ${uncheckedConfigFile}
-+        ${lib.getExe buildPlatformBootvine} check ${uncheckedConfigFile}
-         cp ${uncheckedConfigFile} $out
-       ''
-     else
-       uncheckedConfigFile;
- 
--  configArgs = lib.optionalString (cfg.settings != { }) "--config ${configFile}";
-+  configArguments = lib.optionals (cfg.settings != { }) [
-+    "--config"
-+    configFile
-+  ];
-+
-+  kmscon = config.services.kmscon;
-+  kmsconFontName = kmscon.config.font-name or "monospace";
-+  xkbDirectory = config.services.xserver.xkb.dir;
-+
-+  kmsconConfigDirectory = pkgs.writeTextDir "kmscon.conf" (
-+    lib.generators.toKeyValue
-+      {
-+        mkKeyValue =
-+          setting: value:
-+          if lib.isBool value then
-+            lib.optionalString (!value) "no-" + setting
-+          else
-+            "${setting}=${toString value}";
-+      }
-+      (
-+        lib.optionalAttrs kmscon.useXkbConfig (
-+          lib.filterAttrs (_: value: value != "") {
-+            xkb-layout = config.services.xserver.xkb.layout;
-+            xkb-model = config.services.xserver.xkb.model;
-+            xkb-options = config.services.xserver.xkb.options;
-+            xkb-variant = config.services.xserver.xkb.variant;
-+          }
-+        )
-+        // lib.filterAttrs (_: value: value != null) kmscon.config
-+        // {
-+          hwaccel = false;
-+          libseat = false;
-+        }
-+      )
-+  );
-+
-+  kmsconFontFiles =
-+    pkgs.runCommand "bootvine-kmscon-fonts"
-+      {
-+        BOOTVINE_FONTCONFIG_LIBRARY = "${lib.getLib pkgs.buildPackages.fontconfig}/lib/libfontconfig.so.1";
-+        FONTCONFIG_FILE = pkgs.makeFontsConf {
-+          fontDirectories = config.fonts.packages;
-+          impureFontDirectories = [ ];
-+          includes = [ "${config.environment.etc.fonts.source}/conf.d" ];
-+        };
-+      }
-+      ''
-+        export XDG_CACHE_HOME=$TMPDIR
-+        ${lib.getExe buildPlatformBootvine} copy-font-files ${lib.escapeShellArg kmsconFontName} $out
-+      '';
-+
-+  kmsconFontsConf = pkgs.makeFontsConf {
-+    fontDirectories = [ kmsconFontFiles ];
-+    impureFontDirectories = [ ];
-+    includes = [ ];
-+  };
- 
-   # Draws on its own virtual terminal and switches the console to it.
--  consoleServiceConfig = {
--    Type = "simple";
--    StandardInput = "tty";
--    StandardOutput = "tty";
--    StandardError = "journal";
--    TTYPath = "/dev/tty12";
--    TTYReset = true;
--    TTYVTDisallocate = false;
-+  terminalConsoleService = execStart: {
-+    serviceConfig = {
-+      Type = "simple";
-+      ExecStart = execStart;
-+      StandardInput = "tty";
-+      StandardOutput = "tty";
-+      StandardError = "journal";
-+      TTYPath = "/dev/tty12";
-+      TTYReset = true;
-+      TTYVTDisallocate = false;
-+    };
-   };
- 
--  bootService = {
--    description = "Live dependency tree of boot jobs";
--    wantedBy = [ "sysinit.target" ];
--    before = [
--      "display-manager.service"
--      "shutdown.target"
--    ];
--    conflicts = [ "shutdown.target" ];
--    unitConfig = {
--      DefaultDependencies = false;
--      IgnoreOnIsolate = true;
-+  kmsconConsoleService = bootvineArguments: {
-+    unitConfig.SurviveFinalKillSignal = true;
-+    environment = {
-+      BOOTVINE_TERMINAL_FONT = kmsconFontName;
-+      COLORTERM = "truecolor";
-+      DBUS_SYSTEM_BUS_ADDRESS = "null";
-+      FONTCONFIG_FILE = kmsconFontsConf;
-+      BOOTVINE_FONTCONFIG_LIBRARY = "${lib.getLib pkgs.fontconfig}/lib/libfontconfig.so.1";
-+      XKB_CONFIG_ROOT = xkbDirectory;
-     };
--    serviceConfig = consoleServiceConfig // {
--      # bootvine starts in the initrd and keeps running in the real root.
--      # When leaving the initrd, systemd kills all remaining processes except
--      # those whose argv[0] starts with `@`. `ExecStart=@<path> <argv0> ...`
--      # is how systemd sets argv[0], so this runs bootvine as `@bootvine`.
--      ExecStart = "@${bootvineExe} @bootvine ${configArgs}";
-+    serviceConfig = {
-+      Type = "simple";
-+      ExecStart =
-+        "@${lib.getExe kmscon.package} "
-+        + utils.escapeSystemdExecArgs (
-+          [
-+            "@kmscon"
-+            "--configdir=${kmsconConfigDirectory}"
-+            "--vt=12"
-+            "--switchvt"
-+            "--oneshot"
-+            "--no-issue"
-+            "--no-reset-env"
-+            "--no-mouse"
-+            "--login"
-+            "--"
-+            bootvineExe
-+          ]
-+          ++ bootvineArguments
-+        );
-+      StandardInput = "null";
-+      StandardOutput = "journal";
-+      StandardError = "journal";
-     };
-   };
-+
-+  kmsconBootService =
-+    systemctl:
-+    lib.mkMerge [
-+      (kmsconConsoleService configArguments)
-+      {
-+        after = [
-+          "systemd-udevd.service"
-+          "systemd-udev-trigger.service"
-+          "systemd-ask-password-console.path"
-+        ];
-+        serviceConfig = {
-+          ExecStartPre = "-${systemctl} --no-block stop systemd-ask-password-console.path systemd-ask-password-console.service";
-+          ExecStopPost = "-${systemctl} --no-block start systemd-ask-password-console.path";
-+        };
-+      }
-+    ];
-+
-+  bootService =
-+    systemctl:
-+    lib.mkMerge [
-+      (
-+        if cfg.kmscon.enable then
-+          kmsconBootService systemctl
-+        else
-+          # bootvine starts in the initrd and keeps running in the real root.
-+          # When leaving the initrd, systemd kills all remaining processes except
-+          # those whose argv[0] starts with `@`. `ExecStart=@<path> <argv0> ...`
-+          # is how systemd sets argv[0], so this runs bootvine as `@bootvine`.
-+          terminalConsoleService (
-+            "@${bootvineExe} " + utils.escapeSystemdExecArgs ([ "@bootvine" ] ++ configArguments)
-+          )
-+      )
-+      {
-+        description = "Live dependency tree of boot jobs";
-+        wantedBy = [ "sysinit.target" ];
-+        before = [
-+          "display-manager.service"
-+          "shutdown.target"
-+        ];
-+        conflicts = [ "shutdown.target" ];
-+        unitConfig = {
-+          DefaultDependencies = false;
-+          IgnoreOnIsolate = true;
-+        };
-+      }
-+    ];
-+
-+  shutdownService = lib.mkMerge [
-+    (
-+      if cfg.kmscon.enable then
-+        kmsconConsoleService ([ "--shutdown" ] ++ configArguments)
-+      else
-+        terminalConsoleService (
-+          utils.escapeSystemdExecArgs (
-+            [
-+              bootvineExe
-+              "--shutdown"
-+            ]
-+            ++ configArguments
-+          )
-+        )
-+    )
-+    {
-+      description = "Live dependency tree of shutdown jobs";
-+      wantedBy = [ "shutdown.target" ];
-+      before = [ "shutdown.target" ];
-+      after = [
-+        "bootvine.service"
-+        "display-manager.service"
-+      ];
-+      unitConfig.DefaultDependencies = false;
-+    }
-+  ];
-+
-+  stageTwoSystemctl = lib.getExe' config.systemd.package "systemctl";
-+  initrdSystemctl = lib.getExe' config.boot.initrd.systemd.package "systemctl";
- in
- {
-   options.services.bootvine = {
-@@ -90,43 +242,75 @@ in
-         cross-compiling).
-       '';
-     };
--  };
- 
--  config = lib.mkIf cfg.enable {
--    systemd.services = {
--      bootvine = bootService;
-+    kmscon.enable =
-+      lib.mkEnableOption ''
-+        running bootvine inside kmscon, in the initrd, in stage 2 and for
-+        shutdown, so it draws with an anti-aliased TrueType font instead of the
-+        kernel's bitmap console font. The "Mono" variant of a Nerd Font adds
-+        icons.
- 
--      bootvine-shutdown = {
--        description = "Live dependency tree of shutdown jobs";
--        wantedBy = [ "shutdown.target" ];
--        before = [ "shutdown.target" ];
--        after = [
--          "bootvine.service"
--          "display-manager.service"
--        ];
--        unitConfig.DefaultDependencies = false;
--        serviceConfig = consoleServiceConfig // {
--          ExecStart = "${bootvineExe} --shutdown ${configArgs}";
--        };
-+        kmscon's package, font name and keyboard layout come from
-+        {option}`services.kmscon`, and the font from {option}`fonts.packages`.
-+        Only the regular and bold files of that font go into the initrd, along
-+        with kmscon and its libraries, which add tens of megabytes
-+      ''
-+      // {
-+        default = config.services.kmscon.enable;
-+        defaultText = lib.literalExpression "config.services.kmscon.enable";
+     # Hold the initrd and stage 2 up until test script can look at it
+@@ -38,24 +31,73 @@
        };
--    };
-+  };
+     };
+   };
++in
++{
++  name = "bootvine";
 +
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
++  meta.maintainers = with lib.maintainers; [
++    tfc
++    wvhulle
++  ];
++
++  nodes = {
++    machine = heldBootMachine;
++
++    kmscon =
++      { pkgs, ... }:
 +      {
-+        systemd.services = {
-+          bootvine = bootService stageTwoSystemctl;
-+          bootvine-shutdown = shutdownService;
-+        };
- 
--    boot.initrd.systemd = {
--      storePaths = [ bootvineExe ] ++ lib.optional (cfg.settings != { }) configFile;
-+        boot.initrd.systemd = {
-+          storePaths = [ bootvineExe ] ++ lib.optional (cfg.settings != { }) configFile;
- 
--      services = {
--        bootvine = bootService;
-+          services = {
-+            bootvine = bootService initrdSystemctl;
- 
--        systemd-hibernate-resume = {
--          after = [ "systemd-vconsole-setup.service" ];
--          serviceConfig = {
--            ExecStartPre = "-${bootvineExe} open-resume-console";
--            ExecStopPost = "-${bootvineExe} close-resume-console";
-+            systemd-hibernate-resume = {
-+              after = [ "systemd-vconsole-setup.service" ];
-+              serviceConfig = {
-+                ExecStartPre = "-${bootvineExe} open-resume-console";
-+                ExecStopPost = "-${bootvineExe} close-resume-console";
-+              };
-+            };
-           };
-         };
--      };
--    };
--  };
-+      }
-+      (lib.mkIf cfg.kmscon.enable {
-+        assertions = [
-+          {
-+            assertion = config.fonts.fontconfig.enable;
-+            message = "services.bootvine.kmscon.enable needs fonts.fontconfig.enable to find kmscon's font.";
-+          }
-+          {
-+            assertion = buildPlatformBootvine != null;
-+            message = "services.bootvine.kmscon.enable needs a services.bootvine.package that the build platform can run, to pick kmscon's font files.";
-+          }
++        imports = [ heldBootMachine ];
++
++        virtualisation.qemu.options = [
++          "-vga none"
++          "-device virtio-vga"
 +        ];
 +
-+        boot.initrd.kernelModules = [ "evdev" ];
-+
-+        boot.initrd.systemd.storePaths = [
-+          kmscon.package
-+          kmsconConfigDirectory
-+          kmsconFontsConf
-+          kmsconFontFiles
-+          (lib.getLib pkgs.fontconfig)
-+          xkbDirectory
-+          initrdSystemctl
-+        ];
-+      })
-+    ]
-+  );
++        services.bootvine.kmscon.enable = true;
++        services.kmscon.config.font-name = "Hack Nerd Font Mono";
++        fonts.packages = [ pkgs.nerd-fonts.hack ];
++      };
++  };
  
-   meta.maintainers = with lib.maintainers; [
-     tfc
+   testScript = /* python */ ''
+-    def foreground_terminal():
+-        return machine.succeed("cat /sys/class/tty/tty0/active").strip()
++    def foreground_terminal(node):
++        return node.succeed("cat /sys/class/tty/tty0/active").strip()
++
++    def main_process_name(node, unit):
++        status, name = node.execute(
++            f"cat /proc/$(systemctl show --property MainPID --value {unit})/comm"
++        )
++        return name.strip() if status == 0 else ""
+ 
+-    def config_file():
+-        exec_start = machine.succeed("systemctl show -p ExecStart --value bootvine.service")
++    def kmscon_loaded_fonts(node):
++        status, loaded_fonts = node.execute("journalctl -b -o cat --grep 'font_freetype: Using'")
++        return loaded_fonts if status == 0 else ""
++
++    def config_file(node):
++        exec_start = node.succeed("systemctl show -p ExecStart --value bootvine.service")
+         t.assertIn("--config", exec_start)
+         path = exec_start.split("--config ")[1].split()[0]
+-        return machine.succeed(f"cat {path}")
++        return node.succeed(f"cat {path}")
++
++    def hand_over_in_stage2(node):
++        node.succeed("touch /run/release-stage2")
++        node.wait_for_unit("multi-user.target")
++        t.assertIn("light-yellow", config_file(node))
++        node.fail("test -e /etc/bootvine.toml")
++        node.wait_until_fails("systemctl is-active bootvine.service", timeout=60)
++        journal = node.succeed("journalctl -b -u bootvine -o cat")
++        t.assertIn("handing the console over", journal)
++        t.assertNotIn("ignoring", journal, "bootvine rejected its configuration")
++        t.assertNotEqual(foreground_terminal(node), "tty12", "bootvine kept the console")
++        node.wait_until_tty_matches("1", "login: ")
+ 
+     machine.start()
+ 
+     with subtest("bootvine draws the boot tree in the initrd"):
+         machine.wait_for_unit("bootvine.service")
+-        t.assertIn("light-yellow", config_file())
++        t.assertIn("light-yellow", config_file(machine))
+         # The initrd has no grep, so compare in Python.
+-        retry(lambda _: foreground_terminal() == "tty12", timeout_seconds=30)
++        retry(lambda _: foreground_terminal(machine) == "tty12", timeout_seconds=30)
+         retry(lambda _: "Initrd" in machine.succeed("cat /dev/vcs12"), timeout_seconds=30)
+         machine.screenshot("1-initrd")
+ 
+@@ -64,25 +106,41 @@
+ 
+     with subtest("bootvine keeps drawing in stage 2"):
+         retry(lambda _: "hold-stage2" in machine.succeed("cat /dev/vcs12"), timeout_seconds=30)
+-        t.assertEqual(foreground_terminal(), "tty12")
++        t.assertEqual(foreground_terminal(machine), "tty12")
+         machine.screenshot("2-stage2")
+ 
+-    machine.succeed("touch /run/release-stage2")
+-
+     with subtest("bootvine hands the console over in stage 2"):
+-        machine.wait_for_unit("multi-user.target")
+-        t.assertIn("light-yellow", config_file())
+-        machine.fail("test -e /etc/bootvine.toml")
+-        machine.wait_until_fails("systemctl is-active bootvine.service", timeout=60)
+-        journal = machine.succeed("journalctl -b -u bootvine -o cat")
+-        t.assertIn("handing the console over", journal)
+-        t.assertNotIn("ignoring", journal, "bootvine rejected its configuration")
+-        t.assertNotEqual(foreground_terminal(), "tty12", "bootvine kept the console")
+-        machine.wait_until_tty_matches("1", "login: ")
++        hand_over_in_stage2(machine)
+         machine.screenshot("3-handed-over")
+ 
+     with subtest("bootvine is set up for shutdown"):
+         wants = machine.succeed("systemctl show -p Wants --value shutdown.target")
+         t.assertIn("bootvine-shutdown.service", wants)
++
++    machine.shutdown()
++    kmscon.start()
++
++    with subtest("kmscon draws bootvine in a Nerd Font in the initrd"):
++        retry(lambda _: main_process_name(kmscon, "bootvine") == "kmscon", timeout_seconds=60)
++        t.assertIn("light-yellow", config_file(kmscon))
++        retry(lambda _: foreground_terminal(kmscon) == "tty12", timeout_seconds=30)
++        glyphs = kmscon.succeed("journalctl -b -o verbose -u bootvine --grep 'picked glyphs'")
++        t.assertIn("ICONS=Covered", glyphs, "bootvine found no Nerd Font icons in the initrd")
++        retry(lambda _: kmscon_loaded_fonts(kmscon) != "", timeout_seconds=30)
++        loaded_fonts = kmscon_loaded_fonts(kmscon)
++        t.assertIn("[Hack Nerd Font Mono Regular]", loaded_fonts)
++        t.assertIn("[Hack Nerd Font Mono Bold]", loaded_fonts)
++        kmscon.screenshot("4-kmscon-initrd")
++
++    kmscon.succeed("touch /run/release-initrd")
++    kmscon.switch_root()
++
++    with subtest("kmscon keeps drawing bootvine in stage 2"):
++        retry(lambda _: main_process_name(kmscon, "bootvine") == "kmscon", timeout_seconds=30)
++        t.assertEqual(foreground_terminal(kmscon), "tty12")
++        kmscon.screenshot("5-kmscon-stage2")
++
++    with subtest("bootvine in kmscon hands the console over in stage 2"):
++        hand_over_in_stage2(kmscon)
+   '';
+ }

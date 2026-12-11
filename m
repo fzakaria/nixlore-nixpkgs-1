@@ -1,17 +1,41 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin.adv_cmds: ps always reports failure exit code
-Date: Wed, 23 Sep 2026 17:19:43 +0000
-Message-ID: <374909.c5799462514@nixpkgs.nixlore.dev>
-In-Reply-To: <374909@nixpkgs.nixlore.dev>
-References: <374909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librelane: fix compatibility with OpenROAD 26Q4
+Date: Fri, 11 Dec 2026 21:05:55 +0000
+Message-ID: <600853.c7634934887@nixpkgs.nixlore.dev>
+In-Reply-To: <600853@nixpkgs.nixlore.dev>
+References: <600853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374909#issuecomment-5799462514
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600853#issuecomment-7634934887
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`uutils` is written in Rust. We don’t want Rust in the Darwin bootstrap if we can help it.
+## `nixpkgs-review` result
 
-I can look at disabling entitlement enforcement to see if that resolves this issue, but finishing the Swift update is my focus at the moment. I’ll look into it after I open the Swift 6.4 PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600853`
+Commit: `68a9ef788bd0ab853661e8b2b8324f04aefa94ba`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- librelane
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- librelane
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- librelane

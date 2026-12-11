@@ -1,42 +1,65 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.charset-normalizer: 3.5.1 -> 3.5.3
-Date: Fri, 11 Dec 2026 23:29:54 +0000
-Message-ID: <601086.patch.76de5ad5f087@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.trafilatura: 2.3.1 -> 2.4.0
+Date: Fri, 11 Dec 2026 23:29:55 +0000
+Message-ID: <601086.patch.84a8573f5cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <601086@nixpkgs.nixlore.dev>
 References: <601086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086/commits/76de5ad5f087edfc3043e55d5a215fe5dec62999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601086/commits/84a8573f5cbd39a8e0b9bcdfaaaddf1d56bd8720
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jawah/charset_normalizer/compare/3.5.1...3.5.3
+Diff: https://github.com/adbar/trafilatura/compare/v2.3.1...v2.4.0
 
-Changelog: https://github.com/jawah/charset_normalizer/blob/3.5.3/CHANGELOG.md
+Changelog: https://github.com/adbar/trafilatura/blob/v2.4.0/HISTORY.md
 ---
- .../development/python-modules/charset-normalizer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/trafilatura/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index 4d5877b8b5bf..99c276f2a5f1 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+index 0ebf68d535da..ef574d5c3790 100644
+--- a/pkgs/development/python-modules/trafilatura/default.nix
++++ b/pkgs/development/python-modules/trafilatura/default.nix
+@@ -11,7 +11,6 @@
+   charset-normalizer,
+   courlan,
+   htmldate,
+-  justext,
+   lxml,
+   urllib3,
+ 
+@@ -23,21 +22,19 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "charset-normalizer";
--  version = "3.5.1";
-+  version = "3.5.3";
+   pname = "trafilatura";
+-  version = "2.3.1";
++  version = "2.4.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "charset_normalizer";
-     tag = finalAttrs.version;
--    hash = "sha256-zIN1y9HVwaCqixjRFLn6g/tz95E41m7t7j4eY5jNZMs=";
-+    hash = "sha256-yRz/j6uAazRuVDIEE9PXCM/Nar4kSuGl2DR0OB313e0=";
+     owner = "adbar";
+     repo = "trafilatura";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VcS0x7lU7bHIyJJm+tQVa8Eypyu5cvXjZ+i3tG/N7z0=";
++    hash = "sha256-jsBq/8P1fZ3s/fTgUa8VokaQRHPuEucaRqEK5mOYv8g=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [
+-    "charset_normalizer"
+-    "lxml"
+     "urllib3"
+   ];
+   dependencies = [
+@@ -45,7 +42,6 @@ buildPythonPackage (finalAttrs: {
+     charset-normalizer
+     courlan
+     htmldate
+-    justext
+     lxml
+     urllib3
+   ];

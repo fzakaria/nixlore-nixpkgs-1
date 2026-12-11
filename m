@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] davmail, dupd, dynamic-colors, jpm and 7 more: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 12:53:24 +0000
-Message-ID: <600698.r6298955012@nixpkgs.nixlore.dev>
-In-Reply-To: <600698@nixpkgs.nixlore.dev>
-References: <600698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] openssl: 3.5 -> 4.1
+Date: Fri, 11 Dec 2026 12:53:27 +0000
+Message-ID: <600497.c7621078225@nixpkgs.nixlore.dev>
+In-Reply-To: <600497@nixpkgs.nixlore.dev>
+References: <600497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698#pullrequestreview-6298955012
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600497#issuecomment-7621078225
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Valkey fails and needs either `-Wno-error=deprecated-declarations` or https://github.com/valkey-io/valkey/pull/5740

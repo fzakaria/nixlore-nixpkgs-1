@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.mypy-boto3-cloudformation: 1.44.15 -> 1.44.22
-Date: Fri, 11 Dec 2026 15:52:34 +0000
-Message-ID: <600860.patch.ee1c51029174@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.mypy-boto3-connect: 1.44.20 -> 1.44.22
+Date: Fri, 11 Dec 2026 15:52:35 +0000
+Message-ID: <600860.patch.db7c5344fb0e@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/ee1c5102917401d357351ce1b8594c6ca9db20d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/db7c5344fb0eb9251d76750273597d859fb55909
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index af07cbba3863..a307c53ce076 100644
+index a307c53ce076..0c4dc09896b9 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -223,8 +223,8 @@ in
-       "sha256-sxA5hor4KNpFidS/POwwYnN+gC4XdKTCS6DkpPicatg=";
+@@ -335,8 +335,8 @@ in
+       "sha256-/2LcLw4BMuZiq3tkMOhBYreupKRyPKW9p2clPd9cPL8=";
  
-   mypy-boto3-cloudformation =
--    buildMypyBoto3Package "cloudformation" "1.44.15"
--      "sha256-JAbPngFL3n99WIwsDe1CX6hMH1bNSUlaaEEcKh2JFpw=";
-+    buildMypyBoto3Package "cloudformation" "1.44.22"
-+      "sha256-Vb/ofcr256cXcjcNjxsGw/HzTEww1vk2BCJiZZhnjNA=";
+   mypy-boto3-connect =
+-    buildMypyBoto3Package "connect" "1.44.20"
+-      "sha256-n0520kYnWaSloBpS7Ep6cryzR8WWZOeeQjefv/45a5E=";
++    buildMypyBoto3Package "connect" "1.44.22"
++      "sha256-n3VYa/is+FaAnoM64+q186jU3IaMo4zWwT/qRfZjOvQ=";
  
-   mypy-boto3-cloudfront =
-     buildMypyBoto3Package "cloudfront" "1.44.10"
+   mypy-boto3-connect-contact-lens =
+     buildMypyBoto3Package "connect-contact-lens" "1.44.21"

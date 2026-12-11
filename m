@@ -1,60 +1,35 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-meta: correctly escape CPE strings
-Date: Fri, 11 Dec 2026 18:24:30 +0000
-Message-ID: <600947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-meta: correctly escape CPE strings
+Date: Fri, 11 Dec 2026 18:24:31 +0000
+Message-ID: <600947.patch.51399cc92351@nixpkgs.nixlore.dev>
+In-Reply-To: <600947@nixpkgs.nixlore.dev>
+References: <600947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600947/commits/51399cc923514c057142222d50354e660ef177b1
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See [section 6.2 in the offical CPE spec](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nistir7695.pdf):
-
-> In a formatted string binding, the alphanumeric characters plus hyphen (“-”), period (“.”) and underscore
-(“_”) appear unquoted. When used alone, the asterisk (“*”) represents the logical value ANY, and the
-hyphen (“-”) represents the logical value NA. **All other non-alphanumeric characters, if used, MUST be
-quoted (preceded by the backslash).** The special characters asterisk and question mark may appear
-without quoting, in which case they are open to special interpretation by other CPE specifications. Note
-that all eleven (11) attribute values MUST appear in the formatted string binding.
-
-This tripped me up when evaluating the current CPE for `openjdk` using an external tool that performs CPE validation upon ingestion. Currently, `nix eval .#openjdk.meta.identifiers.cpe` spits out a CPE with an unescaped `+` as part of the version string.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600947
-base-commit: 5ac5efa1188a0d16325e7af4b1abd3541b5eb033
+ pkgs/stdenv/generic/check-meta.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 42bffbc33de4..6841a215bcde 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -437,7 +437,11 @@ let
+       target_hw,
+       other,
+     }:
+-    "cpe:2.3:${part}:${vendor}:${product}:${version}:${update}:${edition}:${language}:${sw_edition}:${target_sw}:${target_hw}:${other}";
++    let
++      # Note: `-`, `_`, and `.` don't need escaping, `:` is the delimiter, and `*` is a frequently used wildcard.
++      escapeFormattedString = lib.escape (lib.stringToCharacters "`~!@#$%^&()+=[]{}'\",<>?/\\;|");
++    in
++    escapeFormattedString "cpe:2.3:${part}:${vendor}:${product}:${version}:${update}:${edition}:${language}:${sw_edition}:${target_sw}:${target_hw}:${other}";
+   possibleCPEPartsFuns = [
+     (vendor: version: {
+       success = true;

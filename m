@@ -1,17 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/limine: add installDeviceTree option
-Date: Fri, 11 Dec 2026 16:44:47 +0000
-Message-ID: <597007.r6302628992@nixpkgs.nixlore.dev>
-In-Reply-To: <597007@nixpkgs.nixlore.dev>
-References: <597007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsd: replace with opengsd 1.23.0
+Date: Fri, 11 Dec 2026 16:45:02 +0000
+Message-ID: <581972.c7627634605@nixpkgs.nixlore.dev>
+In-Reply-To: <581972@nixpkgs.nixlore.dev>
+References: <581972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597007#pullrequestreview-6302628992
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581972#issuecomment-7627634605
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 581972`
+Commit: `df806a00fa043e85c29371d0db880d4ed14a9ef3`
+
+---
+### `x86_64-linux`
+
+  ❌ 1 package failed to build:
+
+- opengsd

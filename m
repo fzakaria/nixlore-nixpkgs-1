@@ -1,17 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vimPlugins.nvim-treesitter-legacy: drop
-Date: Fri, 11 Dec 2026 17:49:49 +0000
-Message-ID: <600928.r6303600934@nixpkgs.nixlore.dev>
-In-Reply-To: <600928@nixpkgs.nixlore.dev>
-References: <600928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.11] maven: 3.10.1 -> 3.10.2
+Date: Fri, 11 Dec 2026 17:50:12 +0000
+Message-ID: <600934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600928#pullrequestreview-6303600934
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600934
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #592019.
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600934
+base-commit: 0a4da8ee23eee4be562d17530c16fc9da4d86413

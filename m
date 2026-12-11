@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andrew-field" <andrew-field@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] nixos/acme: introduce accountKeyType option, change default keyType to ec384
-Date: Fri, 11 Dec 2026 23:02:59 +0000
-Message-ID: <600089.merged.1797030179@nixpkgs.nixlore.dev>
-In-Reply-To: <600089@nixpkgs.nixlore.dev>
-References: <600089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alterware-launcher: drop
+Date: Fri, 11 Dec 2026 23:03:29 +0000
+Message-ID: <601007.r6308037810@nixpkgs.nixlore.dev>
+In-Reply-To: <601007@nixpkgs.nixlore.dev>
+References: <601007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600089
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601007#pullrequestreview-6308037810
+X-GitHub-Login: andrew-field
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 73d2326d467041ebe3beeea4c259a97d341bdd05.
+Approved.
+
+Reviewed-by: andrew-field <andrew-field@users.noreply.github.com>

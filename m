@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.gendarme: 0.6 -> 0.7
-Date: Fri, 11 Dec 2026 18:23:47 +0000
-Message-ID: <600946.patch.14f12b46e552@nixpkgs.nixlore.dev>
-In-Reply-To: <600946@nixpkgs.nixlore.dev>
-References: <600946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
+Date: Fri, 11 Dec 2026 12:49:46 +0000
+Message-ID: <600034.c7620958322@nixpkgs.nixlore.dev>
+In-Reply-To: <600034@nixpkgs.nixlore.dev>
+References: <600034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600946/commits/14f12b46e552d7a95b6badb201f28a6b077683e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#issuecomment-7620958322
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/gendarme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/gendarme/default.nix b/pkgs/development/ocaml-modules/gendarme/default.nix
-index e18345ef90a6..430babcc3613 100644
---- a/pkgs/development/ocaml-modules/gendarme/default.nix
-+++ b/pkgs/development/ocaml-modules/gendarme/default.nix
-@@ -8,7 +8,7 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "gendarme";
--  version = "0.6";
-+  version = "0.7";
- 
-   minimalOCamlVersion = "4.13";
- 
-@@ -16,7 +16,7 @@ buildDunePackage (finalAttrs: {
-     owner = "bensmrs";
-     repo = "gendarme";
-     tag = finalAttrs.version;
--    hash = "sha256-oXJq2lG8XcF/yGtIsomqYDG5sGRPvAiG2ZtKmLaZgN0=";
-+    hash = "sha256-iAR/yfWP4NZ65EjPPBNEOqmJ80Yl5+/NzNs9LAUsR0Y=";
-   };
- 
-   propagatedBuildInputs = [
+The failure did not happen for me on this branch nor when rebased on staging-next.

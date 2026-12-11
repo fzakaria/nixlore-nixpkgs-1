@@ -1,27 +1,27 @@
-From: "amdlift" <amdlift@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lichii: init at 457
-Date: Fri, 11 Dec 2026 20:06:14 +0000
-Message-ID: <596440.rc4893244541@nixpkgs.nixlore.dev>
-In-Reply-To: <596440.rc4877322208@nixpkgs.nixlore.dev>
-References: <596440@nixpkgs.nixlore.dev> <596440.rc4877322208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: enable more systemd sandboxing features for the services
+Date: Fri, 11 Dec 2026 20:06:24 +0000
+Message-ID: <488057.rc4893246639@nixpkgs.nixlore.dev>
+In-Reply-To: <488057.patch.3162d97497fc@nixpkgs.nixlore.dev>
+References: <488057@nixpkgs.nixlore.dev> <488057.patch.3162d97497fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596440#discussion_r4893244541
-X-GitHub-Login: amdlift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488057#discussion_r4893246639
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lichii/package.nix b/pkgs/by-name/li/lichii/package.nix
-> @@ -0,0 +1,151 @@
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -132,6 +142,31 @@ in
 > [...]
-> +  frozen-containers,
-> +  gamemode,
-> +  glslang,
-> +  httplib,
-> +  libopus,
-> +  libusb1,
-> +  lz4,
-> +  nlohmann_json,
+> +        null if system.stateVersion < 27.05
+> +        [] otherwise
+> +      '';
+> +      example = [
+> +        "/media/immich/external-library"
+> +      ];
+> +      description = ''
+> +        List of additional paths to be used for external libraries within
 
-Oaknut is added to buildInputs.
+This should mention that libraries only need to be added for write access.

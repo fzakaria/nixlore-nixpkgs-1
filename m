@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] obs-studio-plugins.obs-dvd-screensaver: Fix build with patch from user
-Date: Fri, 11 Dec 2026 20:53:07 +0000
-Message-ID: <593835.merged.1797022387@nixpkgs.nixlore.dev>
-In-Reply-To: <593835@nixpkgs.nixlore.dev>
-References: <593835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blst: build portable
+Date: Fri, 11 Dec 2026 20:53:22 +0000
+Message-ID: <600175.r6306388351@nixpkgs.nixlore.dev>
+In-Reply-To: <600175@nixpkgs.nixlore.dev>
+References: <600175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593835
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600175#pullrequestreview-6306388351
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 957b1c16729687030be37b8ab7f671fcf5188477.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

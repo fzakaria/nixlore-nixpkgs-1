@@ -1,32 +1,16 @@
-From: "Anish Pallati" <i@anish.land>
+From: "RoGreat" <RoGreat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] sccache: base description on upstream's README
-Date: Fri, 11 Dec 2026 23:23:27 +0000
-Message-ID: <601084.patch.1371bc77b6bc@nixpkgs.nixlore.dev>
-In-Reply-To: <601084@nixpkgs.nixlore.dev>
-References: <601084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amethyst-mod-manager-unfree: 2.6.4 -> 2.6.5
+Date: Fri, 11 Dec 2026 23:00:00 +0000
+Message-ID: <601037.c7637932029@nixpkgs.nixlore.dev>
+In-Reply-To: <601037@nixpkgs.nixlore.dev>
+References: <601037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601084/commits/1371bc77b6bcbfcff46b1021bf0b99eee96affe2
-X-GitHub-Login: ap-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601037#issuecomment-7637932029
+X-GitHub-Login: RoGreat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211230000.C35iHU-Jew_pj1-imyCcFG2AecRp5URoB6uQDZbZGMk@z>
 
-Signed-off-by: Anish Pallati <i@anish.land>
----
- pkgs/by-name/sc/sccache/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
-index 62b70de359a8..eff8747bdced 100644
---- a/pkgs/by-name/sc/sccache/package.nix
-+++ b/pkgs/by-name/sc/sccache/package.nix
-@@ -75,7 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    description = "Ccache with Cloud Storage";
-+    description = "Compilation cache with local and cloud storage backends";
-     mainProgram = "sccache";
-     homepage = "https://github.com/mozilla/sccache";
-     changelog = "https://github.com/mozilla/sccache/releases/tag/${finalAttrs.src.tag}";
+Upstream added in an opt-in `sentry-sdk` python dependency now: https://github.com/ChrisDKN/Amethyst-Mod-Manager/commit/757868202cf3db2e8b547c3b51edab6d0030ba33

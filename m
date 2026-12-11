@@ -1,19 +1,49 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add FreyaAX400
-Date: Fri, 11 Dec 2026 21:10:57 +0000
-Message-ID: <600919.r6306643888@nixpkgs.nixlore.dev>
-In-Reply-To: <600919@nixpkgs.nixlore.dev>
-References: <600919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] vimPlugins.nvim-treesitter-legacy: drop
+Date: Fri, 11 Dec 2026 21:12:42 +0000
+Message-ID: <600928.c7635116507@nixpkgs.nixlore.dev>
+In-Reply-To: <600928@nixpkgs.nixlore.dev>
+References: <600928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600919#pullrequestreview-6306643888
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600928#issuecomment-7635116507
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Hey there.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.
+Command: `nixpkgs-review pr 600928`
+Commit: `be1220ae84d27185d300bdf16c9096932d259be2`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  ⏩ 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  ✅ 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- nixpkgs-manual

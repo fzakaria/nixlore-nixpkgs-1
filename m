@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] swt: modernize and fix license
-Date: Fri, 11 Dec 2026 22:01:44 +0000
-Message-ID: <601050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swt: modernize and fix license
+Date: Fri, 11 Dec 2026 22:01:45 +0000
+Message-ID: <601050.patch.f93dbcec951a@nixpkgs.nixlore.dev>
+In-Reply-To: <601050@nixpkgs.nixlore.dev>
+References: <601050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601050/commits/f93dbcec951a3586373ee224e4c11c92b1a858f1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #599808.
+SWT is licensed under the EPL-2.0 which wasn't listed.
+The package also includes code from WebKit JavaScriptCore (BSD2) and
+PngDeflater (MIT).
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f8a6a218df97e190e2ae87a135f4bf868fff6ee0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601050
-base-commit: dccfd1820a75a041b1bcdf47811e00fbb7854d28
+ pkgs/by-name/sw/swt/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sw/swt/package.nix b/pkgs/by-name/sw/swt/package.nix
+index 04c228b2f46f..4a613cec5a3b 100644
+--- a/pkgs/by-name/sw/swt/package.nix
++++ b/pkgs/by-name/sw/swt/package.nix
+@@ -140,13 +140,18 @@ stdenv.mkDerivation (finalAttrs: {
+       A widget toolkit for Java to access the user-interface facilities of
+       the operating systems on which it is implemented.
+     '';
+-    license = with lib.licenses; [
+-      # All of these are located in the about_files directory of the source
+-      ijg
+-      lgpl21
+-      mpl11
+-      mpl20
+-    ];
++    license =
++      with lib.licenses;
++      AND [
++        epl20
++        # These are located in the about_files directory of the source
++        ijg
++        lgpl21Only
++        mpl11
++        mpl20
++        bsd2
++        mit
++      ];
+     maintainers = with lib.maintainers; [ mio ];
+     # The darwin src zip file holds simply a prebuilt swt.jar file
+     sourceProvenance = lib.optionals stdenv.hostPlatform.isDarwin [

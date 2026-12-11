@@ -1,50 +1,36 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] dotnet: december 2026 releases
-Date: Thu, 10 Dec 2026 13:21:25 +0000
-Message-ID: <600349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101321
+Date: Fri, 11 Dec 2026 17:24:56 +0000
+Message-ID: <600743.c7628788375@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600349
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7628788375
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210132125.mTJti8R0Nyf-YuxWzLy6in-yHlGkIAVOMG8PHDnsIHA@z>
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/600349
-base-commit: bf961ac608e7b6ce349a8f291524bc8ce57ccc63
+I'm getting mismatched hashes:
+```
+error: Cannot build '/nix/store/86r9vwih8isvnhh5klwcj3ng79sqdkf2-discord-phoenix-payload-2.0.101441.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/7sf707zak7xi8444763pw72sibaw7n8w-discord-phoenix-payload-2.0.101441
+       Last 3 log lines:
+       > error: ca hash mismatch importing path '/nix/store/3mrz8srs58xmzybxq0gwi8m25rfg8zh3-discord-phoenix-canary-2.0.101441-x86_64-linux.distro';
+       >          specified: sha256:1r73mjvgixkzr0r4p8fmfv3rcdz7vgl0dhqjv230wkn7izzd1wim
+       >          got:       sha256:0fb9ddl20jhx0i8bfr8v5h2g9jjdsdrg8liyq7k0cad3faz760a1
+```
+```
+error: Cannot build '/nix/store/0bjyw402nzc12nysl02s3jyfb404k61v-discord-phoenix-payload-2.0.101321.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/p7qnpzxlkahp6nxqqh9hx21a9n65yy4p-discord-phoenix-payload-2.0.101321
+       Last 3 log lines:
+       > error: ca hash mismatch importing path '/nix/store/a0nn13ix2kg4p2jw1d68gzy7dra1b61g-discord-phoenix-stable-2.0.101321-x86_64-linux.distro';
+       >          specified: sha256:0xw52b33izmmpgc2ghk5wnj9lmrd1hy36xdp05pl47xx66bcgjsh
+       >          got:       sha256:1758wawdsnazwc2qajpqhs6mbxa700k3ax1v1vx1bczlqmyka594
+```
+Building from NixOS unstable x86_64

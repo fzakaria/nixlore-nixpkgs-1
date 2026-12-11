@@ -1,29 +1,43 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "mcnesium" <git@mcnesium.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 8.12.1 -> 8.12.2
+Subject: [PATCH 2/2] fosrl-pangolin: 1.28.2 -> 1.28.3
 Date: Fri, 11 Dec 2026 14:30:41 +0000
-Message-ID: <600322.c7623676385@nixpkgs.nixlore.dev>
-In-Reply-To: <600322@nixpkgs.nixlore.dev>
-References: <600322@nixpkgs.nixlore.dev>
+Message-ID: <600838.patch.8f112f581aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <600838@nixpkgs.nixlore.dev>
+References: <600838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600322#issuecomment-7623676385
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600838/commits/8f112f581aa8602d95985eb938db4cb11577e93c
+X-GitHub-Login: mcnesium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/fosrl/pangolin/compare/1.28.2...1.28.3
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600322`
-Commit: `7aac77ce2ac1b8da013d693f7b8440249b90953d`
-
+Changelog: https://github.com/fosrl/pangolin/releases/tag/1.28.3
 ---
-### `x86_64-linux`
+ pkgs/by-name/fo/fosrl-pangolin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ✅ 3 packages built:
-
-- redis
-- discourse
-- discourseAllPlugins
+diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+index 6fba34ab56af..f561d15a0d24 100644
+--- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
++++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+@@ -37,7 +37,7 @@ in
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "pangolin";
+-  version = "1.28.2";
++  version = "1.28.3";
+   __structuredAttrs = true;
+   enableParallelBuilding = true;
+ 
+@@ -45,7 +45,7 @@ buildNpmPackage (finalAttrs: {
+     owner = "fosrl";
+     repo = "pangolin";
+     tag = finalAttrs.version;
+-    hash = "sha256-7kTZuG0gH0LEh+cWk59WjpmDQvn8BG+HXaI/mIG9Q38=";
++    hash = "sha256-27THDPIXM0wryoZPDtxYxjakDE5JpSWeXHWYqYPHH4c=";
+   };
+ 
+   nodejs = nodejs_24;

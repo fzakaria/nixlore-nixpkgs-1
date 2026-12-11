@@ -1,15 +1,19 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
-Date: Fri, 11 Dec 2026 18:27:03 +0000
-Message-ID: <600547.c7630580721@nixpkgs.nixlore.dev>
-In-Reply-To: <600547@nixpkgs.nixlore.dev>
-References: <600547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.11] proftpd: 1.3.9e -> 1.3.9f
+Date: Fri, 11 Dec 2026 18:27:27 +0000
+Message-ID: <600924.r6304193503@nixpkgs.nixlore.dev>
+In-Reply-To: <600924@nixpkgs.nixlore.dev>
+References: <600924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7630580721
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600924#pullrequestreview-6304193503
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is correct but Home Assistant should be updated, this same thing happened with Immich, I disagreed with the process then and I'll disagree with the process this time as well.
+Approved.
+
+builds
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

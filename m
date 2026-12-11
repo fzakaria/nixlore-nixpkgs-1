@@ -1,30 +1,18 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] mautrix-telegram: add logn as maintainer
-Date: Sun, 01 Nov 2026 14:10:12 +0000
-Message-ID: <581772.patch.e71cc6a7cd94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
+Date: Fri, 11 Dec 2026 10:56:47 +0000
+Message-ID: <581772.c7618190212@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772/commits/e71cc6a7cd945a94e21f6e1d8ad7528a3334af6a
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7618190212
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211105647.DuXPbtEQpHZKcAvfxggDPy7Qy4TRyNoTpV2WKlp5R4A@z>
 
----
- pkgs/by-name/ma/mautrix-telegram/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+I would like to say, I appreciate the large amount of upgrades, but the scope of this PR is geting much larger than just unifying the modules. A lot of this could be better served split into seperate PRs.
 
-diff --git a/pkgs/by-name/ma/mautrix-telegram/package.nix b/pkgs/by-name/ma/mautrix-telegram/package.nix
-index ac2aa3765153..0650a3ba1bd8 100644
---- a/pkgs/by-name/ma/mautrix-telegram/package.nix
-+++ b/pkgs/by-name/ma/mautrix-telegram/package.nix
-@@ -51,6 +51,7 @@ buildGoModule (finalAttrs: {
-       bartoostveen
-       nyanloutre
-       nickcao
-+      logn
-     ];
-     mainProgram = "mautrix-telegram";
-   };
+This PR should really stick to *just* the unification

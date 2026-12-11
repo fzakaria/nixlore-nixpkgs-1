@@ -1,37 +1,23 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/42] dolphin-emu: install AppStream metainfo
-Date: Tue, 27 Oct 2026 09:20:04 +0000
-Message-ID: <579597.patch.4559ccbaefcf@nixpkgs.nixlore.dev>
-In-Reply-To: <579597@nixpkgs.nixlore.dev>
-References: <579597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-security: 5.8.2 -> 5.9.4
+Date: Fri, 11 Dec 2026 04:51:35 +0000
+Message-ID: <599951.c7610250390@nixpkgs.nixlore.dev>
+In-Reply-To: <599951@nixpkgs.nixlore.dev>
+References: <599951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/4559ccbaefcf540424940e2ddeeb93365f2f26b9
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599951#issuecomment-7610250390
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027092004.-O9FCsdywTGYZXXseJwTVOHRPqyN1_yWeNVVvZtN-QU@z>
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/by-name/do/dolphin-emu/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+The security vulnerabilities have been backported to 5.8.5 (see https://github.com/pallets-eco/flask-security/blob/main/CHANGES.rst):
+GHSA-9cff-vx96-fwpv (5.9.4 and 5.8.5)
+GHSA-ccgp-pv8r-95wm (5.9.1 and 5.8.3)
+GHSA-f66q-9rf6-8795 (5.9.0 and 5.8.2)
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index 08cdf9742135..1d42c70eb69d 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -266,6 +266,12 @@ stdenv.mkDerivation (
-       lib.optionalString stdenv.hostPlatform.isLinux ''
-         install -Dm644 $src/Data/51-usb-device.rules $out/etc/udev/rules.d/51-usb-device.rules
-       ''
-+      + lib.optionalString (stdenv.hostPlatform.isLinux && !isPrimehack) ''
-+        install -Dm644 -t $out/share/metainfo Flatpak/org.DolphinEmu.dolphin-emu.metainfo.xml
-+        # remove the generated release, which has the SOURCE_DATE_EPOCH date
-+        substituteInPlace $out/share/metainfo/org.DolphinEmu.dolphin-emu.metainfo.xml \
-+          --replace-fail '<release version="${finalAttrs.version}" date="1980-01-01"/>' ""
-+      ''
-       + lib.optionalString stdenv.hostPlatform.isDarwin ''
-         # Only gets installed automatically if the standalone executable is used
-         appName=${variantInfo.darwinAppName}
+You are right about bleach, but the highest CVE for bleach is a MEDIUM with 6.9. 
+I'm afraid, pgadmin wont update to the breaking change version 5.9.x for a while (see https://github.com/pgadmin-org/pgadmin4/pull/10946#issuecomment-7591790139) 
+
+If you really feel that strong about bleach, I would be ok to with marking it insecure. This way pgadmin at least wont break

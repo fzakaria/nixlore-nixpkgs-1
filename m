@@ -1,19 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] various: Improve meta.position accuracy
-Date: Fri, 11 Dec 2026 16:14:21 +0000
-Message-ID: <594068.r6302165000@nixpkgs.nixlore.dev>
-In-Reply-To: <594068@nixpkgs.nixlore.dev>
-References: <594068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav_2: 2.2.35 -> 2.2.40
+Date: Fri, 11 Dec 2026 16:14:58 +0000
+Message-ID: <598867.merged.1797005698@nixpkgs.nixlore.dev>
+In-Reply-To: <598867@nixpkgs.nixlore.dev>
+References: <598867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594068#pullrequestreview-6302165000
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-NOTE: I do not have the "Resolve discussion" button
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Merged into master as f8d517c1692478ed10a41345969371411e944432.

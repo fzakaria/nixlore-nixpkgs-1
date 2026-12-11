@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.plpgsql_check: 2.11.1 -> 2.12.1
-Date: Fri, 11 Dec 2026 23:02:14 +0000
-Message-ID: <601077.patch.3315efa636b2@nixpkgs.nixlore.dev>
-In-Reply-To: <601077@nixpkgs.nixlore.dev>
-References: <601077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqruff: 0.40.0 -> 0.44.0
+Date: Fri, 11 Dec 2026 23:02:20 +0000
+Message-ID: <599639.c7638002107@nixpkgs.nixlore.dev>
+In-Reply-To: <599639@nixpkgs.nixlore.dev>
+References: <599639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601077/commits/3315efa636b21d44bb5ae79c2f0942787394883c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599639#issuecomment-7638002107
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index f8924c6dbec5..cee4c980c1c6 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "plpgsql-check";
--  version = "2.11.1";
-+  version = "2.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "plpgsql_check";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2IopKRKgBeyzwVhuB4jK+rgmlRBk0LQjKz2PoCAXlGM=";
-+    hash = "sha256-/xPJchzN7FhJrvhzwnxFoDsA+/P41X5yrWso9v7kb4k=";
-   };
- 
-   passthru.tests.extension = postgresqlTestExtension {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 599639`
+Commit: [`e499f2ba976721dc8a2c133a076813f7e77e72e2`](https://github.com/NixOS/nixpkgs/commit/e499f2ba976721dc8a2c133a076813f7e77e72e2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e499f2ba976721dc8a2c133a076813f7e77e72e2..pull/599639/head))
+Merge: [`f8075a7e53a60bd0564fbdcd6fccc2aef33ae79f`](https://github.com/NixOS/nixpkgs/commit/f8075a7e53a60bd0564fbdcd6fccc2aef33ae79f)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/48891204708/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sqruff
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sqruff
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sqruff

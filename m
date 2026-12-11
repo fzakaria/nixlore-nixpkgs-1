@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.mypy-boto3-healthlake: 1.44.0 -> 1.44.22
-Date: Fri, 11 Dec 2026 15:52:39 +0000
-Message-ID: <600860.patch.5543e5fdad1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.mypy-boto3-inspector2: 1.44.8 -> 1.44.23
+Date: Fri, 11 Dec 2026 15:52:40 +0000
+Message-ID: <600860.patch.eacfa5db202e@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/5543e5fdad1fe9913693923f82049c8589680502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/eacfa5db202e6ea5aa4935654adcde74d664bcd4
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index b548da1bcfe5..66001d8dba8e 100644
+index 66001d8dba8e..8139403ac1f7 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -598,8 +598,8 @@ in
-       "sha256-2nLBQuAO8n7pyEOwC8TtVJavmTleykKJS0w+DSSG+qk=";
+@@ -622,8 +622,8 @@ in
+       "sha256-vb/GJXHTedWJecZWILJzAObi5GCpLRnSuu0MmQcx51o=";
  
-   mypy-boto3-healthlake =
--    buildMypyBoto3Package "healthlake" "1.44.0"
--      "sha256-3ebU3awqDP7MC30zPAQrzf1nR6IK80K+b1kUum6HcG0=";
-+    buildMypyBoto3Package "healthlake" "1.44.22"
-+      "sha256-k2WkqEhGnJ+8umCwAg/JM86R7WBLNfKkA/x8LLXU34Y=";
+   mypy-boto3-inspector2 =
+-    buildMypyBoto3Package "inspector2" "1.44.8"
+-      "sha256-zVgAHQ9l8LTWigC+dBR2LwTddjMRzuBs7VX3NB5ymL8=";
++    buildMypyBoto3Package "inspector2" "1.44.23"
++      "sha256-7LzXb6T/SM8ks0PAQU4bJ91t3rAjio6jVOB237+8xM0=";
  
-   mypy-boto3-iam =
-     buildMypyBoto3Package "iam" "1.44.20"
+   mypy-boto3-internetmonitor =
+     buildMypyBoto3Package "internetmonitor" "1.44.0"

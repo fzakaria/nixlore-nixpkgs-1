@@ -1,55 +1,120 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] innoextract: modernize, change source, adopt
-Date: Fri, 11 Dec 2026 17:03:00 +0000
-Message-ID: <600909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] innoextract: modernize
+Date: Fri, 11 Dec 2026 17:03:01 +0000
+Message-ID: <600909.patch.6c39d63fd689@nixpkgs.nixlore.dev>
+In-Reply-To: <600909@nixpkgs.nixlore.dev>
+References: <600909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909/commits/6c39d63fd6891e17760073ffb43beb4a04fb542f
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211170300.H1qsRHTlMmzfjGsA4WXl5UZ7W7B6pakjKVEtd8ioANo@z>
-
-## Things done
-
-- Switch to a maintained fork. Debian SID, Ubuntu 27.04, and Gentoo all use this version. [[Source](https://repology.org/project/innoextract/versions)]
-- Modernize
-- Make `withGog` default
-- Adopt
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600909
-base-commit: 5845f98838c97f955775009bea141c8e442b692c
+ pkgs/by-name/in/innoextract/package.nix | 57 ++++++++++++++-----------
+ 1 file changed, 33 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
+index e0dee4e21768..a0056a05bbbc 100644
+--- a/pkgs/by-name/in/innoextract/package.nix
++++ b/pkgs/by-name/in/innoextract/package.nix
+@@ -2,21 +2,23 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  boost,
+   cmake,
+-  makeWrapper,
+-  boost188,
++  fetchpatch2,
++  makeBinaryWrapper,
++  unar,
++  unstableGitUpdater,
+   xz,
+-  libiconv,
+-  mold,
+   withGog ? false,
+-  unar ? null,
+-  unstableGitUpdater,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "innoextract";
+   version = "1.9-unstable-2025-02-06";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "dscharrer";
+     repo = "innoextract";
+@@ -24,42 +26,49 @@ stdenv.mkDerivation {
+     hash = "sha256-bgACPDo1phjIiwi336JEB1UAJKyL2NmCVOhyZxBFLJo=";
+   };
+ 
+-  buildInputs = [
+-    xz
+-    # pin to oplder boost188 as boost189
+-    # fails to find cmake bits: https://github.com/dscharrer/innoextract/pull/199
+-    boost188
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-
+-  # Python is reported as missing during the build, however
+-  # including Python does not change the output.
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/dscharrer/innoextract/commit/882796e0e9b134b02deeaae4bbfe92920adb6fe2.patch?full_index=1";
++      hash = "sha256-lNFRWdslmPaOKAI12bJllb0V2USwsmi3qkpOTENI88g=";
++      name = "innoextract-boost-1.89.patch";
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
+-    makeWrapper
+-    mold
++  ]
++  ++ lib.optionals withGog [ makeBinaryWrapper ];
++
++  buildInputs = [
++    boost
++    xz
+   ];
+ 
+-  cmakeFlags = [ (lib.cmakeFeature "USE_LD" "mold") ];
++  cmakeFlags = [
++    (lib.cmakeBool "BUILD_DECRYPTION" true)
++    (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "USE_LZMA" true)
++    (lib.cmakeBool "STRICT_USE" true)
++    (lib.cmakeFeature "USE_LD" "default")
++    (lib.cmakeFeature "WITH_CONV" "iconv")
++  ];
+ 
+-  strictDeps = true;
++  doCheck = true;
+ 
+-  # we need unar to for multi-archive extraction
+   postFixup = lib.optionalString withGog ''
+     wrapProgram $out/bin/innoextract \
+       --prefix PATH : ${lib.makeBinPath [ unar ]}
+   '';
+ 
+-  # use unstable as latest release does not yet support cmake-4
+   passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = {
+     description = "Tool to unpack installers created by Inno Setup";
+     homepage = "https://constexpr.org/innoextract/";
++    changelog = "https://github.com/dscharrer/innoextract/blob/${finalAttrs.src.rev}/CHANGELOG";
+     license = lib.licenses.zlib;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+     mainProgram = "innoextract";
+   };
+-}
++})

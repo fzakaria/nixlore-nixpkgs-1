@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python3Packages.tencentcloud-sdk-python: 3.1.223 -> 3.1.225
-Date: Fri, 11 Dec 2026 15:52:25 +0000
-Message-ID: <600860.patch.21440c6a8650@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.fastspec: 0.2.12 -> 0.2.13
+Date: Fri, 11 Dec 2026 15:52:26 +0000
+Message-ID: <600860.patch.2598ed497db7@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/21440c6a865015d005c4ff2d0d53d5c5736ef54d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/2598ed497db79bdcdacc954f8b791715939689aa
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
+ pkgs/development/python-modules/fastspec/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index ba55d9a7bdc1..d202434522b7 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/fastspec/default.nix b/pkgs/development/python-modules/fastspec/default.nix
+index c36db13bcef3..b5c7a17372a0 100644
+--- a/pkgs/development/python-modules/fastspec/default.nix
++++ b/pkgs/development/python-modules/fastspec/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.223";
-+  version = "3.1.225";
+   pname = "fastspec";
+-  version = "0.2.12";
++  version = "0.2.13";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
+     owner = "AnswerDotAI";
+     repo = "fastspec";
      tag = finalAttrs.version;
--    hash = "sha256-p40MOEqPnCSZLqE0k20BOVLUnJyS7n7R0NQjAZ+snX0=";
-+    hash = "sha256-iZDi+OzHV9DguOL3so2SNLtfoIJdUCsJFY410CYK/Zs=";
+-    hash = "sha256-HYe6+ZB7gAsXVG+ksFAw40lkXBtyFaKZfdUaLbJbNS8=";
++    hash = "sha256-xh6YjmtgNX7lXRF/MwvPWWINqSXN+40NGz4ru67BxG8=";
    };
  
    build-system = [ setuptools ];

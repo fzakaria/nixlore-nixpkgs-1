@@ -1,51 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "schnow265" <schnow265@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] esphome-device-builder: 1.28.1 -> 1.28.2
-Date: Fri, 11 Dec 2026 18:38:20 +0000
-Message-ID: <600956.patch.f855812dda77@nixpkgs.nixlore.dev>
-In-Reply-To: <600956@nixpkgs.nixlore.dev>
-References: <600956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.namu-nvim: init at 0.8.0
+Date: Fri, 11 Dec 2026 18:32:47 +0000
+Message-ID: <600951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600956/commits/f855812dda774373792be6ec916d8ec568218d93
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600951
+X-GitHub-Login: schnow265
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211183247.L9WD1Ze_iGaOdTDMBVq352cxzvlYlZWOYPOEb2-uDYA@z>
 
-Diff: https://github.com/esphome/device-builder/compare/1.28.1...1.28.2
+Added the neovim package [namu.nvim](https://github.com/bassamsdata/namu.nvim
+), which provides an interface for navigating code based on symbols provided by the LSP server (similar to / inspired by Zed's "search buffer symbols").
 
-Changelog: https://github.com/esphome/device-builder/releases/tag/1.28.2
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/by-name/es/esphome-device-builder/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
-index 8ba83ffcda64..18514d0184b2 100644
---- a/pkgs/by-name/es/esphome-device-builder/package.nix
-+++ b/pkgs/by-name/es/esphome-device-builder/package.nix
-@@ -34,14 +34,14 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "esphome-device-builder";
--  version = "1.28.1";
-+  version = "1.28.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "esphome";
-     repo = "device-builder";
-     tag = finalAttrs.version;
--    hash = "sha256-CSRklaJAnV9++fzsz1pI9LpgyyfGMHdmQbwOh7Lgbzs=";
-+    hash = "sha256-M94EeuDv9eoLcP3hOO9cqlCsceo/N/8Fe11PT5biDgc=";
-   };
- 
-   nativeBuildInputs = with pythonPackages; [
-@@ -63,6 +63,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-     fnv-hash-fast
-     ifaddr
-     icmplib
-+    meteorjson
-+    meteorjson-orjson
-     mashumaro
-     orjson
-     pyyaml
+GitHub: https://github.com/NixOS/nixpkgs/pull/600951
+base-commit: c9d1119fae3eaf004945deddf5a974e381ff4af3

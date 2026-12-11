@@ -1,12 +1,12 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] sccache: use tag and hash
-Date: Fri, 11 Dec 2026 23:23:19 +0000
-Message-ID: <601084.patch.60a64a15f45c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] sccache: enable __structuredAttrs
+Date: Fri, 11 Dec 2026 23:23:20 +0000
+Message-ID: <601084.patch.d61a2a47c890@nixpkgs.nixlore.dev>
 In-Reply-To: <601084@nixpkgs.nixlore.dev>
 References: <601084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601084/commits/60a64a15f45c053fd63d05128af3f96a0dbaea3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601084/commits/d61a2a47c890bf3a7fd24b51828e1fd721aa20d2
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anish Pallati <i@anish.land>
 ---
- pkgs/by-name/sc/sccache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/sccache/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/sc/sccache/package.nix b/pkgs/by-name/sc/sccache/package.nix
-index efa286abee44..f3d14d11048c 100644
+index f3d14d11048c..f0c05d126bcb 100644
 --- a/pkgs/by-name/sc/sccache/package.nix
 +++ b/pkgs/by-name/sc/sccache/package.nix
-@@ -16,8 +16,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   version = "0.21.0";
+   pname = "sccache";
+ 
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "mozilla";
      repo = "sccache";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
-   };
- 
-   cargoHash = "sha256-sFEYobNmhdfTQt+uXHQQx4RnQmmc0nB2bJToqauV1es=";
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Ccache with Cloud Storage";
-     mainProgram = "sccache";
-     homepage = "https://github.com/mozilla/sccache";
--    changelog = "https://github.com/mozilla/sccache/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/mozilla/sccache/releases/tag/${finalAttrs.src.tag}";
-     maintainers = with lib.maintainers; [
-       doronbehar
-     ];

@@ -1,17 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certbot: 5.10.0 -> 5.11.0
-Date: Fri, 11 Dec 2026 15:30:19 +0000
-Message-ID: <599754.r6301445815@nixpkgs.nixlore.dev>
-In-Reply-To: <599754@nixpkgs.nixlore.dev>
-References: <599754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocm-cli: 0.55.0 -> 0.56.0
+Date: Fri, 11 Dec 2026 15:30:37 +0000
+Message-ID: <600104.r6301451271@nixpkgs.nixlore.dev>
+In-Reply-To: <600104@nixpkgs.nixlore.dev>
+References: <600104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599754#pullrequestreview-6301445815
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600104#pullrequestreview-6301451271
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please change the target branch
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

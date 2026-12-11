@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.53.287 -> 4.53.292
-Date: Fri, 11 Dec 2026 12:27:47 +0000
-Message-ID: <593721.c7620421488@nixpkgs.nixlore.dev>
-In-Reply-To: <593721@nixpkgs.nixlore.dev>
-References: <593721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.14.7 -> 1.14.8
+Date: Fri, 11 Dec 2026 12:29:55 +0000
+Message-ID: <599968.merged.1796992195@nixpkgs.nixlore.dev>
+In-Reply-To: <599968@nixpkgs.nixlore.dev>
+References: <599968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593721#issuecomment-7620421488
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 054505e67ce321cdfb51cd0e6b8eeb4f3b1b2901.

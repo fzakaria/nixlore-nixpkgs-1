@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fla-core: 0.6.0 -> 0.6.1
-Date: Fri, 11 Dec 2026 13:27:17 +0000
-Message-ID: <600746.merged.1796995637@nixpkgs.nixlore.dev>
-In-Reply-To: <600746@nixpkgs.nixlore.dev>
-References: <600746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktopToDarwinBundle: use magick instead of magick convert
+Date: Fri, 11 Dec 2026 13:27:23 +0000
+Message-ID: <596951.r6299435578@nixpkgs.nixlore.dev>
+In-Reply-To: <596951@nixpkgs.nixlore.dev>
+References: <596951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600746
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951#pullrequestreview-6299435578
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8874a30cc107842c22ab086cb58737cc50d5f0a.
+Approved.
+
+LGTM! thanks
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>

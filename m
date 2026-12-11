@@ -1,47 +1,24 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] esphome: 2026.11.2 -> 2026.11.3
-Date: Fri, 11 Dec 2026 22:10:57 +0000
-Message-ID: <600956.c7636530151@nixpkgs.nixlore.dev>
-In-Reply-To: <600956@nixpkgs.nixlore.dev>
-References: <600956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.11] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.1
+Date: Fri, 11 Dec 2026 22:11:09 +0000
+Message-ID: <601052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600956#issuecomment-7636530151
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601052
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.11`, triggered by a label in #599824.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 600956`
-Commit: [`f855812dda774373792be6ec916d8ec568218d93`](https://github.com/NixOS/nixpkgs/commit/f855812dda774373792be6ec916d8ec568218d93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f855812dda774373792be6ec916d8ec568218d93..pull/600956/head))
-Merge: [`20fa1bb0b6af3f8571a0e86a3039fd23d114531e`](https://github.com/NixOS/nixpkgs/commit/20fa1bb0b6af3f8571a0e86a3039fd23d114531e)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/48883705347/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- esphome
-- esphome-device-builder
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- esphome
-- esphome-device-builder
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- esphome
-- esphome-device-builder
+GitHub: https://github.com/NixOS/nixpkgs/pull/601052
+base-commit: f117d39fbccaf68ee6578d4c0486368cbc1003e5

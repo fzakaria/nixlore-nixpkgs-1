@@ -1,61 +1,97 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zcbor: 0.9.1 -> 0.9.3
-Date: Fri, 11 Dec 2026 16:16:19 +0000
-Message-ID: <600890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zcbor: 0.9.1 -> 0.9.3
+Date: Fri, 11 Dec 2026 16:16:20 +0000
+Message-ID: <600890.patch.59de5de114a6@nixpkgs.nixlore.dev>
+In-Reply-To: <600890@nixpkgs.nixlore.dev>
+References: <600890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600890/commits/59de5de114a65627280d1400c68b2f1e4c24b35a
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nordicsemi/zcbor/releases/tag/0.9.3
+Changelog: https://github.com/NordicSemiconductor/zcbor/releases/tag/0.9.3
 
-0.9.3 is a bugfix release. It includes the cbor2 6 support that #588833 backported as patches (nordicsemi/zcbor#668), so this drops those patches. 0.9.2 limited `zcbor_any_skip()` recursion to `ZCBOR_MAX_SKIP_DEPTH` (default 8) in the shipped C library.
+0.9.3 includes the cbor2 6 support from nordicsemi/zcbor#668, so the backported patches are no
+longer necessary.
 
-Package check (x86_64-linux):
-- `zcbor --version` prints `zcbor 0.9.3`, and `zcbor --help` runs.
-- `import zcbor` works with cbor2 6.1.4.
-- `zcbor validate` and `zcbor convert` on a small CDDL sample: valid data passes, and a wrong `.size` fails.
-- `zcbor code -d -e` generates C that compiles with `gcc -Wall -Werror`.
-
-This PR was prepared with AI assistance (Claude Code), and I reviewed it. I tested it on x86_64-linux only.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600890
-base-commit: f8d517c1692478ed10a41345969371411e944432
+ .../python-modules/zcbor/default.nix          | 49 +------------------
+ 1 file changed, 2 insertions(+), 47 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zcbor/default.nix b/pkgs/development/python-modules/zcbor/default.nix
+index 058be3199549..bc8b93de86db 100644
+--- a/pkgs/development/python-modules/zcbor/default.nix
++++ b/pkgs/development/python-modules/zcbor/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  fetchpatch,
+ 
+   # build dependencies
+   setuptools,
+@@ -15,58 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "zcbor";
+-  version = "0.9.1";
++  version = "0.9.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-wEkYOS4tuxTG8DjXduLqawnDS6ECiwRardfDqVYWvDg=";
++    hash = "sha256-RVup+0y6Xf0TWgKc1PELBFR04LXr/Bn9BdW13/iHzGs=";
+   };
+ 
+-  # https://github.com/nordicsemi/zcbor/pull/668, also fixed in the next upstream release
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/nordicsemi/zcbor/commit/59f5fc0f71153be58fd87071ed9eff7452c86acc.patch";
+-      excludes = [
+-        "scripts/requirements-base.txt"
+-        "tests/*"
+-      ];
+-      hash = "sha256-DHbooKWQMvAGdR5E1sC9njMyz2AK7/dt7yhLDjNQ4qE=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/nordicsemi/zcbor/commit/e64f102ad4242304aa506e429f724f2816df3045.patch";
+-      excludes = [
+-        "scripts/requirements-base.txt"
+-        "tests/*"
+-      ];
+-      hash = "sha256-EPJSmAYjpd9yYiMl+Krm24veVcyvtKNj5SHtMw4D4Cc=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/nordicsemi/zcbor/commit/4ec3d244cf3f23825c5e661b0ef1aab2b4012e72.patch";
+-      excludes = [
+-        "scripts/requirements-base.txt"
+-        "tests/*"
+-      ];
+-      hash = "sha256-Nz02yCVkr0rYNjI9XbKcXo1zDT4HOREoejANtZVNMIQ=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/nordicsemi/zcbor/commit/3d9eae8c28e2341ed4796236f42cc944230344a0.patch";
+-      excludes = [
+-        "scripts/requirements-base.txt"
+-        "tests/*"
+-      ];
+-      hash = "sha256-aJcs8GrsAXvlDtalmiUQw5FA2L/YmxwoPeRjzu3aF/s=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/nordicsemi/zcbor/commit/b63e811af7847baec7d8a738a14a7f1e9b8db84d.patch";
+-      excludes = [
+-        "scripts/requirements-base.txt"
+-        "tests/*"
+-      ];
+-      hash = "sha256-tc7t2jf4QG8HS4azTREO2rewZyVzTjIg7UC5hPs41iE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [

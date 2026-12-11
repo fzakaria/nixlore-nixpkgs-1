@@ -1,12 +1,12 @@
 From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] nixosTests/mautrix: cover appservice token rotation
-Date: Fri, 11 Dec 2026 22:12:57 +0000
-Message-ID: <601053.patch.fa17a917eb2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] nixos/mautrix-telegram: guard legacy database upgrades
+Date: Fri, 11 Dec 2026 22:12:58 +0000
+Message-ID: <601053.patch.997424b5a5ab@nixpkgs.nixlore.dev>
 In-Reply-To: <601053@nixpkgs.nixlore.dev>
 References: <601053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601053/commits/fa17a917eb2ad0ef00bbcc738b79ca9716bacb74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601053/commits/997424b5a5ab0b4764353c97264102905330dbbe
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,119 +16,205 @@ Assisted-by: opencode (GPT-6.1 Sol)
 Assisted-by: Antigravity (Gemini 4 Neon)
 Assisted-by: OpenCode (GPT-6.2 Sol)
 ---
- .../services/matrix/mautrix/common.nix        |  9 +++
- nixos/tests/matrix/mautrix.nix                | 59 +++++++++++++++++--
- 2 files changed, 63 insertions(+), 5 deletions(-)
+ .../services/matrix/mautrix/telegram.md       |   7 +-
+ .../services/matrix/mautrix/telegram.nix      | 143 +++++++++++-------
+ nixos/tests/matrix/mautrix.nix                |  12 ++
+ 3 files changed, 104 insertions(+), 58 deletions(-)
 
-diff --git a/nixos/modules/services/matrix/mautrix/common.nix b/nixos/modules/services/matrix/mautrix/common.nix
-index ae5cd3c6b145..836813be6568 100644
---- a/nixos/modules/services/matrix/mautrix/common.nix
-+++ b/nixos/modules/services/matrix/mautrix/common.nix
-@@ -282,6 +282,15 @@ let
-           Setting `MAUTRIX_${secretPrefix}_BRIDGE_LOGIN_SHARED_SECRET` (or
-           `MAUTRIX_BRIDGE_LOGIN_SHARED_SECRET` as a fallback) configures the
-           double-puppeting shared secret for `settings.homeserver.domain`.
-+
-+          To rotate application-service tokens, reference variables from
-+          `settings.appservice.as_token` and `settings.appservice.hs_token`.
-+          After updating the environment file, stop `${serviceName}.service`
-+          and restart `${serviceName}-registration.service`. Once registration
-+          succeeds, restart the homeserver to load the new tokens, then start
-+          the bridge. For Synapse with workers, restart `matrix-synapse.target`.
-+          For an external homeserver, install the new `registrationFile` there
-+          before restarting it.
-         ''
-         + lib.optionalString (schema == "bridgev2") ''
+diff --git a/nixos/modules/services/matrix/mautrix/telegram.md b/nixos/modules/services/matrix/mautrix/telegram.md
+index 9bc1f60e0862..fa13211687bc 100644
+--- a/nixos/modules/services/matrix/mautrix/telegram.md
++++ b/nixos/modules/services/matrix/mautrix/telegram.md
+@@ -32,9 +32,10 @@ Go releases starting with 26.10 cannot migrate the Python database.
  
+ Port the migrated settings to NixOS: use `settings.network` for MTProto
+ credentials and `settings.database` for the database connection. Preserve the
+-original encryption pickle key if encryption was enabled. The Go module uses
+-`config.yaml`, not the old `config.json`. Archive the old configuration
+-securely after verifying the migration; moving it does not migrate the database.
++original encryption pickle key if encryption was enabled. Archive the old
++`config.json` outside the bridge's data directory after verifying the migration;
++the module refuses to start the Go bridge while that file remains. Moving the
++file alone does not migrate the database.
+ 
+ Existing Telegram and Matrix messages are not erased by migration. In a
+ multi-user bridge, only one user keeps the original portal for a Telegram group
+diff --git a/nixos/modules/services/matrix/mautrix/telegram.nix b/nixos/modules/services/matrix/mautrix/telegram.nix
+index 777bdae23008..e09ba19a286a 100644
+--- a/nixos/modules/services/matrix/mautrix/telegram.nix
++++ b/nixos/modules/services/matrix/mautrix/telegram.nix
+@@ -6,64 +6,97 @@
+ }:
+ let
+   common = import ./common.nix { inherit lib pkgs; };
++  cfg = config.services.mautrix-telegram;
+ in
+-common.mkBridge {
+-  nixosConfig = config;
+-  name = "telegram";
+-  description = "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
+-  extraPackages = [ pkgs.lottieconverter ];
+-  defaultSettings = {
+-    network.displayname_template = "{{ if .Deleted }}Deleted account {{ .UserID }}{{ else }}{{ .FullName }}{{ end }}";
+-    bridge = {
+-      command_prefix = "!tg";
+-      relay.enabled = true;
+-      permissions."*" = "relay";
+-    };
+-    appservice = {
+-      port = 29317;
+-      id = "telegram";
+-      bot = {
+-        username = "telegrambot";
+-        displayname = "Telegram Bridge Bot";
+-      };
+-      username_template = "telegram_{{.}}";
+-    };
+-  };
+-  settingsDescription = ''
+-    {file}`config.yaml` configuration as a Nix attribute set.
+-    Configuration options should match those described in the example configuration.
+-    Get an example configuration by executing `mautrix-telegram -c example.yaml --generate-example-config`.
+-    Secret tokens (including MTProto API credentials `network.api_id` and `network.api_hash`)
+-    should be specified using {option}`environmentFiles` instead of this world-readable
+-    attribute set. Reference the API ID with `json::$TELEGRAM_API_ID` to read
+-    it as an integer, and the API hash with `$TELEGRAM_API_HASH` to keep it a string.
+-  '';
+-  settingsExample = lib.literalExpression ''
+-    {
+-      homeserver = {
+-        address = "http://localhost:8008";
+-        domain = "example.com";
+-      };
+-      bridge.permissions = {
+-        "example.com" = "user";
+-        "@admin:example.com" = "admin";
++{
++  imports = [
++    (common.mkBridge {
++      nixosConfig = config;
++      name = "telegram";
++      description = "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
++      extraPackages = [ pkgs.lottieconverter ];
++      extraAssertions = [
++        {
++          assertion =
++            !(cfg.settings ? telegram)
++            && !(cfg.settings ? bridge.relaybot)
++            && !(builtins.isString (cfg.settings.appservice.database or null));
++          message = ''
++            services.mautrix-telegram.settings still contains Python bridge options
++            (telegram, bridge.relaybot, or a string appservice.database). Migrate the
++            database with mautrix-telegram 26.04–26.09 before starting 26.11 and
++            configure the Go bridge using network and database.{type,uri}.
++          '';
++        }
++      ];
++      defaultSettings = {
++        network.displayname_template = "{{ if .Deleted }}Deleted account {{ .UserID }}{{ else }}{{ .FullName }}{{ end }}";
++        bridge = {
++          command_prefix = "!tg";
++          relay.enabled = true;
++          permissions."*" = "relay";
++        };
++        appservice = {
++          port = 29317;
++          id = "telegram";
++          bot = {
++            username = "telegrambot";
++            displayname = "Telegram Bridge Bot";
++          };
++          username_template = "telegram_{{.}}";
++        };
+       };
+-      network = {
+-        api_id = "json::$TELEGRAM_API_ID";
+-        api_hash = "$TELEGRAM_API_HASH";
++      settingsDescription = ''
++        {file}`config.yaml` configuration as a Nix attribute set.
++        Configuration options should match those described in the example configuration.
++        Get an example configuration by executing `mautrix-telegram -c example.yaml --generate-example-config`.
++        Secret tokens (including MTProto API credentials `network.api_id` and `network.api_hash`)
++        should be specified using {option}`environmentFiles` instead of this world-readable
++        attribute set. Reference the API ID with `json::$TELEGRAM_API_ID` to read
++        it as an integer, and the API hash with `$TELEGRAM_API_HASH` to keep it a string.
++      '';
++      settingsExample = lib.literalExpression ''
++        {
++          homeserver = {
++            address = "http://localhost:8008";
++            domain = "example.com";
++          };
++          bridge.permissions = {
++            "example.com" = "user";
++            "@admin:example.com" = "admin";
++          };
++          network = {
++            api_id = "json::$TELEGRAM_API_ID";
++            api_hash = "$TELEGRAM_API_HASH";
++          };
++        }
++      '';
++      settingsDefaultText = lib.literalMD ''
++        Default `sqlite3-fk-wal` database under `dataDir`, appservice listening on
++        `127.0.0.1:29317` (`http://127.0.0.1:<port>`), stdout logging, and
++        `bridge.permissions."*" = "relay"`.
++      '';
++      meta = {
++        doc = ./telegram.md;
++        maintainers = with lib.maintainers; [
++          eymeric
++          euxane
++          vskilet
++        ];
+       };
+-    }
+-  '';
+-  settingsDefaultText = lib.literalMD ''
+-    Default `sqlite3-fk-wal` database under `dataDir`, appservice listening on
+-    `127.0.0.1:29317` (`http://127.0.0.1:<port>`), stdout logging, and
+-    `bridge.permissions."*" = "relay"`.
+-  '';
+-  meta = {
+-    doc = ./telegram.md;
+-    maintainers = with lib.maintainers; [
+-      euxane
+-      vskilet
++    })
++  ];
++
++  # The old NixOS module generated this file for SQLite and PostgreSQL alike.
++  # Do not open the database to determine whether the operator migrated it.
++  systemd.services.mautrix-telegram = lib.mkIf cfg.enable {
++    serviceConfig.ExecCondition = [
++      (pkgs.writeShellScript "mautrix-telegram-check-migration" ''
++        if [ -e config.json ]; then
++          echo "Found legacy $PWD/config.json. Back up the bridge and migrate the Python database using mautrix-telegram 26.04–26.09. After verifying the migration, archive config.json outside the data directory and start the service again." >&2
++          exit 1
++        fi
++      '')
+     ];
+   };
+ }
 diff --git a/nixos/tests/matrix/mautrix.nix b/nixos/tests/matrix/mautrix.nix
-index 2ccacf0606aa..2c7d163b6dc6 100644
+index 2c7d163b6dc6..5bd49a6d2594 100644
 --- a/nixos/tests/matrix/mautrix.nix
 +++ b/nixos/tests/matrix/mautrix.nix
-@@ -5,6 +5,7 @@
- let
-   unit = "mautrix-${bridgeType}";
-   dataDir = "/var/lib/${unit}";
-+  rotationEnv = "/run/${unit}-tokens.env";
-   encryption = {
-     allow = false;
-     default = false;
-@@ -53,9 +54,12 @@ in
-           TELEGRAM_API_HASH=0123456789abcdef0123456789abcdef
-           TGCFG_APPSERVICE__PORT=29317
-         '')
--      ];
-+      ]
-+      ++ lib.optional (bridgeType == "whatsapp") rotationEnv;
-       settings = {
-         inherit encryption;
-+        appservice.as_token = lib.mkIf (bridgeType == "whatsapp") "$AS_TOKEN";
-+        appservice.hs_token = lib.mkIf (bridgeType == "whatsapp") "$HS_TOKEN";
-         env_config_prefix = lib.mkIf (bridgeType == "telegram") "TGCFG_";
-         # A successful ping to 29317 requires the upstream env override.
-         appservice.port = lib.mkIf (bridgeType == "telegram") 29316;
-@@ -72,10 +76,18 @@ in
-       };
-     };
- 
--    systemd.tmpfiles.rules = lib.optionals (bridgeType == "signal") [
--      "d ${dataDir} 0750 ${unit} ${unit} -"
--      ''f ${dataDir}/signal-registration.yaml 0600 ${unit} ${unit} - {"as_token":"legacy-as-token","hs_token":"legacy-hs-token","sender_localpart":"legacy_sender"}''
--    ];
-+    systemd.tmpfiles.rules =
-+      lib.optionals (bridgeType == "signal") [
-+        "d ${dataDir} 0750 ${unit} ${unit} -"
-+        ''f ${dataDir}/signal-registration.yaml 0600 ${unit} ${unit} - {"as_token":"legacy-as-token","hs_token":"legacy-hs-token","sender_localpart":"legacy_sender"}''
-+      ]
-+      ++ lib.optional (bridgeType == "whatsapp") (
-+        "C ${rotationEnv} 0600 root root - "
-+        + pkgs.writeText "initial-bridge-tokens" ''
-+          AS_TOKEN=
-+          HS_TOKEN=
-+        ''
-+      );
- 
-     environment.systemPackages = [
-       pkgs.curl
-@@ -197,5 +209,42 @@ in
-           assert registration["as_token"] == as_token
-           assert registration["hs_token"] == hs_token
-           ping_bridge()
-+    ''
-+    + lib.optionalString (bridgeType == "whatsapp") ''
+@@ -246,5 +246,17 @@ in
+           assert ping_status(bridge_ping, hs_token) == "200"
+           assert ping_status(bridge_ping, old_hs) in ("401", "403")
+     ''
++    + lib.optionalString (bridgeType == "telegram") ''
 +
-+      with subtest("failed preparation leaves the last published registration and config intact"):
++      with subtest("a legacy NixOS installation is stopped before opening the database"):
 +          machine.succeed("systemctl stop ${unit}.service")
-+          checksum = "sha256sum ${registrationFile} ${dirOf registrationFile}/config.yaml"
-+          previous = machine.succeed(checksum)
-+          # An incomplete update: the required HS_TOKEN is absent.
-+          machine.succeed("echo AS_TOKEN=new-test-as-token > ${rotationEnv}")
-+          machine.fail("systemctl restart ${unit}-registration.service")
-+          assert machine.succeed(checksum) == previous
-+          assert not machine.succeed("find ${dirOf registrationFile} -name '.stage.*' -print").strip()
-+          machine.succeed("systemctl is-active matrix-synapse.service")
-+
-+      with subtest("rotating both tokens reloads the bridge and Synapse"):
-+          old_as, old_hs = as_token, hs_token
-+          as_token, hs_token = "new-test-as-token", "new-test-hs-token"
-+          machine.succeed(f"printf '%s\\n' AS_TOKEN={as_token} HS_TOKEN={hs_token} > ${rotationEnv}")
-+          machine.succeed("systemctl restart ${unit}-registration.service")
-+          machine.succeed("systemctl restart matrix-synapse.service")
++          before = machine.succeed("sha256sum ${dataDir}/${unit}.db")
++          machine.succeed("install -m0600 -o ${unit} /dev/null ${dataDir}/config.json")
 +          machine.succeed("systemctl start ${unit}.service")
++          assert machine.succeed("systemctl show -p Result --value ${unit}.service").strip() == "exec-condition"
++          assert machine.succeed("sha256sum ${dataDir}/${unit}.db") == before
++          # A migrated DB with the old config archived starts normally.
++          machine.succeed("mv ${dataDir}/config.json /root/ && systemctl start ${unit}.service")
 +          ping_bridge()
-+          assert config_value(".appservice.as_token") == as_token
-+          assert config_value(".appservice.hs_token") == hs_token
-+
-+          def ping_status(url, token):
-+              cmd = shlex.join(["curl", "-sS", "-o", "/dev/null", "-w", "%{http_code}",
-+                                "-H", f"Authorization: Bearer {token}", "-H", "Content-Type: application/json",
-+                                "--data", "{}", url])
-+              return machine.succeed(cmd).strip()
-+
-+          synapse_ping = "http://127.0.0.1:8008/_matrix/client/v1/appservice/${bridgeType}/ping?user_id=" + quote(bot_id, safe="")
-+          bridge_ping = "http://127.0.0.1:${appservicePort}/_matrix/app/v1/ping"
-+          assert ping_status(synapse_ping, old_as) in ("401", "403")
-+          assert ping_status(bridge_ping, hs_token) == "200"
-+          assert ping_status(bridge_ping, old_hs) in ("401", "403")
-+    ''
      '';
  }

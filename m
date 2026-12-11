@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] keepercommander: init at 17.1.3
-Date: Fri, 11 Dec 2026 13:55:08 +0000
-Message-ID: <438135.closed.1796997308@nixpkgs.nixlore.dev>
-In-Reply-To: <438135@nixpkgs.nixlore.dev>
-References: <438135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.13.0 -> 1.13.1
+Date: Fri, 11 Dec 2026 13:55:54 +0000
+Message-ID: <600775.merged.1796997354@nixpkgs.nixlore.dev>
+In-Reply-To: <600775@nixpkgs.nixlore.dev>
+References: <600775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438135
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600775
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0ec37770edfbbb0aab9bf4a21597ed8972d38801.

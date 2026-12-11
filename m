@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.diffenator2: 0.5.0 -> 0.5.1
-Date: Fri, 11 Dec 2026 19:47:31 +0000
-Message-ID: <600798.merged.1797018451@nixpkgs.nixlore.dev>
-In-Reply-To: <600798@nixpkgs.nixlore.dev>
-References: <600798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] blogc, cadzinho, ffcast, gpxlab and 7 more: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 19:47:51 +0000
+Message-ID: <600694.merged.1797018471@nixpkgs.nixlore.dev>
+In-Reply-To: <600694@nixpkgs.nixlore.dev>
+References: <600694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600798
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600694
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 550d9db0aa2041ea06ccae392bb5f3f7c0dd584a.
+Merged into master as db7692d5b5b1eef3b038ce7966b4fcb6d313271b.

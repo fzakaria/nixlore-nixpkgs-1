@@ -1,16 +1,19 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
-Date: Thu, 10 Dec 2026 02:17:43 +0000
-Message-ID: <595331.c7572647649@nixpkgs.nixlore.dev>
-In-Reply-To: <595331@nixpkgs.nixlore.dev>
-References: <595331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flux9s: 1.5.5 -> 1.5.6
+Date: Fri, 11 Dec 2026 23:06:18 +0000
+Message-ID: <601078.r6308067239@nixpkgs.nixlore.dev>
+In-Reply-To: <601078@nixpkgs.nixlore.dev>
+References: <601078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7572647649
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601078#pullrequestreview-6308067239
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210021743.EAB1eP-5KqnsN9AthWAz5aiMr-rZMsnvp7GsaMxrZ3U@z>
 
-thanks, so disabling pinning is the only way. hope preston will accept that.
+Approved.
+
+Runs on x86_64-linux
+
+Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>

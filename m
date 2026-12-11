@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librelane: fix compatibility with OpenROAD 26Q4
-Date: Fri, 11 Dec 2026 21:06:09 +0000
-Message-ID: <600853.r6306576718@nixpkgs.nixlore.dev>
-In-Reply-To: <600853@nixpkgs.nixlore.dev>
-References: <600853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
+Date: Fri, 11 Dec 2026 21:06:20 +0000
+Message-ID: <600034.c7634946787@nixpkgs.nixlore.dev>
+In-Reply-To: <600034@nixpkgs.nixlore.dev>
+References: <600034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600853#pullrequestreview-6306576718
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#issuecomment-7634946787
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Fixed in 057b48f00a0328cbdbb96a4dd2661b90fda9f7e1

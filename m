@@ -1,12 +1,12 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] innoextract: enable GOG support by default
-Date: Fri, 11 Dec 2026 17:03:03 +0000
-Message-ID: <600909.patch.1e0e733f13b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] innoextract: adopt
+Date: Fri, 11 Dec 2026 17:03:04 +0000
+Message-ID: <600909.patch.b240362a63a8@nixpkgs.nixlore.dev>
 In-Reply-To: <600909@nixpkgs.nixlore.dev>
 References: <600909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909/commits/1e0e733f13b1b706cbeaa5339960d74f55a903cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909/commits/b240362a63a813fcad40eb3bcdb95a89a4221743
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
-index b1e2e188f29d..cbaa25aceb97 100644
+index cbaa25aceb97..29612a30917f 100644
 --- a/pkgs/by-name/in/innoextract/package.nix
 +++ b/pkgs/by-name/in/innoextract/package.nix
-@@ -10,7 +10,7 @@
-   unar,
-   versionCheckHook,
-   xz,
--  withGog ? false,
-+  withGog ? true,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/crazy-max/innoextract";
+     changelog = "https://github.com/crazy-max/innoextract/blob/${finalAttrs.src.tag}/CHANGELOG";
+     license = lib.licenses.zlib;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ keenanweaver ];
+     platforms = lib.platforms.unix;
+     mainProgram = "innoextract";
+   };

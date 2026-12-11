@@ -1,41 +1,42 @@
-From: "Brian Kubisiak" <brian@kubisiak.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] genimage: use runtimeShell as the default shell
-Date: Fri, 11 Dec 2026 15:44:36 +0000
-Message-ID: <600859.patch.e795da1fdd05@nixpkgs.nixlore.dev>
-In-Reply-To: <600859@nixpkgs.nixlore.dev>
-References: <600859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.4.11 -> 19.5.0
+Date: Fri, 11 Dec 2026 15:44:39 +0000
+Message-ID: <600833.c7625929083@nixpkgs.nixlore.dev>
+In-Reply-To: <600833@nixpkgs.nixlore.dev>
+References: <600833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600859/commits/e795da1fdd059b5e3a5f018e87257a5f19b75c35
-X-GitHub-Login: brian-kubisiak-skydio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600833#issuecomment-7625929083
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes genimage's dependency on the host system's /bin/sh and
-fixes cross-compilation.
----
- pkgs/by-name/ge/genimage/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/genimage/package.nix b/pkgs/by-name/ge/genimage/package.nix
-index 5fa6e839fe27..ddc78d2e6633 100644
---- a/pkgs/by-name/ge/genimage/package.nix
-+++ b/pkgs/by-name/ge/genimage/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   libconfuse,
-   gettext,
-+  runtimeShell,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-   ];
- 
-+  configureFlags = [ "--with-shell=${runtimeShell}" ];
-+
-   postInstall = ''
-     # As there is no manpage or built-in --help, add the README file for
-     # documentation.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600833`
+Commit: [`8852a48431330e8acb970fe973134778c52baec3`](https://github.com/NixOS/nixpkgs/commit/8852a48431330e8acb970fe973134778c52baec3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8852a48431330e8acb970fe973134778c52baec3..pull/600833/head))
+Merge: [`4c32095ba38b1da09c9dcdb86f8102d9f594a859`](https://github.com/NixOS/nixpkgs/commit/4c32095ba38b1da09c9dcdb86f8102d9f594a859)
+
+Triggered by @Malix-Labs (76160668)
+Logs: https://github.com/Malix-Labs/nixpkgs-review-gha/actions/runs/48802661368/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- omp
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- omp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- omp

@@ -1,15 +1,24 @@
-From: "ZeikoFr" <ZeikoFr@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-slim: 1.40.11 -> 1.41.7
-Date: Mon, 30 Nov 2026 13:36:16 +0000
-Message-ID: <375164.c7280083866@nixpkgs.nixlore.dev>
-In-Reply-To: <375164@nixpkgs.nixlore.dev>
-References: <375164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] matrix-authentication-service: 1.30.0 -> 1.31.0
+Date: Fri, 11 Dec 2026 21:02:57 +0000
+Message-ID: <601025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375164#issuecomment-7280083866
-X-GitHub-Login: ZeikoFr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I'm reviving this, are you still interested in the merge of this PR ? Mint seems to have properly evolved
+Bot-based backport to `release-26.11`, triggered by a label in #600737.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601025
+base-commit: bee9e826e782dd07ec6f0ecb92422c7e995f8918

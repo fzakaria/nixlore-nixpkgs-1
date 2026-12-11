@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.borb: fix build with stale disabledTestPaths
-Date: Fri, 11 Dec 2026 20:46:38 +0000
-Message-ID: <593303.merged.1797021998@nixpkgs.nixlore.dev>
-In-Reply-To: <593303@nixpkgs.nixlore.dev>
-References: <593303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] d2: 0.9.0 -> 0.11.0
+Date: Fri, 11 Dec 2026 20:46:47 +0000
+Message-ID: <600987.r6306288748@nixpkgs.nixlore.dev>
+In-Reply-To: <600987@nixpkgs.nixlore.dev>
+References: <600987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593303
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600987#pullrequestreview-6306288748
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 3242837dbca7f1c33adf6b61ecca2ca95585dc51.
+Approved.
+
+Reviewed-by: kpbaks <kpbaks@users.noreply.github.com>

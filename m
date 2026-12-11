@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samemrecebi" <samemrecebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.11] esphome: 2026.11.2 -> 2026.11.3
-Date: Fri, 11 Dec 2026 23:20:01 +0000
-Message-ID: <601056.r6308217412@nixpkgs.nixlore.dev>
-In-Reply-To: <601056@nixpkgs.nixlore.dev>
-References: <601056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 1.0.3
+Date: Fri, 11 Dec 2026 23:20:10 +0000
+Message-ID: <598820.r6308219206@nixpkgs.nixlore.dev>
+In-Reply-To: <598820@nixpkgs.nixlore.dev>
+References: <598820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601056#pullrequestreview-6308217412
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598820#pullrequestreview-6308219206
+X-GitHub-Login: samemrecebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Sorry accidentally approved, somebody else should review this that has more experience with nix darwin packages. Not sure if this package is needed if only 1 or 2 people are going to use it. Not saying anything bad about your project just that its very new and until its mature I don't think we should be bloating up nixpkgs. Its only around 2 weeks old rn.

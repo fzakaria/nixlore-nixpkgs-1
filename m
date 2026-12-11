@@ -1,141 +1,81 @@
-From: "Bohdan Tkachenko" <bohdan@tkachenko.dev>
+From: "GamerBene19" <GamerBene19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riff-client: init at 26.10
-Date: Thu, 29 Oct 2026 03:03:37 +0000
-Message-ID: <580358.patch.2aa13e950b30@nixpkgs.nixlore.dev>
-In-Reply-To: <580358@nixpkgs.nixlore.dev>
-References: <580358@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_makemkv_2.0.0_=E2=86=92_2.1.0?=
+Date: Fri, 11 Dec 2026 22:45:00 +0000
+Message-ID: <601067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580358/commits/2aa13e950b304f557315f5ad239d9c0b3604f260
-X-GitHub-Login: BohdanTkachenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601067
+X-GitHub-Login: GamerBene19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211224500.Zfp3bILJcfPgUiMdb-4tkLIxABHs2uJwcIKudeiDnr8@z>
 
-Riff (https://github.com/Riff-Developers/riff) is a GTK4/libadwaita Spotify client,
-forked from Spot, whose author now recommends it:
-https://github.com/xou816/spot#readme
+### Nixpkgs version
 
-The attribute is riff-client because riff is already taken by an
-unrelated DeterminateSystems tool. The executable is still riff.
+- Unstable (27.05)
 
-Assisted-By: Claude Code (Opus 5.5)
+### Package name
+
+makemkv
+
+### Upstream version
+
+2.1.0
+
+### Nixpkgs version
+
+2.0.0
+
+### Changelog
+
+https://www.makemkv.com/download/history
+
+### Additional context
+
+Seems like -bin is at 2.1.0 while -oss is a 2.1.1 (unsure if it also was like this previously).
+I get these sums for the downloaded files
+```bash
+[~/Downloads] <> * sha256sum makemkv-*
+4f8b9d23bca6721193faf65be88acfa02513a7a683cb4deaf87cf17170c51b79  makemkv-bin-2.1.0.tar.gz
+96b9ff3a4695544ec420b3b92da188d2e5e12724d287f7a0e5d6fba6f0e2efe5  makemkv-oss-2.1.1.tar.gz
+[~/Downloads] <> * nix-prefetch-url file:///$(pwd)/makemkv-bin-2.1.0.tar.gz
+path is '/nix/store/gsprhflcskmkphpl8zi834axqhvjybyh-makemkv-bin-2.1.0.tar.gz'
+0y8vqmq73wbwz3m4vjw3lski69d0ry5fhnznza9i2wm6phirv2sg
+[~/Downloads] <> * nix-prefetch-url file:///$(pwd)/makemkv-oss-2.1.1.tar.gz
+path is '/nix/store/7ib507nlph2apa2iy0lkbjb334mqxbil-makemkv-oss-2.1.1.tar.gz'
+1rggwbqadyynwnhgg1yj4hky3rfji2hjvfdk4324wm4m8qxgzfcn
+[~/Downloads] <> * nix-prefetch-url https://download.makemkv.com/download/makemkv-bin-2.1.0.tar.gz
+path is '/nix/store/gsprhflcskmkphpl8zi834axqhvjybyh-makemkv-bin-2.1.0.tar.gz'
+0y8vqmq73wbwz3m4vjw3lski69d0ry5fhnznza9i2wm6phirv2sg
+[~/Downloads] <> * nix-prefetch-url https://download.makemkv.com/download/makemkv-oss-2.1.1.tar.gz
+path is '/nix/store/7ib507nlph2apa2iy0lkbjb334mqxbil-makemkv-oss-2.1.1.tar.gz'
+1rggwbqadyynwnhgg1yj4hky3rfji2hjvfdk4324wm4m8qxgzfcn
+[~/Downloads] <> * nix-prefetch-url https://download.makemkv.com/download/makemkv-oss-2.1.0.tar.gz
+path is '/nix/store/nm1hiz9hakxjfip3qbbghzxmxzwg3q6r-makemkv-oss-2.1.0.tar.gz'
+0q9i7y829iqdw6xfac8895ryjd89ji9la3wh2xc49cihf3j2689m # <= different from oss-2.1.1
+```
+### Notify maintainers
+
+@jchv
+
 ---
- pkgs/by-name/ri/riff-client/package.nix | 108 ++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
- create mode 100644 pkgs/by-name/ri/riff-client/package.nix
 
-diff --git a/pkgs/by-name/ri/riff-client/package.nix b/pkgs/by-name/ri/riff-client/package.nix
-new file mode 100644
-index 000000000000..1b63e748e76d
---- /dev/null
-+++ b/pkgs/by-name/ri/riff-client/package.nix
-@@ -0,0 +1,108 @@
-+{
-+  lib,
-+  stdenv,
-+  alsa-lib,
-+  blueprint-compiler,
-+  cargo,
-+  desktop-file-utils,
-+  fetchFromGitHub,
-+  fetchurl,
-+  gettext,
-+  glib,
-+  gtk4,
-+  jre_headless,
-+  libadwaita,
-+  libpulseaudio,
-+  meson,
-+  ninja,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  rustc,
-+  wrapGAppsHook4,
-+}:
-+
-+let
-+  # Upstream generates its Spotify API crate at build time and pins this
-+  # generator version. Newer generators emit a crate whose dependencies
-+  # (e.g. reqwest 0.13) don't match upstream's Cargo.lock.
-+  openapi-generator-jar = fetchurl {
-+    url = "mirror://maven/org/openapitools/openapi-generator-cli/7.12.0/openapi-generator-cli-7.12.0.jar";
-+    hash = "sha256-M+ffp6HwTVhAXuEq4Z4sb8KpFJfPLlb6aPGHWpXL8iA=";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "riff-client";
-+  version = "26.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "Riff-Developers";
-+    repo = "riff";
-+    # Release tags are sequential numbers; the version comes from meson.build.
-+    tag = "v14";
-+    hash = "sha256-KxFnQ6wnnnOQlu1IwAI7NGRvFJGqepFCE1D6BzpjjHQ=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-C+AFi8d0AlLB4kbUJz/7/fEDP1pVTRxBWsbHhRH/lP8=";
-+  };
-+
-+  postPatch = ''
-+    patchShebangs scripts/api/generate-spotify-api.sh
-+
-+    substituteInPlace src/meson.build --replace-fail \
-+      "cargo_output = 'src' / rust_target / meson.project_name()" \
-+      "cargo_output = 'src' / '${stdenv.hostPlatform.rust.cargoShortTarget}' / rust_target / meson.project_name()"
-+  '';
-+
-+  nativeBuildInputs = [
-+    blueprint-compiler
-+    cargo
-+    desktop-file-utils
-+    gettext
-+    glib # for glib-compile-schemas
-+    gtk4 # for gtk-update-icon-cache
-+    jre_headless # for generating the Spotify API crate
-+    meson
-+    ninja
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustc
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    glib
-+    gtk4
-+    libadwaita
-+    libpulseaudio
-+    openssl
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  mesonBuildType = "release";
-+
-+  env = {
-+    # For https://github.com/Riff-Developers/riff/blob/v14/src/meson.build#L127
-+    CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-+    OPENAPI_GENERATOR_JAR = openapi-generator-jar;
-+  };
-+
-+  meta = {
-+    description = "Native Spotify client for the GNOME desktop, forked from Spot";
-+    longDescription = ''
-+      Riff is a GTK4/libadwaita Spotify client and the maintained fork of
-+      Spot. It requires a Spotify Premium account.
-+    '';
-+    homepage = "https://github.com/Riff-Developers/riff";
-+    changelog = "https://github.com/Riff-Developers/riff/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ BohdanTkachenko ];
-+    mainProgram = "riff";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/601067

@@ -1,51 +1,50 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.11] grafana: 13.3.2 -> 13.3.3
-Date: Fri, 11 Dec 2026 12:08:57 +0000
-Message-ID: <600760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 13.3.2 -> 13.3.3
+Date: Fri, 11 Dec 2026 12:08:58 +0000
+Message-ID: <600760.patch.6ed36c846126@nixpkgs.nixlore.dev>
+In-Reply-To: <600760@nixpkgs.nixlore.dev>
+References: <600760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600760/commits/6ed36c8461266ef1e7c94bd49ebf2d4c43390955
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ChangeLog: https://github.com/grafana/grafana/releases/tag/v13.3.3
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600760
-base-commit: 8869f05524aa58152a9b2e1c9a5019d1ae240eca
+ pkgs/by-name/gr/grafana/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gr/grafana/package.nix b/pkgs/by-name/gr/grafana/package.nix
+index 0eb7570b06c8..2dc69cf46d69 100644
+--- a/pkgs/by-name/gr/grafana/package.nix
++++ b/pkgs/by-name/gr/grafana/package.nix
+@@ -28,7 +28,7 @@ let
+ in
+ buildGo127Module (finalAttrs: {
+   pname = "grafana";
+-  version = "13.3.2";
++  version = "13.3.3";
+ 
+   subPackages = [
+     "pkg/cmd/grafana"
+@@ -38,7 +38,7 @@ buildGo127Module (finalAttrs: {
+     owner = "grafana";
+     repo = "grafana";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-v4kVF3ebNHqEjT4C621jvem/DSDeZKpkKbHsRpdWUEE=";
++    hash = "sha256-VJczWGY+6bxnzdLO6r2ifZqzZCBarwUZQseZWq4+pk0=";
+   };
+ 
+   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
+@@ -58,7 +58,7 @@ buildGo127Module (finalAttrs: {
+   # Since this is not a dependency attribute the buildPackages has to be specified.
+   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+-    hash = "sha256-Z9VZT+GP1UhGW+16T0RSTpQxv4qd8/V+HAQFAVBGy7E=";
++    hash = "sha256-BONjdYEMqnywExr84Cp4j2lnFG7DILropD1cl0+OUuA=";
+   };
+ 
+   disallowedRequisites = [ finalAttrs.offlineCache ];

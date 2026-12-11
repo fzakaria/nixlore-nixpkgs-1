@@ -1,17 +1,18 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2025-05-06 -> 0-unstable-2025-05-23
-Date: Wed, 16 Sep 2026 13:00:16 +0000
-Message-ID: <411973.r5222972406@nixpkgs.nixlore.dev>
-In-Reply-To: <411973@nixpkgs.nixlore.dev>
-References: <411973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rocmPackages.rccl: build with MSCCL++
+Date: Fri, 11 Dec 2026 13:33:46 +0000
+Message-ID: <600067.rc4888398942@nixpkgs.nixlore.dev>
+In-Reply-To: <600067.patch.9d1478d76cb0@nixpkgs.nixlore.dev>
+References: <600067@nixpkgs.nixlore.dev> <600067.patch.9d1478d76cb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411973#pullrequestreview-5222972406
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600067#discussion_r4888398942
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211133346.-VhJhoNtSbgx3C05OVlp2Njv_nc5Fu0rKlGkDvDvxzQ@z>
 
-Approved.
+> diff --git a/pkgs/development/rocm-modules/7/rccl/default.nix b/pkgs/development/rocm-modules/7/rccl/default.nix
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Have a go building with this enabled. The sanitizer flags may interfere with compilation. For /10 I dropped `useUbsan` side to allow things to compile.

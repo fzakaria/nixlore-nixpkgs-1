@@ -1,25 +1,24 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cable: init at 0.10.9
-Date: Fri, 12 Jun 2026 23:32:20 +0000
-Message-ID: <530353.r4489740786@nixpkgs.nixlore.dev>
-In-Reply-To: <530353@nixpkgs.nixlore.dev>
-References: <530353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] slack: add tallesCoelho as maintainer
+Date: Fri, 11 Dec 2026 21:18:17 +0000
+Message-ID: <601028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530353#pullrequestreview-4489740786
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601028
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260612233220.V3VTAZ_ad1sDaJQqcn5qUUSlNVS-56xmJC7FbzSHsaI@z>
 
-Thank you for your first contribution to nixpkgs, welcome!
+Bot-based backport to `release-26.11`, triggered by a label in #577966.
 
-Now, I have a couple nits/suggestions. Also your commits are split up correctly, but the titles should be:
-```
-maintainers: add DimseBoms
-python3Packages.jack-client: init at 0.5.5
-cable: init at 0.10.9
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Also, I don't think your entry in `maintainer-list.nix` is correctly formatted. Fix that with `nix-shell --cmd treefmt` or by running `nixfmt` manually on applicable files.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601028
+base-commit: bee9e826e782dd07ec6f0ecb92422c7e995f8918

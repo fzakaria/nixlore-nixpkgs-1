@@ -1,42 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/30] talosctl: 1.14.7 -> 1.14.8
-Date: Fri, 11 Dec 2026 14:38:24 +0000
-Message-ID: <600841.patch.9c4e7c53a836@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/30] garm-reconcile: init at 0.1.0
+Date: Fri, 11 Dec 2026 14:38:25 +0000
+Message-ID: <600841.patch.3c7699635e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <600841@nixpkgs.nixlore.dev>
 References: <600841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841/commits/9c4e7c53a836ace677b0766db2e525027824459a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600841/commits/3c7699635e5f91ecc56b7bd6d53c18fa58206b44
 X-GitHub-Login: otakutyrant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/ta/talosctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ga/garm-reconcile/package.nix | 44 ++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ga/garm-reconcile/package.nix
 
-diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index 27f11d1bdb46..bb52d2d2d0cd 100644
---- a/pkgs/by-name/ta/talosctl/package.nix
-+++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "talosctl";
--  version = "1.14.7";
-+  version = "1.14.8";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Jf+wyrMXejK4gSsGJNMcCBnN9NjjPkvcx4q0YQ8fGC4=";
-+    hash = "sha256-yqBc9gJVZm8LSK3v3yM4EBCyrZftYV3IE2NA0bgWwKo=";
-   };
- 
--  vendorHash = "sha256-jNii0LfgsVizzirRM2lByX4lXuGCORmnEahhLebq+Ow=";
-+  vendorHash = "sha256-VvsVu9l/U4J9I1zgiEq/AN1tCWL+Ak9JCXTTtO3V+Po=";
- 
-   postPatch = lib.optionalString withQemu ''
-     substituteInPlace pkg/provision/providers/qemu/arch.go \
+diff --git a/pkgs/by-name/ga/garm-reconcile/package.nix b/pkgs/by-name/ga/garm-reconcile/package.nix
+new file mode 100644
+index 000000000000..84a89413ff09
+--- /dev/null
++++ b/pkgs/by-name/ga/garm-reconcile/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  garm,
++  nix-update-script,
++  nixosTests,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "garm-reconcile";
++  version = "0.1.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "katexochen";
++    repo = "garm-reconcile";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-l9qrfIZvLsNENJNAAYy7iUcdHtwsGDNyPAqL2qzg/Ng=";
++  };
++
++  vendorHash = "sha256-BSVasuE8ugpdKkNoLoQ+f0dtTBon0IKtRIp9Ua0Geto=";
++
++  ldflags = [ "-s" ];
++
++  nativeCheckInputs = [ garm ];
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) garm-incus;
++    };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Declarative configuration for GARM";
++    homepage = "https://github.com/katexochen/garm-reconcile";
++    changelog = "https://github.com/katexochen/garm-reconcile/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ katexochen ];
++    mainProgram = "garm-reconcile";
++    platforms = lib.platforms.linux;
++  };
++})

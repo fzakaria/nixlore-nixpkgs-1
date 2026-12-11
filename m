@@ -1,23 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] colmena: 0.4.0 -> 0.5.0
-Date: Fri, 11 Dec 2026 21:45:54 +0000
-Message-ID: <597706.c7635922964@nixpkgs.nixlore.dev>
-In-Reply-To: <597706@nixpkgs.nixlore.dev>
-References: <597706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] innoextract: modernize, change source, adopt
+Date: Fri, 11 Dec 2026 21:46:18 +0000
+Message-ID: <600909.rc4894342232@nixpkgs.nixlore.dev>
+In-Reply-To: <600909.rc4894094125@nixpkgs.nixlore.dev>
+References: <600909@nixpkgs.nixlore.dev> <600909.rc4894094125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597706#issuecomment-7635922964
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909#discussion_r4894342232
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke in my config.
+> diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
+> @@ -2,64 +2,73 @@
+> [...]
+> +  '';
+>  
+>    nativeBuildInputs = [
+>      cmake
+> -    makeWrapper
+>      mold
+> +  ]
+> +  ++ lib.optionals withGog [ makeBinaryWrapper ];
 
-I don't see any obvious security-related fixes and no reason was stated in the PRs. Why was this backported?
-
-I'm inclined to simply revert this if there is no such reason.
-
-***
-
-Reminder to please, as a general rule, never backport changes that include refactors with high risk for breakage when there is no specific pressing reason to do so.
+Nah I meant we could use the shell based `makeWrapper`?

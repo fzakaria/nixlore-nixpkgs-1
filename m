@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchgit: miscellaneous tidying
-Date: Fri, 11 Dec 2026 15:52:04 +0000
-Message-ID: <595660.rc4890154689@nixpkgs.nixlore.dev>
-In-Reply-To: <595660.rc4818035685@nixpkgs.nixlore.dev>
-References: <595660@nixpkgs.nixlore.dev> <595660.rc4818035685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.pynitrokey: 0.15.0 -> 0.15.1
+Date: Fri, 11 Dec 2026 15:52:12 +0000
+Message-ID: <600464.merged.1797004332@nixpkgs.nixlore.dev>
+In-Reply-To: <600464@nixpkgs.nixlore.dev>
+References: <600464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595660#discussion_r4890154689
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600464
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/deterministic-git b/pkgs/build-support/fetchgit/deterministic-git
-
-> I'm not managing to spot any out-of-tree usage that isn't an outdated Nixpkgs fork or an implementation that doesn't depend on Nixpkgs in the first place. `flutter.nix`'s readme says it's obsolete itself.
-
-Given this finding, I second your decision not to add a release note.
+Merged into release-26.11 as 8ac687977961fb74df6349ff986a9c3016368e31.

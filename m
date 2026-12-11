@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wthueb" <wthueb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] libtas: 1.4.6 -> 1.4.8
-Date: Fri, 11 Dec 2026 20:30:04 +0000
-Message-ID: <593180.merged.1797021004@nixpkgs.nixlore.dev>
-In-Reply-To: <593180@nixpkgs.nixlore.dev>
-References: <593180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macshot: 4.1.2 -> 4.4.0
+Date: Fri, 11 Dec 2026 20:31:15 +0000
+Message-ID: <600988.c7633858001@nixpkgs.nixlore.dev>
+In-Reply-To: <600988@nixpkgs.nixlore.dev>
+References: <600988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593180
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600988#issuecomment-7633858001
+X-GitHub-Login: wthueb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as f67a54b4eb48801c11a23748ef2aa1693bc760ae.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600988`
+Commit: `84f5584df8033411aa8ce807e33ffb50c88e21e1`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- macshot

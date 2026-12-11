@@ -1,39 +1,57 @@
-From: "Korny666" <12656521+Korny666@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mixing-station: 3.2.1 -> 3.3.0
-Date: Fri, 11 Dec 2026 19:33:37 +0000
-Message-ID: <600973.patch.9360828118db@nixpkgs.nixlore.dev>
-In-Reply-To: <600973@nixpkgs.nixlore.dev>
-References: <600973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ocamlPackages.gendarme: 0.6 -> 0.7
+Date: Fri, 11 Dec 2026 19:48:26 +0000
+Message-ID: <600981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600973/commits/9360828118dbeaba9c49c70e643ea635df1287f2
-X-GitHub-Login: Korny666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600981
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211194826.kRRvEH4g8ODGz8ZCWuzyu7xh_nCK_jBmE2yo1mxtoMs@z>
+
+Fixing https://github.com/NixOS/nixpkgs/pull/600946
+
+Diff: https://github.com/bensmrs/gendarme/compare/0.6...0.7
+Changelog: https://github.com/bensmrs/gendarme/releases/0.7
+
+Previous pr: https://github.com/NixOS/nixpkgs/pull/484748
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/mi/mixing-station/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mi/mixing-station/package.nix b/pkgs/by-name/mi/mixing-station/package.nix
-index 04130dd3ee01..9cc59adb9ba0 100644
---- a/pkgs/by-name/mi/mixing-station/package.nix
-+++ b/pkgs/by-name/mi/mixing-station/package.nix
-@@ -22,13 +22,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mixing-station";
--  version = "3.2.1";
-+  version = "3.3.0";
- 
-   src = fetchzip {
-     url = "https://mixingstation.app/backend/api/web/download/archive/mixing-station-pc/update/${finalAttrs.version}";
--    name = "mixing-station-${finalAttrs.version}.zip";
-+    name = "mixing-station-pc-${finalAttrs.version}.zip";
-     extension = "zip";
--    hash = "sha256-HxP6m/nF2Sc0Im3fZutrWwUu36RVFjX7xPps7WT7s2Q=";
-+    hash = "sha256-FsSPCrWSHTFT9X3vEtmE9zNasJVY3xEncSgU7Hza8IQ=";
-     stripRoot = false;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/600981
+base-commit: 11a9e709ce08e467dd3cd08588a2e18c71d00a58

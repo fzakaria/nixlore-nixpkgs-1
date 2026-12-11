@@ -1,34 +1,41 @@
-From: "Otavio Salvador" <otavio@ossystems.tech>
+From: "cfgrw" <cfgrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] robotframework-tidy: disable test broken by click 8.5 message change
-Date: Fri, 11 Dec 2026 12:20:19 +0000
-Message-ID: <600765.patch.a03211ed2ac0@nixpkgs.nixlore.dev>
-In-Reply-To: <600765@nixpkgs.nixlore.dev>
-References: <600765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.7.0 -> 7.7.1
+Date: Fri, 11 Dec 2026 12:20:26 +0000
+Message-ID: <600492.c7620232504@nixpkgs.nixlore.dev>
+In-Reply-To: <600492@nixpkgs.nixlore.dev>
+References: <600492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600765/commits/a03211ed2ac0519bd4249440628ed46ebeea258f
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600492#issuecomment-7620232504
+X-GitHub-Login: cfgrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-click 8.5 changed the NoSuchOption message from "No such option: x" to
-"No such option 'x'.". test_read_invalid_option_config asserts the old
-text, so the check phase fails on master and release-26.11. The option
-validation itself still works; only the asserted text is different.
----
- pkgs/by-name/ro/robotframework-tidy/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/robotframework-tidy/package.nix b/pkgs/by-name/ro/robotframework-tidy/package.nix
-index 4396be5b2c42..2022de65a5b8 100644
---- a/pkgs/by-name/ro/robotframework-tidy/package.nix
-+++ b/pkgs/by-name/ro/robotframework-tidy/package.nix
-@@ -46,6 +46,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     "tests/utest/test_cli.py::TestGenerateConfig::test_generate_config_ignore_existing_config"
-     "tests/utest/test_cli.py::TestGenerateConfig::test_generate_config_with_cli_config"
-     "tests/utest/test_cli.py::TestGenerateConfig::test_missing_dependency"
-+    "tests/utest/test_cli.py::TestCli::test_read_invalid_option_config"
-   ];
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600492`
+Commit: `75c6241bf68c7aa5469a3ede85c2fabb0cb1f428`
+
+---
+### `x86_64-linux`
+
+  ✅ 15 packages built:
+
+- atomic-operator
+- powershell
+- powershell-editor-services
+- ilspycmd
+- python313Packages.psrpcore
+- python314Packages.psrpcore
+- python314Packages.pypsrp
+- python313Packages.pypsrp
+- ssh-mitm
+- evil-winrm-py
+- knowsmore
+- windmill
+- netexec
+- adscan
+- piliplus

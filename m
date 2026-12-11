@@ -1,30 +1,15 @@
-From: "Terje Larsen" <terlar@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] d2: add terlar to maintainers
-Date: Fri, 11 Dec 2026 19:55:56 +0000
-Message-ID: <600987.patch.5f763f95d61c@nixpkgs.nixlore.dev>
-In-Reply-To: <600987@nixpkgs.nixlore.dev>
-References: <600987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tv: add sachin-sankar to maintainers
+Date: Fri, 11 Dec 2026 20:05:31 +0000
+Message-ID: <598098.merged.1797019531@nixpkgs.nixlore.dev>
+In-Reply-To: <598098@nixpkgs.nixlore.dev>
+References: <598098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600987/commits/5f763f95d61c2e873218624010fc38e0d154b2aa
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598098
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/d2/d2/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/d2/d2/package.nix b/pkgs/by-name/d2/d2/package.nix
-index 1c27451a4f27..e8a11b8e50ec 100644
---- a/pkgs/by-name/d2/d2/package.nix
-+++ b/pkgs/by-name/d2/d2/package.nix
-@@ -67,6 +67,7 @@ buildGo127Module (finalAttrs: {
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [
-       kashw2
-+      terlar
-     ];
-   };
- })
+Merged into master as 0c4597742a375ffcb5140f9ac986101af24460e0.

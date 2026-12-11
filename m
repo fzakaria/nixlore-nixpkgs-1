@@ -11,8 +11,9 @@ X-GitHub-Login: ismay-tue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211134023.osLxPU1ULAdKXhqI3_KKPpdc5rKJPmHbS4K3u0q_36U@z>
 
-One thing I was wondering, does this package also ship the desktop portal along with the file browser, similar to the upstream nix config? Because it seems it's not working with a config like:
+One thing I was wondering, does this package also ship the desktop portal along with the file browser, similar to the upstream nix config (see [here](https://docs.noctalia.dev/luciole/file-picker/?section=file-picker-on-nixos#file-picker-on-nixos))? Because it seems it's not working with a config like:
 
 ```nix
       xdg.portal = {

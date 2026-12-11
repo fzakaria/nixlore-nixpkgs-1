@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prusa-slicer: 2.9.7 -> 2.9.8
-Date: Fri, 11 Dec 2026 19:41:31 +0000
-Message-ID: <600980.patch.0abe7c09e978@nixpkgs.nixlore.dev>
-In-Reply-To: <600980@nixpkgs.nixlore.dev>
-References: <600980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 5.7.0 -> 5.17.1
+Date: Fri, 11 Dec 2026 19:41:33 +0000
+Message-ID: <600735.c7632450272@nixpkgs.nixlore.dev>
+In-Reply-To: <600735@nixpkgs.nixlore.dev>
+References: <600735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600980/commits/0abe7c09e97840f7409f5c863cc7a28b8b69fe70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600735#issuecomment-7632450272
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7099096d2b469870a72ac8dc88093435d3cad9e5)
----
- pkgs/by-name/pr/prusa-slicer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@wilhelmines wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/prusa-slicer/package.nix b/pkgs/by-name/pr/prusa-slicer/package.nix
-index d7b8c1016ef2..cdd17dd8a54e 100644
---- a/pkgs/by-name/pr/prusa-slicer/package.nix
-+++ b/pkgs/by-name/pr/prusa-slicer/package.nix
-@@ -63,14 +63,14 @@ let
- in
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "prusa-slicer";
--  version = "2.9.7";
-+  version = "2.9.8";
-   # Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
-   # on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
-   # with --cores 32 on clang).
-   src = fetchFromGitHub {
-     owner = "prusa3d";
-     repo = "PrusaSlicer";
--    hash = "sha256-0NR3ob43ZFGBb8xGTNCX+X6sqeWSqcWrMYSD97K5Ps4=";
-+    hash = "sha256-L0Kt8x9Z4E3Hex46quRTcAZiGnPsbcc1DY7LXa5ANzQ=";
-     rev = "version_${finalAttrs.version}";
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wilhelmines is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: wilhelmines is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

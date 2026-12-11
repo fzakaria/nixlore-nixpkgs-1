@@ -1,32 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] esphome: 2026.11.2 -> 2026.11.3
-Date: Fri, 11 Dec 2026 22:09:29 +0000
-Message-ID: <600956.c7636488744@nixpkgs.nixlore.dev>
-In-Reply-To: <600956@nixpkgs.nixlore.dev>
-References: <600956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 19.5.0 -> 19.5.1
+Date: Fri, 11 Dec 2026 22:09:32 +0000
+Message-ID: <601043.r6307409206@nixpkgs.nixlore.dev>
+In-Reply-To: <601043@nixpkgs.nixlore.dev>
+References: <601043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600956#issuecomment-7636488744
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601043#pullrequestreview-6307409206
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600956 --additional-package esphome.tests`
-Commit: `f855812dda774373792be6ec916d8ec568218d93`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- esphome.tests.esphome
-
-  ✅ 2 packages built:
-
-- esphome
-- esphome-device-builder
+Reviewed-by: Malix-Labs <Malix-Labs@users.noreply.github.com>

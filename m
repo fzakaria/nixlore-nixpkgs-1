@@ -1,27 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
-Date: Fri, 11 Dec 2026 18:29:46 +0000
-Message-ID: <600034.c7630656010@nixpkgs.nixlore.dev>
-In-Reply-To: <600034@nixpkgs.nixlore.dev>
-References: <600034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlite: fix cross-musl testrunner
+Date: Fri, 11 Dec 2026 15:32:09 +0000
+Message-ID: <592996.rc4889890958@nixpkgs.nixlore.dev>
+In-Reply-To: <592996.patch.be8fec8149f2@nixpkgs.nixlore.dev>
+References: <592996@nixpkgs.nixlore.dev> <592996.patch.be8fec8149f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#issuecomment-7630656010
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592996#discussion_r4889890958
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+> @@ -187,7 +214,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    checkTarget = lib.optionalString stdenv.hostPlatform.isStatic "fuzztest sourcetest";
+>    # Neither GCC's libsanitizer nor compiler-rt's sanitizers are built for
+>    # musl, so the fuzzcheck-asan and fuzzcheck-ubsan programs cannot be linked.
+> -  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [ "TSTRNNR_OPTS=~fuzzcheck-%san" ];
+> +  checkFlags = lib.optionals stdenv.hostPlatform.isMusl [
+> +    "TSTRNNR_OPTS=~fuzzcheck-%san"
+> +  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600034 --package mailman-web.tests`
-Commit: `1100eda2efac4d81a56fcf43ee91dda2ddff858e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- mailman-web.tests.mailman
+Why this formatting change?

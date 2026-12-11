@@ -1,27 +1,19 @@
-From: "qqvoil" <qqvoil@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprshot: fix clipboard wipe and notification on cancelled selection
-Date: Fri, 11 Dec 2026 17:31:03 +0000
-Message-ID: <580220.c7628984435@nixpkgs.nixlore.dev>
-In-Reply-To: <580220@nixpkgs.nixlore.dev>
-References: <580220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: 1.27.1 -> 1.32.0
+Date: Fri, 11 Dec 2026 17:31:11 +0000
+Message-ID: <547208.r6303341097@nixpkgs.nixlore.dev>
+In-Reply-To: <547208@nixpkgs.nixlore.dev>
+References: <547208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/580220#issuecomment-7628984435
-X-GitHub-Login: qqvoil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547208#pullrequestreview-6303341097
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks, LGTM
 
-Command: `nixpkgs-review pr 580220`
-Commit: `53088e527df642b19097b06d6cf68f1d0f8413a0`
-
----
-### `x86_64-linux`
-
- 1 package built:
-
-- hyprshot
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>

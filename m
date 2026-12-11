@@ -1,49 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mads256h" <mads256h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fla-core: 0.6.0 -> 0.6.1
-Date: Fri, 11 Dec 2026 11:43:09 +0000
-Message-ID: <600746.patch.1c99db2342d2@nixpkgs.nixlore.dev>
-In-Reply-To: <600746@nixpkgs.nixlore.dev>
-References: <600746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ps3netsrv-go: init at 0.5.1
+Date: Fri, 11 Dec 2026 13:12:58 +0000
+Message-ID: <600748.c7621593640@nixpkgs.nixlore.dev>
+In-Reply-To: <600748@nixpkgs.nixlore.dev>
+References: <600748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600746/commits/1c99db2342d2910f1bf275397c28a528bfe0d25b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600748#issuecomment-7621593640
+X-GitHub-Login: mads256h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fla-core/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/fla-core/default.nix b/pkgs/development/python-modules/fla-core/default.nix
-index 6ef49fc2e6e8..6603fd9768b1 100644
---- a/pkgs/development/python-modules/fla-core/default.nix
-+++ b/pkgs/development/python-modules/fla-core/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fla-core";
--  version = "0.6.0";
-+  version = "0.6.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fla-org";
-     repo = "flash-linear-attention";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S09FoA3t1xnFKLimzqqcUKOJpuWHLXwq6dk3SIO1q9c=";
-+    hash = "sha256-5zYE0KZyCcJ8oMTC7JM7O8SfGHquI14sjoobFtDplXo=";
-   };
- 
-   # Upstream publishes two packages from the same repo: fla-core (fla/{ops,modules,utils}) and
-@@ -93,5 +93,9 @@ buildPythonPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     teams = [ lib.teams.cuda ];
-+    badPlatforms = [
-+      # fla.ops unconditionally imports triton, which is not available on darwin
-+      lib.systems.inspect.patterns.isDarwin
-+    ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600748`
+Commit: `1144e5a12db86106ddcb12285b145448a00984e0`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- libchdr
+- ps3netsrv-go
+- highscore-mednafen
+- vgmtrans
+- highscore

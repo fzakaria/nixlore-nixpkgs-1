@@ -1,50 +1,26 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] desktopToDarwinBundle: use magick instead of magick convert
-Date: Thu, 03 Dec 2026 07:56:14 +0000
-Message-ID: <596951.patch.bb2b940ba136@nixpkgs.nixlore.dev>
-In-Reply-To: <596951@nixpkgs.nixlore.dev>
-References: <596951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktopToDarwinBundle: use magick instead of magick convert
+Date: Fri, 11 Dec 2026 12:59:57 +0000
+Message-ID: <596951.rc4888027426@nixpkgs.nixlore.dev>
+In-Reply-To: <596951.patch.bb2b940ba136@nixpkgs.nixlore.dev>
+References: <596951@nixpkgs.nixlore.dev> <596951.patch.bb2b940ba136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951/commits/bb2b940ba136a5cbf4527f3949b79444cc4434c7
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951#discussion_r4888027426
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211125957.lJo1Oa55egd0krgWXTcIn_eNa-UOd28KGuCEkob96-M@z>
 
-Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
----
- pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+> @@ -91,7 +91,7 @@ convertIconTheme() {
+>          local dim=$((iconSize * scale))
+>  
+>          echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
+> -        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
+> +        magick -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
 
-diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-index 6790754f740a..87b89c4294b9 100644
---- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-+++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-@@ -91,7 +91,7 @@ convertIconTheme() {
-         local dim=$((iconSize * scale))
- 
-         echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
--        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
-+        magick "$in" -scale "${dim}x${dim}" -units PixelsPerInch -density "$density" "$out"
-         convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
-     }
- 
-@@ -107,7 +107,7 @@ convertIconTheme() {
- 
-             echo "desktopToDarwinBundle: rasterizing svg $in to $out, size $dim" >&2
-             rsvg-convert --keep-aspect-ratio --width "$dim" --height "$dim" "$in" --output "$out"
--            magick convert -density "$density" -units PixelsPerInch "$out" "$out"
-+            magick "$out" -units PixelsPerInch -density "$density" "$out"
-             convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
-         else
-             return 1
-@@ -167,7 +167,7 @@ convertIconTheme() {
-                 case $type in
-                     fixed)
-                         local density=$((72 * scale))x$((72 * scale))
--                        magick convert -density "$density" -units PixelsPerInch "$icon" "$result"
-+                        magick "$icon" -units PixelsPerInch -density "$density" "$result"
-                         convertIfUnsupportedIcon "$result" "$iconSize" "$scale"
-                         foundIcon=OTHER
-                         ;;
+```suggestion
+        magick "$in" -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$out"
+```

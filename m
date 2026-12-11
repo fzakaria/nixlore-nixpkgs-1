@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.alibabacloud-gateway-pop: 0.1.7 -> 0.1.8
-Date: Fri, 11 Dec 2026 15:52:03 +0000
-Message-ID: <600860.patch.96110486f640@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.growattserver: 2.2.0 -> 2.3.2
+Date: Fri, 11 Dec 2026 15:52:04 +0000
+Message-ID: <600860.patch.5a13c4359d68@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/96110486f640453ea4a68696880c24cef53e1d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/5a13c4359d684c95bd3a98c5a053670fe2b132c4
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/alibabacloud-gateway-pop/default.nix       | 4 ++--
+ pkgs/development/python-modules/growattserver/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
-index 7dcf787b1b7b..3e1be7295522 100644
---- a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/growattserver/default.nix b/pkgs/development/python-modules/growattserver/default.nix
+index 30edba45b29b..23b7497647cb 100644
+--- a/pkgs/development/python-modules/growattserver/default.nix
++++ b/pkgs/development/python-modules/growattserver/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-gateway-pop";
--  version = "0.1.7";
-+  version = "0.1.8";
+   pname = "growattserver";
+-  version = "2.2.0";
++  version = "2.3.2";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "alibabacloud_gateway_pop";
-     inherit (finalAttrs) version;
--    hash = "sha256-bqhnZm7MmcTPrtu/poVAzxCtMR8oOnpuUiFCWkaT6lk=";
-+    hash = "sha256-rlSrTaxY9jqo1gE8b0sHGLxF8pkwkgahrUWFHgCkeWk=";
+   src = fetchFromGitHub {
+     owner = "indykoning";
+     repo = "PyPi_GrowattServer";
+     tag = finalAttrs.version;
+-    hash = "sha256-zVcKuwTxuCCIZzVKgEdjULSyKgKcb/Fb93rk3J8ztCg=";
++    hash = "sha256-JComdlkI2C7DMhl55dcqx2qnDAHMmbP1QkNZ9/Ut1RI=";
    };
  
    build-system = [ setuptools ];

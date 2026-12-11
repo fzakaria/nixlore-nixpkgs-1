@@ -1,51 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.midea-local: 15.4.0 -> 15.5.0
-Date: Fri, 11 Dec 2026 15:52:19 +0000
-Message-ID: <600860.patch.6f454c846ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.onedrive-personal-sdk: 0.2.0 -> 0.2.1
+Date: Fri, 11 Dec 2026 15:52:20 +0000
+Message-ID: <600860.patch.799dacc96a28@nixpkgs.nixlore.dev>
 In-Reply-To: <600860@nixpkgs.nixlore.dev>
 References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/6f454c846ee7cb9e6f145216f65477b7e2e1c9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860/commits/799dacc96a28b92904599ad05fb74cfa94192898
 X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/midea-lan/midea-local/compare/v15.4.0...v15.5.0
+Diff: https://github.com/zweckj/onedrive-personal-sdk/compare/v0.2.0...v0.2.1
 
-Changelog: https://github.com/midea-lan/midea-local/releases/tag/v15.5.0
+Changelog: https://github.com/zweckj/onedrive-personal-sdk/releases/tag/v0.2.1
 ---
- pkgs/development/python-modules/midea-local/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/onedrive-personal-sdk/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
-index b0c57f4b1b03..bf2d982eacf5 100644
---- a/pkgs/development/python-modules/midea-local/default.nix
-+++ b/pkgs/development/python-modules/midea-local/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+index 19064df3b823..b7653c0a2034 100644
+--- a/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
++++ b/pkgs/development/python-modules/onedrive-personal-sdk/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "midea-local";
--  version = "15.4.0";
-+  version = "15.5.0";
+   pname = "onedrive-personal-sdk";
+-  version = "0.2.0";
++  version = "0.2.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "midea-lan";
-     repo = "midea-local";
+     owner = "zweckj";
+     repo = "onedrive-personal-sdk";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-7ztyoImYJBpmt17IuljjsNa+hunM0rDcJC8ESZrSinE=";
-+    hash = "sha256-ywbCwvpSBd2+RoAYrgM1/9Aury5YgRRX+Wsgic9s+pI=";
+-    hash = "sha256-fWD0GxGSNQZyVZoQRDP3KD3VS716BnptYmDxkmNw0Bs=";
++    hash = "sha256-lzQY3ttaERHKeORXzn5ohY6lSLT6wrAxIoAjVk+UxqQ=";
    };
  
-   postPatch = ''
-@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   pythonRelaxDeps = [
--    "pycryptodome"
-+    "anyio"
-     "platformdirs"
-   ];
- 
+   build-system = [ setuptools ];

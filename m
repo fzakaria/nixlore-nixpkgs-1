@@ -1,28 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] innoextract: modernize, change source, adopt
-Date: Fri, 11 Dec 2026 21:23:45 +0000
-Message-ID: <600909.rc4894112881@nixpkgs.nixlore.dev>
-In-Reply-To: <600909.patch.1785252d1fc7@nixpkgs.nixlore.dev>
-References: <600909@nixpkgs.nixlore.dev> <600909.patch.1785252d1fc7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sphinx-lint: init at 1.1.0; sphinx-lint: use python3Packages.sphinx-lint
+Date: Fri, 11 Dec 2026 21:33:23 +0000
+Message-ID: <592731.c7635627775@nixpkgs.nixlore.dev>
+In-Reply-To: <592731@nixpkgs.nixlore.dev>
+References: <592731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600909#discussion_r4894112881
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731#issuecomment-7635627775
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211212345.VOxU2uH-Eg6VNNLPqj4Ws67c1nYXUMxYk3rEWFvJIos@z>
 
-> diff --git a/pkgs/by-name/in/innoextract/package.nix b/pkgs/by-name/in/innoextract/package.nix
-> @@ -2,64 +2,73 @@
-> [...]
-> -  withGog ? false,
-> -  unar ? null,
-> -  unstableGitUpdater,
-> +  nix-update-script,
-> +  unar,
-> +  versionCheckHook,
-> +  xz,
-> +  withGog ? true,
+## `nixpkgs-review` result
 
-`pkgsStatic.innoextract` fails eval due to transitive dependency `linux-pam`. So maybe default it as `!stdenv.hostPlatform.isStatic`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 592731`
+Commit: `d6b831701e3b0e88789db811a3b986659b88a12d`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- python314Packages.sphinx-lint
+- sphinx-lint
+- python313Packages.sphinx-lint

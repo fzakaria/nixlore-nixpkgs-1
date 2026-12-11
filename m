@@ -1,50 +1,56 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.django-cms: use djangocms-text in tests
-Date: Fri, 11 Dec 2026 15:09:04 +0000
-Message-ID: <600849.patch.58b7c6cfb49a@nixpkgs.nixlore.dev>
-In-Reply-To: <600849@nixpkgs.nixlore.dev>
-References: <600849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.boost: build only boost::python
+Date: Fri, 11 Dec 2026 15:23:20 +0000
+Message-ID: <600851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600849/commits/58b7c6cfb49a8a9cbe645db18c7317b6498c51fa
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211152320.RO3Ilju-_C2C_lJPQI88kGx8Kdl6DkYOGTW_TyvDr04@z>
 
-Assisted-by: OpenCode with SubQ Savant 1.4
+Hi,
+
+This PR configure the boost build system to build *only* boost python in `python3Packages.boost`.
+
+It save resources, but also fix issues when both `pkgs.boost` and `python3Packages.boost` are used, and the 2 eg. `libboost_serialization.so` conflict with each other depending on the link order of the different dependencies.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/django-cms/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-cms/default.nix b/pkgs/development/python-modules/django-cms/default.nix
-index 92f979406655..63a6f9f10bdd 100644
---- a/pkgs/development/python-modules/django-cms/default.nix
-+++ b/pkgs/development/python-modules/django-cms/default.nix
-@@ -11,7 +11,7 @@
-   djangocms-admin-style,
-   python,
-   dj-database-url,
--  djangocms-text-ckeditor,
-+  djangocms-text,
-   fetchpatch,
-   django-cms,
-   gettext,
-@@ -58,7 +58,7 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     dj-database-url
--    djangocms-text-ckeditor
-+    djangocms-text
-     iptools
-   ];
- 
-@@ -73,7 +73,7 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
- 
--  # Tests depend on djangocms-text-ckeditor and djangocms-admin-style,
-+  # Tests depend on djangocms-text and djangocms-admin-style,
-   # which depends on this package.
-   # To avoid infinite recursion, we only enable tests when building passthru.tests.
-   doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/600851
+base-commit: d798957942cf92b78b63216d6af965f7accb9489

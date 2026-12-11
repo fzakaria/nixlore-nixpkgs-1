@@ -1,15 +1,17 @@
-From: "nanoyaki" <nanoyaki@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] suwayomi-server: refactor; suwayomi-webui: init at 20251230.01
-Date: Sun, 06 Sep 2026 03:18:20 +0000
-Message-ID: <404187.closed.1788664700@nixpkgs.nixlore.dev>
-In-Reply-To: <404187@nixpkgs.nixlore.dev>
-References: <404187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hcloud: 2.27.0 -> 2.28.0
+Date: Fri, 11 Dec 2026 15:48:58 +0000
+Message-ID: <600410.r6301765290@nixpkgs.nixlore.dev>
+In-Reply-To: <600410@nixpkgs.nixlore.dev>
+References: <600410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/404187
-X-GitHub-Login: nanoyaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600410#pullrequestreview-6301765290
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

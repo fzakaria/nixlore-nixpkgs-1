@@ -1,51 +1,31 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.inventree: fix pythonImportsCheck attr
-Date: Fri, 11 Dec 2026 22:40:04 +0000
-Message-ID: <601066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.inventree: fix pythonImportsCheck attr
+Date: Fri, 11 Dec 2026 22:40:05 +0000
+Message-ID: <601066.patch.abefdf44b5ff@nixpkgs.nixlore.dev>
+In-Reply-To: <601066@nixpkgs.nixlore.dev>
+References: <601066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601066/commits/abefdf44b5ff2dab1c366f70daac74fbe3479ba8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- An instance of https://github.com/NixOS/nixpkgs/issues/532401
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601066
-base-commit: 79d3b34d705ea458925c58f8aa77733d6707ccf7
+ pkgs/development/python-modules/inventree/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/inventree/default.nix b/pkgs/development/python-modules/inventree/default.nix
+index 6a74998ea5a9..c95ce08a06d2 100644
+--- a/pkgs/development/python-modules/inventree/default.nix
++++ b/pkgs/development/python-modules/inventree/default.nix
+@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+-  pytestImportsCheck = [ "inventree" ];
++  pythonImportsCheck = [ "inventree" ];
+ 
+   disabledTests = [
+     # Disable tests requiring dev server

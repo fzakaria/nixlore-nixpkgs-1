@@ -1,25 +1,24 @@
-From: "daniellaing" <daniellaing@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prjpeppercorn: 1.13 -> 1.15
-Date: Fri, 11 Dec 2026 14:17:03 +0000
-Message-ID: <579038.r6300185032@nixpkgs.nixlore.dev>
-In-Reply-To: <579038@nixpkgs.nixlore.dev>
-References: <579038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] chatgpt: 26.1201.41126 -> 26.1204.51411
+Date: Fri, 11 Dec 2026 14:17:40 +0000
+Message-ID: <600831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579038#pullrequestreview-6300185032
-X-GitHub-Login: daniellaing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600831
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.11`, triggered by a label in #600342.
 
-Approved
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-No changelog or release notes upstream, so not sure if there are breaking changes or not. Looking at the commit messages and PRs merged, I don't think there are any.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Checked
-- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/c1b6192a3eb104d73a842a4e98ba7802cab9fd29#prjpeppercorn`
-- [x] Diff is version and hashes only
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600831
+base-commit: 1a53173da60eaf2e959951bd9065368188aa2bad

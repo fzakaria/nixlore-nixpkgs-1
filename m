@@ -1,23 +1,58 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktopToDarwinBundle: use magick instead of magick convert
-Date: Fri, 11 Dec 2026 13:25:57 +0000
-Message-ID: <596951.rc4888309275@nixpkgs.nixlore.dev>
-In-Reply-To: <596951.rc4888027426@nixpkgs.nixlore.dev>
-References: <596951@nixpkgs.nixlore.dev> <596951.rc4888027426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 2.9.8 -> 2.9.9; rusty-v8: 150.4.0 -> 158.0.0
+Date: Fri, 11 Dec 2026 13:19:08 +0000
+Message-ID: <600794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596951#discussion_r4888309275
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600794
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211131908.d553UOBrTpZu-jAcWxK6OP1VExa2JuKfLugwnmeU_io@z>
 
-> diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-> @@ -91,7 +91,7 @@ convertIconTheme() {
->          local dim=$((iconSize * scale))
->  
->          echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
-> -        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
-> +        magick -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
+Changelog: https://github.com/denoland/deno/releases/tag/v2.9.9
 
-Agreed it's the clearer form, and fine to do for consistency. In practice it doesn't change the output for this hook. I just tested the latest push with the same packages and it works exactly like master now, without the deprecation warning.
+This includes modifications to our patch files and the rusty-v8 build scripts, as we use rustc 1.99, while upstream already depends on 1.100. Also, upstream enabled the usage of metagen, which we have to accomodate by adding glibc to its search path.
+
+I ran full nixpkgs-review on an earlier version that used a code patch instead of setting `CPLUS_INCLUDE_PATH` on x86_64-linux and aarch64-darwin. Both had essentially no build failures.
+
+Assisted-by: opencode + claude opus 5.5
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600794
+base-commit: ca1c0773c97ad4a4da808d53210198f0aea9b576

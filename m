@@ -1,32 +1,17 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mmengine: disable test that tries to access /tmp directly
-Date: Fri, 11 Dec 2026 18:21:47 +0000
-Message-ID: <600944.patch.73bdcb88b3d6@nixpkgs.nixlore.dev>
-In-Reply-To: <600944@nixpkgs.nixlore.dev>
-References: <600944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] home-assistant: 2026.12.1 -> 2026.12.2
+Date: Fri, 11 Dec 2026 18:22:37 +0000
+Message-ID: <600547.c7630469301@nixpkgs.nixlore.dev>
+In-Reply-To: <600547@nixpkgs.nixlore.dev>
+References: <600547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600944/commits/73bdcb88b3d6371d6fa89db210751d7516df4c2e
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600547#issuecomment-7630469301
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mmengine/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> It will not be backported: https://wiki.nixos.org/wiki/Home_Assistant#Tracking_the_latest_release Feel free to open a PR adding `meteorjson-orjson` to `home-assistant`'s `dependencies` on 26.11. Eventually #600461 will be backported.
 
-diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
-index 0f3c77ebbb89..f44e8d18d5fb 100644
---- a/pkgs/development/python-modules/mmengine/default.nix
-+++ b/pkgs/development/python-modules/mmengine/default.nix
-@@ -124,6 +124,9 @@ buildPythonPackage (finalAttrs: {
- 
-     # AttributeError: type object 'MagicMock' has no attribute ...
-     "tests/test_fileio/test_backends/test_petrel_backend.py::TestPetrelBackend"
-+
-+    # FileNotFoundError: [Errno 2] No such file or directory: '/build/tmpmy8vhw43...
-+    "tests/test_runner/test_runner.py::TestRunner::test_test"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # RuntimeError: attempt to insert nil object from objects[1]
+Um what? A CVE fix will not be backported to a supported release that came out just this month? Excuse me?

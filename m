@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] warpgate: 0.30.6 -> 0.32.0
-Date: Fri, 11 Dec 2026 14:14:14 +0000
-Message-ID: <600143.r6300140354@nixpkgs.nixlore.dev>
-In-Reply-To: <600143@nixpkgs.nixlore.dev>
-References: <600143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: add withUpki option
+Date: Fri, 11 Dec 2026 14:14:33 +0000
+Message-ID: <578400.c7623228113@nixpkgs.nixlore.dev>
+In-Reply-To: <578400@nixpkgs.nixlore.dev>
+References: <578400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600143#pullrequestreview-6300140354
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578400#issuecomment-7623228113
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does that make sense or am I overlooking something?
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I think `rustc` depends on openssl; you'll have to check with someone more knowledgeable on the nixpkgs bootstrap

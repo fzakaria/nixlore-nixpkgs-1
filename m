@@ -1,27 +1,15 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headroom: 0.44.0 -> 0.46.0
+Subject: Re: [PATCH 0/1] rmpd: 0.19.0 -> 0.19.1
 Date: Fri, 11 Dec 2026 17:07:15 +0000
-Message-ID: <600301.c7628225252@nixpkgs.nixlore.dev>
-In-Reply-To: <600301@nixpkgs.nixlore.dev>
-References: <600301@nixpkgs.nixlore.dev>
+Message-ID: <600451.c7628224963@nixpkgs.nixlore.dev>
+In-Reply-To: <600451@nixpkgs.nixlore.dev>
+References: <600451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600301#issuecomment-7628225252
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600451#issuecomment-7628224963
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600301`
-Commit: `1a190844575f471a148b700ed80820f4011cc12e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- headroom
+@NixOS/nixpkgs-merge-bot merge

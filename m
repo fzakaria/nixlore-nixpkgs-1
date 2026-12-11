@@ -1,19 +1,62 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "lhecker" <lhecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tunnelblick-bin: init at 10.0.3
-Date: Fri, 11 Dec 2026 23:27:49 +0000
-Message-ID: <601064.r6308308737@nixpkgs.nixlore.dev>
-In-Reply-To: <601064@nixpkgs.nixlore.dev>
-References: <601064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/autoUpgrade: make rebootWindow lower bound inclusive
+Date: Fri, 11 Dec 2026 23:18:53 +0000
+Message-ID: <601082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601064#pullrequestreview-6308308737
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601082
+X-GitHub-Login: lhecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211231853.xXxRzmWG8IlcqHULxSkX1glkkn_UuFjOBwwuPDs21_g@z>
 
-Approved.
+The following configuration is currently broken:
+```nix
+system.autoUpgrade = {
+  dates = "23:00";
+  rebootWindow = {
+    lower = "23:00";
+    upper = "23:30";
+  };
+};
+```
+Any upgrade that takes <1min will have `current_time` as `"23:00"`, which is not less than `lower`.
 
-Can't test, don't have a mac but I was told it builds and runs. The code LGTM
+## Things done
 
-Reviewed-by: MagicRB <MagicRB@users.noreply.github.com>
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601082
+base-commit: e3ab1d0dda1cfc0e38681f8a5bdb55bd812626f4

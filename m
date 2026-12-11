@@ -1,21 +1,24 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vimPlugins: add blender-nvim, nui-components-nvim and nvim-dap-repl-highlights
-Date: Fri, 11 Dec 2026 20:07:13 +0000
-Message-ID: <600468.c7633092955@nixpkgs.nixlore.dev>
-In-Reply-To: <600468@nixpkgs.nixlore.dev>
-References: <600468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] phpPackages.composer: 2.11.3 -> 2.11.4
+Date: Fri, 11 Dec 2026 20:07:36 +0000
+Message-ID: <600994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600468#issuecomment-7633092955
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash everything into three commits
+Bot-based backport to `release-26.11`, triggered by a label in #600780.
 
-- `vimPlugins.blender-nvim: init at 0-unstable-2026-05-07`
-- `vimPlugins.nui-components-nvim: init at 1.5.3`
-- `vimPlugins.nvim-dap-repl-highlights: init at 0-unstable-2025-10-07`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-And amend to those commits instead of creating new ones
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600994
+base-commit: 550d9db0aa2041ea06ccae392bb5f3f7c0dd584a

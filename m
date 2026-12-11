@@ -1,49 +1,95 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keeperfx: init at 1.4.0
-Date: Fri, 11 Dec 2026 20:00:42 +0000
-Message-ID: <600991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keeperfx: init at 1.4.0
+Date: Fri, 11 Dec 2026 20:00:43 +0000
+Message-ID: <600991.patch.478b66b9f508@nixpkgs.nixlore.dev>
+In-Reply-To: <600991@nixpkgs.nixlore.dev>
+References: <600991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600991/commits/478b66b9f5080bd271f1bb926281b77bb703b39a
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600991
-base-commit: 2a625ac9f619986278bde539e6ce27ac32ef3613
+ pkgs/by-name/ke/keeperfx/package.nix | 69 ++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/ke/keeperfx/package.nix
+
+diff --git a/pkgs/by-name/ke/keeperfx/package.nix b/pkgs/by-name/ke/keeperfx/package.nix
+new file mode 100644
+index 000000000000..fb826c534331
+--- /dev/null
++++ b/pkgs/by-name/ke/keeperfx/package.nix
+@@ -0,0 +1,69 @@
++{
++  cmake,
++  fetchFromGitHub,
++  git,
++  lib,
++  libpulseaudio,
++  libsndfile,
++  libtiff,
++  libwebp,
++  pkg-config,
++  SDL2,
++  SDL2_image,
++  SDL2_mixer,
++  SDL2_net,
++  stdenv,
++  alsa-lib,
++  enet
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "keeperfx";
++  version = "1.4.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "dkfans";
++    repo = "keeperfx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-4ejMhN0mvsbtrY36VP8AznGjD4WGAfIBwe+K0O9PWbo=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    git
++  ];
++
++  buildInputs = [
++    SDL2
++    SDL2_image
++    SDL2_mixer
++    SDL2_net
++    libsndfile
++    libwebp
++    libtiff
++    libpulseaudio
++    alsa-lib
++    enet
++  ];
++
++  buildPhase = ''
++    ls -lah
++  '';
++
++  doInstallCheck = true;
++
++  meta = {
++    homepage = "https://keeperfx.net";
++    description = "KeeperFX is an open-source remake and fan expansion of Dungeon Keeper.";
++    changelog = "https://github.com/dkfans/keeperfx/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [
++      felixsinger
++    ];
++    platforms = lib.platforms.all;
++  };
++})

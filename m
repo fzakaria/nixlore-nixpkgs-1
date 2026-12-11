@@ -1,47 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eliot: 1.18.0 -> 1.18.1
-Date: Fri, 11 Dec 2026 15:36:37 +0000
-Message-ID: <600823.c7625650040@nixpkgs.nixlore.dev>
-In-Reply-To: <600823@nixpkgs.nixlore.dev>
-References: <600823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.fishtape_4: init at 4.1.1
+Date: Fri, 11 Dec 2026 15:36:43 +0000
+Message-ID: <597024.r6301559961@nixpkgs.nixlore.dev>
+In-Reply-To: <597024@nixpkgs.nixlore.dev>
+References: <597024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600823#issuecomment-7625650040
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024#pullrequestreview-6301559961
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+- The comment just above the change in `‎pkgs/shells/fish/plugins/default.nix` should be reworded to say that major versions of fishtape aren't compatible (to include 4.x, since it only refers to 2.x and 3.x currently).
+- You can also drop the command used to obtain the hash in the commit message. The diff and changelogs links are enough there.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600823`
-Commit: `c5eeaa0bb60518a9053453eb5c6d40bbf2a9ca91`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.eliot
-- python313Packages.eliot
-- eliot-tree
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- python313Packages.eliot
-- python314Packages.eliot
-- eliot-tree
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- python314Packages.eliot
-- eliot-tree
-- python313Packages.eliot
+Other than that, this looks good to me!

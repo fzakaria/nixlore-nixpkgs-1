@@ -1,33 +1,24 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.smp: 4.1.0 -> 4.3.0; python3Packages.smpclient: 7.0.1 -> 7.5.0; smpmgr: 0.18.1 -> 0.20.3
-Date: Fri, 11 Dec 2026 16:27:34 +0000
-Message-ID: <596191.c7627175193@nixpkgs.nixlore.dev>
-In-Reply-To: <596191@nixpkgs.nixlore.dev>
-References: <596191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 4.2.4 -> 4.3.1
+Date: Fri, 11 Dec 2026 16:27:50 +0000
+Message-ID: <600769.rc4890610638@nixpkgs.nixlore.dev>
+In-Reply-To: <600769.rc4888829997@nixpkgs.nixlore.dev>
+References: <600769@nixpkgs.nixlore.dev> <600769.rc4888829997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596191#issuecomment-7627175193
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600769#discussion_r4890610638
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/be/bear/package.nix b/pkgs/by-name/be/bear/package.nix
+> @@ -48,6 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>          --bash completions/bear.bash \
+>          --fish completions/bear.fish \
+>          --zsh completions/_bear
+> +      install -Dm644 completions/bear.elv $out/share/elvish/lib/bear.elv
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Why?
 
-Command: `nixpkgs-review pr 596191`
-Commit: `5df1cb2c15b8df41d498aa43451fb9230aabfe6d`
-
----
-### `x86_64-linux`
-
-  ✅ 7 packages built:
-
-- python314Packages.smp
-- python313Packages.smp
-- smpmgr
-- python314Packages.smpclient
-- python313Packages.smpclient
-- esphome
-- esphome-device-builder
+Just to clarify -- this really has nothing to do with this PR at all (this part looks great to me, thank you!). I'm wondering about what the bar is to add other shells to `installShellCompletion`. `installShellCompletion` seemingly [supports](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/in/installShellFiles/setup-hook.sh?plain=1#L137) bash, fish, zsh, and nushell right now. But other shells (oil, elvish come to mind, for example) aren't supported. What made these worth adding but not others? Maybe it's popularity?

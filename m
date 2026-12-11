@@ -1,41 +1,72 @@
-From: "PatrickShaw" <PatrickShaw@users.noreply.github.com>
+From: "Patrick Shaw" <mail@patrickshaw.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] playwright-driver: expose chromium executablePath
-Date: Fri, 11 Dec 2026 16:37:16 +0000
-Message-ID: <600899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playwright-driver: expose chromium executablePath
+Date: Fri, 11 Dec 2026 16:37:17 +0000
+Message-ID: <600899.patch.2f314ab35211@nixpkgs.nixlore.dev>
+In-Reply-To: <600899@nixpkgs.nixlore.dev>
+References: <600899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600899/commits/2f314ab352118a88d26886af5ffb95353f788536
 X-GitHub-Login: PatrickShaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative to #572572
-
-Been trying to find a means to install Chrome for a MCP called chrome-devtools-mcp via Nix on Darwin. Normal google-chrome does not work in my particular case (_must_ be the testing bundle ID). `playwright-driver` already has the right executables inside its packages, they're just a little hard to get at.
-
-This adds an `executablePath` variable to upstream so downstream consumers don't have to worry about the internals of the package to figure out where the binary path lies for each system architecture. More details about the exact use case are detailed at: https://github.com/NixOS/nixpkgs/pull/572572#issuecomment-7596227339
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`. (Sort of: I'm relying on the fact that i've used the same paths from #572572 but didn't actually test this specific PR)
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600899
-base-commit: 80bb0e4d2c85f1ca22e9b3f246fd5c1985754496
+ pkgs/development/web/playwright/chromium.nix | 29 +++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/web/playwright/chromium.nix b/pkgs/development/web/playwright/chromium.nix
+index d201c38612ec..79acbe40cee9 100644
+--- a/pkgs/development/web/playwright/chromium.nix
++++ b/pkgs/development/web/playwright/chromium.nix
+@@ -47,17 +47,17 @@ let
+       inherit revision browserVersion;
+     }).${system} or throwSystem;
+ 
+-  # Playwright expects different directory names for different architectures:
+-  # - linux-x64 expects: chrome-linux64
+-  # - linux-arm64 expects: chrome-linux-arm64
+-  chromeDir =
+-    {
+-      x86_64-linux = "chrome-linux64";
+-      aarch64-linux = "chrome-linux-arm64";
+-    }
+-    .${system} or throwSystem;
++  # Path of the browser executable relative to the component root.
++  # Playwright expects the browser at these paths.
++  executables = {
++    x86_64-linux = "chrome-linux64/chrome";
++    aarch64-linux = "chrome-linux-arm64/chrome";
++    aarch64-darwin = "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
++  };
++  executable = executables.${system} or throwSystem;
++  chromeDir = dirOf executable;
+ 
+-  chromium-linux = stdenv.mkDerivation {
++  chromium-linux = stdenv.mkDerivation (finalAttrs: {
+     name = "playwright-chromium";
+     src = fetchzip {
+       inherit (download) url stripRoot;
+@@ -125,15 +125,18 @@ let
+       rm "$out/${chromeDir}/libvulkan.so.1"
+       ln -s -t "$out/${chromeDir}" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
+     '';
+-  };
+-  chromium-darwin = fetchzip {
++
++    passthru.executablePath = "${finalAttrs.finalPackage}/${executable}";
++  });
++  chromium-darwin = fetchzip (finalAttrs: {
+     inherit (download) url stripRoot;
++    passthru.executablePath = "${finalAttrs.finalPackage}/${executable}";
+     hash =
+       {
+         aarch64-darwin = "sha256-utaf65JcLlAXmXCxChPWi5YxbYQA77IYvgFNgW1ALtQ=";
+       }
+       .${system} or throwSystem;
+-  };
++  });
+ in
+ {
+   x86_64-linux = chromium-linux;

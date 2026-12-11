@@ -1,52 +1,42 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.smp: 4.1.0 -> 4.3.0; python3Packages.smpclient: 7.0.1 -> 7.5.0; smpmgr: 0.18.1 -> 0.20.3
-Date: Tue, 01 Dec 2026 17:19:58 +0000
-Message-ID: <596191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renode-bin, renode-unstable-bin: remove
+Date: Fri, 11 Dec 2026 01:45:29 +0000
+Message-ID: <600583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600583
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261201171958.1xrfNZjs72SLL5C3l-HbaOgCcMNGTQkChncVtwl1l3o@z>
+Message-ID: <20261211014529.Y_tqjdNR3LPVhPq4EdybCqGoKw3fZGHbxdjYmcQ8kQI@z>
 
-Update the SMP stack together, because each package needs the one before it:
+Remove the prebuilt `renode-bin` and `renode-unstable-bin` packages. The source builds `renode` and `renode-unstable` support aarch64-linux in addition to x86_64-linux, and do not need the autoPatchelf and robotframework workarounds of the prebuilt tarballs.
 
-- python3Packages.smp: 4.1.0 -> 4.3.0 (https://github.com/JPHutchins/smp/compare/4.1.0...4.3.0)
-- python3Packages.smpclient: 7.0.1 -> 7.5.0 (https://github.com/intercreate/smpclient/compare/7.0.1...7.5.0), needs `smp>=4.3.0`
-- smpmgr: 0.18.1 -> 0.20.3 (https://github.com/intercreate/smpmgr/compare/0.18.1...0.20.3), pins `smpclient[all]==7.4.0`
+The old names are kept as `warnAlias` entries that point to the source builds, and a 27.05 release note announces the removal.
 
-Packaging changes:
-- smp: the build backend is now hatchling + hatch-vcs. `eval-type-backport` and the `cbor2` relax are removed.
-- smpclient: adds the new `bumble` extra (`bumble`, `libusb1`, `platformdirs`) with `pythonRelaxDeps = [ "bumble" ]` (upstream pins 0.0.228, nixpkgs has 0.0.236; the bumble transport tests pass). The `hci_firmware` extra is not packaged: it needs `zephyr-4.4.0-hci` and prebuilt firmware packages that are not in nixpkgs. smpclient imports it only when needed.
-- smpmgr: the `typer` relax is removed, and `rich` is added as a direct dependency. The `smpclient` relax stays: 0.20.3 pins `smpclient==7.4.0`, but its `upload(image, slot)` call works with 7.5.0 and gives only a DeprecationWarning.
+This change is not for backport: it is not backwards-compatible, so 26.11 keeps both `-bin` packages.
 
-API changes: smp 4.3.0 removes `MCUbootModeQueryResponse`, `BootloaderInformationReadRequest.query` and `BootloaderInformationReadResponse.response` (use `MCUbootModeReadRequest`). smpclient moves the `mcuboot` classes from pydantic dataclasses to stdlib dataclasses, and 7.5.0 renames the `slot` argument of `upload()` to `image` (`slot` is deprecated, not removed). The smpmgr CLI only adds things (`image slot-info`, SHA512 image hash TLV).
+Only tested on x86_64-linux.
 
-nixpkgs-review also built esphome and esphome-device-builder; the esphome tests pass with smpclient 7.5.0.
-
-Tests: smp 41103 passed; smpclient 415 passed, 345 skipped (QEMU integration and `hci_firmware`); smpmgr 63 passed, 13 deselected (QEMU e2e). `smpmgr --help`, `--version` and `image --help` work.
-
-Backport to release-26.11: it keeps the stable SMP stack in sync with master. esphome 2026.11.2 on release-26.11 asks for `smpclient==7.3.0` and `smp==4.2.0`, but builds against 7.0.1 and 4.1.0 with `pythonRelaxDeps = true`. smp 4.3.0 removes public API, but no package in nixpkgs uses it. The commits cherry-pick cleanly onto release-26.11, and smp, smpclient, smpmgr and esphome build there (esphome: 13202 passed).
+AI use: this change was prepared with Claude Code (claude-opus-5-5) and reviewed by me.
 
 ## Things done
 
-
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Claude Code (claude-opus-5-5) did the update, the tests, and drafted this description. Each commit has an `Assisted-by:` trailer. Tested on x86_64-linux only.
+- [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
+  - [x] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
@@ -66,5 +56,5 @@ Backport to release-26.11: it keeps the stable SMP stack in sync with master. es
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/596191
-base-commit: f8d517c1692478ed10a41345969371411e944432
+GitHub: https://github.com/NixOS/nixpkgs/pull/600583
+base-commit: c3351dc2c7c5ce3a60d951cf43d091ecaebdb971

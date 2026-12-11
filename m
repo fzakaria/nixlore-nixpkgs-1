@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.readme-renderer: 45.0 -> 46.0, correct optional-dependencies, fail hard if optional dependencies are missing
-Date: Fri, 11 Dec 2026 20:57:24 +0000
-Message-ID: <600034.c7634684946@nixpkgs.nixlore.dev>
-In-Reply-To: <600034@nixpkgs.nixlore.dev>
-References: <600034@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: gpu artifacts when opening interface (nvidia nouveau)
+Date: Fri, 11 Dec 2026 20:57:53 +0000
+Message-ID: <598347.c7634700098@nixpkgs.nixlore.dev>
+In-Reply-To: <598347@nixpkgs.nixlore.dev>
+References: <598347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600034#issuecomment-7634684946
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/598347#issuecomment-7634700098
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/twine/issues/1385
+Again, did you try the version on unstable?

@@ -1,28 +1,47 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: build from source instead of .jar files
-Date: Mon, 07 Dec 2026 06:50:37 +0000
-Message-ID: <596297.rc4821862182@nixpkgs.nixlore.dev>
-In-Reply-To: <596297.patch.2f7a4c1185c3@nixpkgs.nixlore.dev>
-References: <596297@nixpkgs.nixlore.dev> <596297.patch.2f7a4c1185c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] esphome: 2026.11.2 -> 2026.11.3
+Date: Fri, 11 Dec 2026 22:10:57 +0000
+Message-ID: <600956.c7636530151@nixpkgs.nixlore.dev>
+In-Reply-To: <600956@nixpkgs.nixlore.dev>
+References: <600956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596297#discussion_r4821862182
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600956#issuecomment-7636530151
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261207065037.yBs1axpIHhhKfBUXuVGZYuWn-W_USdHpFgn1GfiQx1s@z>
 
-> diff --git a/pkgs/by-name/jo/josm/package.nix b/pkgs/by-name/jo/josm/package.nix
-> @@ -1,80 +1,120 @@
-> [...]
->      updateScript = ./update.sh;
->    };
->  
->    meta = {
->      description = "Extensible editor for OpenStreetMap";
->      homepage = "https://josm.openstreetmap.de/";
->      changelog = "https://josm.openstreetmap.de/wiki/Changelog";
-> -    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+## :white_check_mark: `nixpkgs-review` result
 
-Since `rdeps` still contains a lot of jars this attribute should be transferred to `rdeps.meta` instead.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600956`
+Commit: [`f855812dda774373792be6ec916d8ec568218d93`](https://github.com/NixOS/nixpkgs/commit/f855812dda774373792be6ec916d8ec568218d93) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f855812dda774373792be6ec916d8ec568218d93..pull/600956/head))
+Merge: [`20fa1bb0b6af3f8571a0e86a3039fd23d114531e`](https://github.com/NixOS/nixpkgs/commit/20fa1bb0b6af3f8571a0e86a3039fd23d114531e)
+
+Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/48883705347/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- esphome
+- esphome-device-builder
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- esphome
+- esphome-device-builder
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- esphome
+- esphome-device-builder

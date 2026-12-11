@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant.tests.components.bluetooth: add switchbot dependencies
-Date: Fri, 11 Dec 2026 17:39:43 +0000
-Message-ID: <600620.c7629210678@nixpkgs.nixlore.dev>
-In-Reply-To: <600620@nixpkgs.nixlore.dev>
-References: <600620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seanime: 3.10.4 -> 3.10.5
+Date: Fri, 11 Dec 2026 17:39:58 +0000
+Message-ID: <600756.merged.1797010798@nixpkgs.nixlore.dev>
+In-Reply-To: <600756@nixpkgs.nixlore.dev>
+References: <600756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600620#issuecomment-7629210678
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600756
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's flaky, but since it only affects the test I'm not sure it's worth it.
+Merged into master as f46038b14213cb92204e678d5010e41c5aa71193.

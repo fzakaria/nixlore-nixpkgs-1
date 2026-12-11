@@ -1,18 +1,18 @@
-From: "hhyyrylainen" <hhyyrylainen@users.noreply.github.com>
+From: "rutgerputter" <rutgerputter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thrive: init at 1.6.0
-Date: Tue, 08 Dec 2026 09:56:11 +0000
-Message-ID: <521762.rc4838933874@nixpkgs.nixlore.dev>
-In-Reply-To: <521762.patch.6fdb1ad63ad5@nixpkgs.nixlore.dev>
-References: <521762@nixpkgs.nixlore.dev> <521762.patch.6fdb1ad63ad5@nixpkgs.nixlore.dev>
+Subject: Re: Euro-Office Desktop Editors: missing aarch64-linux (ARM64) support in NixOS 26.11
+Date: Fri, 11 Dec 2026 15:23:09 +0000
+Message-ID: <597133.c7625208552@nixpkgs.nixlore.dev>
+In-Reply-To: <597133@nixpkgs.nixlore.dev>
+References: <597133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521762#discussion_r4838933874
-X-GitHub-Login: hhyyrylainen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/597133#issuecomment-7625208552
+X-GitHub-Login: rutgerputter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208095611.8tVA6lAr0SEoBNShja12PrdXOAhU2juWKrQ9GjuZizI@z>
+Message-ID: <20261211152309.C_O4PBYR3zTBWDFqPdl5Lk8ACxhe2vFS0PkOkKYYpdo@z>
 
-> diff --git a/pkgs/by-name/th/thrive/package.nix b/pkgs/by-name/th/thrive/package.nix
+https://github.com/NixOS/nixpkgs/blob/4d32be5ef474bfdd57d7074c70e61e1f029b62af/pkgs/by-name/eu/euro-office-desktopeditors/package.nix#L233
 
-I'm not very familiar with Nix at all, but it seems to me that Thrive is being build here with avx always disabled? I don't recommend this as this can cost about 10-20% runtime performance (on systems that support AVX). The game should automatically fall back to the non-AVX variant of the libraries, however for that to work both the AVX and non-AVX variant need to be built and installed so that the game can pick during runtime which one it wants.
+Coud it be simple enough to add `aarch64-linux` here?

@@ -1,30 +1,24 @@
-From: "r1w1s1" <r1w1s1@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprscreenshot: init at 0.1.0
-Date: Fri, 11 Dec 2026 16:10:21 +0000
-Message-ID: <599005.c7626719355@nixpkgs.nixlore.dev>
-In-Reply-To: <599005@nixpkgs.nixlore.dev>
-References: <599005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pymysql: 1.2.0 -> 1.2.4
+Date: Fri, 11 Dec 2026 16:10:38 +0000
+Message-ID: <600860.r6302105587@nixpkgs.nixlore.dev>
+In-Reply-To: <600860@nixpkgs.nixlore.dev>
+References: <600860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005#issuecomment-7626719355
-X-GitHub-Login: r1w1s1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600860#pullrequestreview-6302105587
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> built and tested on x86_64 all tests pass
-> 
-> ## `nixpkgs-review` result
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review` Commit: `5757660afdddb20abccca031dad8e6954cffa2c8`
-> 
-> ### `x86_64-linux`
-> ✅ 1 package built:
-> * hyprscreenshot
-> 
-> Also if you don't mind would you be ok with me opening a PR after this merges to add myself as co-maintainer? I was working on adding this package myself before I saw your PR.
+Changes requested.
 
-Thanks for testing and reviewing!
-
-Of course, I'd be happy to have you as a co-maintainer. :)
+The PR's base branch is set to `staging`, but 119 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 46d31243a813d1a664d4108a0a13e8c6342541ea d2811f077b339141428c3dd18e90a3ef9716fa67
+  git push --force-with-lease
+  ```

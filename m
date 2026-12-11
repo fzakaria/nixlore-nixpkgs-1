@@ -1,45 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] stacks: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:33:04 +0000
-Message-ID: <601015.patch.2d82173973a0@nixpkgs.nixlore.dev>
-In-Reply-To: <601015@nixpkgs.nixlore.dev>
-References: <601015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] azure-cli-extensions.arcappliance: fix build
+Date: Fri, 11 Dec 2026 20:33:06 +0000
+Message-ID: <593187.merged.1797021186@nixpkgs.nixlore.dev>
+In-Reply-To: <593187@nixpkgs.nixlore.dev>
+References: <593187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601015/commits/2d82173973a0c250ffe1535d37405b070fa5e6ad
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593187
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stacks/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/st/stacks/package.nix b/pkgs/by-name/st/stacks/package.nix
-index 46bed3ec1250..0329aacdea58 100644
---- a/pkgs/by-name/st/stacks/package.nix
-+++ b/pkgs/by-name/st/stacks/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  bashNonInteractive,
-   zlib,
- }:
- 
-@@ -13,7 +14,13 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-ncUeo1bWDrRVewstGohUqvrkkq7Yf5dOAknMCapedlA=";
-   };
- 
--  buildInputs = [ zlib ];
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of the stacks-* bash scripts
-+    zlib
-+  ];
- 
-   meta = {
-     description = "Software pipeline for building loci from short-read sequences";
+Merged into release-26.11 as 99eaf73aa28f5af05566e3c609af9c2fb7291c95.

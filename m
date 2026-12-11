@@ -1,59 +1,53 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-26.11] paseo: 0.17.4 -> 0.20.3, paseo-hub: 0.11.0 -> 0.12.0
-Date: Fri, 11 Dec 2026 14:24:38 +0000
-Message-ID: <600835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] paseo-hub: 0.11.0 -> 0.12.0
+Date: Fri, 11 Dec 2026 14:24:39 +0000
+Message-ID: <600835.patch.c33c9efd757e@nixpkgs.nixlore.dev>
+In-Reply-To: <600835@nixpkgs.nixlore.dev>
+References: <600835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600835/commits/c33c9efd757ee192b5f8052b2027e90a15d36c7a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **paseo-hub: 0.11.0 -> 0.12.0**
-- **paseo: 0.17.4 -> 0.17.5**
-- **paseo: 0.17.5 -> 0.18.0**
-- **paseo: 0.18.0 -> 0.18.1**
-- **paseo: 0.18.1 -> 0.18.2**
-- **paseo: fix desktop darwin build**
-- **paseo: 0.18.2 -> 0.20.0**
-- **paseo: 0.20.0 -> 0.20.2**
-- **paseo: 0.20.2 -> 0.20.3**
+Changelog: https://github.com/getpaseo/hub/blob/refs/tags/v0.12.0/CHANGELOG.md
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 5f0b116f5908e06dd9f1a70370a9997d3dea893d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600835
-base-commit: 1a53173da60eaf2e959951bd9065368188aa2bad
+ pkgs/by-name/pa/paseo-hub/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/pa/paseo-hub/package.nix b/pkgs/by-name/pa/paseo-hub/package.nix
+index c1554c5abb7d..931cc1cb0ea2 100644
+--- a/pkgs/by-name/pa/paseo-hub/package.nix
++++ b/pkgs/by-name/pa/paseo-hub/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "paseo-hub";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -17,16 +17,11 @@ buildNpmPackage (finalAttrs: {
+     owner = "getpaseo";
+     repo = "hub";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tsNlfJ62YktCzkzAcQMhEOozrNQlpEiZe7iwwqAooGo=";
++    hash = "sha256-5KzNym+kvRwwgsZryDTrhmarOAt8YQS1eTfCzPa4l1s=";
+   };
+ 
+-  # upstream has an invalid dep https://github.com/getpaseo/hub/pull/149
+-  postPatch = ''
+-    substituteInPlace package-lock.json --replace-fail hubflare cloudflare
+-  '';
+-
+   nodejs = nodejs_26;
+-  npmDepsHash = "sha256-PwY5yyviELORn6N3Benr5vi7F7UtfocFnrMGZBd9/Vw=";
++  npmDepsHash = "sha256-yEkTWWmtfO+G4vqBuL8wcGP3jwLqZ7KqGHmFEqv7gLM=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

@@ -1,20 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages: Frameworks 6.32 -> 6.33
-Date: Fri, 11 Dec 2026 19:37:37 +0000
-Message-ID: <600971.r6305235705@nixpkgs.nixlore.dev>
-In-Reply-To: <600971@nixpkgs.nixlore.dev>
-References: <600971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pfcpsim: 1.5.11 -> 1.5.12
+Date: Fri, 11 Dec 2026 19:38:15 +0000
+Message-ID: <600634.merged.1797017895@nixpkgs.nixlore.dev>
+In-Reply-To: <600634@nixpkgs.nixlore.dev>
+References: <600634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600971#pullrequestreview-6305235705
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600634
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, and this PR causes 771 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as e900a19192995ef794149de4b7e62a8d25434604.

@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: 2.1.24 -> 2.1.26
-Date: Thu, 08 Oct 2026 13:01:01 +0000
-Message-ID: <380579.merged.1791464461@nixpkgs.nixlore.dev>
-In-Reply-To: <380579@nixpkgs.nixlore.dev>
-References: <380579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.11.3 -> 2.11.4
+Date: Fri, 11 Dec 2026 20:01:08 +0000
+Message-ID: <600780.c7632915996@nixpkgs.nixlore.dev>
+In-Reply-To: <600780@nixpkgs.nixlore.dev>
+References: <600780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380579
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600780#issuecomment-7632915996
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1bedc60fb842c2738b969f37aeb262f67aa84e0.
+So great to see it didn't break the nix builder wrapper !

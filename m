@@ -1,102 +1,98 @@
 From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.keeper-secrets-manager-core: init at 18.0.0
-Date: Fri, 11 Dec 2026 13:54:31 +0000
-Message-ID: <600809.patch.9c80fb802f21@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pyobjc-framework-LocalAuthentication: init at 13.1
+Date: Fri, 11 Dec 2026 13:54:32 +0000
+Message-ID: <600809.patch.c13ece32d017@nixpkgs.nixlore.dev>
 In-Reply-To: <600809@nixpkgs.nixlore.dev>
 References: <600809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600809/commits/9c80fb802f21acfb976e386f736f3ea9230b872b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600809/commits/c13ece32d017ba3f120f1eca6222f05d654f3e75
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Keeper-Security/secrets-manager
+https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-LocalAuthentication
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-(cherry picked from commit e392acf75dad6f8b9b74e5cafc3e97e754887ff1)
+(cherry picked from commit fd2049b79008915f1b11130ee96237bc2206bdd1)
 ---
- .../keeper-secrets-manager-core/default.nix   | 57 +++++++++++++++++++
+ .../default.nix                               | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix
 
-diff --git a/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix b/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix
 new file mode 100644
-index 000000000000..c538d7d803cd
+index 000000000000..1a4b08693b10
 --- /dev/null
-+++ b/pkgs/development/python-modules/keeper-secrets-manager-core/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-LocalAuthentication/default.nix
+@@ -0,0 +1,54 @@
 +{
-+  lib,
 +  buildPythonPackage,
-+  certifi,
-+  cryptography,
-+  fetchFromGitHub,
-+  idna,
-+  nix-update-script,
-+  pytestCheckHook,
-+  requests,
++  darwin,
++  lib,
++  pyobjc-core,
++  pyobjc-framework-Security,
 +  setuptools,
-+  urllib3,
++  unittestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "keeper-secrets-manager-core";
-+  version = "18.0.0";
++  pname = "pyobjc-framework-localauthentication";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Keeper-Security";
-+    repo = "secrets-manager";
-+    tag = "python-sdk-v${finalAttrs.version}";
-+    hash = "sha256-Yz0wv3X0F65vDRvIuQbLn1gVJnZI30t+ctPqxCNoIzA=";
-+  };
++  inherit (pyobjc-core) version src;
 +
-+  sourceRoot = "${finalAttrs.src.name}/sdk/python/core";
++  sourceRoot = "${finalAttrs.src.name}/pyobjc-framework-LocalAuthentication";
 +
-+  build-system = [ setuptools ];
-+
-+  pythonRelaxDeps = [ "urllib3" ];
-+
-+  dependencies = [
-+    certifi
-+    cryptography
-+    idna
-+    requests
-+    urllib3
++  build-system = [
++    setuptools
++    darwin.DarwinTools # sw_vers
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  buildInputs = [ darwin.libffi ];
 +
-+  pythonImportsCheck = [ "keeper_secrets_manager_core" ];
++  nativeCheckInputs = [
++    unittestCheckHook
++  ];
 +
-+  # the monorepo also tags the other SDKs
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=python-sdk-v(.*)" ];
-+  };
++  patches = [ ../pyobjc-core/use-PATH-for-macOS-tools.patch ];
++
++  dependencies = [
++    pyobjc-core
++    pyobjc-framework-Security
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    "-I${darwin.libffi.dev}/include"
++    "-Wno-error=unused-command-line-argument"
++  ];
++
++  pythonImportsCheck = [
++    "LocalAuthentication"
++  ];
 +
 +  meta = {
-+    description = "Python SDK for Keeper Secrets Manager";
-+    homepage = "https://github.com/Keeper-Security/secrets-manager";
-+    changelog = "https://github.com/Keeper-Security/secrets-manager/releases/tag/python-sdk-v${finalAttrs.version}";
++    description = "PyObjC wrappers for the LocalAuthentication framework on macOS";
++    homepage = "https://github.com/ronaldoussoren/pyobjc/tree/main/pyobjc-framework-LocalAuthentication";
++    changelog = "https://github.com/ronaldoussoren/pyobjc/releases/tag/${pyobjc-core.src.tag}";
 +    license = lib.licenses.mit;
++    platforms = lib.platforms.darwin;
 +    maintainers = with lib.maintainers; [ delafthi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bf751e9796b8..bdd7b24843fb 100644
+index bdd7b24843fb..ece63282d480 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9304,6 +9304,10 @@ self: super: with self; {
-     inherit (pkgs) zstd;
-   };
+@@ -16004,6 +16004,10 @@ self: super: with self; {
  
-+  keeper-secrets-manager-core =
-+    callPackage ../development/python-modules/keeper-secrets-manager-core
+   pyobjc-framework-CoreText = callPackage ../development/python-modules/pyobjc-framework-CoreText { };
+ 
++  pyobjc-framework-LocalAuthentication =
++    callPackage ../development/python-modules/pyobjc-framework-LocalAuthentication
 +      { };
 +
-   keepkey = callPackage ../development/python-modules/keepkey { };
- 
-   kegtron-ble = callPackage ../development/python-modules/kegtron-ble { };
+   pyobjc-framework-MediaPlayer =
+     callPackage ../development/python-modules/pyobjc-framework-MediaPlayer
+       { };

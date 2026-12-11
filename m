@@ -1,30 +1,44 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "schnow265" <schnow265@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mmengine: disable test that tries to access /tmp directly
-Date: Fri, 11 Dec 2026 18:32:32 +0000
-Message-ID: <600944.c7630736961@nixpkgs.nixlore.dev>
-In-Reply-To: <600944@nixpkgs.nixlore.dev>
-References: <600944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.namu-nvim: init at 0.8.0
+Date: Fri, 11 Dec 2026 18:32:47 +0000
+Message-ID: <600951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600944#issuecomment-7630736961
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600951
+X-GitHub-Login: schnow265
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Added the neovim package [namu.nvim](https://github.com/bassamsdata/namu.nvim
+), which provides an interface (similar to / inspired by Zed's "search buffer symbols") for navigating code based on symbols provided by the LSP server.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 600944`
-Commit: `73bdcb88b3d6371d6fa89db210751d7516df4c2e`
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.mmengine
-- python314Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.mmcv
+GitHub: https://github.com/NixOS/nixpkgs/pull/600951
+base-commit: c9d1119fae3eaf004945deddf5a974e381ff4af3

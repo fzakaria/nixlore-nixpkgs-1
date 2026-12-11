@@ -1,16 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix60.*: Drop
-Date: Fri, 11 Dec 2026 08:20:36 +0000
-Message-ID: <591252.c7614448776@nixpkgs.nixlore.dev>
-In-Reply-To: <591252@nixpkgs.nixlore.dev>
-References: <591252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parlay: 0.11.0 -> 0.11.1
+Date: Fri, 11 Dec 2026 16:13:41 +0000
+Message-ID: <600321.merged.1797005621@nixpkgs.nixlore.dev>
+In-Reply-To: <600321@nixpkgs.nixlore.dev>
+References: <600321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/591252#issuecomment-7614448776
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600321
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211082036.UTCWO1J1hWEapOp0dpMG9PzUq4YUfrwnAzDhCmjZ3Qg@z>
 
-I think we can drop it, at least it will prompt users to migrate before it is really EOL.
+Merged into master as 659706fa430eb1d0d4cfab364ce2b608803fe064.

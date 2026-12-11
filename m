@@ -1,25 +1,26 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "daniellaing" <daniellaing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
-Date: Fri, 11 Dec 2026 14:10:58 +0000
-Message-ID: <598884.rc4888840079@nixpkgs.nixlore.dev>
-In-Reply-To: <598884.rc4884456611@nixpkgs.nixlore.dev>
-References: <598884@nixpkgs.nixlore.dev> <598884.rc4884456611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enlightenment.evisum: 2.0.19 -> 2.0.21
+Date: Fri, 11 Dec 2026 14:11:10 +0000
+Message-ID: <600387.r6300092405@nixpkgs.nixlore.dev>
+In-Reply-To: <600387@nixpkgs.nixlore.dev>
+References: <600387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#discussion_r4888840079
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600387#pullrequestreview-6300092405
+X-GitHub-Login: daniellaing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/cc-switch-cli/package.nix b/pkgs/by-name/cc/cc-switch-cli/package.nix
-> @@ -84,14 +96,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->      # flaky: concurrency bug depends on the builder cores
->      "--skip=parser_results_are_delivered_in_completion_order"
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+Approved.
 
-There are 3 failing tests. Your PR addressed one transient failure but did NOT fix these two failures. That leaves two `--skip`s remaining here.
+Approved
 
-Feel free to PR upstream and wait for merges.
+Couldn't find a changelog upstream but `evisum` runs fine.
+
+Checked
+- [x] Binary `evisum` runs
+- [x] Package builds successfully on x86_64 linux: `nix build github:r-ryantm/nixpkgs/51f9f52d384e00281710f30cea563d384074f336#enlightenment.evisum`
+- [x] Diff is version and hashes only
+
+Reviewed-by: daniellaing <daniellaing@users.noreply.github.com>

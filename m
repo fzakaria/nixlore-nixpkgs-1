@@ -1,17 +1,15 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gonic: patch CVE-2026-142316
-Date: Fri, 11 Dec 2026 17:48:07 +0000
-Message-ID: <600933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mmengine: disable test that tries to access /tmp directly
+Date: Fri, 11 Dec 2026 18:21:46 +0000
+Message-ID: <600944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600933
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600944
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211174807.AB4P0fqT_XCsFf89L9SzcqFTjHCzpbi9ANSs_fXvjf8@z>
-
-Resolves #599310
+Message-ID: <20261211182146.Q16EkCOJe-JamfOve9cHUmCIPqdr6d1SRk7ExYvuOaA@z>
 
 ## Things done
 
@@ -19,14 +17,14 @@ Resolves #599310
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
 - [NixOS Release Notes]
@@ -48,5 +46,5 @@ Resolves #599310
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600933
-base-commit: f46038b14213cb92204e678d5010e41c5aa71193
+GitHub: https://github.com/NixOS/nixpkgs/pull/600944
+base-commit: 5ac5efa1188a0d16325e7af4b1abd3541b5eb033

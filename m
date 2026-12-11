@@ -1,22 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] treewide: install upstream AppStream metainfo (Rust packages)
-Date: Fri, 11 Dec 2026 21:10:26 +0000
-Message-ID: <574150.c7635061812@nixpkgs.nixlore.dev>
-In-Reply-To: <574150@nixpkgs.nixlore.dev>
-References: <574150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add FreyaAX400
+Date: Fri, 11 Dec 2026 21:10:57 +0000
+Message-ID: <600919.r6306643888@nixpkgs.nixlore.dev>
+In-Reply-To: <600919@nixpkgs.nixlore.dev>
+References: <600919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150#issuecomment-7635061812
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600919#pullrequestreview-6306643888
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff LGTM aside from zed-editor's use of `sed`. I delegate that judgement to its maintainers
+Changes requested.
 
-@GaetanLepage
-@mjm
-@niklaskorz
-@schembriaiden
+Hey there.
 
-nixpkgs-review inbound
+It doesn't seem like you're maintaining anything yet. Maintainers in Nixpkgs must maintain at least one package or NixOS module. Please add yourself to the `meta.maintainers` list in the packages you're interested in maintaining.

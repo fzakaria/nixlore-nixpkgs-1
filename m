@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tv: add sachin-sankar to maintainers
-Date: Fri, 11 Dec 2026 16:35:46 +0000
-Message-ID: <598098.c7627391352@nixpkgs.nixlore.dev>
-In-Reply-To: <598098@nixpkgs.nixlore.dev>
-References: <598098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: 1.18.0 -> 1.19.0
+Date: Fri, 11 Dec 2026 16:35:47 +0000
+Message-ID: <597948.c7627392079@nixpkgs.nixlore.dev>
+In-Reply-To: <597948@nixpkgs.nixlore.dev>
+References: <597948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598098#issuecomment-7627391352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597948#issuecomment-7627392079
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

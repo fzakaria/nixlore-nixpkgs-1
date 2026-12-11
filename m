@@ -1,52 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lego: 5.6.0 -> 5.10.2
-Date: Fri, 11 Dec 2026 17:30:22 +0000
-Message-ID: <600920.patch.4b323b9c8083@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pebble: 2.10.1 -> 2.10.3
+Date: Fri, 11 Dec 2026 17:30:23 +0000
+Message-ID: <600920.patch.d9cff961ccbb@nixpkgs.nixlore.dev>
 In-Reply-To: <600920@nixpkgs.nixlore.dev>
 References: <600920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920/commits/4b323b9c8083ef965e3a672cf15560a0ceac653b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920/commits/d9cff961ccbb4c5429a04eaa54a1dc6bf5f47d26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/go-acme/lego/releases/tag/v5.7.0
-https://github.com/go-acme/lego/releases/tag/v5.8.0
-https://github.com/go-acme/lego/releases/tag/v5.8.1
-https://github.com/go-acme/lego/releases/tag/v5.8.2
-https://github.com/go-acme/lego/releases/tag/v5.9.0
-https://github.com/go-acme/lego/releases/tag/v5.10.0
-https://github.com/go-acme/lego/releases/tag/v5.10.1
-https://github.com/go-acme/lego/releases/tag/v5.10.2
-
-https://github.com/go-acme/lego/compare/v5.6.0...v5.10.1
+https://github.com/letsencrypt/pebble/compare/v2.10.1...v2.10.3
 ---
- pkgs/by-name/le/lego/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pe/pebble/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/le/lego/package.nix b/pkgs/by-name/le/lego/package.nix
-index f1c0eda67785..f99bb7ec99ef 100644
---- a/pkgs/by-name/le/lego/package.nix
-+++ b/pkgs/by-name/le/lego/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/pe/pebble/package.nix b/pkgs/by-name/pe/pebble/package.nix
+index 82ca38e865cc..8abe187968d5 100644
+--- a/pkgs/by-name/pe/pebble/package.nix
++++ b/pkgs/by-name/pe/pebble/package.nix
+@@ -7,13 +7,13 @@
  
  buildGoModule (finalAttrs: {
-   pname = "lego";
--  version = "5.6.0";
-+  version = "5.10.2";
+   pname = "pebble";
+-  version = "2.10.1";
++  version = "2.10.3";
  
    src = fetchFromGitHub {
-     owner = "go-acme";
-     repo = "lego";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YC6rrsRjlKYllv60mWFMlTNp8OgPGDA4Wi9/ALknkRg=";
-+    hash = "sha256-KL0eTYnDIbdA+z97mSt3Lo+EUbVDsn66yWQDXHuYYgk=";
+     owner = "letsencrypt";
+     repo = "pebble";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-O9lVC/GhbN3R7RuWZzr1kznbz0ffr+qdNSa/FpVTWzY=";
++    hash = "sha256-h2ZHs17GemiDhcsMavCfUds4YHPSF/UObHC31Bw8T4o=";
    };
  
--  vendorHash = "sha256-S7aJVA1YvgUB9q+hCuwQCOFdDrNI/uQ3v5n6uiHIT/4=";
-+  vendorHash = "sha256-UdFPKwRd5nBJ8TS3EnDdPA6YGhHdAFznUyAcxgc5NUc=";
- 
-   doCheck = false;
- 
+   vendorHash = null;

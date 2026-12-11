@@ -1,45 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pleroma: backport vix pointer argument handling
-Date: Fri, 11 Dec 2026 20:49:14 +0000
-Message-ID: <599984.c7634414748@nixpkgs.nixlore.dev>
-In-Reply-To: <599984@nixpkgs.nixlore.dev>
-References: <599984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.ipi: rename from i-pi
+Date: Fri, 11 Dec 2026 20:50:45 +0000
+Message-ID: <593458.merged.1797022245@nixpkgs.nixlore.dev>
+In-Reply-To: <593458@nixpkgs.nixlore.dev>
+References: <593458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599984#issuecomment-7634414748
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593458
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`f69e9dd`](https://github.com/Defelo/nixpkgs-review-gha/commit/f69e9dd3a835f490ecfe1c2a41b936d5c637113c))
-
-Command: `nixpkgs-review pr 599984 -a pleroma.tests`
-Commit: [`8a0a848ab5144edf04581233da6c39612c95185c`](https://github.com/NixOS/nixpkgs/commit/8a0a848ab5144edf04581233da6c39612c95185c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a0a848ab5144edf04581233da6c39612c95185c..pull/599984/head))
-Merge: [`c3d4d2aeb8ab79324297aa1bafd96cbe57404a0f`](https://github.com/NixOS/nixpkgs/commit/c3d4d2aeb8ab79324297aa1bafd96cbe57404a0f)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/48871283983/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- pleroma.tests.pleroma
-
-  :white_check_mark: 1 package built:
-
-- pleroma
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pleroma.tests.pleroma
-
-  :white_check_mark: 1 package built:
-
-- pleroma
+Merged into release-26.11 as 0ba57f0c2a8554dcef6b71b2752b4683d0aaffb1.

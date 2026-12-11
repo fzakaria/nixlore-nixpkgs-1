@@ -1,72 +1,47 @@
-From: "Patrick Shaw" <mail@patrickshaw.me>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playwright-driver: expose chromium executablePath
-Date: Fri, 11 Dec 2026 16:37:17 +0000
-Message-ID: <600899.patch.2f314ab35211@nixpkgs.nixlore.dev>
-In-Reply-To: <600899@nixpkgs.nixlore.dev>
-References: <600899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] modrinth-app-unwrapped: 0.21.6 -> 0.24.0
+Date: Fri, 11 Dec 2026 14:15:09 +0000
+Message-ID: <600678.c7623245118@nixpkgs.nixlore.dev>
+In-Reply-To: <600678@nixpkgs.nixlore.dev>
+References: <600678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600899/commits/2f314ab352118a88d26886af5ffb95353f788536
-X-GitHub-Login: PatrickShaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600678#issuecomment-7623245118
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/playwright/chromium.nix | 29 +++++++++++---------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#600678](https://github.com/NixOS/nixpkgs/pull/600678)
 
-diff --git a/pkgs/development/web/playwright/chromium.nix b/pkgs/development/web/playwright/chromium.nix
-index d201c38612ec..79acbe40cee9 100644
---- a/pkgs/development/web/playwright/chromium.nix
-+++ b/pkgs/development/web/playwright/chromium.nix
-@@ -47,17 +47,17 @@ let
-       inherit revision browserVersion;
-     }).${system} or throwSystem;
- 
--  # Playwright expects different directory names for different architectures:
--  # - linux-x64 expects: chrome-linux64
--  # - linux-arm64 expects: chrome-linux-arm64
--  chromeDir =
--    {
--      x86_64-linux = "chrome-linux64";
--      aarch64-linux = "chrome-linux-arm64";
--    }
--    .${system} or throwSystem;
-+  # Path of the browser executable relative to the component root.
-+  # Playwright expects the browser at these paths.
-+  executables = {
-+    x86_64-linux = "chrome-linux64/chrome";
-+    aarch64-linux = "chrome-linux-arm64/chrome";
-+    aarch64-darwin = "chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing";
-+  };
-+  executable = executables.${system} or throwSystem;
-+  chromeDir = dirOf executable;
- 
--  chromium-linux = stdenv.mkDerivation {
-+  chromium-linux = stdenv.mkDerivation (finalAttrs: {
-     name = "playwright-chromium";
-     src = fetchzip {
-       inherit (download) url stripRoot;
-@@ -125,15 +125,18 @@ let
-       rm "$out/${chromeDir}/libvulkan.so.1"
-       ln -s -t "$out/${chromeDir}" "${lib.getLib vulkan-loader}/lib/libvulkan.so.1"
-     '';
--  };
--  chromium-darwin = fetchzip {
-+
-+    passthru.executablePath = "${finalAttrs.finalPackage}/${executable}";
-+  });
-+  chromium-darwin = fetchzip (finalAttrs: {
-     inherit (download) url stripRoot;
-+    passthru.executablePath = "${finalAttrs.finalPackage}/${executable}";
-     hash =
-       {
-         aarch64-darwin = "sha256-utaf65JcLlAXmXCxChPWi5YxbYQA77IYvgFNgW1ALtQ=";
-       }
-       .${system} or throwSystem;
--  };
-+  });
- in
- {
-   x86_64-linux = chromium-linux;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600678`
+Commit: [`2e6d35ede86534a39a2f8650e258faf75f6692af`](https://github.com/NixOS/nixpkgs/commit/2e6d35ede86534a39a2f8650e258faf75f6692af) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e6d35ede86534a39a2f8650e258faf75f6692af..pull/600678/head))
+Merge: [`5f59f790a476660462e77d7b95fb5bd8f586927a`](https://github.com/NixOS/nixpkgs/commit/5f59f790a476660462e77d7b95fb5bd8f586927a)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/48793787350/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app-unwrapped
+- modrinth-app
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app-unwrapped
+- modrinth-app
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- modrinth-app
+- modrinth-app-unwrapped

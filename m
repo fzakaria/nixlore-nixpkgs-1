@@ -1,19 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] python3Packages.multipart: 2.0.1 -> 2.0.2
-Date: Fri, 11 Dec 2026 23:59:29 +0000
-Message-ID: <601045.r6308640839@nixpkgs.nixlore.dev>
-In-Reply-To: <601045@nixpkgs.nixlore.dev>
-References: <601045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
+Date: Fri, 11 Dec 2026 23:59:55 +0000
+Message-ID: <595331.c7639412011@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601045#pullrequestreview-6308640839
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7639412011
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Command: `nixpkgs-review pr 595331`
+Commit: `d4c934ff46aa711941b38dd495ab8355fc8855b3`
+
+---
+### `aarch64-darwin`
+
+  ✅ 7 packages built:
+
+- _64gram
+- telegram-desktop
+- tinyasr
+- tinylid
+- tmarkdown
+- tmath
+- wallet-engine

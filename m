@@ -1,18 +1,32 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: run tests by default
-Date: Fri, 11 Dec 2026 11:32:02 +0000
-Message-ID: <600742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] godot3: fix updateScript
+Date: Fri, 11 Dec 2026 12:32:43 +0000
+Message-ID: <600773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600742
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600773
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211113202.-GxG3jCYOdFrivH8VdwYIXLs-TOlUcf2nBENs4-odvc@z>
 
-Run glibc tests by default on native builds (can be overriden), and remove the `tests.withCheck` derivation.
-`installCheckTarget` was also updated to `check-parallel` which allows tests to run in parallel and cut off significant run time.
+Update bot logs:
+https://nixpkgs-update-logs.nixos.org/godot3/2026-12-08.log
+https://nixpkgs-update-logs.nixos.org/godot3-server/2026-12-10.log
+https://nixpkgs-update-logs.nixos.org/godot3-mono/2026-12-03.log
+https://nixpkgs-update-logs.nixos.org/godot3-mono-server/2026-12-10.log
+https://nixpkgs-update-logs.nixos.org/godot3-debug-server/2026-12-10.log
+https://nixpkgs-update-logs.nixos.org/godot3-headless/2026-12-10.log
+https://nixpkgs-update-logs.nixos.org/godot3-mono-headless/2026-12-10.log
+https://nixpkgs-update-logs.nixos.org/godot3-mono-export-templates/2026-12-10.log
+https://nixpkgs-update-logs.nixos.org/godot3-mono-debug-server/2026-12-10.log
+https://nixpkgs-update-logs.nixos.org/godot3-export-templates/2026-12-10.log
+
+This change fixes the updateScript for every `godot3` variant: on `godot3` and its non-mono variants, the update script failed at the glue step because the X11 build needs a display. On the `godot3-mono` variants, the bot fell back to the generic updater, which tried a Godot 4 version (4.7.2 or 4.8-stable).
+
+`nix-shell maintainers/scripts/update.nix --argstr package <attr>` now works as expected for every `godot3` variant.
+
+Assisted-by: Claude Code (claude-opus-5-5)
 
 ## Things done
 
@@ -49,5 +63,5 @@ Run glibc tests by default on native builds (can be overriden), and remove the `
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600742
+GitHub: https://github.com/NixOS/nixpkgs/pull/600773
 base-commit: 054505e67ce321cdfb51cd0e6b8eeb4f3b1b2901

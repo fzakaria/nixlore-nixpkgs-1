@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-12-01 -> 0-unstable-2026-12-10
+Subject: [PATCH 0/1] [Backport release-26.11] prusa-slicer: 2.9.7 -> 2.9.8
 Date: Fri, 11 Dec 2026 19:41:30 +0000
-Message-ID: <600894.c7632449159@nixpkgs.nixlore.dev>
-In-Reply-To: <600894@nixpkgs.nixlore.dev>
-References: <600894@nixpkgs.nixlore.dev>
+Message-ID: <600980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600894#issuecomment-7632449159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600980
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.11`:
-- #600979
+Bot-based backport to `release-26.11`, triggered by a label in #600937.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600980
+base-commit: d9e5477583b8de016461580559b96bf981ca05db

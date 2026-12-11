@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] libyang: 3.13.6 -> 6.4.13, frr: patch to support libyang 6
-Date: Fri, 11 Dec 2026 21:25:04 +0000
-Message-ID: <594350.merged.1797024304@nixpkgs.nixlore.dev>
-In-Reply-To: <594350@nixpkgs.nixlore.dev>
-References: <594350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: use nixpkgs Chromium for browser previews
+Date: Fri, 11 Dec 2026 21:25:45 +0000
+Message-ID: <582335.rc4894133934@nixpkgs.nixlore.dev>
+In-Reply-To: <582335.rc4889759570@nixpkgs.nixlore.dev>
+References: <582335@nixpkgs.nixlore.dev> <582335.rc4889759570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594350
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582335#discussion_r4894133934
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as e2d64f15d8abd7a6a2d62b4beedc74109ab04fa6.
+> diff --git a/pkgs/by-name/t3/t3code/package.nix b/pkgs/by-name/t3/t3code/package.nix
+> @@ -1,12 +1,19 @@
+> [...]
+>    enableAzureDevOps ? false,
+>    azure-cli,
+>    azure-cli-extensions,
+> +  enableBrowser ? lib.elem stdenv.hostPlatform.system [
+> +    "x86_64-linux"
+> +    "aarch64-linux"
+> +  ],
+> +  browser ? chromium,
+
+Applied in e65cffc5391b, thanks.

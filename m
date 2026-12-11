@@ -1,27 +1,35 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] texworks: enable strictDeps and structuredAttrs
-Date: Fri, 11 Dec 2026 20:14:49 +0000
-Message-ID: <600997.patch.fea4a7de5832@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] ttwatch: enable strictDeps and structuredAttrs
+Date: Fri, 11 Dec 2026 20:14:50 +0000
+Message-ID: <600997.patch.782d36fef649@nixpkgs.nixlore.dev>
 In-Reply-To: <600997@nixpkgs.nixlore.dev>
 References: <600997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997/commits/fea4a7de58326bafeb217c22e61ad0a9e19adf61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997/commits/782d36fef649ac2d17d2d13cc4681c9deda356d3
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/texworks/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/tt/ttwatch/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/te/texworks/package.nix b/pkgs/by-name/te/texworks/package.nix
-index 3f474841dc8e..255e6ddbefdb 100644
---- a/pkgs/by-name/te/texworks/package.nix
-+++ b/pkgs/by-name/te/texworks/package.nix
-@@ -27,11 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-JygsOTryLXpFodwPGbPH3Baawl8k1Qkx2StZ1naInCc=";
+diff --git a/pkgs/by-name/tt/ttwatch/package.nix b/pkgs/by-name/tt/ttwatch/package.nix
+index b5447e647e2a..9fa8c9d4ebc5 100644
+--- a/pkgs/by-name/tt/ttwatch/package.nix
++++ b/pkgs/by-name/tt/ttwatch/package.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
+   fetchFromGitHub,
+   cmake,
+   perl,
+@@ -23,12 +24,16 @@ stdenv.mkDerivation {
+     sha256 = "0yd2hs9d03gfvwm1vywpg2qga6x5c74zrj665wf9aa8gmn96hv8r";
    };
  
 +  strictDeps = true;
@@ -29,12 +37,11 @@ index 3f474841dc8e..255e6ddbefdb 100644
 +
    nativeBuildInputs = [
      cmake
+     perl
      pkg-config
-     qt6.wrapQtAppsHook
--  ];
-+  ]
-+  # Interpreter component of FindPython
-+  ++ lib.optional withPython python3;
- 
+   ];
    buildInputs = [
-     hunspell
++    bashNonInteractive # Shebang of ttbin2mysports
+     openssl
+     curl
+     libusb1

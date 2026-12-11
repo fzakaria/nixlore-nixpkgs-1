@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] home-assistant-custom-components.auth_oidc: 1.2.1 -> 1.4.0
-Date: Fri, 11 Dec 2026 16:38:58 +0000
-Message-ID: <598600.merged.1797007138@nixpkgs.nixlore.dev>
-In-Reply-To: <598600@nixpkgs.nixlore.dev>
-References: <598600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: 413 -> 414
+Date: Fri, 11 Dec 2026 16:40:04 +0000
+Message-ID: <600097.c7627503678@nixpkgs.nixlore.dev>
+In-Reply-To: <600097@nixpkgs.nixlore.dev>
+References: <600097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598600
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600097#issuecomment-7627503678
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as ab79e3e1543221469962177bf223038b02e62f54.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3576

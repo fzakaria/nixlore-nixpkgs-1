@@ -1,18 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eleinah" <eleinah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mautrix: unify bridge modules
-Date: Fri, 11 Dec 2026 22:57:06 +0000
-Message-ID: <581772.c7637844105@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio-beta: init at 6.2-beta1
+Date: Fri, 11 Dec 2026 22:58:07 +0000
+Message-ID: <600436.c7637874881@nixpkgs.nixlore.dev>
+In-Reply-To: <600436@nixpkgs.nixlore.dev>
+References: <600436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#issuecomment-7637844105
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600436#issuecomment-7637874881
+X-GitHub-Login: eleinah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211225706.psmnL28DKZdk-zgfvtB1kRuCaGEAWgqd0uaZ8PHuueg@z>
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> [@eleinah](https://github.com/eleinah) Cleaned up and rebased (after completely messing up with the rebase history 🤣 ). I would not put too much effort in auto-updates, not sure it is worth it for beta versions. BTW, I also sent an upstream email to report the LC_NUMERIC issue.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/8165
+I agree with the auto-updates sentiment. It looks like Beta 2 got the `LC_NUMERIC` issue resolved!

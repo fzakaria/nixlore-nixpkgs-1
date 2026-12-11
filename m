@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grav_2: 2.2.35 -> 2.2.40
-Date: Fri, 11 Dec 2026 15:47:48 +0000
-Message-ID: <598867.c7626045104@nixpkgs.nixlore.dev>
-In-Reply-To: <598867@nixpkgs.nixlore.dev>
-References: <598867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 17.3.0 -> 18.0.0
+Date: Fri, 11 Dec 2026 15:48:06 +0000
+Message-ID: <600395.r6301751917@nixpkgs.nixlore.dev>
+In-Reply-To: <600395@nixpkgs.nixlore.dev>
+References: <600395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598867#issuecomment-7626045104
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600395#pullrequestreview-6301751917
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

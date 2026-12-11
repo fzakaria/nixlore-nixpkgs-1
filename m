@@ -1,59 +1,49 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-26.11] omp: 19.1.1 -> 19.4.11
-Date: Fri, 11 Dec 2026 14:15:18 +0000
-Message-ID: <600830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] omp: 19.1.1 -> 19.2.1
+Date: Fri, 11 Dec 2026 14:15:19 +0000
+Message-ID: <600830.patch.c3e124d8e74d@nixpkgs.nixlore.dev>
+In-Reply-To: <600830@nixpkgs.nixlore.dev>
+References: <600830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600830/commits/c3e124d8e74d5f485a3d924047c3987524f0c83a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **omp: 19.1.1 -> 19.2.1**
-- **omp: 19.2.1 -> 19.4.0**
-- **omp: 19.4.0 -> 19.4.1**
-- **omp: 19.4.1 -> 19.4.2**
-- **omp: 19.4.2 -> 19.4.4**
-- **omp: 19.4.4 -> 19.4.6**
-- **omp: 19.4.6 -> 19.4.8**
-- **omp: 19.4.8 -> 19.4.9**
-- **omp: 19.4.9 -> 19.4.11**
+Changelog: https://github.com/can1357/oh-my-pi/releases/tag/v19.2.1
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+(cherry picked from commit 42676ba6273e3ccc55a5c7a2865a923f359872e3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600830
-base-commit: 1a53173da60eaf2e959951bd9065368188aa2bad
+ pkgs/by-name/om/omp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
+index 2fe34462487e..13d92d333ad3 100644
+--- a/pkgs/by-name/om/omp/package.nix
++++ b/pkgs/by-name/om/omp/package.nix
+@@ -34,7 +34,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "omp";
+-  version = "19.1.1";
++  version = "19.2.1";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "can1357";
+     repo = "oh-my-pi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NcYk0wu54+NmwsumDgRgDrsh5ZlbaQ2NJHgS90cxskw=";
++    hash = "sha256-eAS8dfeVmTOG/4vhVtK1ATblh2TfSdp8JTPWZ1Y0Siw=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-i3KsqsSJHAGbamHfsF/FVdvXkXN9B/qoKcgAjz9TJ9I=";
++    hash = "sha256-JgeCMcBV1TMYJ6uJh5iA9UR8/hduPGL+Y/gOCDGOPLs=";
+   };
+ 
+   postPatch = ''

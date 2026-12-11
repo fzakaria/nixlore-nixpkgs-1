@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adpathfinder: 1.2.1 -> 1.2.2
+Subject: Re: [PATCH 00/11] davmail, dupd, dynamic-colors, jpm and 7 more: enable strictDeps and structuredAttrs
 Date: Fri, 11 Dec 2026 13:58:44 +0000
-Message-ID: <600619.merged.1796997524@nixpkgs.nixlore.dev>
-In-Reply-To: <600619@nixpkgs.nixlore.dev>
-References: <600619@nixpkgs.nixlore.dev>
+Message-ID: <600698.rc4888683748@nixpkgs.nixlore.dev>
+In-Reply-To: <600698.patch.1e9d2ff52e6c@nixpkgs.nixlore.dev>
+References: <600698@nixpkgs.nixlore.dev> <600698.patch.1e9d2ff52e6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600619
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600698#discussion_r4888683748
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7acc4bed3fb2e2c43b47e0ce61b58fde9b479aa3.
+> diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
+
+LGTM. This is the only package I am able to approve.

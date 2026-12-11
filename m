@@ -1,19 +1,50 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bun: init configHook & fetchDeps
-Date: Wed, 02 Dec 2026 04:33:53 +0000
-Message-ID: <376299.c7335034694@nixpkgs.nixlore.dev>
-In-Reply-To: <376299@nixpkgs.nixlore.dev>
-References: <376299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beancount-format: init at 0.2.2
+Date: Fri, 11 Dec 2026 19:55:43 +0000
+Message-ID: <600986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376299#issuecomment-7335034694
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600986
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261211195543.Lj2ImlHf2Xc4mG0pEnFbIs1_Ls4OfzHekZi93kCS_kg@z>
 
-> Some small tweaks I noticed.
-> 
-> Regarding `cache pm`, I can say from experience with `bun2nix` that if you use a custom program to manipulate the cache, you should be prepared for it to break on updates and require fixing relatively often. If the `cache pm` commands work then those would likely be less of a maintenance burden. The only downside I can see is that if upstream breaks those commands, there may not be an easy fix/it may require blocking a bun update till a further release or something like that.
 
-It's not that there is a chance for it upon a new bun release to become reproducible and invalidate the cache, see https://github.com/NixOS/nixpkgs/pull/376299#discussion_r2754501190 for more info.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/600986
+base-commit: 388d6dbe71ec9ac72f1b1a9c3a25ad87e638ceaa

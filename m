@@ -1,43 +1,30 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtrack: 2026.2.19656 -> 2026.3.21046
-Date: Fri, 11 Dec 2026 11:57:21 +0000
-Message-ID: <600753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.11] grafana: 13.3.2 -> 13.3.3
+Date: Fri, 11 Dec 2026 12:08:57 +0000
+Message-ID: <600760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600753
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600760
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211115721.T24LNsaOYKyWrYBn13a4k6z-UhsxFdvA9115LTIqKTM@z>
 
-It was kind of a pain, but I think this is a mostly foolproof way of upgrading. I've made some options top-level again because they moved to different names in the configuration file and I don't think the user should need to deal with that.
-
-As far as I understand, the RingMigrator introduced in 2026.3 migrates some options from other config files which were created by the UI wizard to our declarative jvmoptions. As far as I can tell, the three options it migrates are `listen-port`, `base-url` and `statistics-upload` which luckily defaults to `false`. I've made `baseUrl` required because it doesn't make much sense not to set it. `port` is most likely already specified in one's nixos configuration if it isn't the default, so people are unlikely to miss it when migrating.
-
-Binding to a listen address is no longer supported, it now always binds to all network interfaces. The hacky symlinks in the package are no longer needed. The package and module migration only make sense together, you can't use the module with an older package or the package with an older module.
-
-The update script was broken ever since the source is a docker image. I don't feel like building a replacement but it's probably a matter of looking at the latest tag on some docker hub and getting the version and imageDigest from that.
-
-- [ ] nixos release note
-- [ ] check package version in module?
-- [x] escape/quote java values in jvmoptions file
-
-I've used codex for testing the migration but all code and prose is mine.
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v13.3.3
 
 ## Things done
 
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -60,5 +47,5 @@ I've used codex for testing the migration but all code and prose is mine.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600753
-base-commit: 46d31243a813d1a664d4108a0a13e8c6342541ea
+GitHub: https://github.com/NixOS/nixpkgs/pull/600760
+base-commit: 8869f05524aa58152a9b2e1c9a5019d1ae240eca

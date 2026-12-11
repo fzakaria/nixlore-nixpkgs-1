@@ -1,61 +1,214 @@
 From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] nixos/mautrix: document hardening upgrade requirements
-Date: Fri, 11 Dec 2026 22:12:59 +0000
-Message-ID: <601053.patch.7efd560f0df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] nixos/mautrix: harden bridge systemd services
+Date: Fri, 11 Dec 2026 22:13:00 +0000
+Message-ID: <601053.patch.de5296a6b0d6@nixpkgs.nixlore.dev>
 In-Reply-To: <601053@nixpkgs.nixlore.dev>
 References: <601053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601053/commits/7efd560f0df24ea82cad689c36f1d0666cb8ff5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601053/commits/de5296a6b0d60d406034d1b48059c036bd2b52f1
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: opencode (GPT-6.1 Sol)
-Assisted-by: Antigravity (Gemini 4 Neon)
+Assisted-by: Kimi Code (Kimi for Coding)
 Assisted-by: OpenCode (GPT-6.2 Sol)
 ---
- .../manual/release-notes/rl-2705.section.md   | 26 +++++++++++++++----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ .../services/matrix/mautrix/common.nix        | 22 +++++--
+ .../modules/services/matrix/mautrix/meta.nix  |  1 -
+ nixos/tests/matrix/mautrix.nix                | 61 ++++++++++++++++++-
+ 3 files changed, 77 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index c264f81884e9..d6e47c03e6e7 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -44,14 +44,30 @@
-   (`$VAR`, `${VAR}`, `$$` escaping, `json::` values, and
-   `MAUTRIX_<BRIDGE>_BRIDGE_LOGIN_SHARED_SECRET` / `MAUTRIX_BRIDGE_LOGIN_SHARED_SECRET`).
-   - `environmentFile` is deprecated in favor of `environmentFiles` (existing configs continue to work with a warning).
-+    These files are loaded only by the registration service unless you opt into the Go bridge's native environment overrides with `settings.env_config_prefix`. The daemon still receives substituted settings through its runtime configuration file. Move any unrelated daemon environment variables to the daemon's systemd configuration.
-+  - An explicit `settings.bridge.permissions` replaces the module's default permissions. If you previously added individual users or domains and also want relay access for everyone else, include `"*" = "relay";` explicitly.
-   - Secret substitution now fails if a referenced `$VAR` or `${VAR}` environment variable is unset (previously `envsubst` replaced unset variables with an empty string), and `$$` now expands to a literal `$`.
-+    Substitution applies to string values, not attribute names: replace any variables in keys (such as a homeserver domain in a permissions map) with their actual names. Only `json::` in the configuration template requests JSON parsing; a secret that starts with those characters remains a string.
-   - Registrations now live under `/var/lib/mautrix-registrations/<service>/`. Local Synapse registration follows the new path automatically. If you copy registrations to another homeserver, update your source path to the bridge's `registrationFile`. The registration service imports existing tokens and the sender localpart on first start. Include the new directory in backups.
-   - Synapse gets read access to the registration rather than membership in the bridge's data group. Bridge services run with `UMask = "0077"` for new files; permissions on existing databases are unchanged. Registrations default to `rate_limited = false`, configurable via `rateLimited`.
--  - The default advertised appservice address uses a loopback IP instead of `localhost` for the default listeners. Meta now binds `127.0.0.1` instead of `localhost`. Telegram now listens on `127.0.0.1:29317` instead of `0.0.0.0:8080`; update reverse proxies or override the listener if the homeserver runs on another host.
--  - For `services.mautrix-signal` and `services.mautrix-whatsapp`, `settings.homeserver.address` no longer defaults to `http://localhost:8448`; it is auto-detected from a local Synapse or Conduit service and must otherwise be set explicitly.
--  - For `services.mautrix-signal`, SQLite databases now use `sqlite3-fk-wal` by default (enabling WAL mode and foreign key enforcement).
--  - For `services.mautrix-meta`, each instance now runs with its own group (`mautrix-meta-<name>`) instead of the shared `mautrix-meta` group, and `dataDir` now defaults to an absolute path (`/var/lib/mautrix-meta-<name>`, with relative paths deprecated).
--  - Before enabling `services.mautrix-telegram` with an existing Python bridge database, migrate it with an intermediate Go release. The packaged Go bridge (26.11) cannot migrate it directly. Update the old Python settings (`telegram`, `bridge.relaybot`, and string `appservice.database`) to the Go schema. See [Migrate from the Python bridge](#module-services-mautrix-telegram-migrate) for the setup and migration steps.
-+  - All five bridges now bind `127.0.0.1` by default. Discord, Signal and WhatsApp previously listened on wildcard addresses; Telegram also changes port from `8080` to `29317`. If the homeserver or reverse proxy is on another host, explicitly set `settings.appservice.hostname` to a reachable interface and `settings.appservice.address` to the URL the homeserver should use.
-+  - For `services.mautrix-signal` and `services.mautrix-whatsapp`, `settings.homeserver.address` no longer defaults to `http://localhost:8448`. The modules detect a local Conduit address or a single loopback HTTP client endpoint on a workerless Synapse. For worker deployments, TLS-only or UNIX-socket-only listeners, or multiple candidate endpoints, set the homeserver client API URL explicitly.
-+  - For `services.mautrix-signal`, the default database type is now spelled `sqlite3-fk-wal`. The packaged bridge already normalized `sqlite3` to this value; no database conversion is needed for this change.
-+  - If you set a custom `dataDir`, provision a dedicated directory owned by the bridge user before starting the service. The module creates only the default state directory; it no longer changes ownership or permissions of a custom path. Do not share or nest data directories between bridges.
-+
-+- **Before upgrading an encrypted Mautrix-Meta instance**, configure its existing
-+  `settings.encryption.pickle_key`. If the instance used the old module default,
-+  that value is `mautrix.bridge.e2ee`. New instances need their own persistent
-+  key. See the [Mautrix-Meta module](#module-services-mautrix-meta).
-+  Each instance now runs with its own group (`mautrix-meta-<name>`) instead of
-+  the shared `mautrix-meta` group. `dataDir` now defaults to an absolute path
-+  (`/var/lib/mautrix-meta-<name>`); relative paths are deprecated.
-+
-+- **Before upgrading the Python Mautrix-Telegram bridge**, migrate its database
-+  with an intermediate Go release. The packaged Go bridge (26.11) cannot
-+  migrate the Python database directly. Update the settings to the Go schema
-+  and archive the old `config.json` only after verifying the migration. See
-+  [Migrate from the Python bridge](#module-services-mautrix-telegram-migrate).
+diff --git a/nixos/modules/services/matrix/mautrix/common.nix b/nixos/modules/services/matrix/mautrix/common.nix
+index 836813be6568..b333937b3338 100644
+--- a/nixos/modules/services/matrix/mautrix/common.nix
++++ b/nixos/modules/services/matrix/mautrix/common.nix
+@@ -14,10 +14,12 @@ let
+   };
  
- ## Other Notable Changes {#sec-release-27.05-notable-changes}
+   sandbox = {
++    CapabilityBoundingSet = "";
+     LockPersonality = true;
+     NoNewPrivileges = true;
+     PrivateDevices = true;
+     PrivateTmp = true;
++    ProcSubset = "pid";
+     ProtectClock = true;
+     ProtectControlGroups = true;
+     ProtectHome = true;
+@@ -25,7 +27,11 @@ let
+     ProtectKernelLogs = true;
+     ProtectKernelModules = true;
+     ProtectKernelTunables = true;
++    ProtectProc = "invisible";
+     ProtectSystem = "strict";
++    RemoveIPC = true;
++    RestrictAddressFamilies = [ "AF_UNIX" ];
++    RestrictNamespaces = true;
+     RestrictRealtime = true;
+     RestrictSUIDSGID = true;
+     SystemCallArchitectures = "native";
+@@ -352,7 +358,6 @@ let
+       description,
+       optionPath ? "services.${serviceName}",
+       extraPackages ? [ ],
+-      memoryDenyWriteExecute ? false,
+       extraAssertions ? [ ],
+       extraWarnings ? [ ],
+     }:
+@@ -379,6 +384,16 @@ let
+           User = unit;
+           Group = unit;
+           WorkingDirectory = dataDir;
++          RestrictAddressFamilies = [
++            "AF_UNIX"
++            "AF_INET"
++            "AF_INET6"
++          ];
++          SystemCallFilter = [
++            "@system-service"
++            "~@resources"
++            "~@privileged"
++          ];
+         }
+         // (
+           if managedDataDir then
+@@ -541,6 +556,7 @@ let
+             EnvironmentFile = envFiles;
+             Type = "oneshot";
+             RemainAfterExit = true;
++            PrivateNetwork = true;
+             ExecStart = lib.escapeShellArgs [
+               (lib.getExe generateRegistration)
+               configFile
+@@ -587,7 +603,7 @@ let
+             EnvironmentFile = lib.mkIf useNativeEnvironment envFiles;
+             Type = "simple";
+             PrivateUsers = true;
+-            MemoryDenyWriteExecute = lib.mkIf memoryDenyWriteExecute true;
++            MemoryDenyWriteExecute = true;
+             Restart = "on-failure";
+             RestartSec = "30s";
+             ExecStart = lib.escapeShellArgs [
+@@ -650,7 +666,6 @@ let
+       settingsExample ? null,
+       settingsDefaultText ? null,
+       extraPackages ? [ ],
+-      memoryDenyWriteExecute ? false,
+       extraAssertions ? [ ],
+       extraWarnings ? [ ],
+       meta,
+@@ -698,7 +713,6 @@ let
+                 executable
+                 description
+                 extraPackages
+-                memoryDenyWriteExecute
+                 extraAssertions
+                 extraWarnings
+                 ;
+diff --git a/nixos/modules/services/matrix/mautrix/meta.nix b/nixos/modules/services/matrix/mautrix/meta.nix
+index 2265b2f08ea7..540a75c75dfd 100644
+--- a/nixos/modules/services/matrix/mautrix/meta.nix
++++ b/nixos/modules/services/matrix/mautrix/meta.nix
+@@ -162,7 +162,6 @@ in
+             executable = executableForMode instanceCfg.settings.network.mode;
+             description = "Mautrix-Meta bridge (${name})";
+             optionPath = "services.mautrix-meta.instances.${name}";
+-            memoryDenyWriteExecute = true;
+             extraAssertions = [
+               {
+                 assertion = builtins.elem instanceCfg.settings.network.mode [
+diff --git a/nixos/tests/matrix/mautrix.nix b/nixos/tests/matrix/mautrix.nix
+index 5bd49a6d2594..e80ec8c889de 100644
+--- a/nixos/tests/matrix/mautrix.nix
++++ b/nixos/tests/matrix/mautrix.nix
+@@ -52,7 +52,7 @@ in
+           MAUTRIX_${lib.toUpper bridgeType}_BRIDGE_LOGIN_SHARED_SECRET=as_token:double-puppet-test-secret
+           TELEGRAM_API_ID=123456
+           TELEGRAM_API_HASH=0123456789abcdef0123456789abcdef
+-          TGCFG_APPSERVICE__PORT=29317
++          TGCFG_APPSERVICE__PORT_FILE=${pkgs.writeText "mautrix-test-port" "29317\n"}
+         '')
+       ]
+       ++ lib.optional (bridgeType == "whatsapp") rotationEnv;
+@@ -76,6 +76,33 @@ in
+       };
+     };
  
++    systemd.services.${unit}.serviceConfig.ExecStartPost = [
++      (lib.escapeShellArgs [
++        "${pkgs.ffmpeg-headless}/bin/ffmpeg"
++        "-v"
++        "error"
++        "-f"
++        "lavfi"
++        "-i"
++        "color=size=16x16:duration=0.1"
++        "-frames:v"
++        "1"
++        "-f"
++        "null"
++        "-"
++      ])
++    ]
++    ++ lib.optional (bridgeType == "telegram") (
++      lib.escapeShellArgs [
++        "${lib.getExe pkgs.lottieconverter}"
++        "${pkgs.writeText "mautrix-test.lottie.json" ''{"v":"5.7.4","fr":30,"ip":0,"op":10,"w":16,"h":16,"nm":"Comp 1","ddd":0,"assets":[],"layers":[]}''}"
++        "-"
++        "gif"
++        "16x16"
++        "10"
++      ]
++    );
++
+     systemd.tmpfiles.rules =
+       lib.optionals (bridgeType == "signal") [
+         "d ${dataDir} 0750 ${unit} ${unit} -"
+@@ -147,6 +174,36 @@ in
+           assert as_token and hs_token
+           ping_bridge()
+ 
++      with subtest("systemd sandboxing"):
++          assert machine.succeed("systemctl show -p PrivateNetwork --value ${unit}-registration.service").strip() == "yes"
++          assert machine.succeed("systemctl show -p PrivateNetwork --value ${unit}.service").strip() == "no"
++          registration_hardening = machine.succeed(
++              "systemctl show ${unit}-registration.service -p CapabilityBoundingSet -p ProtectProc "
++              "-p ProcSubset -p RemoveIPC -p RestrictAddressFamilies -p RestrictNamespaces"
++          ).splitlines()
++          expected_registration_hardening = [
++              "CapabilityBoundingSet=",
++              "ProtectProc=invisible",
++              "ProcSubset=pid",
++              "RemoveIPC=yes",
++              "RestrictAddressFamilies=AF_UNIX",
++              "RestrictNamespaces=yes",
++          ]
++          assert all(line in registration_hardening for line in expected_registration_hardening), registration_hardening
++          daemon_hardening = machine.succeed(
++              "systemctl show ${unit}.service -p MemoryDenyWriteExecute -p ProtectProc -p ProcSubset -p RemoveIPC "
++              "-p RestrictAddressFamilies -p RestrictNamespaces"
++          ).splitlines()
++          expected_daemon_hardening = [
++              "MemoryDenyWriteExecute=yes",
++              "ProtectProc=invisible",
++              "ProcSubset=pid",
++              "RemoveIPC=yes",
++              "RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX",
++              "RestrictNamespaces=yes",
++          ]
++          assert all(line in daemon_hardening for line in expected_daemon_hardening), daemon_hardening
++
+       with subtest("tokens, environment files, and registration permissions"):
+           registration = json.loads(machine.succeed("yq . ${registrationFile}"))
+           assert registration["as_token"] == as_token
+@@ -163,7 +220,7 @@ in
+           pid = machine.succeed("systemctl show -p MainPID --value ${unit}.service").strip()
+           env_entries = f"tr '\\0' '\\n' </proc/{pid}/environ"
+           if "${bridgeType}" == "telegram":
+-              machine.succeed(env_entries + " | grep -q '^TGCFG_APPSERVICE__PORT=29317$'")
++              machine.succeed(env_entries + " | grep -q '^TGCFG_APPSERVICE__PORT_FILE='")
+           else:
+               machine.fail(env_entries + " | grep -q '^BOT_DISPLAYNAME='")
+               machine.fail(env_entries + " | grep -q '^MAUTRIX_.*BRIDGE_LOGIN_SHARED_SECRET='")

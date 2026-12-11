@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.11] esphome: 2026.11.2 -> 2026.11.3
-Date: Fri, 11 Dec 2026 22:16:21 +0000
-Message-ID: <601056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] esphome: 2026.11.2 -> 2026.11.3
+Date: Fri, 11 Dec 2026 22:16:22 +0000
+Message-ID: <601056.patch.6e90a83e108d@nixpkgs.nixlore.dev>
+In-Reply-To: <601056@nixpkgs.nixlore.dev>
+References: <601056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601056/commits/6e90a83e108d0e8a9f0836b88693ed53974399c1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #600956.
+Diff: https://github.com/esphome/esphome/compare/2026.11.2...2026.11.3
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/esphome/esphome/releases/tag/2026.11.3
+(cherry picked from commit 352e703e1db8d771994261aec4361abe53b6af49)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601056
-base-commit: f1bf2f17ef31bcacc91d6f489f275439b31f6e77
+ pkgs/by-name/es/esphome/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/es/esphome/package.nix b/pkgs/by-name/es/esphome/package.nix
+index 73f8ac1c7b6b..75765812074e 100644
+--- a/pkgs/by-name/es/esphome/package.nix
++++ b/pkgs/by-name/es/esphome/package.nix
+@@ -19,14 +19,14 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "esphome";
+-  version = "2026.11.2";
++  version = "2026.11.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "esphome";
+     repo = "esphome";
+     tag = finalAttrs.version;
+-    hash = "sha256-X9kaWl3hKOlIR2yYj477AwHVtacaaWJUTqczTSkV320=";
++    hash = "sha256-Dpcwsl1jL5xEO6DbEXox2DvwvWSKWv8MCpuc+yajNoc=";
+   };
+ 
+   patches = [

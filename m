@@ -1,39 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] aws-c-sdkutils: 1.0.0 -> 1.0.1
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.cc01c945dc84@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.datatypes: 1.6.2 -> 1.6.3
+Date: Sat, 12 Dec 2026 15:21:16 +0000
+Message-ID: <601167.c7654164926@nixpkgs.nixlore.dev>
+In-Reply-To: <601167@nixpkgs.nixlore.dev>
+References: <601167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/cc01c945dc84e59b460d999d1f6d57d558eb2c56
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601167#issuecomment-7654164926
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-sdkutils/compare/v1.0.0...v1.0.1
----
- pkgs/by-name/aw/aws-c-sdkutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/aws-c-sdkutils/package.nix b/pkgs/by-name/aw/aws-c-sdkutils/package.nix
-index e6dcc833ea0b..6829a3e8ba9a 100644
---- a/pkgs/by-name/aw/aws-c-sdkutils/package.nix
-+++ b/pkgs/by-name/aw/aws-c-sdkutils/package.nix
-@@ -10,13 +10,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-sdkutils";
-   # nixpkgs-update: no auto update
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-sdkutils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SxEt4W5Bxdo+gJiP09FRKzGrqW/wO4NufRgBbWDph/g=";
-+    hash = "sha256-OVKIDnnFxF1VBg7FajKsCZ1PwIMW/pP35K+VYNGTxXQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 601167`
+Commit: [`012531888ad6b93df9e32f264b42d2527b6a4454`](https://github.com/NixOS/nixpkgs/commit/012531888ad6b93df9e32f264b42d2527b6a4454) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/012531888ad6b93df9e32f264b42d2527b6a4454..pull/601167/head))
+Merge: [`cb7c06b405c51ef844f6807f018546be8ce55da8`](https://github.com/NixOS/nixpkgs/commit/cb7c06b405c51ef844f6807f018546be8ce55da8)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/48990173321/attempts/1
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- octavePackages.datatypes
+- octavePackages.ncarray
+- octavePackages.statistics
+- octavePackages.financial
+- octavePackages.optim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 5 packages failed to build:
+
+- octavePackages.datatypes
+- octavePackages.financial
+- octavePackages.ncarray
+- octavePackages.optim
+- octavePackages.statistics

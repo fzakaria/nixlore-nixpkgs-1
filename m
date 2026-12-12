@@ -1,54 +1,160 @@
-From: "Sarun Intaralawan" <sarunint@sarunint.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] muse-sounds-manager: 2.2.1.953 -> 2.3.0.984
+Subject: [PATCH 1/1] vault-tasks: 0.13.0 -> 2.0.4, rename to vault-tasks-tui
 Date: Sat, 12 Dec 2026 14:57:09 +0000
-Message-ID: <601387.patch.dc2f993d7e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <601387@nixpkgs.nixlore.dev>
-References: <601387@nixpkgs.nixlore.dev>
+Message-ID: <601388.patch.aee3f42b4d62@nixpkgs.nixlore.dev>
+In-Reply-To: <601388@nixpkgs.nixlore.dev>
+References: <601388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601387/commits/dc2f993d7e1d62cfe7cc0b349c3fe1a76c88bde6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601388/commits/aee3f42b4d6221685ee0eeff19c8aad8d3ee586f
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d2da4e4265170897a754568bcfe5a3949e368c0)
 ---
- pkgs/by-name/mu/muse-sounds-manager/package.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ pkgs/by-name/va/vault-tasks-tui/package.nix | 63 ++++++++++++++++++++
+ pkgs/by-name/va/vault-tasks/package.nix     | 64 ---------------------
+ 2 files changed, 63 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/va/vault-tasks-tui/package.nix
+ delete mode 100644 pkgs/by-name/va/vault-tasks/package.nix
 
-diff --git a/pkgs/by-name/mu/muse-sounds-manager/package.nix b/pkgs/by-name/mu/muse-sounds-manager/package.nix
-index cc85d539d1a3..4575a78b0d27 100644
---- a/pkgs/by-name/mu/muse-sounds-manager/package.nix
-+++ b/pkgs/by-name/mu/muse-sounds-manager/package.nix
-@@ -13,17 +13,16 @@
-   libice,
-   libsm,
-   openssl,
--  xdg-utils,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "muse-sounds-manager";
--  version = "2.2.1.953";
-+  version = "2.3.0.984";
- 
-   # Permalink from https://support.musehub.com/en/articles/15070607-changelog
-   src = fetchurl {
-     url = "https://muse-cdn.com/muse-sounds-manager/Muse_Sounds_Manager_x64_${finalAttrs.version}.tar.gz";
--    hash = "sha256-y7fKHh2pG8uT4p0vq20rsW8bSAp1mepkd2sW/06N3EI=";
-+    hash = "sha256-oSHNt64RXqogzvwNrfgk/we8qCztnuVcBS8S2iWKUgQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -59,10 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  postInstall = ''
--    ln -s ${xdg-utils}/bin/xdg-open $out/bin/open
--  '';
+diff --git a/pkgs/by-name/va/vault-tasks-tui/package.nix b/pkgs/by-name/va/vault-tasks-tui/package.nix
+new file mode 100644
+index 000000000000..8859ec043761
+--- /dev/null
++++ b/pkgs/by-name/va/vault-tasks-tui/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  stdenv,
++  buildPackages,
++  installShellFiles,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vault-tasks-tui";
++  version = "2.0.4";
++
++  src = fetchFromGitHub {
++    owner = "louis-thevenet";
++    repo = "vault-tasks";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-pDDhrF3HXr+jaC8+ZutXYtY4wDbZv2i400Y54mKhXCs=";
++  };
++
++  cargoHash = "sha256-DpSFP5tt3dWpGK0Cdz3Xy9QcQU258RieDXb0DNGrqTI=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    install -Dm444 desktop/vault-tasks-tui.desktop -t $out/share/applications
++  ''
++  + (
++    let
++      vault-tasks-tui =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          placeholder "out"
++        else
++          buildPackages.vault-tasks-tui;
++    in
++    ''
++      # vault-tasks tries to load a config file from ~/.config/ before generating completions
++      export HOME="$(mktemp -d)"
++
++      installShellCompletion --cmd vault-tasks \
++        --bash <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions bash) \
++        --fish <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions fish) \
++        --zsh <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions zsh)
++    ''
++  );
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "TUI Markdown Task Manager";
++    longDescription = ''
++      vault-tasks-tui is a TUI Markdown task manager.
++      It will parse any Markdown file or vault and display the tasks it contains.
++    '';
++    homepage = "https://github.com/louis-thevenet/vault-tasks";
++    license = lib.licenses.mit;
++    mainProgram = "vault-tasks-tui";
++    maintainers = with lib.maintainers; [ louis-thevenet ];
++  };
++})
+diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
+deleted file mode 100644
+index 3fbe4a5a4533..000000000000
+--- a/pkgs/by-name/va/vault-tasks/package.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  stdenv,
+-  buildPackages,
+-  installShellFiles,
+-  nix-update-script,
+-}:
+-let
+-  version = "0.13.0";
+-in
+-rustPlatform.buildRustPackage {
+-  pname = "vault-tasks";
+-  inherit version;
+-  src = fetchFromGitHub {
+-    owner = "louis-thevenet";
+-    repo = "vault-tasks";
+-    rev = "v${version}";
+-    hash = "sha256-XWeY2l82n51O4/LKPOJZOXf7PCRPOUshFg832iDvmuA=";
+-  };
 -
-   dontStrip = true;
- 
-   meta = {
+-  cargoHash = "sha256-znc2oKpovsXyrUhKvBVMorv7yWM39xNgaNDiq/5I6Dg=";
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  postInstall = ''
+-    install -Dm444 desktop/vault-tasks.desktop -t $out/share/applications
+-  ''
+-  + (
+-    let
+-      vault-tasks =
+-        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
+-          placeholder "out"
+-        else
+-          buildPackages.vault-tasks;
+-    in
+-    ''
+-      # vault-tasks tries to load a config file from ~/.config/ before generating completions
+-      export HOME="$(mktemp -d)"
+-
+-      installShellCompletion --cmd vault-tasks \
+-        --bash <(${vault-tasks}/bin/vault-tasks generate-completions bash) \
+-        --fish <(${vault-tasks}/bin/vault-tasks generate-completions fish) \
+-        --zsh <(${vault-tasks}/bin/vault-tasks generate-completions zsh)
+-    ''
+-  );
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "TUI Markdown Task Manager";
+-    longDescription = ''
+-      vault-tasks is a TUI Markdown task manager.
+-      It will parse any Markdown file or vault and display the tasks it contains.
+-    '';
+-    homepage = "https://github.com/louis-thevenet/vault-tasks";
+-    license = lib.licenses.mit;
+-    mainProgram = "vault-tasks";
+-    maintainers = with lib.maintainers; [ louis-thevenet ];
+-  };
+-}

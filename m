@@ -1,56 +1,34 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cockpit-zfs: fix cross compile
-Date: Sat, 12 Dec 2026 16:33:22 +0000
-Message-ID: <601421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cockpit-files: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 16:33:23 +0000
+Message-ID: <601421.patch.6f71e5c864f4@nixpkgs.nixlore.dev>
+In-Reply-To: <601421@nixpkgs.nixlore.dev>
+References: <601421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601421/commits/6f71e5c864f484a9c5338806284f76d6b1018ca4
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup of #600989
-
-## Things done
-
-Fix cockpit-zfs cross compilation error : 
-```log
-
-```
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601421
-base-commit: 6958c5a1dccf8f4bc44bfc97e424442cd5e92876
+ pkgs/by-name/co/cockpit-files/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/co/cockpit-files/package.nix b/pkgs/by-name/co/cockpit-files/package.nix
+index 28d7c880af81..9f8631f7aa64 100644
+--- a/pkgs/by-name/co/cockpit-files/package.nix
++++ b/pkgs/by-name/co/cockpit-files/package.nix
+@@ -23,7 +23,10 @@ stdenv.mkDerivation (finalAttrs: {
+     postFetch = "cp $out/node_modules/.package-lock.json $out/package-lock.json";
+   };
+ 
+-  buildInputs = [
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
+     nodejs
+     gettext
+     (writeShellScriptBin "git" "true")

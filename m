@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-ld: Support 32-bit portability
-Date: Fri, 03 Apr 2026 15:25:54 +0000
-Message-ID: <326948.c4183938592@nixpkgs.nixlore.dev>
-In-Reply-To: <326948@nixpkgs.nixlore.dev>
-References: <326948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.11] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.1
+Date: Sat, 12 Dec 2026 06:09:55 +0000
+Message-ID: <601052.merged.1797055795@nixpkgs.nixlore.dev>
+In-Reply-To: <601052@nixpkgs.nixlore.dev>
+References: <601052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#issuecomment-4183938592
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601052
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @KoviRobi can you rebase this one? At least over nixos-unstable?
+Merged into release-26.11 as a382757474fe69603ad25c8daed5b5d330771850.

@@ -1,15 +1,24 @@
-From: "integrated-reasoning" <integrated-reasoning@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbdev: init at 2024-12-13
-Date: Tue, 08 Dec 2026 23:49:07 +0000
-Message-ID: <334750.closed.1796773747@nixpkgs.nixlore.dev>
-In-Reply-To: <334750@nixpkgs.nixlore.dev>
-References: <334750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pypdfium2: 5.15.1 -> 5.15.2
+Date: Sat, 12 Dec 2026 04:56:50 +0000
+Message-ID: <601165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750
-X-GitHub-Login: integrated-reasoning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601165
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-26.11`, triggered by a label in #597734.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601165
+base-commit: 5160d23fef324a7b170031828ec09dba6cf78e31

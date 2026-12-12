@@ -1,52 +1,42 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] top-git: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:16:44 +0000
-Message-ID: <601255.patch.739f018b319f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] transcrypt: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:16:45 +0000
+Message-ID: <601255.patch.879dc4a69bcc@nixpkgs.nixlore.dev>
 In-Reply-To: <601255@nixpkgs.nixlore.dev>
 References: <601255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601255/commits/739f018b319f4c7926fcbf5d5c08906c76d379c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601255/commits/879dc4a69bcc533cfb8949d5b0197923201516c1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/top-git/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/tr/transcrypt/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/to/top-git/package.nix b/pkgs/by-name/to/top-git/package.nix
-index 9511ff17d862..27be93f37d1e 100644
---- a/pkgs/by-name/to/top-git/package.nix
-+++ b/pkgs/by-name/to/top-git/package.nix
-@@ -4,6 +4,8 @@
+diff --git a/pkgs/by-name/tr/transcrypt/package.nix b/pkgs/by-name/tr/transcrypt/package.nix
+index e39ddad04374..37e76d3a3293 100644
+--- a/pkgs/by-name/tr/transcrypt/package.nix
++++ b/pkgs/by-name/tr/transcrypt/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
    fetchFromGitHub,
-   git,
-   perl,
 +  bashNonInteractive,
-+  gawk,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -19,11 +21,20 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "prefix=${placeholder "out"}" ];
+   git,
+   makeWrapper,
+   openssl,
+@@ -25,8 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-OWLkgvhnQ9BqN+OTXnvAI3BWsO4RdzmJeWDYyFhfcJs=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     perl
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [
++    bashNonInteractive # Shebang of transcrypt
      git
-   ];
- 
-+  # Shebangs of tg, the tg-* commands and the awk scripts
-+  buildInputs = [
-+    bashNonInteractive
-+    gawk
-+  ];
-+
-   postInstall = ''
-     install -Dm644 README -t "$out/share/doc/${pname}-${version}/"
-     install -Dm755 contrib/tg-completion.bash -t "$out/share/bash-completion/completions/"
+     openssl
+     coreutils

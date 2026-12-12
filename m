@@ -1,45 +1,48 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] sshoogr: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:11:25 +0000
-Message-ID: <601209.patch.50154b3e127c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] visualvm: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:11:26 +0000
+Message-ID: <601209.patch.f0949b597953@nixpkgs.nixlore.dev>
 In-Reply-To: <601209@nixpkgs.nixlore.dev>
 References: <601209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601209/commits/50154b3e127c174e69385fc511010747d52efff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601209/commits/f0949b597953d6d597ccf0ac9a4990d8ef05403e
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ss/sshoogr/package.nix | 7 +++++++
+ pkgs/by-name/vi/visualvm/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ss/sshoogr/package.nix b/pkgs/by-name/ss/sshoogr/package.nix
-index f53ebfd7e1a2..d826a6ea67ee 100644
---- a/pkgs/by-name/ss/sshoogr/package.nix
-+++ b/pkgs/by-name/ss/sshoogr/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchzip,
+diff --git a/pkgs/by-name/vi/visualvm/package.nix b/pkgs/by-name/vi/visualvm/package.nix
+index 9c6bf9cdcccb..272c9231e746 100644
+--- a/pkgs/by-name/vi/visualvm/package.nix
++++ b/pkgs/by-name/vi/visualvm/package.nix
+@@ -5,6 +5,7 @@
+   makeWrapper,
+   makeDesktopItem,
+   copyDesktopItems,
 +  bashNonInteractive,
    jdk,
-   makeWrapper,
  }:
-@@ -15,8 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "134qlx90y82g1rfxhyn12z9r2imm1l3fz09hrrn3pgcdcq5jz2s1";
-   };
+ 
+@@ -30,11 +31,17 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [
+     makeWrapper
+     copyDesktopItems
+   ];
  
-+  # Shebang of the wrapped sshoogr
++  # Shebangs of bin/visualvm and platform/lib/nbexec
 +  buildInputs = [ bashNonInteractive ];
 +
    installPhase = ''
-     rm bin/sshoogr.bat
-     cp -r . $out
+     runHook preInstall
+ 

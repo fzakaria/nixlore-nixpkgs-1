@@ -1,68 +1,98 @@
-From: "Skye Soss" <skye@soss.website>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskell.lib.linkWithGold: remove
-Date: Fri, 04 Dec 2026 21:12:01 +0000
-Message-ID: <597660.patch.e80d8a20f431@nixpkgs.nixlore.dev>
-In-Reply-To: <597660@nixpkgs.nixlore.dev>
-References: <597660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk8: build from source
+Date: Sat, 12 Dec 2026 14:56:32 +0000
+Message-ID: <601386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660/commits/e80d8a20f431415d024a4d5f4bffa5074e2e729e
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601386
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212145632.O6N3C5IE3pcq528HzKMQHYT931oNnpKXOONcUORsYkE@z>
 
-gold is no longer part of binutils, so linkWithGold can only produce
-link failures. Turn the deprecation warning into an eval error.
+Bootstraps OpenJDK 8. Referenced from the [Guix bootstrap of the JDK](https://codeberg.org/guix/guix/src/commit/fccd7554669ed49178948c75b9e5bbdc8d7265ad/gnu/packages/java-bootstrap.scm). There are many reasons as to why this could be needed. Refer to #314873.
 
-Assisted-by: Claude Code (Claude Opus 5.5)
+Many things must be checked. I will edit this comment on every update. Reviews are appreciated.
+
+## Current state
+
+On `x86_64-linux`:
+
+- Jikes builds and runs
+- Classpath builds
+- JamVM builds
+- Icedtea builds
+- JDK8 builds and runs
+  ```sh
+  ./result/bin/javac -version
+  javac 1.8.0_514
+  ```
+- The current JDKs are untouched at the time of writing, and the build is not exposed to the package list (so OfBorg doesn't need to evaluate every package that will be rebuilt until we deem the PR good enough).
+- `jikes`, `classpath`, `jamvm` and `icedtea` are built against their latest version, so they could be exposed to the packages list.
+
+Build with `nix-build -- -A javaPackages.compiler.openjdk-source-bootstrap.openjdk8`.
+
+## Question marks
+
+If you have time, I require your advice and help on these points:
+
+- [ ] Eclipse mirror: `https://archive.eclipse.org/` might need an entry in `mirrors.nix`
+- [ ] Multi-stage: I have set up multiple scopes using `lib.makeScope`, but they're not very useful ATM. I have no idea on how to organize it.
+- [ ] File organization: does it make sense?
+- [ ] Deprecated software/sources: Multiple software packages used during this bootstrap are EOL, require patches, or compilation with `-Werror`. I have no solution. This is also what's done in Guix.
+- [ ] Package names: I named the packages after their respective software. Should they have a `-bootstrap` suffix?
+- [ ] The stupid hack at line 55 of `icedtea-7.nix`
+- [ ] Maintainers: Wrote `maintainers = [];` in pretty much every package
+- [ ] Licenses: double-checking doesn't hurt
+- [ ] Platforms: all builds on `x86_64-linux`, but we need the `meta.platforms` entries to make sense.
+- [ ] Commits: how should they be separated? One big commit?
+- [ ] Should this be marked as a major package update to be included in the NixOS release notes?
+
+## Links
+
+- The [Bootstrappable article](https://www.bootstrappable.org/projects/java.html) on the JDK
+- The [Guix JDK bootstrap](https://codeberg.org/guix/guix/src/commit/fccd7554669ed49178948c75b9e5bbdc8d7265ad/gnu/packages/java-bootstrap.scm)
+- #313216
+- Closes #314873
+- Partly closes #353512
+
+CC @bendlas who started a [similar bootstrap](https://github.com/bendlas/nixpkgs/blob/main/pkgs/development/compilers/openjdk/bootstrap-libre/default.nix) in 2024 If I'm not mistaken.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- doc/release-notes/rl-2705.section.md             | 2 +-
- pkgs/development/haskell-modules/lib/compose.nix | 8 +-------
- pkgs/development/haskell-modules/lib/default.nix | 1 -
- 3 files changed, 2 insertions(+), 9 deletions(-)
-
-diff --git a/doc/release-notes/rl-2705.section.md b/doc/release-notes/rl-2705.section.md
-index 334a7c7b32ae..a4b83952c98a 100644
---- a/doc/release-notes/rl-2705.section.md
-+++ b/doc/release-notes/rl-2705.section.md
-@@ -60,7 +60,7 @@
- - `binutils` no longer includes the gold linker (`ld.gold`), which has been deprecated since binutils 2.44.
-   Packages that previously used `ld.gold` should migrate to the default linker (`ld.bfd`), or another linker such as `lld` or `mold`.
-   The `dwp` tool, which is part of gold, is gone as well; `llvm-dwp` from `llvmPackages.llvm` can be used instead.
--  The `enableGold` and `enableGoldDefault` arguments of `binutils-unwrapped`, the `"gold"` value of `stdenv.hostPlatform.linker`, and `stdenvAdapters.useGoldLinker` have been removed.
-+  The `enableGold` and `enableGoldDefault` arguments of `binutils-unwrapped`, the `"gold"` value of `stdenv.hostPlatform.linker`, `stdenvAdapters.useGoldLinker` and `haskell.lib.linkWithGold` have been removed.
-   `binutils_nogold` is now a deprecated alias of `binutils`.
- 
- - `perlPackages.buildPerlPackage` and `perlPackages.buildPerlModule` now enable `strictDeps` and `__structuredAttrs` by default.
-diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-index 29884c3fc638..e61f0ea99365 100644
---- a/pkgs/development/haskell-modules/lib/compose.nix
-+++ b/pkgs/development/haskell-modules/lib/compose.nix
-@@ -445,13 +445,7 @@ rec {
-       '';
-     });
- 
--  /*
--    Use the gold linker. Deprecated: gold is deprecated in GNU binutils and
--    will be removed from Nixpkgs. GHC uses ld.bfd by default.
--  */
--  linkWithGold = lib.warn "haskell.lib.linkWithGold is deprecated, since the gold linker is deprecated in GNU binutils and will be removed from Nixpkgs. Drop the call to use GHC's default linker." (
--    appendConfigureFlag "--ghc-option=-optl-fuse-ld=gold --ld-option=-fuse-ld=gold --with-ld=ld.gold"
--  );
-+  linkWithGold = throw "haskell.lib.linkWithGold has been removed, since the gold linker has been removed from GNU binutils in Nixpkgs. Drop the call to use GHC's default linker."; # Added 2026-12-03
- 
-   /*
-     link executables statically against haskell libs to reduce
-diff --git a/pkgs/development/haskell-modules/lib/default.nix b/pkgs/development/haskell-modules/lib/default.nix
-index 08f4f5554d01..f69821918adc 100644
---- a/pkgs/development/haskell-modules/lib/default.nix
-+++ b/pkgs/development/haskell-modules/lib/default.nix
-@@ -263,7 +263,6 @@ rec {
-   */
-   documentationTarball = compose.documentationTarball;
- 
--  # Use the gold linker. Deprecated, see `haskell.lib.compose.linkWithGold`.
-   linkWithGold = compose.linkWithGold;
- 
-   /*
+GitHub: https://github.com/NixOS/nixpkgs/pull/601386
+base-commit: df5bb79a425354ade4e9d07d943d96152ee7a460

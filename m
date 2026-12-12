@@ -1,58 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dict, gnuastro, gpscorrelate, mepo and 2 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:24:03 +0000
-Message-ID: <601095.c7650688313@nixpkgs.nixlore.dev>
-In-Reply-To: <601095@nixpkgs.nixlore.dev>
-References: <601095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dask: 2026.8.0 -> 2026.11.0
+Date: Sat, 12 Dec 2026 11:24:11 +0000
+Message-ID: <601262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601095#issuecomment-7650688313
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601262
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+Diff: https://github.com/dask/dask/compare/2026.8.0...2026.11.0
+Changelog: https://docs.dask.org/en/latest/changelog.html
 
-Command: `nixpkgs-review pr 601095`
-Commit: [`679a6bab2f2117455be925122463798877332ecc`](https://github.com/NixOS/nixpkgs/commit/679a6bab2f2117455be925122463798877332ecc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/679a6bab2f2117455be925122463798877332ecc..pull/601095/head))
-Merge: [`95905ba4ba677717f537c07a54c8273a7228e8e0`](https://github.com/NixOS/nixpkgs/commit/95905ba4ba677717f537c07a54c8273a7228e8e0)
+## Things done
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/48965892462/attempts/1
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-:white_check_mark: 7 packages built:
-
-- dict
-- dictdDBs.wiktionary
-- apacheHttpdPackages.mod_mbtiles (apacheHttpdPackages_2_4.mod_mbtiles)
-- gnuastro
-- gpscorrelate
-- hareThirdParty.hare-http
-- mepo
-
----
-### `aarch64-linux`
-:white_check_mark: 7 packages built:
-
-- dict
-- dictdDBs.wiktionary
-- apacheHttpdPackages.mod_mbtiles (apacheHttpdPackages_2_4.mod_mbtiles)
-- gnuastro
-- gpscorrelate
-- hareThirdParty.hare-http
-- mepo
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 5 packages built:
-
-- apacheHttpdPackages.mod_mbtiles (apacheHttpdPackages_2_4.mod_mbtiles)
-- dict
-- dictdDBs.wiktionary
-- gnuastro
-- gpscorrelate
+GitHub: https://github.com/NixOS/nixpkgs/pull/601262
+base-commit: 11b55e4cd0254555ff8a218eafca65210432d8ad

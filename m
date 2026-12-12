@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ghapi: 2.1.6 -> 2.1.7
-Date: Sat, 12 Dec 2026 11:54:06 +0000
-Message-ID: <601125.merged.1797076446@nixpkgs.nixlore.dev>
-In-Reply-To: <601125@nixpkgs.nixlore.dev>
-References: <601125@nixpkgs.nixlore.dev>
+Subject: Re: GNU libextractor before 1.15 Stack Overflow via OLE2
+Date: Sat, 12 Dec 2026 11:54:08 +0000
+Message-ID: <564507.closed.1797076448@nixpkgs.nixlore.dev>
+In-Reply-To: <564507@nixpkgs.nixlore.dev>
+References: <564507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601125
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564507
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afc681550fffecfacc1c20d19ef72918cf932e71.
+Closed.

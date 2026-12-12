@@ -1,30 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.consul: 1.7.1 -> 1.9.0
-Date: Fri, 20 Nov 2026 16:17:28 +0000
-Message-ID: <581789.rc4644826860@nixpkgs.nixlore.dev>
-In-Reply-To: <581789.patch.7f6b41b103e9@nixpkgs.nixlore.dev>
-References: <581789@nixpkgs.nixlore.dev> <581789.patch.7f6b41b103e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchtorrent: add nix-prefetch-torrent; nix-prefetch-script: add nix-prefetch-torrent
+Date: Sat, 12 Dec 2026 17:56:09 +0000
+Message-ID: <601444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581789#discussion_r4644826860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120161728.iM6NjGobfICxWt7XGD2f0cvrE42Yp1P4tUKs7S2mY5s@z>
+Message-ID: <20261212175609.cB-Q-V1QI_DxQp3Mfl950TGFWA53-atm6WXb9gfGsyc@z>
 
-> diff --git a/pkgs/development/python-modules/consul/default.nix b/pkgs/development/python-modules/consul/default.nix
-> @@ -111,6 +103,43 @@ buildPythonPackage rec {
-> [...]
-> +    "test_acl_token_expiration_ttl"
-> +    "test_acl_bootstrap_already_done"
-> +    "test_acl_login_unknown_auth_method"
-> +    "test_acl_logout_invalid_token"
-> +    "test_acl_role_crud"
-> +    "test_acl_role_permission_denied"
-> +    "test_acl_auth_method_crud"
-> +    "test_acl_binding_rule_crud"
+Stdout was able to be piped to `jq`.
 
-At this point we might as well ignore some files like https://github.com/criteo/py-consul/blob/60c331bbaaadc53e5f7a9e733487bec887db8470/tests/api/test_acl.py#L340
+Primary motivator is in the wake of potential legislation like the U.S.’s TRACE Act, I think we should start considering decentralized fetching more than we have been such that we aren’t forced to dox ourselves by using US-based platforms. \*looks around this Git forge\*
 
-Are tests mostly failing clustered in files? If so please ignore those files.
+Secondary motivator will be adding this as a fetcher type to Nixtamal, `pkgs.nixtamal`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601444
+base-commit: bbea76d8eca4050a361722410d4e11a950c14e8e

@@ -1,30 +1,21 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Sat, 12 Dec 2026 13:51:42 +0000
-Message-ID: <473285.c7652753095@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: cross-compilation within minimal-bootstrap
+Date: Sat, 12 Dec 2026 13:52:15 +0000
+Message-ID: <569681.c7652760736@nixpkgs.nixlore.dev>
+In-Reply-To: <569681@nixpkgs.nixlore.dev>
+References: <569681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-7652753095
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/569681#issuecomment-7652760736
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result for [#473285](https://github.com/NixOS/nixpkgs/pull/473285)
+aarch64-linux and riscv64-linux now bootstrap natively from hex0, without bootstrap-files.  On aarch64-linux the stdenv, hello, jq, ninja and python3Minimal build; on riscv64-linux (RISE boards) the stdenv and hello build.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+Branch: <https://github.com/yzhou216/nixpkgs/tree/minimal-bootstrap-aarch64-riscv64>.  The x86_64-linux and i686-linux derivations are unchanged from master.
 
-Command: `nixpkgs-review pr 473285`
-Commit: [`d8bdb2239bdfc2238d70175e40d65a5b572b2b10`](https://github.com/NixOS/nixpkgs/commit/d8bdb2239bdfc2238d70175e40d65a5b572b2b10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8bdb2239bdfc2238d70175e40d65a5b572b2b10..pull/473285/head))
-Merge: [`994a7243010565f576fd852edc359826aa72ec2a`](https://github.com/NixOS/nixpkgs/commit/994a7243010565f576fd852edc359826aa72ec2a)
+The aarch64 part builds on your work: the Mes aarch64 port and bugfixes, the tinycc-bootstrappable and TinyCC branches, and the move to GCC 4.7.  Those commits carry a `Co-authored-by` trailer for you.  The riscv64 part follows your linux-headers and dynamic linker changes.  The Mes, TinyCC and mescc-tools fixes found along the way went upstream (bug-mes, tinycc-devel, oriansj/mescc-tools#60).
 
-Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/48980078642/attempts/1
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- jelu
+This adds aarch64 and riscv64 to stage0 as native builds, which conflicts with #494106 cross-compiling them from x86_64.  I plan to open it against staging as two stacked PRs, aarch64 first, then riscv64.  Would you rather have it rebased onto #494106 or folded into #487398 instead?

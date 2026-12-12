@@ -1,42 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.distributed: 2026.8.0 -> 2026.11.0
-Date: Sat, 12 Dec 2026 11:24:13 +0000
-Message-ID: <601262.patch.ac88780aec85@nixpkgs.nixlore.dev>
-In-Reply-To: <601262@nixpkgs.nixlore.dev>
-References: <601262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] python3Packages.pylxd: 2.4.0 -> 2.4.3
+Date: Sat, 12 Dec 2026 11:29:46 +0000
+Message-ID: <601266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601262/commits/ac88780aec853814bb91b0e401c87bffed1612c2
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/distributed/compare/2026.8.0...2026.11.0
+Bot-based backport to `release-26.11`, triggered by a label in #597509.
 
-Changelog: https://github.com/dask/distributed/releases/tag/2026.11.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index a464d4e73234..234caeace65c 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "distributed";
--  version = "2026.8.0";
-+  version = "2026.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = "distributed";
-     tag = finalAttrs.version;
--    hash = "sha256-Z7T/ik8GDnFESDl2OuvSGFo+SBcEY7gpVx31CoTTvao=";
-+    hash = "sha256-y05+slIk/U2qUe7OsP1+CosiH6+u47ICCZZ4bSh5/l4=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/601266
+base-commit: e5e7bf47f87ccf96a39fb35bfedd6401521748f1

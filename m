@@ -1,30 +1,27 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "r1w1s1" <r1w1s1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stown: 1.2.1 -> 1.3.0
-Date: Fri, 11 Dec 2026 20:14:56 +0000
-Message-ID: <600998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprscreenshot: init at 0.1.0
+Date: Sat, 12 Dec 2026 01:39:18 +0000
+Message-ID: <599005.rc4896069899@nixpkgs.nixlore.dev>
+In-Reply-To: <599005.rc4894378858@nixpkgs.nixlore.dev>
+References: <599005@nixpkgs.nixlore.dev> <599005.rc4894378858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600998
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599005#discussion_r4896069899
+X-GitHub-Login: r1w1s1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211201456.Cis-QSzBBLmAW5E5qMTZMUXFrot3uXH_AlddAwTuKCs@z>
 
-Version bump for latest [upstream feature release](https://github.com/rseichter/stown/releases/tag/1.3.0).
+> diff --git a/pkgs/by-name/hy/hyprscreenshot/package.nix b/pkgs/by-name/hy/hyprscreenshot/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    gtest
+> +    tesseract
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  preCheck = ''
+> +    export PATH="${lib.makeBinPath [ tesseract ]}:$PATH"
 
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/600998
-base-commit: b12de79c64c80c01b0c2c812a8b14b13d3518559
+Good catch! Moved `tesseract` to `nativeCheckInputs` and removed the manual PATH adjustment. All 163 tests passed, and nixpkgs-review succeeded. Thanks for the review!

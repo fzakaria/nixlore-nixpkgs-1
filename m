@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] curlMinimal: 8.23.0 -> 8.24.0
-Date: Sat, 12 Dec 2026 13:48:50 +0000
-Message-ID: <601357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curlMinimal: 8.23.0 -> 8.24.0
+Date: Sat, 12 Dec 2026 13:48:51 +0000
+Message-ID: <601357.patch.a953813b7e82@nixpkgs.nixlore.dev>
+In-Reply-To: <601357@nixpkgs.nixlore.dev>
+References: <601357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601357/commits/a953813b7e822e8a05f6465a24370c13418b35a0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #599881.
+https://curl.se/ch/8.24.0.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 3e62b16d26712f510c577461d82b8c66560b47b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601357
-base-commit: 4665597c0fb3824838c8acb4e5dd05115fd431b8
+ pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index f0218f5b2f3f..c1df737cb35b 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -88,7 +88,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "8.23.0";
++  version = "8.24.0";
+ 
+   src = fetchurl {
+     urls = [
+@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
+         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+       }/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-ja3X0lNqMU+YKtBaZRtxP0Jr99Aswsds/7l5byIY5sU=";
++    hash = "sha256-/CGGgXo5ZsyZVn2l1yhLzV7QU41lSmNPZm6+7uvksXQ=";
+   };
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion

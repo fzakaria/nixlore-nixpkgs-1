@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.spsdk-pyocd: fix runtime dependency check
-Date: Sat, 12 Dec 2026 15:11:30 +0000
-Message-ID: <601364.r6313560293@nixpkgs.nixlore.dev>
-In-Reply-To: <601364@nixpkgs.nixlore.dev>
-References: <601364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: 1.7.3 -> 1.7.4
+Date: Sat, 12 Dec 2026 15:13:07 +0000
+Message-ID: <598451.merged.1797088387@nixpkgs.nixlore.dev>
+In-Reply-To: <598451@nixpkgs.nixlore.dev>
+References: <598451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601364#pullrequestreview-6313560293
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598451
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into staging as cbd8baf14435e788b7a4f427132b9f90b8ede8d4.

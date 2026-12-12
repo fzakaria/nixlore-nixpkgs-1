@@ -1,51 +1,48 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.05] teamviewer: 15.74.3 -> 15.84.7
-Date: Sat, 12 Dec 2026 15:30:02 +0000
-Message-ID: <601402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] teamviewer: 15.74.3 -> 15.78.3
+Date: Sat, 12 Dec 2026 15:30:03 +0000
+Message-ID: <601402.patch.25bd8539004f@nixpkgs.nixlore.dev>
+In-Reply-To: <601402@nixpkgs.nixlore.dev>
+References: <601402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601402/commits/25bd8539004f3c44cc4865ab0a6cc9644fe81e0d
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #599381
+(cherry picked from commit fb4718b204380eb946840f0e32dab5b691815817)
 
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-By: OpenAI GPT-6.2 Sol in omp/19.4.11
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601402
-base-commit: 509deb0f14dcaec7d3352adf46ed2b56f4421a1e
+ pkgs/by-name/te/teamviewer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
+index e96adfcbaf4d..3fd61ce40f73 100644
+--- a/pkgs/by-name/te/teamviewer/package.nix
++++ b/pkgs/by-name/te/teamviewer/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "out"
+     "dev"
+   ];
+-  version = "15.74.3";
++  version = "15.78.3";
+ 
+   src =
+     let
+@@ -39,11 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
+     {
+       x86_64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${finalAttrs.version}_amd64.deb";
+-        hash = "sha256-7QQlGzIr3BBFaur8ycGY0VuYz21cJI+EfCsRuCAr8XA=";
++        hash = "sha256-wrmLIr8qNLvfW5MMj6faF/uhldg9Dj+eDmlckEOqnmo=";
+       };
+       aarch64-linux = fetchurl {
+         url = "${base_url}/teamviewer_${finalAttrs.version}_arm64.deb";
+-        hash = "sha256-prz3RaeMykgLrK9ai3/ivzRsUFT1dyWP1xymEl3s4eA=";
++        hash = "sha256-RAPTxDs6jcMar74M25+j/gzIt0B1JnF+mOVROO98h0k=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");

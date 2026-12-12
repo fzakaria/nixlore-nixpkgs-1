@@ -1,20 +1,18 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
-Date: Sat, 12 Dec 2026 00:01:05 +0000
-Message-ID: <581772.r6308650828@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 07:10:44 +0000
+Message-ID: <581772.r6311584608@nixpkgs.nixlore.dev>
 In-Reply-To: <581772@nixpkgs.nixlore.dev>
 References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-6308650828
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-6311584608
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212000105.BiSKFFHSoqncuGHTQM2crV9vRK3Ho9GvFPyTJxpSUTk@z>
+Message-ID: <20261212071044.xtyGrwsceIrq7K7F0qv1dPbM6wMwYJ_udvIsBQzgh0g@z>
 
-Approved.
+Changes requested.
 
-Approving wrt mautrix-signal and mautrix-whatsapp changes. I cannot attest to the quality of the NixOS modules.
-
-Reviewed-by: thetayloredman <thetayloredman@users.noreply.github.com>
+You need some documentation for the common.nix file. just as a mautrix.md file. but it is needed

@@ -1,50 +1,37 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.openexr: fix build
-Date: Sat, 12 Dec 2026 17:18:44 +0000
-Message-ID: <601430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-surgeon: init at 0.1.17
+Date: Sat, 12 Dec 2026 17:41:19 +0000
+Message-ID: <528046.r6314312365@nixpkgs.nixlore.dev>
+In-Reply-To: <528046@nixpkgs.nixlore.dev>
+References: <528046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046#pullrequestreview-6314312365
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212171844.ivOplGRsTGeVDidi6I6Mg2IjG-0JTL3XvKWvSBh-bTM@z>
+Message-ID: <20261212174119.qIo0ivmnWmjnzcOZqD9pBVoHUMajAUPPgkug3lSsvIk@z>
 
-## Things done
+Approved.
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+One additional suggestion below that I should have spotted the first time, but I don't think it's required to merge. I'll give it another few days just in case anyone else has comments, and merge at that point if there's no further activity.
 
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+## [`npb`](https://github.com/samestep/npb/tree/v1.3.1) · aa994752b26810444f71141fd14eb427c0748824 → aa994752b26810444f71141fd14eb427c0748824\*
+```sh
+npb -s x86_64-linux --base aa994752b26810444f71141fd14eb427c0748824 --head aa994752b26810444f71141fd14eb427c0748824 --patch 5ac5efa1188a0d16325e7af4b1abd3541b5eb033...6d0d97dd3c89144cbc70032a94c7233df0d14c47
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+### `x86_64-linux`
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/601430
-base-commit: c35e25cb957eeab2efe75a63348bd11c977bc448
+➖ → ✅ · 1 package
+- `git-surgeon`
+
+Reviewed-by: me-and <me-and@users.noreply.github.com>

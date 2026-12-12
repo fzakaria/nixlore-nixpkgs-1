@@ -1,19 +1,27 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woxi: 0.4.0 -> 0.5.0
-Date: Sat, 12 Dec 2026 11:07:10 +0000
-Message-ID: <600714.r6312535032@nixpkgs.nixlore.dev>
-In-Reply-To: <600714@nixpkgs.nixlore.dev>
-References: <600714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.grain: skip failing test
+Date: Sat, 12 Dec 2026 11:07:18 +0000
+Message-ID: <600757.c7650460788@nixpkgs.nixlore.dev>
+In-Reply-To: <600757@nixpkgs.nixlore.dev>
+References: <600757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600714#pullrequestreview-6312535032
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600757#issuecomment-7650460788
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+just patching this one test out may not be enough. The problem is some weird logic with pytest in: https://github.com/google/grain/blob/main/grain/_src/core/pytest.py
 
-@NixOS/nixpkgs-merge-bot merge
+Since they may add more tests that should fail in the future... It looks like that's exactly why this is breaking now.
 
-Reviewed-by: Dietr1ch <Dietr1ch@users.noreply.github.com>
+patching that variable to 'True' makes another test fail. 
+```
+python3.14-grain>       argv = sys.argv
+python3.14-grain>       if pytest.RUN_IN_PYTEST:
+python3.14-grain>         # All cmdline arguments are for pytest (-v -k"OneTest" etc), drop'em.
+python3.14-grain> >       argv = [argv[1]]
+python3.14-grain>                 ^^^^^^^
+python3.14-grain> E       IndexError: list index out of range
+```

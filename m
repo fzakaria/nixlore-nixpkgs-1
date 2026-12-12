@@ -1,51 +1,54 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mealie: 0.31.0 -> 0.33.0
-Date: Sat, 12 Dec 2026 17:18:11 +0000
-Message-ID: <601429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.httpx-curl-cffi: 0.1.5 -> 0.1.7
+Date: Sat, 12 Dec 2026 17:18:12 +0000
+Message-ID: <601429.patch.e2dcdfd88dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <601429@nixpkgs.nixlore.dev>
+References: <601429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601429/commits/e2dcdfd88dc23c395be269cbd39e92ee88db30a1
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes a fix to the resasoned orjson security vulnerability.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601429
-base-commit: c35e25cb957eeab2efe75a63348bd11c977bc448
+ .../python-modules/httpx-curl-cffi/default.nix         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpx-curl-cffi/default.nix b/pkgs/development/python-modules/httpx-curl-cffi/default.nix
+index 8420f97e8c99..9be3a926f247 100644
+--- a/pkgs/development/python-modules/httpx-curl-cffi/default.nix
++++ b/pkgs/development/python-modules/httpx-curl-cffi/default.nix
+@@ -2,25 +2,27 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  pdm-backend,
++  hatchling,
+   curl-cffi,
+   httpx,
+   typing-extensions,
++  uv-dynamic-versioning,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "httpx-curl-cffi";
+-  version = "0.1.5";
++  version = "0.1.7";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "httpx_curl_cffi";
+     inherit (finalAttrs) version;
+-    hash = "sha256-F37plo6doUJAcBeBbMP7CKsoGxNPdzqTWbakZQpsgfM=";
++    hash = "sha256-h+nnMT7qobfRfRBNkpL5WtF95zFmqbZKUjzs5qdYPA4=";
+   };
+ 
+   build-system = [
+-    pdm-backend
++    hatchling
++    uv-dynamic-versioning
+   ];
+ 
+   dependencies = [

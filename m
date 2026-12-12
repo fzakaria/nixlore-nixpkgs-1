@@ -1,56 +1,30 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] binutils: remove gold
-Date: Fri, 04 Dec 2026 21:11:59 +0000
-Message-ID: <597660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
+Date: Sat, 12 Dec 2026 15:23:36 +0000
+Message-ID: <473285.c7654216648@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-7654216648
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204211159.XNfikKTQpHCFPpV1jdwfqePL3MCbPJlNqvUxU-CTyCg@z>
 
-This removes the gold linker from nixpkgs, which has been deprecated since February 2025. After this is merged we can then update binutils to 2.47 and then also possibly enable `-z pack-relative-relocs` (as gold is the only linker that doesn't support the feature).
+## :x: `nixpkgs-review` result for [#473285](https://github.com/NixOS/nixpkgs/pull/473285)
 
-~Depends on https://github.com/NixOS/nixpkgs/pull/595942~
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
 
-Closes https://github.com/NixOS/nixpkgs/issues/450815
+Command: `nixpkgs-review pr 473285`
+Commit: [`b502f3e029ada55a9f04b6330dce38428f87603d`](https://github.com/NixOS/nixpkgs/commit/b502f3e029ada55a9f04b6330dce38428f87603d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b502f3e029ada55a9f04b6330dce38428f87603d..pull/473285/head))
+Merge: [`fac6454b01b5a2e67f5d75041d787c483371b116`](https://github.com/NixOS/nixpkgs/commit/fac6454b01b5a2e67f5d75041d787c483371b116)
 
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/48990325990/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/597660
-base-commit: cbd8baf14435e788b7a4f427132b9f90b8ede8d4
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- jelu

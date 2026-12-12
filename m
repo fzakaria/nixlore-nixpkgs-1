@@ -1,50 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrcpy: 5.0.1 -> 5.1
-Date: Sat, 12 Dec 2026 02:28:58 +0000
-Message-ID: <601135.patch.5becbe86beaf@nixpkgs.nixlore.dev>
-In-Reply-To: <601135@nixpkgs.nixlore.dev>
-References: <601135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
+Date: Sat, 12 Dec 2026 02:29:00 +0000
+Message-ID: <600500.merged.1797042540@nixpkgs.nixlore.dev>
+In-Reply-To: <600500@nixpkgs.nixlore.dev>
+References: <600500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601135/commits/5becbe86beaf6a0c27e21227a8dc7a40cf4ff7ed
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Genymobile/scrcpy/releases/tag/v5.1
-Diff: https://github.com/Genymobile/scrcpy/compare/v5.0.1...v5.1
-
-Signed-off-by: Ryan Omasta <git@ryand.ca>
----
- pkgs/by-name/sc/scrcpy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sc/scrcpy/package.nix b/pkgs/by-name/sc/scrcpy/package.nix
-index e98550198fed..eb5f5c8f0c64 100644
---- a/pkgs/by-name/sc/scrcpy/package.nix
-+++ b/pkgs/by-name/sc/scrcpy/package.nix
-@@ -17,12 +17,12 @@
- }:
- 
- let
--  version = "5.0.1";
-+  version = "5.1";
-   prebuilt_server = fetchurl {
-     name = "scrcpy-server";
-     inherit version;
-     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
--    hash = "sha256-dk6295gR1SEf6d80ESCIK6mZTHphuJfXvz+2YuU7xTY=";
-+    hash = "sha256-etuCyWNOAV3zs01+70SioP3kzSpdMCqIbkOOR/FcFzk=";
-   };
- in
- stdenv.mkDerivation {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
-     owner = "Genymobile";
-     repo = "scrcpy";
-     tag = "v${version}";
--    hash = "sha256-zms3jDqo8CgIyaAglw13dAF0OP7mCP18Z2nIWyq0Thg=";
-+    hash = "sha256-N24jqIc15RRGnFj5TE5vbK5N2XF6+8KwrfVnd5ePSV0=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging as 5c2325be1a143a2a0a5375e599bfa5416d156a8f.

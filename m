@@ -1,15 +1,18 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] nixos/_1password-gui: support custom allowed browsers
-Date: Sat, 12 Dec 2026 02:57:04 +0000
-Message-ID: <597793.merged.1797044224@nixpkgs.nixlore.dev>
-In-Reply-To: <597793@nixpkgs.nixlore.dev>
-References: <597793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: set luit path
+Date: Sat, 12 Dec 2026 02:49:15 +0000
+Message-ID: <601138.r6309952639@nixpkgs.nixlore.dev>
+In-Reply-To: <601138@nixpkgs.nixlore.dev>
+References: <601138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597793
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601138#pullrequestreview-6309952639
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212024915.16RpzcuhQMDkwXWRJI-RgbX4DgFGEqGldX3mo7RdO4w@z>
 
-Merged into release-26.11 as 5d6cdf4231a1cebe23e66013b25ba3e50a7b659a.
+The PR's base branch is set to `master`, but this PR causes 8858 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).

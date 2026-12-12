@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-for-mac: 2.26.40.20 -> 2.26.48.19
-Date: Sat, 12 Dec 2026 19:00:12 +0000
-Message-ID: <597418.merged.1797102012@nixpkgs.nixlore.dev>
-In-Reply-To: <597418@nixpkgs.nixlore.dev>
-References: <597418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veryfasttree: adopt and modernize
+Date: Sat, 12 Dec 2026 19:00:19 +0000
+Message-ID: <601471.c7657913017@nixpkgs.nixlore.dev>
+In-Reply-To: <601471@nixpkgs.nixlore.dev>
+References: <601471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597418
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601471#issuecomment-7657913017
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6991398af7207989215d9fe9c18af9476610454.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601471`
+Commit: `1d73d9de3b5e92131b28339cf3216dc62f9d0028`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- veryfasttree

@@ -1,28 +1,17 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
-Date: Wed, 18 Nov 2026 20:23:08 +0000
-Message-ID: <560397.rc4620267435@nixpkgs.nixlore.dev>
-In-Reply-To: <560397.patch.40d3fb8ef1aa@nixpkgs.nixlore.dev>
-References: <560397@nixpkgs.nixlore.dev> <560397.patch.40d3fb8ef1aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] footswitch: fix __structuredAttrs attribute
+Date: Sat, 12 Dec 2026 00:21:57 +0000
+Message-ID: <601081.c7639895559@nixpkgs.nixlore.dev>
+In-Reply-To: <601081@nixpkgs.nixlore.dev>
+References: <601081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r4620267435
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601081#issuecomment-7639895559
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118202308.UrBACNsoeV9_ORWN_qHc_cacYXccoXTWyfvqJ-7jzNM@z>
 
-> diff --git a/nixos/modules/services/web-apps/suwayomi-server.nix b/nixos/modules/services/web-apps/suwayomi-server.nix
-> @@ -179,65 +273,112 @@ in
-> [...]
-> +        CapabilityBoundingSet = "";
-> +        SystemCallFilter = [ "@system-service" ];
-> +
-> +        ReadOnlyPaths = [ configFile ];
-> +        ReadWritePaths = [
-> +          cfg.dataDir
-> +        ]
-> +        ++ lib.optionals (cfg.settings.server ? downloadsPath) [ cfg.settings.server.downloadsPath ];
+cc @coolcuber 
 
-`backupPath` also needs to be a part of the RW paths. Not having this breaks backups.
+Introduced in https://github.com/NixOS/nixpkgs/pull/553124

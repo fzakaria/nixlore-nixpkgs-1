@@ -1,26 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Sat, 12 Dec 2026 13:09:02 +0000
-Message-ID: <473285.r6312995905@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] libextractor: 1.13 -> 1.20
+Date: Sat, 12 Dec 2026 13:09:22 +0000
+Message-ID: <601288.r6312997002@nixpkgs.nixlore.dev>
+In-Reply-To: <601288@nixpkgs.nixlore.dev>
+References: <601288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#pullrequestreview-6312995905
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601288#pullrequestreview-6312997002
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Looks good
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+## `nixpkgs-review` result
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601288`
+Commit: `0dd51c3434b583b2738cb3fe3516f31b3ca3f606`
+
+---
+### `aarch64-linux`
+
+  ✅ 12 packages built:
+
+- doodle
+- gnunet
+- gnunet-messenger-cli
+- libextractor
+- libgnunetchat
+- taler-challenger
+- taler-exchange
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-twister
+- vdrPlugins.xineliboutput
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

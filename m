@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] libraw: add patch for CVE-2026-135167
-Date: Sat, 12 Dec 2026 13:44:08 +0000
-Message-ID: <601354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libraw: add patch for CVE-2026-135167
+Date: Sat, 12 Dec 2026 13:44:09 +0000
+Message-ID: <601354.patch.71f4f873e3c6@nixpkgs.nixlore.dev>
+In-Reply-To: <601354@nixpkgs.nixlore.dev>
+References: <601354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601354/commits/71f4f873e3c65a064c1f50e39392101fac49c605
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #593437.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 585dfeded17d0b615cd6a51205f2bcfb46d1d219)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601354
-base-commit: 4665597c0fb3824838c8acb4e5dd05115fd431b8
+ pkgs/by-name/li/libraw/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/li/libraw/package.nix b/pkgs/by-name/li/libraw/package.nix
+index f9253189c323..25fddf0342de 100644
+--- a/pkgs/by-name/li/libraw/package.nix
++++ b/pkgs/by-name/li/libraw/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   testers,
+   fetchFromGitHub,
++  fetchpatch2,
+   autoreconfHook,
+   lcms2,
+   pkg-config,
+@@ -42,6 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "CVE-2026-135167";
++      url = "https://github.com/LibRaw/LibRaw/commit/d270dbf557ff1f68757e1b93a84b91c3c1a13ce7.patch?full_index=1";
++      hash = "sha256-1bkUNgeZzDVMHEzX/R5Cg4EDpG2+5MkZpZLFUh9VO5A=";
++    })
++  ];
++
+   postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
+     substituteInPlace libraw*.pc.in --replace-fail -lstdc++ ""
+   '';

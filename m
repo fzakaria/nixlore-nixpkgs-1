@@ -1,19 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] headplane: allow freeformType in settings
-Date: Sat, 12 Dec 2026 01:15:15 +0000
-Message-ID: <555876.r6309246147@nixpkgs.nixlore.dev>
-In-Reply-To: <555876@nixpkgs.nixlore.dev>
-References: <555876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioipp: 0.22.0 -> 0.22.1
+Date: Sat, 12 Dec 2026 01:15:29 +0000
+Message-ID: <601111.merged.1797038129@nixpkgs.nixlore.dev>
+In-Reply-To: <601111@nixpkgs.nixlore.dev>
+References: <601111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555876#pullrequestreview-6309246147
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601111
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Don't see the harm in doing this
-
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Merged into master as 7f71cb1eb623cc1930d60656fd2d1545e6ac13d0.

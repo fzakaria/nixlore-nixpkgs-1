@@ -1,19 +1,22 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-lpmd: 0.1.0-unstable-2026-09-23 -> 0.1.1
-Date: Sat, 12 Dec 2026 03:30:03 +0000
-Message-ID: <600612.r6310264694@nixpkgs.nixlore.dev>
-In-Reply-To: <600612@nixpkgs.nixlore.dev>
-References: <600612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuplot: Add info output + add myself as maintainer
+Date: Sat, 12 Dec 2026 03:23:34 +0000
+Message-ID: <487343.c7643338365@nixpkgs.nixlore.dev>
+In-Reply-To: <487343@nixpkgs.nixlore.dev>
+References: <487343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600612#pullrequestreview-6310264694
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487343#issuecomment-7643338365
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212032334.HbxYWvtBNuYTAK1U4O5ANUfCFWjh1Xz-Zlh7NZFmfic@z>
 
-Approved.
+I think this broke macOS:
 
-Approved automatically following the successful run of `nixpkgs-review`.
+```
+error: builder for '/nix/store/gccifrcvhqa0w95h9q5crszrxa025n1k-gnuplot-6.0.6.drv' failed to produce output path for output 'info' at "/nix/store/r8zkbw3yrr6zgvwvjg10yh00i3fi0yqh-gnuplot-6.0.6-info"
+```
 
-Reviewed-by: recutita <recutita@users.noreply.github.com>
+Removing `info` from outputs makes it succeed.

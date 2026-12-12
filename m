@@ -1,34 +1,40 @@
-From: "AiroPi" <47398145+AiroPi@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] whatsapp-for-mac: add airopi to maintainers
-Date: Fri, 04 Dec 2026 08:56:25 +0000
-Message-ID: <597421.patch.f8c4f78bd6be@nixpkgs.nixlore.dev>
-In-Reply-To: <597421@nixpkgs.nixlore.dev>
-References: <597421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 3.2.0 -> 3.4.0
+Date: Sat, 12 Dec 2026 18:45:56 +0000
+Message-ID: <601436.c7657698925@nixpkgs.nixlore.dev>
+In-Reply-To: <601436@nixpkgs.nixlore.dev>
+References: <601436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597421/commits/f8c4f78bd6be3b8048a0a4db375c723ddd77f932
-X-GitHub-Login: AiroPi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601436#issuecomment-7657698925
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whatsapp-for-mac/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wh/whatsapp-for-mac/package.nix b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-index ae02fa961448..ed6d33a886ee 100644
---- a/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-+++ b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-@@ -51,7 +51,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Native desktop client for WhatsApp";
-     homepage = "https://www.whatsapp.com/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ iivusly ];
-+    maintainers = with lib.maintainers; [
-+      iivusly
-+      airopi
-+    ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2354ed1`](https://github.com/Defelo/nixpkgs-review-gha/commit/2354ed12d51ef9093a24090c8dc4952740412734))
+
+Command: `nixpkgs-review pr 601436`
+Commit: [`38f02db99bdc2d655a57a24059fa5529dd51ead4`](https://github.com/NixOS/nixpkgs/commit/38f02db99bdc2d655a57a24059fa5529dd51ead4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38f02db99bdc2d655a57a24059fa5529dd51ead4..pull/601436/head))
+Merge: [`3c762ff9f009702eba797811c3831e02f1b3c421`](https://github.com/NixOS/nixpkgs/commit/3c762ff9f009702eba797811c3831e02f1b3c421)
+
+Triggered by @staticdev (1446633)
+Logs: https://github.com/staticdev/nixpkgs-review-gha/actions/runs/49006961084/attempts/3
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- aurral
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- aurral
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*

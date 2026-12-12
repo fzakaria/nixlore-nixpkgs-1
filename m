@@ -1,42 +1,41 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] shipments: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:45:45 +0000
-Message-ID: <601197.patch.57cf7b44cd45@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] telegraph: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:45:46 +0000
+Message-ID: <601197.patch.8f26fb977a70@nixpkgs.nixlore.dev>
 In-Reply-To: <601197@nixpkgs.nixlore.dev>
 References: <601197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601197/commits/57cf7b44cd4567055806f56c0e3b0c11348cb761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601197/commits/8f26fb977a700e68e7d48728b9e6c9eb3ad575ae
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shipments/package.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/by-name/te/telegraph/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shipments/package.nix b/pkgs/by-name/sh/shipments/package.nix
-index e8c73b77bf9f..8e7c567fc22d 100644
---- a/pkgs/by-name/sh/shipments/package.nix
-+++ b/pkgs/by-name/sh/shipments/package.nix
-@@ -13,6 +13,14 @@
-   wrapGAppsHook3,
+diff --git a/pkgs/by-name/te/telegraph/package.nix b/pkgs/by-name/te/telegraph/package.nix
+index da808a909cc2..ac6046a6c420 100644
+--- a/pkgs/by-name/te/telegraph/package.nix
++++ b/pkgs/by-name/te/telegraph/package.nix
+@@ -13,6 +13,13 @@
+   wrapGAppsHook4,
  }:
  
 +let
 +  pythonEnv = python3.withPackages (
 +    ps: with ps; [
 +      pygobject3
-+      requests
 +    ]
 +  );
 +in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "shipments";
-   version = "0.3.0";
-@@ -24,11 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8wX1s5mPCdMINIQP4m5q5StKqxY6CGBBxIxyQAvU7Pc=";
+   pname = "telegraph";
+   version = "0.1.8";
+@@ -24,23 +31,23 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-m36YHIo1PaDunnC12feSAbwwG1+E7s90fzOKskHtIag=";
    };
  
 +  strictDeps = true;
@@ -44,21 +43,20 @@ index e8c73b77bf9f..8e7c567fc22d 100644
 +
    nativeBuildInputs = [
      desktop-file-utils
+     gobject-introspection
      meson
      ninja
      pkg-config
-+    pythonEnv # Shebang of shipments from python.find_installation
-     wrapGAppsHook3
-     gobject-introspection
++    pythonEnv # Shebang of telegraph from python.find_installation
+     wrapGAppsHook4
    ];
-@@ -36,12 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    buildInputs = [
-     gtk3
-     libhandy
+     gtk4
+     libadwaita
 -    (python3.withPackages (
 -      ps: with ps; [
 -        pygobject3
--        requests
 -      ]
 -    ))
 +    pythonEnv

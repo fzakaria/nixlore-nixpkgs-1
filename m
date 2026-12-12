@@ -1,19 +1,37 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add option in nix-ld module to load all libraries installed in the system
-Date: Tue, 16 Jun 2026 14:35:48 +0000
-Message-ID: <354513.c4719935791@nixpkgs.nixlore.dev>
-In-Reply-To: <354513@nixpkgs.nixlore.dev>
-References: <354513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: 7.1.2-36 -> 7.1.2-37
+Date: Sat, 12 Dec 2026 00:58:39 +0000
+Message-ID: <598650.c7640663104@nixpkgs.nixlore.dev>
+In-Reply-To: <598650@nixpkgs.nixlore.dev>
+References: <598650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354513#issuecomment-4719935791
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598650#issuecomment-7640663104
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so in the meantime I maintain in the wiki a list of nix-ld dependencies that work well for my case https://wiki.nixos.org/w/index.php?title=Nix-ld&wvprov=sticky-header Feel free to modify it (but maybe add it at the end after a clearly visible line, since I may erase it by mistake as I often update it when i see a missing item).
+## `nixpkgs-review` result
 
-> I repeat: this is NOT about some academic notion of "purity"; this is about the nix-ld module taking the problem that nix solved 20 years ago and bringing it back to NixOS and making the average beginner user even more confused.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Tired of repeating myself. If you think nix-ld is not useful, then how would you run, e.g. pdf4teachers in NixOs without nix-ld? (I tried to package it and failed due to weird java-related errors, so any answer here must involve a full derivation + the time you spent to write it) Or are you a programmer that needs to install thousands of java/javascript dependencies in some projects? Nix-ld allows sooo much flexibility (no need to lose X hours to package each dependency when starting a new project that is not yet worth packaging) that saying that it can solely be replaced with nix packaging is a lie.
+Command: `nixpkgs-review pr 598650 --package imagemagickBig --package imagemagick --package imagemagick_light --package imagemagick.tests`
+Commit: `f153b34f7f98eb25042baae82e039d92ff006b6f`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 tests built:
+
+- imagemagick.tests.ImageMagick
+- imagemagick.tests.pkg-config
+- imagemagick.tests.nixos-icons
+- imagemagick.tests.willow
+- imagemagick.tests.img2pdf
+
+  ✅ 3 packages built:
+
+- imagemagick
+- imagemagick_light
+- imagemagickBig

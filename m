@@ -1,94 +1,71 @@
-From: "barraIhsan" <barraIhsan@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefoxpwa: Failed to launch without gtk3 on nix-ld
-Date: Sat, 12 Dec 2026 09:27:01 +0000
-Message-ID: <601214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] drumgizmo, jamin, meterbridge, non: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:27:21 +0000
+Message-ID: <601211.c7649137111@nixpkgs.nixlore.dev>
+In-Reply-To: <601211@nixpkgs.nixlore.dev>
+References: <601211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601214
-X-GitHub-Login: barraIhsan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601211#issuecomment-7649137111
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (27.05)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
 
-### Describe the bug
+Command: `nixpkgs-review pr 601211`
+Commit: [`a492db6bdf012be93a20e346cfe2240a917caab0`](https://github.com/NixOS/nixpkgs/commit/a492db6bdf012be93a20e346cfe2240a917caab0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a492db6bdf012be93a20e346cfe2240a917caab0..pull/601211/head))
+Merge: [`0c5333aa4f83ea52eaf555b6442b0977e9c82d90`](https://github.com/NixOS/nixpkgs/commit/0c5333aa4f83ea52eaf555b6442b0977e9c82d90)
 
-If you don't have `gtk3` on your `nix-ld` it will fail to launch any firefoxpwa app and it'll say something like this on console:
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48957277221/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/7k9p7c36zhhwpriqhnjw50313mhrm7vj-jamin-0.98.9-unstable-2015-01-14 \
+  /nix/store/5shhylzm17ff3r6az6l18ydjnxvww68r-meterbridge-0.9.3 \
+  /nix/store/mmf1f0v54nnqxps79vfpxz8ygb30zagy-non-unstable-2021-01-28 \
+  /nix/store/dsn0hjlswmqdvl68pfhy9gn4q6hjzgqb-drumgizmo-0.9.20
 ```
-XPCOMGlueLoad error for file /home/<user>/.local/share/firefoxpwa/runtime/libmozgtk.so:
-libgtk-3.so.0: cannot open shared object file: No such file or directory
-Couldn't load XPCOM.
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/flkf1xggx5iwmy1jp41jb705rlr66jyf-drumgizmo-0.9.20 \
+  /nix/store/x4jh6nhw1qhrkk0g1xs4kjhrqqrpsj4r-jamin-0.98.9-unstable-2015-01-14 \
+  /nix/store/d80ik45fq55fpjgm1p7vn04d5fiml4g7-meterbridge-0.9.3 \
+  /nix/store/nl7dh15qjkpvjzjim8r5rj1gr248p837-non-unstable-2021-01-28
 ```
-### Steps to reproduce
+---
+### `x86_64-linux`
 
-1. Make sure not to have `gtk3` on `programs.nix-ld.libraries`
-2. Install `firefoxpwa`
-3. Install some web apps
-4. Try launching it via the browser extension popup or the cli (`firefoxpwa site launch <id>`)
+  :white_check_mark: 4 packages built:
 
-### Minimal reproducer
-```nix
-programs.firefox = {
-  enable = true;
-  nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
-};
-environment.systemPackages = [ pkgs.firefoxpwa ];
-```
-### Expected behaviour
-
-It will launch without the gtk3 ld dependencies
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-$ firefoxpwa site launch <id>
-09:20:33 [INFO] Patching the profile
-09:20:33 [INFO] Profile patched!
-09:20:33 [INFO] Launching the web app
-XPCOMGlueLoad error for file /home/<user>/.local/share/firefoxpwa/runtime/libmozgtk.so:
-libgtk-3.so.0: cannot open shared object file: No such file or directory
-Couldn't load XPCOM.
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.8, NixOS, 27.05 (Axolotl), 27.05.20261209.a349d4b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.6`
- - nixpkgs: `/nix/store/agx186f1zsr1bwdq57bf1mcz1x4nr7x7-source`
-
-### Notify maintainers
-
-@camillemndn @pasqui23
+- drumgizmo
+- non
+- jamin
+- meterbridge
 
 ---
+### `aarch64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/601214
+- drumgizmo
+- jamin
+- non
+- meterbridge

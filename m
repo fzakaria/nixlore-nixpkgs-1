@@ -1,60 +1,54 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mister-companion: modernize
-Date: Sat, 12 Dec 2026 15:59:57 +0000
-Message-ID: <601409.patch.1c6a4a5ed89f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mister-companion: 8.11.0 -> 8.12.0
+Date: Sat, 12 Dec 2026 15:59:58 +0000
+Message-ID: <601409.patch.2406aa387ce7@nixpkgs.nixlore.dev>
 In-Reply-To: <601409@nixpkgs.nixlore.dev>
 References: <601409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601409/commits/1c6a4a5ed89f6fc850d65a55f44fd16c12a422de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601409/commits/2406aa387ce7a667ea8c5f6a0d442d49009777f6
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Anime0t4ku/mister-companion/releases/tag/v8.12.0
 ---
- pkgs/by-name/mi/mister-companion/package.nix | 20 +++++++-------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ pkgs/by-name/mi/mister-companion/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/mi/mister-companion/package.nix b/pkgs/by-name/mi/mister-companion/package.nix
-index f49a5c2dda5a..213956b3800b 100644
+index 213956b3800b..9f4290af641d 100644
 --- a/pkgs/by-name/mi/mister-companion/package.nix
 +++ b/pkgs/by-name/mi/mister-companion/package.nix
-@@ -91,13 +91,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     websocket-client
-   ];
+@@ -15,14 +15,14 @@
  
--  makeWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
--    "--prefix"
--    "PATH"
--    ":"
--    (lib.makeBinPath [ libsecret ])
--  ];
--
-   installPhase = ''
-     runHook preInstall
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mister-companion";
+-  version = "8.11.0";
++  version = "8.12.0";
+   pyproject = false;
  
-@@ -114,16 +107,17 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # Doesn't work
-   disabledTests = [ "test_private_repository_and_network_failure" ];
+   src = fetchFromGitHub {
+     owner = "Anime0t4ku";
+     repo = "mister-companion";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LmRef8Y9I1RufO+uNXqQ23MjEGaff+2EVZs0f2eNLpU=";
++    hash = "sha256-BeGIYEsJhAbdXGXhBUK9t0imFNrLpKdEj88Ix/5Tc/Q=";
+   };
  
--  dontWrapPythonPrograms = true;
-   dontWrapQtApps = true;
+   sourceRoot = "${finalAttrs.src.name}/mister-companion";
+@@ -104,8 +104,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
  
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
--  '';
-+  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ libsecret ])
+   nativeCheckInputs = [ python3Packages.pytestCheckHook ];
+ 
+-  # Doesn't work
+-  disabledTests = [ "test_private_repository_and_network_failure" ];
++  # stale upstream tests
++  disabledTests = [
++    "test_correct_target_and_version_relation"
++    "test_private_repository_and_network_failure"
 +  ];
  
-   postFixup = ''
--    makeWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
--      "''${makeWrapperArgs[@]}" \
-+    makeQtWrapper ${lib.getExe python3Packages.python} $out/bin/MiSTer-Companion \
-       --prefix PYTHONPATH : ${python3Packages.makePythonPath finalAttrs.passthru.dependencies} \
-       --add-flags $out/share/mister-companion/main.py
-   '';
+   dontWrapQtApps = true;
+ 

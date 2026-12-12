@@ -1,55 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama-cpu: 0.40.21 -> 0.40.22
-Date: Sat, 12 Dec 2026 04:04:12 +0000
-Message-ID: <601157.patch.ecaf61f86a4f@nixpkgs.nixlore.dev>
-In-Reply-To: <601157@nixpkgs.nixlore.dev>
-References: <601157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipework: drop
+Date: Sat, 12 Dec 2026 04:04:15 +0000
+Message-ID: <601158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601157/commits/ecaf61f86a4f518cc20e49cead14623a53312971
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601158
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The project is no longer maintained and won't work for cgroups v2:
+https://github.com/jpetazzo/pipework/commit/34f48f37c7
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index c0c410eaa885..7f7c949d4f25 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -112,12 +112,12 @@ let
-   # vendored in-tree. Pre-stage the pin (tracks upstream's
-   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
-   # instead of trying to clone over the network in the sandbox.
--  llamaCppVersion = "b12973";
-+  llamaCppVersion = "b13085";
-   llamaCppSrc = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = llamaCppVersion;
--    hash = "sha256-sgTY3x8G5wCiMdUd33k+OYpYAS4Z6Z3jnHBx0GTHZrc=";
-+    hash = "sha256-g48L4XlzRq3ONWpZj0LrO69j5eWQRiQHFCT2wgD8vTc=";
-   };
- 
-   wrapperOptions = [
-@@ -153,7 +153,7 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.40.21";
-+  version = "0.40.22";
- 
-   __structuredAttrs = true;
- 
-@@ -161,7 +161,7 @@ goBuild (finalAttrs: {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Xz5NVnrMuJIWb5iMhsDB/66d2V4rzuiRJUI7nxVaznk=";
-+    hash = "sha256-uk1kQPYOdrcMJlZAIKwBcbn8LALEKEnQIcsMtkBz3As=";
-   };
- 
-   vendorHash = "sha256-uve9hwFUf+AJC05tu8R5jii6llDGyEe3ZCxnnvede78=";
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601158
+base-commit: 2d375837c9f27c84c597315999a9a504cf395f79

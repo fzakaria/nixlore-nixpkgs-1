@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge staging-next into staging
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.e758798c8a29@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: turn into wrapper around meteorjson
+Date: Sat, 12 Dec 2026 17:42:36 +0000
+Message-ID: <600461.closed.1797097356@nixpkgs.nixlore.dev>
+In-Reply-To: <600461@nixpkgs.nixlore.dev>
+References: <600461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e758798c8a297668e37e382b07bf8aa96939c031
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212174236.u7F5bXgoYBv0BfUNGCRbJDR7DxjfM2booawGFEC751o@z>
 
-[nixlore: commit e758798c8a297668e37e382b07bf8aa96939c031 is a merge and has no patch of its own.]
+Closed without merging.

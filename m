@@ -1,15 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Split7fire" <Split7fire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] nettle: point attr to nettle 4.x
-Date: Sat, 12 Dec 2026 08:26:02 +0000
-Message-ID: <598990.c7648199383@nixpkgs.nixlore.dev>
-In-Reply-To: <598990@nixpkgs.nixlore.dev>
-References: <598990@nixpkgs.nixlore.dev>
+Subject: Re: linuxPackages.vmware: package does not generate the .ko.cer files needed for NixOS 26.11+
+Date: Sat, 12 Dec 2026 08:26:53 +0000
+Message-ID: <599366.c7648214760@nixpkgs.nixlore.dev>
+In-Reply-To: <599366@nixpkgs.nixlore.dev>
+References: <599366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990#issuecomment-7648199383
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599366#issuecomment-7648214760
+X-GitHub-Login: Split7fire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to block on that nit, so I'm merging today either way.  My reasoning is that `nettle_4` is unused now and adding later is easier than removing.
+Okay, 10 minutes with Google AI and I found a workaround:
+
+```nix
+nixpkgs.overlays = [
+    (final: prev: {
+      linuxKernel = prev.linuxKernel // {
+        packagesFor =
+          kernel:
+          (prev.linuxKernel.packagesFor kernel).extend (
+            kfinal: kprev: {
+              vmware = kprev.vmware.overrideAttrs (old: {
+                postInstall = (old.postInstall or "") + ''
+                  find "$out/lib/modules" -type f \( -name "*.ko" -o -name "*.ko.xz" -o -name "*.ko.zst" \) | while read -r mod; do
+                    base="''${mod%.xz}"
+                    base="''${base%.zst}"
+                    touch "$base.cer"
+                  done
+                '';
+              });
+            }
+          );
+      };
+    })
+  ];
+```
+
+Tested on 26.11 — VMware launches and runs fine. It'll do for now while we wait for a proper fix from the maintainers.

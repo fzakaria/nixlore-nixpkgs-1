@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] servo: install desktop entry
-Date: Sat, 12 Dec 2026 17:28:31 +0000
-Message-ID: <601434.patch.30c7cf8b0efc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] snx-rs: install desktop entry
+Date: Sat, 12 Dec 2026 17:28:32 +0000
+Message-ID: <601434.patch.740ad9f29986@nixpkgs.nixlore.dev>
 In-Reply-To: <601434@nixpkgs.nixlore.dev>
 References: <601434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434/commits/30c7cf8b0efc816d77fc2e5459ecbfcc1f284f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434/commits/740ad9f299869df6d1594e6499b065ebcfd4f797
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- pkgs/by-name/se/servo/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/sn/snx-rs/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 3b5cbddc92a5..b48abb30e0b9 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -187,6 +187,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     );
-   };
+diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
+index 4da282c3c059..4d1bb2bb4949 100644
+--- a/pkgs/by-name/sn/snx-rs/package.nix
++++ b/pkgs/by-name/sn/snx-rs/package.nix
+@@ -45,6 +45,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=platform::linux::tests::test_xfrm_check"
+   ];
  
 +  postInstall = ''
-+    install -Dm644 resources/org.servo.Servo.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/org.servo.Servo.desktop \
-+      --replace-fail "Exec=SERVO_SRC_PATH/target/release/servoshell" "Exec=servoshell"
-+    install -Dm644 resources/servo.svg -t $out/share/icons/hicolor/scalable/apps
++    install -Dm644 package/snx-rs-gui.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/snx-rs-gui.desktop \
++      --replace-fail "/usr/bin/snx-rs-gui" "snx-rs-gui"
 +  '';
 +
-   # copy resources into `$out` to be used during runtime
-   postFixup = ''
-     mkdir -p $out/resources
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];

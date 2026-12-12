@@ -9,9 +9,9 @@ X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212074744.cg-WqTqZ7-FblZNiuzTcBEY7WN4ku0xbZ2M3wRIb1O0@z>
+Message-ID: <20261212074744.R0senmVu7hvY45skVS0fZvgjPemC6-Anvu3DqlR5I8Q@z>
 
-Each variant now lives in variants/`<name>`/package.nix and is selected by name, so adding a variant no longer requires editing package.nix. Shared source fetching, license and platforms are factored out, and the primehack-specific postPatch moves into its variant.
+Each variant now lives in `variants/<name>/package.nix` and is selected by name, so adding a variant no longer requires editing package.nix. Shared source fetching, license and platforms are factored out, and the primehack-specific postPatch moves into its variant.
 
 ## Things done
 

@@ -1,15 +1,17 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CommaFeed before 7.5.0 HTML Injection via Username in Password Recovery Email
-Date: Sat, 12 Dec 2026 01:08:39 +0000
-Message-ID: <599393.closed.1797037719@nixpkgs.nixlore.dev>
-In-Reply-To: <599393@nixpkgs.nixlore.dev>
-References: <599393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humanbound: fix build on darwin when sandboxed is enabled
+Date: Sat, 12 Dec 2026 01:09:12 +0000
+Message-ID: <601115.r6309197530@nixpkgs.nixlore.dev>
+In-Reply-To: <601115@nixpkgs.nixlore.dev>
+References: <601115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599393
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601115#pullrequestreview-6309197530
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

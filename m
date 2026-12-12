@@ -1,15 +1,49 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-css-languageserver: 1.149.0 -> 1.150.0
+Subject: [PATCH 2/2] python3Packages.pyvex: build with bitstring 4
 Date: Sat, 12 Dec 2026 15:13:36 +0000
-Message-ID: <601048.c7654030080@nixpkgs.nixlore.dev>
-In-Reply-To: <601048@nixpkgs.nixlore.dev>
-References: <601048@nixpkgs.nixlore.dev>
+Message-ID: <601393.patch.e34ccf839dc3@nixpkgs.nixlore.dev>
+In-Reply-To: <601393@nixpkgs.nixlore.dev>
+References: <601393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601048#issuecomment-7654030080
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601393/commits/e34ccf839dc39f1f7ae75925cf7a91c4188557b1
+X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+pyvex uses bitstring.ConstBitStream, which was removed in bitstring 5.
+---
+ pkgs/development/python-modules/pyvex/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
+index d40fca51154e..e92c987190d4 100644
+--- a/pkgs/development/python-modules/pyvex/default.nix
++++ b/pkgs/development/python-modules/pyvex/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  bitstring,
++  bitstring_4,
+   buildPackages,
+   buildPythonPackage,
+   cffi,
+@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   dependencies = [
+-    bitstring
++    bitstring_4
+     cffi
+   ];
+ 
+@@ -70,6 +70,7 @@ buildPythonPackage (finalAttrs: {
+       lgpl21Plus
+     ];
+     maintainers = with lib.maintainers; [
++      MishowHD
+       connornelson
+       fab
+     ];

@@ -1,56 +1,45 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] script-directory: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:26:37 +0000
-Message-ID: <601313.patch.81e3d8115f61@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] surfraw: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:26:38 +0000
+Message-ID: <601313.patch.405b5fa0f394@nixpkgs.nixlore.dev>
 In-Reply-To: <601313@nixpkgs.nixlore.dev>
 References: <601313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601313/commits/81e3d8115f61896bc1e62e2343511d2fe455e73b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601313/commits/405b5fa0f394904620db09cd7cfd40eef05cc2c9
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/script-directory/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/su/surfraw/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/sc/script-directory/package.nix b/pkgs/by-name/sc/script-directory/package.nix
-index a57e15a442cf..36100678ae43 100644
---- a/pkgs/by-name/sc/script-directory/package.nix
-+++ b/pkgs/by-name/sc/script-directory/package.nix
-@@ -2,9 +2,11 @@
+diff --git a/pkgs/by-name/su/surfraw/package.nix b/pkgs/by-name/su/surfraw/package.nix
+index c9848c157ba6..f4d2e65bab03 100644
+--- a/pkgs/by-name/su/surfraw/package.nix
++++ b/pkgs/by-name/su/surfraw/package.nix
+@@ -2,6 +2,7 @@
    lib,
-   stdenvNoCC,
-   fetchFromGitHub,
+   stdenv,
+   fetchurl,
 +  bashNonInteractive,
-   installShellFiles,
-   patsh,
-   coreutils,
-+  gnused,
+   perl,
  }:
  
- stdenvNoCC.mkDerivation rec {
-@@ -18,13 +20,20 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-X5RWCJQUqDnG2umcCk5KS6HQinTJVapBHp6szEmbc4U=";
-   };
+@@ -18,8 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
+     "--disable-opensearch"
+   ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     installShellFiles
-     patsh
-   ];
+   nativeBuildInputs = [ perl ];
  
-   # needed for cross
--  buildInputs = [ coreutils ];
-+  buildInputs = [
-+    bashNonInteractive # Shebang of sd
-+    coreutils
-+    gnused
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
++  # Shebangs of surfraw and the elvi
++  buildInputs = [ bashNonInteractive ];
++
+   meta = {
+     description = "Provides a fast unix command line interface to a variety of popular WWW search engines and other artifacts of power";
+     homepage = "https://gitlab.com/surfraw/Surfraw";

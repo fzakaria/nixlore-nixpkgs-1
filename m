@@ -1,52 +1,22 @@
-From: "Mike Purvis" <mike.purvis@simberobotics.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gdcm: fix build with swig 4.5
-Date: Sat, 12 Dec 2026 04:59:41 +0000
-Message-ID: <601166.patch.fd8377f9bd74@nixpkgs.nixlore.dev>
-In-Reply-To: <601166@nixpkgs.nixlore.dev>
-References: <601166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: split dev output
+Date: Sat, 12 Dec 2026 05:00:03 +0000
+Message-ID: <568868.c7644920249@nixpkgs.nixlore.dev>
+In-Reply-To: <568868@nixpkgs.nixlore.dev>
+References: <568868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601166/commits/fd8377f9bd74c10d444a2c3369f47994a5880c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568868#issuecomment-7644920249
 X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SWIG 4.5 dropped its Python 2 compatibility macros, so the hand-written
-typemaps calling PyInt_FromLong and PyString_* no longer compile. Apply
-the pending upstream fix.
+🤖 Authored by Claude on Mike's behalf
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- pkgs/by-name/gd/gdcm/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Following up: it is the swig 4.5 bump. SWIG 4.5 removed its Python 2 compat macros (`PyInt_*`, `PyString_*`), and both packages still use them in their wrapping code. The fixes are separate from this PR:
 
-diff --git a/pkgs/by-name/gd/gdcm/package.nix b/pkgs/by-name/gd/gdcm/package.nix
-index 1c59f19ba7eb..c3b9127ae0eb 100644
---- a/pkgs/by-name/gd/gdcm/package.nix
-+++ b/pkgs/by-name/gd/gdcm/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   enableVTK ? true,
-   vtk,
-@@ -28,6 +29,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-cRMou+b+kA++ZFEKK1aX6ihfs9HH6iHU0NPbaDzrZoo=";
-   };
- 
-+  # Only the Python wrapping uses these files; keeping the patch conditional avoids rebuilding C++ gdcm
-+  patches = lib.optionals enablePython [
-+    # Fix Python bindings with SWIG >= 4.5, which dropped the Python 2 compat macros
-+    # https://github.com/malaterre/GDCM/pull/232
-+    (fetchpatch {
-+      url = "https://github.com/malaterre/GDCM/commit/5ebde0b55256142fbfe1b86f010109144ed35251.patch";
-+      hash = "sha256-O/Qtf8hhTS5cLOmDrZlhJI1XE8Edvsjr114mRHctrxQ=";
-+    })
-+  ];
-+
-   cmakeFlags = [
-     "-DGDCM_BUILD_APPLICATIONS=ON"
-     "-DGDCM_BUILD_SHARED_LIBS=ON"
+- #593451 fixes `python3Packages.itk` (already approved). It covers `ngff-zarr` and `multiscale-spatial-image`.
+- #601166 fixes `python3Packages.gdcm` with the pending upstream patch. It covers `dicom2nifti`.
+
+Between them they cover all ten failures in the review above. gdcm and dicom2nifti are built with #601166 on py313 and py314. The itk side is covered by the nixpkgs-review on #593451.

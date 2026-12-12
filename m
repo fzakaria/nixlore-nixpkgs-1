@@ -1,31 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2026-12-12
-Date: Sat, 12 Dec 2026 15:19:12 +0000
-Message-ID: <601400@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] go_1_27: 1.27.4 -> 1.27.5
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.766577bb85de@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/766577bb85de60464be05b253181cc3758933ab2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151912.cxLzZKxFtrAobHzQX-MG3nNAHIIA_Z9lFeP3UMYvb34@z>
+Message-ID: <20261212151913.AnzebjVptcIHxwqBKdhzcsSI4hpS4mqo1PCHkwWkKiQ@z>
 
-##### Helpful links
+changelog: https://go.dev/doc/devel/release#go1.27.minor
+diff: https://github.com/golang/go/compare/go1.27.4...go1.27.5
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/tested#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/597473
-
-##### Important breakages
-_nothing so far :-)_
-
+Fixes: CVE-2026-97048, CVE-2026-97050, CVE-2026-97049, CVE-2026-97044,
+CVE-2026-97047, CVE-2026-97053
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601400
-base-commit: 81819c2049ac6da5c67cbbb2ea01274b731afd1f
+ pkgs/development/compilers/go/1.27.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
+index 3e398bef7a3e..bc7321a20d67 100644
+--- a/pkgs/development/compilers/go/1.27.nix
++++ b/pkgs/development/compilers/go/1.27.nix
+@@ -8,10 +8,10 @@ let
+   mkGoDerivation = callPackage ./generic.nix { };
+ in
+ mkGoDerivation (finalAttrs: {
+-  version = "1.27.4";
++  version = "1.27.5";
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
++    hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
+   };
+   patches = [
+     # This patch is never used in tree, and very rarely out-of-tree. The one exception is in

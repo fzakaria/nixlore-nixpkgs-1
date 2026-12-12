@@ -1,47 +1,17 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] toppra: update cmake / boost::python
-Date: Fri, 11 Dec 2026 15:23:22 +0000
-Message-ID: <600851.patch.0e267c033e37@nixpkgs.nixlore.dev>
-In-Reply-To: <600851@nixpkgs.nixlore.dev>
-References: <600851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101321
+Date: Sat, 12 Dec 2026 00:38:38 +0000
+Message-ID: <600743.c7640251352@nixpkgs.nixlore.dev>
+In-Reply-To: <600743@nixpkgs.nixlore.dev>
+References: <600743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600851/commits/0e267c033e37618717dfb1bfb029e8675b55dd87
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7640251352
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/toppra/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+> Actually, it looks like the icon is not packaged. Is this an upstream issue?
 
-diff --git a/pkgs/by-name/to/toppra/package.nix b/pkgs/by-name/to/toppra/package.nix
-index 77a40669c4e3..8816bef882e1 100644
---- a/pkgs/by-name/to/toppra/package.nix
-+++ b/pkgs/by-name/to/toppra/package.nix
-@@ -35,9 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
-   # /build/source/toppra/toppra/cpp/toppra_int.cpython-313-x86_64-linux-gnu.so:
-   # No such file or directory
-   postPatch = ''
--    substituteInPlace bindings/CMakeLists.txt --replace-fail \
--      "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
--      "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
-+    substituteInPlace bindings/CMakeLists.txt \
-+      --replace-fail \
-+        "python$""{PYTHON_VERSION}" \
-+        "python" \
-+      --replace-fail \
-+        "LIBRARY_OUTPUT_DIRECTORY $""{TOPPRA_PYTHON_SOURCE_DIR}" \
-+        "LIBRARY_OUTPUT_DIRECTORY $""{CMAKE_CURRENT_BINARY_DIR}"
-   '';
- 
-   nativeBuildInputs = [
-@@ -67,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-     (lib.cmakeBool "OPT_MSGPACK" true)
-     (lib.cmakeBool "PYTHON_BINDINGS" true)
-+    (lib.cmakeFeature "CMAKE_POLICY_DEFAULT_CMP0167" "NEW") # dont use FindBoost.cmake
-     (lib.cmakeFeature "PYTHON_VERSION" (lib.versions.majorMinor python3Packages.python.version))
-   ];
- 
+Newer builds for some reason don't ship it

@@ -1,26 +1,26 @@
 From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bzip3, cutemaze, gpx-viewer, recoverjpeg and 6 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 06:03:21 +0000
-Message-ID: <600997.c7645948019@nixpkgs.nixlore.dev>
-In-Reply-To: <600997@nixpkgs.nixlore.dev>
-References: <600997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] cheese, clapper, folio, gapless and 7 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 06:03:55 +0000
+Message-ID: <600996.c7645957536@nixpkgs.nixlore.dev>
+In-Reply-To: <600996@nixpkgs.nixlore.dev>
+References: <600996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997#issuecomment-7645948019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600996#issuecomment-7645957536
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a61d6cb`](https://github.com/Defelo/nixpkgs-review-gha/commit/a61d6cbe01eeb54effe6af7ac3a38d3cc577d205))
 
-Command: `nixpkgs-review pr 600997`
-Commit: [`f83bb1f7bd0d3b5aabaf34492841a51f01441237`](https://github.com/NixOS/nixpkgs/commit/f83bb1f7bd0d3b5aabaf34492841a51f01441237) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f83bb1f7bd0d3b5aabaf34492841a51f01441237..pull/600997/head))
-Merge: [`0f4215365b155f6b2938e6365d3de99cac274106`](https://github.com/NixOS/nixpkgs/commit/0f4215365b155f6b2938e6365d3de99cac274106)
+Command: `nixpkgs-review pr 600996`
+Commit: [`2f5acd079a6e10db5e61d357eba9d92f36b4460d`](https://github.com/NixOS/nixpkgs/commit/2f5acd079a6e10db5e61d357eba9d92f36b4460d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f5acd079a6e10db5e61d357eba9d92f36b4460d..pull/600996/head))
+Merge: [`8d214dffdd3063038e7e932a25d30d23185fdbef`](https://github.com/NixOS/nixpkgs/commit/8d214dffdd3063038e7e932a25d30d23185fdbef)
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48872174351/attempts/1
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/48871948114/attempts/1
 
 Download packages from cache:
 
@@ -32,22 +32,19 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/9ayi0iw98mg83r174q70z7b3j4kkn04a-ouch-0.8.3 \
-  /nix/store/0ba7bvj84c9wsj7k0vj1p2k83gf035va-texworks-0.6.11 \
-  /nix/store/q4wgdmmni38dkql8i4q7lirhdz2y43j6-spectre-meltdown-checker-26.36.0913490 \
-  /nix/store/2m2m9jh2dcxl2kx35liayb8ah6sxfsbk-sc-im-0.8.5 \
-  /nix/store/jr16iwl7q1gf5915fyikv983bwbccc3l-bzip3-1.5.5-dev \
-  /nix/store/5nahbfy89wgcy2adlia3jwn0lnqcp3l7-recoverjpeg-2.6.3 \
-  /nix/store/y8qfq04iz8w9hnc20qd3qs50rakanxsn-gpx-viewer-0.5.0 \
-  /nix/store/p6fk493n2lcy7r5vvl6s37mn5s7963d2-ugrep-7.8.5 \
-  /nix/store/ahc7gnk1rrafh29sj8aqkhhf0cbisisn-shocco-1.0 \
-  /nix/store/r3v1jws01ajgygqwsbnna0l9n6m6niyg-ttwatch-2020-06-24 \
-  /nix/store/z1v4ycv4iarh1s1d5m1058vprq2xm5ql-bzip3-1.5.5 \
-  /nix/store/l29f7mbmxs697bwyhzrcsmapi38df9km-roundup-0.0.6 \
-  /nix/store/pd0cl1riydq0bkd8ig50blrn6jl51g7q-ytfzf-2.6.2 \
-  /nix/store/h70dvvshbjsga044x9hijpqrjdzxw8x0-ouch-0.8.3 \
-  /nix/store/kd9mqyjdk6jpnasaimrqq32bsr5ljs30-bzip3-1.5.5-bin \
-  /nix/store/amfjiw00xxwp70dvxinnyg6i31xljwqq-cutemaze-1.3.7
+  /nix/store/1m987a2xpdvxmhjix64maf2j5l1i1iwd-clapper-0.10.0 \
+  /nix/store/0r0is6wy2pkwjp99iwksyw1zb9vvfq55-folio-26.01 \
+  /nix/store/r7svzs4i9x1zl1iagykwmaaq589a1dvp-unixbench-6.0.1 \
+  /nix/store/qidlc44qk5lhmkrbc6kqd1brgj663064-notify-client-0.1.5 \
+  /nix/store/vpr9jvnihj5m62nk6wsbsj2ilpsixfn4-pdf4qt-1.5.2.0 \
+  /nix/store/z7s04j101wvnraj2nl1k3fjxqbnry4b7-cheese-44.1-man \
+  /nix/store/hcfhgy7dp7bci7qp2yl7hlsnnp50dk6v-cheese-44.1 \
+  /nix/store/7j8hh1v7fwycdcwifhjbbxhi6gy42h1c-pinit-2.2.0 \
+  /nix/store/fsqdvsarzpylqryfchzphl55b0789w3n-plan9port-wayland-0-unstable-2025-11-26 \
+  /nix/store/i6frzy84kl8ipq22y6887i0fxnmpyflb-gweled-1.0-beta1 \
+  /nix/store/c9gf2ihqz3sffncziql5ws3z03r8lby7-quick-lookup-2.1.2 \
+  /nix/store/401zm3pz3bjhgjjm9w8i1ixncnf24hqc-cheese-44.1-devdoc \
+  /nix/store/czgcryb6zh0svdszgw67may9c81090xz-gapless-4.6.2
 ```
 - `aarch64-linux`
 ```shell
@@ -57,22 +54,19 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/lqds56w2svwy1dgs24dj3sy7hikxz1m8-texworks-0.6.11 \
-  /nix/store/4sqhxv4vm0p8hbc4n247rck869n8ac1y-ytfzf-2.6.2 \
-  /nix/store/ypkyrr83csllabvnb5jfdkg3mx21zpij-ttwatch-2020-06-24 \
-  /nix/store/hmvy3692w95lv1f81nmb4l1fh1691r0n-bzip3-1.5.5-dev \
-  /nix/store/qrshghy7l48bd1cpmzlqrb0dqh8r5fqd-recoverjpeg-2.6.3 \
-  /nix/store/qmf76jw6ypr3gc3vcd86xc4c9j5bmk40-roundup-0.0.6 \
-  /nix/store/6dwm9jp2v8na9kjq8jbrsrm21157drda-ugrep-7.8.5 \
-  /nix/store/pkrbif1zdx9b7d6j8ic7bhjnv9k1fafb-gpx-viewer-0.5.0 \
-  /nix/store/a8jqdcvgny4b3zmpx2wzkjcbdq43im5y-shocco-1.0 \
-  /nix/store/yrz1s8s2kyjww66yq500jbscy6iiygiq-spectre-meltdown-checker-26.36.0913490 \
-  /nix/store/65n05hcgvy2jm93khs853ci8d1v6a1cm-ouch-0.8.3 \
-  /nix/store/b269cdf5c447r3n6c85dvq1yx48xg0qz-cutemaze-1.3.7 \
-  /nix/store/vq3h8az0cykg0mb4sq8fsfbjn5gd5dgl-bzip3-1.5.5-bin \
-  /nix/store/hk41z47mbpr9y367sw4hn97g4s6pgh2z-bzip3-1.5.5 \
-  /nix/store/bqcq49k1qr0cfnqp6xhb87yrisjlk386-ouch-0.8.3 \
-  /nix/store/rqvr4b0z052gl5plfk2pf0pan4h9w2z0-sc-im-0.8.5
+  /nix/store/7f63h6acb8ihy5xq2rdvw4xd8k6ps4mj-cheese-44.1 \
+  /nix/store/34wviahb2zli1cnywcwj0dnwc9bfxslk-pdf4qt-1.5.2.0 \
+  /nix/store/k60fgl5pvf50xfa5hb44mvajfdn8h8yr-folio-26.01 \
+  /nix/store/shnih5ccv3gh3wgjl5crjbvdkb9dy1ly-pinit-2.2.0 \
+  /nix/store/23ryc64k265wgb41xclc4qrxwhv8ag1c-quick-lookup-2.1.2 \
+  /nix/store/wf3p04bi5vmfm68s3jlfs6dxxginjn7p-gweled-1.0-beta1 \
+  /nix/store/aw7v2cj8dcsws9wapwqdfxza6cig4fmh-plan9port-wayland-0-unstable-2025-11-26 \
+  /nix/store/jf17w10aj16l437ci70gkg82zmh6b9hr-notify-client-0.1.5 \
+  /nix/store/8imm0rfcbh2k3wcakvx59h1znwvq5rhv-unixbench-6.0.1 \
+  /nix/store/163pmm2sn5lcz66akbhjf17ji1irb2sp-cheese-44.1-devdoc \
+  /nix/store/wycmfizs3rkkwr6p99mmi12ifsl4lbq9-clapper-0.10.0 \
+  /nix/store/z59qxjbjk6py96rcn1rhxrr0jrwcaav3-gapless-4.6.2 \
+  /nix/store/hjc05gbryk8j096pgjnib4ar2m2j4gpj-cheese-44.1-man
 ```
 - `aarch64-darwin`
 ```shell
@@ -82,71 +76,47 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
   ' \
-  /nix/store/w3ab4pkyjxqz1hzj2ypl4dq696x8xdyj-shocco-1.0 \
-  /nix/store/zpmxibcgsxknqa8d42ab2w1g184r0bq3-ugrep-7.8.5 \
-  /nix/store/pwb82pyqa0clkix0939bvjicbbf3nnwz-bzip3-1.5.5 \
-  /nix/store/hp8682s3nlv8qsd26lv9qcn7c2qxv0gs-bzip3-1.5.5-dev \
-  /nix/store/lxbqnf9a7wjig2wmla7z7nrbnyv89c5f-ytfzf-2.6.2 \
-  /nix/store/wr9lsp7rrg836khbaqs5q881pfic58i7-bzip3-1.5.5-bin \
-  /nix/store/l73gndxvkhc1y2wrfjkm43f7j36f3vrd-roundup-0.0.6 \
-  /nix/store/mxlmg0padsgnl5n489r1c9n86j5j7yn8-ouch-0.8.3 \
-  /nix/store/gpqyap1ip3hsq3pjaw1zz6wacxfihlgs-cutemaze-1.3.7 \
-  /nix/store/vrc52rqskawfidm5c429zs1nav26y8i7-ouch-0.8.3
+  /nix/store/vaa759mmgpa42816m5bl5mhy38mdhhxh-folio-26.01 \
+  /nix/store/59vlzhski2ryskkh0740978hz28fz02s-unixbench-6.0.1
 ```
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 11 packages built:
 
-- bzip3
-- ouch
-- ouch-rar
-- recoverjpeg
-- roundup
-- sc-im
-- shocco
-- spectre-meltdown-checker
-- gpx-viewer
-- ttwatch
-- ugrep
-- cutemaze
-- texworks
-- ytfzf
+- folio
+- gapless
+- gweled
+- notify-client
+- pdf4qt
+- pinit
+- plan9port-wayland
+- cheese
+- quick-lookup
+- unixbench
+- clapper
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 11 packages built:
 
-- bzip3
-- ouch
-- ouch-rar
-- recoverjpeg
-- roundup
-- sc-im
-- shocco
-- spectre-meltdown-checker
-- gpx-viewer
-- ttwatch
-- ugrep
-- texworks
-- cutemaze
-- ytfzf
+- folio
+- gapless
+- gweled
+- notify-client
+- pdf4qt
+- pinit
+- plan9port-wayland
+- cheese
+- unixbench
+- quick-lookup
+- clapper
 
 ---
 ### `aarch64-darwin` (sandbox = true)
 
-  :x: 1 package failed to build:
+  :white_check_mark: 2 packages built:
 
-- sc-im
-
-  :white_check_mark: 8 packages built:
-
-- bzip3
-- cutemaze
-- ouch
-- ouch-rar
-- roundup
-- shocco
-- ugrep
-- ytfzf
+- folio
+- unixbench

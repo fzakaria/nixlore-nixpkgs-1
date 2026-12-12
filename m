@@ -1,35 +1,30 @@
 From: "sorki" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] nsd: add protobufc to nativeBuildInputs
-Date: Sat, 12 Dec 2026 01:15:42 +0000
-Message-ID: <601119.patch.7040eeaa7b9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] nsd: enable strictDeps
+Date: Sat, 12 Dec 2026 01:15:43 +0000
+Message-ID: <601119.patch.5eea8c34b7f8@nixpkgs.nixlore.dev>
 In-Reply-To: <601119@nixpkgs.nixlore.dev>
 References: <601119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601119/commits/7040eeaa7b9dc1cb82c2f4cb796fecfd67d27de1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601119/commits/5eea8c34b7f896c754fbad44644b6dd3dd1acf4c
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-without this cross compiled build on `armv7l` fails to pick it up.
 ---
- pkgs/by-name/ns/nsd/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ns/nsd/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ns/nsd/package.nix b/pkgs/by-name/ns/nsd/package.nix
-index 2486c61e50fa..9280191296e6 100644
+index 9280191296e6..321c5c3110f9 100644
 --- a/pkgs/by-name/ns/nsd/package.nix
 +++ b/pkgs/by-name/ns/nsd/package.nix
-@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     removeReferencesTo
-   ]
--  ++ lib.optionals withDnstap [ protobuf ];
-+  ++ lib.optionals withDnstap [
-+    protobuf
-+    protobufc
-+  ];
+@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
+     protobufc
+   ];
  
-   buildInputs = [
-     libevent
++  strictDeps = true;
+   enableParallelBuilding = true;
+ 
+   # Prevent the install script from copying nsd.conf.sample into /etc/nsd.

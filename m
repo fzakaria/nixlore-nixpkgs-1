@@ -1,19 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xmltodict: 1.0.5 -> 1.1.1
-Date: Sat, 12 Dec 2026 00:59:31 +0000
-Message-ID: <601116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyotp: 2.12.4 -> 2.12.5
+Date: Sat, 12 Dec 2026 03:02:34 +0000
+Message-ID: <601145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601145
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212005931.6WhOYAQFcfS1MeuYZQDpcMpl2Ic2mNCFl2bICHx0LHo@z>
+Message-ID: <20261212030234.FAuvTLHw-wAloyKHU84-f-m3yaeuFxVDSSYuhQyaPDs@z>
 
-Diff: https://github.com/martinblech/xmltodict/compare/v1.0.5...v1.1.1
+Diff: https://github.com/pyauth/pyotp/compare/v2.12.4...v2.12.5
 
-Changelog: https://github.com/martinblech/xmltodict/blob/v1.1.1/CHANGELOG.md
+Changelog: https://github.com/pyauth/pyotp/blob/v2.12.5/Changes.rst
 
 ## Things done
 
@@ -50,5 +50,5 @@ Changelog: https://github.com/martinblech/xmltodict/blob/v1.1.1/CHANGELOG.md
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601116
+GitHub: https://github.com/NixOS/nixpkgs/pull/601145
 base-commit: a4109c5b7b36f1caa02087b755947a9f32e72dd2

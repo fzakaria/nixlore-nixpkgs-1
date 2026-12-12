@@ -1,17 +1,27 @@
-From: "patrikzudel" <patrikzudel@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hardware acceleration for Chromium fails while Vulkan and VA-API are available
-Date: Sat, 12 Dec 2026 16:26:53 +0000
-Message-ID: <299773.c7655544753@nixpkgs.nixlore.dev>
-In-Reply-To: <299773@nixpkgs.nixlore.dev>
-References: <299773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kore: 4.2.3 -> 4.3.0
+Date: Sat, 12 Dec 2026 16:29:19 +0000
+Message-ID: <597494.rc4899438642@nixpkgs.nixlore.dev>
+In-Reply-To: <597494.rc4898287008@nixpkgs.nixlore.dev>
+References: <597494@nixpkgs.nixlore.dev> <597494.rc4898287008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299773#issuecomment-7655544753
-X-GitHub-Login: patrikzudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597494#discussion_r4899438642
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@patrikzudel](https://github.com/patrikzudel) please update your `chromium`. Your version is 8 weeks old now and 4 major versions behind.
+> diff --git a/pkgs/by-name/ko/kore/package.nix b/pkgs/by-name/ko/kore/package.nix
+> @@ -11,26 +10,13 @@
+> [...]
+> +  version = "4.3.0";
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "jorisvink";
+> -    repo = "kore";
+> -    rev = finalAttrs.version;
+> -    sha256 = "sha256-p0M2P02xwww5EnT28VnEtj5b+/jkPW3YkJMuK79vp4k=";
+> +  src = fetchurl {
 
-Thank you for the reminder, unfortunately WebGPU still reports as disabled on https://webgpureport.org/ even after updating to `159.0.8154.58` without the overlay.
+And pushed. I'll revert this patch back to use GitHub

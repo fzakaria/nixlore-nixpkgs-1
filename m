@@ -1,30 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.consul: 1.7.1 -> 1.9.0
-Date: Fri, 20 Nov 2026 16:17:28 +0000
-Message-ID: <581789.rc4644826860@nixpkgs.nixlore.dev>
-In-Reply-To: <581789.patch.2432ad564117@nixpkgs.nixlore.dev>
-References: <581789@nixpkgs.nixlore.dev> <581789.patch.2432ad564117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bign-handheld-thumbnailer: 1.2.1 -> 2.0.0, modernize
+Date: Sat, 12 Dec 2026 16:23:48 +0000
+Message-ID: <601415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581789#discussion_r4644826860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601415
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261120161728.OtVdokMwB2aZLFk_8JtGx9dMr_XhfDQ7IFc2w7V--5w@z>
+Message-ID: <20261212162348.wqwN9vCBuxGCJf1tnPUUPnLTBNTbqgh1ROiU7kjVtOU@z>
 
-> diff --git a/pkgs/development/python-modules/consul/default.nix b/pkgs/development/python-modules/consul/default.nix
-> @@ -111,6 +103,43 @@ buildPythonPackage rec {
-> [...]
-> +    "test_acl_token_expiration_ttl"
-> +    "test_acl_bootstrap_already_done"
-> +    "test_acl_login_unknown_auth_method"
-> +    "test_acl_logout_invalid_token"
-> +    "test_acl_role_crud"
-> +    "test_acl_role_permission_denied"
-> +    "test_acl_auth_method_crud"
-> +    "test_acl_binding_rule_crud"
+Supersedes #597340
 
-At this point we might as well ignore some files like https://github.com/criteo/py-consul/blob/60c331bbaaadc53e5f7a9e733487bec887db8470/tests/api/test_acl.py#L340
+https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v2.0.0
+https://github.com/MateusRodCosta/bign-handheld-thumbnailer/compare/v1.2.1...v2.0.0
 
-Are tests mostly failing clustered in files? If so please ignore those files.
+- Bump to latest
+- Modernize
+
+https://github.com/user-attachments/assets/60adfd20-0b8d-4336-8ab3-749f84028a00
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601415
+base-commit: a4f4bf08ada5eedda2c70427bafc2a9d48b49764

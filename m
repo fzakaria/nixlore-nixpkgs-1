@@ -1,15 +1,28 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "yueyinqiu" <yueyinqiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelf: 0.15.2 -> 0.15.5
-Date: Fri, 30 Oct 2026 05:02:20 +0000
-Message-ID: <298594.closed.1793336540@nixpkgs.nixlore.dev>
-In-Reply-To: <298594@nixpkgs.nixlore.dev>
-References: <298594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub: init at 2.3.1
+Date: Sat, 12 Dec 2026 09:42:50 +0000
+Message-ID: <601219.rc4897967501@nixpkgs.nixlore.dev>
+In-Reply-To: <601219.patch.2d46b5af7a8e@nixpkgs.nixlore.dev>
+References: <601219@nixpkgs.nixlore.dev> <601219.patch.2d46b5af7a8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298594
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601219#discussion_r4897967501
+X-GitHub-Login: yueyinqiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212094250.9SDrH4i9aZzNoXQLo95rVQ30nYNqOP4RNftky1oXf8g@z>
 
-Closed without merging.
+> diff --git a/pkgs/by-name/su/sub/package.nix b/pkgs/by-name/su/sub/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "juanibiapina";
+> +    repo = "sub";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-iE8b912YGlJ3ibezxScrc9T0up7jVjECPWtbr0edIuo=";
+> +  };
+> +
+> +  cargoHash = "sha256-xssWBuVJceVzP60cg2ONtJ8Q4QQI5RRu+DHf2LCkNAE=";
+
+I went with `cargoHash` here, but actually I'm wondering: would `cargoLock.lockFile = "${finalAttrs.src}/Cargo.lock"` be acceptable instead? Upstream ships a `Cargo.lock`, so pointing at it directly feels more natural to me. However, I couldn't find precedent for this form.

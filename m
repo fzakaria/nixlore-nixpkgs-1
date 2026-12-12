@@ -1,83 +1,38 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "vv01f" <vv01f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk8: build from source
-Date: Sat, 12 Dec 2026 14:56:32 +0000
-Message-ID: <601386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cozy: fix album artwork sizing
+Date: Sat, 12 Dec 2026 15:00:27 +0000
+Message-ID: <601389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601386
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601389
+X-GitHub-Login: vv01f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212145632.yRz60KTdoYtEEpZs05DyBA3EgNITRFTnSe8oQghdN0Q@z>
+Message-ID: <20261212150027.DeUCg7lLgWXXPJFCZyi7oLevPO99dTerBjdtj7FEF-c@z>
 
-Bootstraps OpenJDK 8. Based on the [Guix bootstrap of the JDK](https://codeberg.org/guix/guix/src/commit/fccd7554669ed49178948c75b9e5bbdc8d7265ad/gnu/packages/java-bootstrap.scm). There are many reasons as to why this could be needed. Refer to #314873.
+## cozy: fix album artwork sizing
 
-Many things must be checked. I will edit this comment on every update. Reviews are appreciated.
+Backport of the fix for a minor but annoying bug as in upstream PR [geigi/cozy#1050](https://github.com/geigi/cozy/pull/1050) to the currently packaged Cozy version (1.3.0).
 
-## Current state
+The original upstream change targets a newer source layout. This patch adapts the fix to the older Python implementation in `cozy/ui/widgets/album_element.py` as shown in [issue 1058](https://github.com/geigi/cozy/issues/1058).
 
-On `x86_64-linux`:
+### Testing
 
-- Jikes builds and runs
-- Classpath builds
-- JamVM builds
-- Icedtea builds
-- JDK8 builds and runs
-  ```sh
-  ./result/bin/javac -version
-  javac 1.8.0_514
-  ```
-- The current JDKs are untouched at the time of writing, and the build is not exposed to the package list (so OfBorg doesn't need to evaluate every package that will be rebuilt until we deem the PR good enough).
-- `jikes`, `classpath`, `jamvm` and `icedtea` are built against their latest version, so they could be exposed to the packages list.
-
-Build with `nix-build -- -A javaPackages.compiler.openjdk-source-bootstrap.openjdk8`.
-
-## Question marks
-
-If you have time, I require your advice and help on these points:
-
-- [ ] Eclipse mirror: `https://archive.eclipse.org/` might need an entry in `mirrors.nix`
-- [ ] Multi-stage: I have set up multiple scopes using `lib.makeScope`, but they're not very useful ATM. I have no idea on how to organize it.
-- [ ] File organization: does it make sense?
-- [ ] Deprecated software/sources: Multiple software packages used during this bootstrap are EOL, require patches, or compilation with `-Werror`. I have no solution. This is also what's done in Guix.
-- [ ] Package names: I named the packages after their respective software. Should they have a `-bootstrap` suffix?
-- [ ] The stupid hack at line 55 of `icedtea-7.nix`
-- [ ] Maintainers: Wrote `maintainers = [];` in pretty much every package
-- [ ] Licenses: double-checking doesn't hurt
-- [ ] Platforms: all builds on `x86_64-linux`, but we need the `meta.platforms` entries to make sense.
-- [ ] Commits: how should they be separated? One big commit?
-- [ ] Should this be marked as a major package update to be included in the NixOS release notes?
-
-## Links
-
-- The [Bootstrappable article](https://www.bootstrappable.org/projects/java.html) on the JDK
-- The [Guix JDK bootstrap](https://codeberg.org/guix/guix/src/commit/fccd7554669ed49178948c75b9e5bbdc8d7265ad/gnu/packages/java-bootstrap.scm)
-- #313216
-- Closes #314873
-- Partly closes #353512
-
-CC @bendlas who started a [similar bootstrap](https://github.com/bendlas/nixpkgs/blob/main/pkgs/development/compilers/openjdk/bootstrap-libre/default.nix) in 2024 If I'm not mistaken.
+- [x] Built the package successfully.
+- [x] Tested the application locally.
+- [ ] Tested on additional platforms.
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 
 [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
 [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
@@ -94,5 +49,5 @@ CC @bendlas who started a [similar bootstrap](https://github.com/bendlas/nixpkgs
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601386
-base-commit: df5bb79a425354ade4e9d07d943d96152ee7a460
+GitHub: https://github.com/NixOS/nixpkgs/pull/601389
+base-commit: 32e5dff1f1177321ecb48a51f881ff871328b4d6

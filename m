@@ -1,41 +1,33 @@
-From: =?utf-8?q?Mathias_R=C3=BCdiger?= <ruediger@blueboot.org>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripasso-cursive: fix build by using vendored libgit2
-Date: Sat, 12 Dec 2026 17:39:58 +0000
-Message-ID: <601439.patch.6aedd1ac7a5d@nixpkgs.nixlore.dev>
-In-Reply-To: <601439@nixpkgs.nixlore.dev>
-References: <601439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-surgeon: init at 0.1.17
+Date: Sat, 12 Dec 2026 17:21:28 +0000
+Message-ID: <528046.rc4899656545@nixpkgs.nixlore.dev>
+In-Reply-To: <528046.patch.6d0d97dd3c89@nixpkgs.nixlore.dev>
+References: <528046@nixpkgs.nixlore.dev> <528046.patch.6d0d97dd3c89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601439/commits/6aedd1ac7a5d2b6a3d86b538d24130443957a94f
-X-GitHub-Login: mruediger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046#discussion_r4899656545
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cargoSetupHook now sets LIBGIT2_NO_VENDOR=1 (#537108), but
-ripasso-cursive's libgit2-sys 0.17.0+1.8.1 only accepts libgit2 1.8.x
-while pkgs.libgit2 is 1.9. Re-export LIBGIT2_NO_VENDOR=0 so the
-bundled libgit2 is used again, as it did before #537108.
+> diff --git a/pkgs/by-name/gi/git-surgeon/package.nix b/pkgs/by-name/gi/git-surgeon/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    ]))
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +
+> +  postInstallCheck = ''
+> +    # The tests assume Git initializes repositories with a main branch.
+> +    export GIT_CONFIG_GLOBAL=$(mktemp)
 
-Assisted-by: Claude Code (Sonnet 5)
----
- pkgs/by-name/ri/ripasso-cursive/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Nit; not blocking, and with my apologies for not spotting this first time around: this construction means that if `mktemp` fails, it won't be immediately spotted, and instead we'll get some confusing errors later. This is [ShellCheck SC2155](https://www.shellcheck.net/wiki/SC2155).
 
-diff --git a/pkgs/by-name/ri/ripasso-cursive/package.nix b/pkgs/by-name/ri/ripasso-cursive/package.nix
-index fb5e4b50300b..688486fb721d 100644
---- a/pkgs/by-name/ri/ripasso-cursive/package.nix
-+++ b/pkgs/by-name/ri/ripasso-cursive/package.nix
-@@ -39,6 +39,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "-p ripasso-cursive" ];
- 
-+  # libgit2-sys 0.17.0+1.8.1 requires libgit2 1.8.x, older than pkgs.libgit2 (1.9),
-+  # so override cargoSetupHook's LIBGIT2_NO_VENDOR=1 and use the vendored copy.
-+  preBuild = ''
-+    export LIBGIT2_NO_VENDOR=0
-+  '';
-+
-   nativeBuildInputs = [
-     gpgme
-     installShellFiles
+
+```suggestion
+    GIT_CONFIG_GLOBAL=$(mktemp)
+    export GIT_CONFIG_GLOBAL
+```

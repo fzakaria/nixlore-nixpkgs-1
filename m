@@ -1,23 +1,18 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchtorrent: add nix-prefetch-torrent; nix-prefetch-script: add nix-prefetch-torrent
-Date: Sat, 12 Dec 2026 17:56:09 +0000
-Message-ID: <601444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.arcam-fmj: 3.1.2 -> 3.2.0
+Date: Sat, 12 Dec 2026 18:29:08 +0000
+Message-ID: <601455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601455
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212175609.UL2ibsZg0s56zZebDULW6_o7G6kYOkzQ-ziFyUnQFv0@z>
 
-Stdout was able to be piped to `jq`. I would post console outputs, but I didn’t want to download Linux ISO so I choose something smaller.
+Diff: https://github.com/elupus/arcam_fmj/compare/3.1.2...3.2.0
 
-Primary motivator is in the wake of potential legislation like the U.S.’s TRACE Act, I think we should start considering decentralized fetching more than we have been such that we aren’t forced to dox ourselves by using US-based platforms. \*looks around this Git forge\* Secondary motivator will be adding this as a fetcher type to Nixtamal, `pkgs.nixtamal`.
-
-For context I made the [nix-prefetch-darcs](https://github.com/NixOS/nixpkgs/pull/439865) & [nix-prefetch-pijul](https://github.com/NixOS/nixpkgs/pull/405600) scripts (+ improvements to both since) & borrows heavily from those scripts.
-
-What’s missing is that you can do like postFetch scripting & such; I didn’t want to think about that for this merge request.
+Changelog: https://github.com/elupus/arcam_fmj/releases/tag/3.2.0
 
 ## Things done
 
@@ -28,7 +23,7 @@ What’s missing is that you can do like postFetch scripting & such; I didn’t 
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -53,10 +48,6 @@ What’s missing is that you can do like postFetch scripting & such; I didn’t 
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601444
-base-commit: 194be9793aace1a698f219b916ff90af21a83be1
+GitHub: https://github.com/NixOS/nixpkgs/pull/601455
+base-commit: 378ba83b9a95627a77967e3a9243a31c72bf3563

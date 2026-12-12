@@ -1,35 +1,24 @@
-From: "AiroPi" <47398145+AiroPi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] whatsapp-for-mac: add airopi to maintainers
-Date: Sat, 12 Dec 2026 18:59:10 +0000
-Message-ID: <601473.patch.546eb7e2b233@nixpkgs.nixlore.dev>
-In-Reply-To: <601473@nixpkgs.nixlore.dev>
-References: <601473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] whatsapp-for-mac: add airopi to maintainers
+Date: Sat, 12 Dec 2026 18:59:16 +0000
+Message-ID: <601474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601473/commits/546eb7e2b2336221de87bffc864f65012a5fd793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601474
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8c4f78bd6be3b8048a0a4db375c723ddd77f932)
----
- pkgs/by-name/wh/whatsapp-for-mac/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.11`, triggered by a label in #597421.
 
-diff --git a/pkgs/by-name/wh/whatsapp-for-mac/package.nix b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-index afb42a53d69e..f1a586e276e7 100644
---- a/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-+++ b/pkgs/by-name/wh/whatsapp-for-mac/package.nix
-@@ -51,7 +51,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Native desktop client for WhatsApp";
-     homepage = "https://www.whatsapp.com/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ iivusly ];
-+    maintainers = with lib.maintainers; [
-+      iivusly
-+      airopi
-+    ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601474
+base-commit: 08d8c768827ad80b22c2537801a5b9f5635b6f65

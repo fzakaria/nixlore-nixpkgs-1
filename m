@@ -1,27 +1,27 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] libpagemaker: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:20:29 +0000
-Message-ID: <601308.patch.b421415f1c67@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] libqxp: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:20:30 +0000
+Message-ID: <601308.patch.dc8fc5724a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <601308@nixpkgs.nixlore.dev>
 References: <601308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601308/commits/b421415f1c67cc754c2f1ff38af457711225067c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601308/commits/dc8fc5724a5c3025b2078be733e9aef875c2dfa8
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpagemaker/package.nix | 9 +++++++--
+ pkgs/by-name/li/libqxp/package.nix | 9 +++++++--
  1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpagemaker/package.nix b/pkgs/by-name/li/libpagemaker/package.nix
-index e3956f37868d..6bc26d64eb99 100644
---- a/pkgs/by-name/li/libpagemaker/package.nix
-+++ b/pkgs/by-name/li/libpagemaker/package.nix
-@@ -17,11 +17,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-fAtCNbP0fI2LxTOPPh5zbdF50wWhsrfSoNFPVU9tBas=";
+diff --git a/pkgs/by-name/li/libqxp/package.nix b/pkgs/by-name/li/libqxp/package.nix
+index dc6c5a49c43e..4f96563853de 100644
+--- a/pkgs/by-name/li/libqxp/package.nix
++++ b/pkgs/by-name/li/libqxp/package.nix
+@@ -18,12 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-cdf9URJUXANhTIbpmeBycaicmNb6YS4sOZc2u1lshUc=";
    };
  
 -  nativeBuildInputs = [ pkg-config ];
@@ -29,13 +29,14 @@ index e3956f37868d..6bc26d64eb99 100644
 +  __structuredAttrs = true;
 +
 +  nativeBuildInputs = [
-+    doxygen
 +    pkg-config
++    doxygen
 +  ];
  
    buildInputs = [
      boost
+     cppunit
 -    doxygen
+     icu
      librevenge
    ];
- 

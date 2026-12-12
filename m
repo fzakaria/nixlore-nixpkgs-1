@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.timescaledb-apache: 2.32.2 -> 2.32.3
-Date: Sat, 12 Dec 2026 09:14:41 +0000
-Message-ID: <601212.patch.24ec9da316e0@nixpkgs.nixlore.dev>
-In-Reply-To: <601212@nixpkgs.nixlore.dev>
-References: <601212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiri: init at 0.2.1
+Date: Sat, 12 Dec 2026 09:14:54 +0000
+Message-ID: <589012.c7648973416@nixpkgs.nixlore.dev>
+In-Reply-To: <589012@nixpkgs.nixlore.dev>
+References: <589012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601212/commits/24ec9da316e0b8a706353102ef78ee27349658cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/589012#issuecomment-7648973416
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hi [@imcvampire](https://github.com/imcvampire), I maintain Kiri upstream. Thanks for packaging it, and for the update script and the care taken with the signed macOS bundle.
+> 
+> Are you still working on this? The latest release is now [0.3.2](https://github.com/libracoder/kiri/releases/tag/v0.3.2), so it would be good to init at that. I'm happy to help with the bump and test the build, or to be added as a co-maintainer so updates don't rest on one person.
+> 
+> Reviewers: this is ready for a look whenever someone has time.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index ad2e083d7c49..d1f9b2d7545c 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,13 +13,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.32.2";
-+  version = "2.32.3";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
-     tag = finalAttrs.version;
--    hash = "sha256-C5qNfrIGlGiN3AMjBbuVfrGrOI/DQZaN+fTAVWoqfh4=";
-+    hash = "sha256-RyRm9XcV21fuY5+CaEm9G6i6i9HQuY/BTtGHU1BMLx4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Thank you for your message. I will update it to the latest version. I'm also very happy to add you as a maintainer!

@@ -1,19 +1,50 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.grain: skip failing test
-Date: Sat, 12 Dec 2026 11:43:34 +0000
-Message-ID: <600757.c7650952241@nixpkgs.nixlore.dev>
-In-Reply-To: <600757@nixpkgs.nixlore.dev>
-References: <600757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] clboss, eclair, elfio, gcc-arm-embedded-{13,14}: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:43:59 +0000
+Message-ID: <601276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600757#issuecomment-7650952241
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601276
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's easier to just disable 4 tests
 
-Upstream uses `@absltest.expectedFailureIf(pytest.RUN_IN_PYTEST)` for these, but because `pytest-xdist` launches workers via `python -c ...`, `sys.argv[0]` ends up being `'-c'` instead of `.../site-packages/pytest/__main__.py`, which breaks `RUN_IN_PYTEST` check `("pytest" in sys.argv[0])` (to clarify: upstream does not use `pytest-xdist` at all, they run tests via Bazel or single-process python -m pytest, which is why it works on their side)
+## Things done
 
-Also upstream seems to have forgotten to mark `test_execution_summary_with_logging` with `expectedFailureIf` (unlike `test_execution_summary_with_no_logging`)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601276
+base-commit: 5d856fcfa0eb40ef8d874033e420447a69d3ffdc

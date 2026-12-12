@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] mbedtls: 3.6.7 -> 3.6.8, mbedtls_4: 4.2.0 -> 4.3.0
-Date: Sat, 12 Dec 2026 13:44:30 +0000
-Message-ID: <598090.c7652648352@nixpkgs.nixlore.dev>
-In-Reply-To: <598090@nixpkgs.nixlore.dev>
-References: <598090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.17.6 -> 0.17.7
+Date: Sat, 12 Dec 2026 13:27:40 +0000
+Message-ID: <601344.r6313076732@nixpkgs.nixlore.dev>
+In-Reply-To: <601344@nixpkgs.nixlore.dev>
+References: <601344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598090#issuecomment-7652648352
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601344#pullrequestreview-6313076732
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212132740.R_5AjjLq7HuiYARtmH2qHFJ5M__rqHLzlj4fZjSdhjM@z>
 
-Successfully created backport PR for `staging-26.11`:
-- #601355
+The PR's base branch is set to `master`, but this PR causes 2255 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).

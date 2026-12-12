@@ -1,27 +1,19 @@
-From: "yueyinqiu" <yueyinqiu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub: init at 2.3.1
-Date: Sat, 12 Dec 2026 09:42:50 +0000
-Message-ID: <601219.rc4897967501@nixpkgs.nixlore.dev>
-In-Reply-To: <601219.patch.c495fcaf2cf7@nixpkgs.nixlore.dev>
-References: <601219@nixpkgs.nixlore.dev> <601219.patch.c495fcaf2cf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.hatch-argparse-manpage: 1.0.3 -> 1.0.4
+Date: Sat, 12 Dec 2026 09:42:58 +0000
+Message-ID: <597148.r6312234879@nixpkgs.nixlore.dev>
+In-Reply-To: <597148@nixpkgs.nixlore.dev>
+References: <597148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601219#discussion_r4897967501
-X-GitHub-Login: yueyinqiu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597148#pullrequestreview-6312234879
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sub/package.nix b/pkgs/by-name/su/sub/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "juanibiapina";
-> +    repo = "sub";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-iE8b912YGlJ3ibezxScrc9T0up7jVjECPWtbr0edIuo=";
-> +  };
-> +
-> +  cargoHash = "sha256-xssWBuVJceVzP60cg2ONtJ8Q4QQI5RRu+DHf2LCkNAE=";
+Approved.
 
-By the way, I went with `cargoHash` here, but I have a question: would `cargoLock.lockFile = "${finalAttrs.src}/Cargo.lock"` be acceptable instead? Upstream ships a `Cargo.lock`, so pointing at it directly feels more natural to me. However, I couldn't find precedent for this form.
+darwin failure unrelated
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

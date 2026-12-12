@@ -1,15 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setxkbmap: 1.3.4 -> 1.3.5
-Date: Sat, 12 Dec 2026 17:44:09 +0000
-Message-ID: <575523.closed.1797097449@nixpkgs.nixlore.dev>
-In-Reply-To: <575523@nixpkgs.nixlore.dev>
-References: <575523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fna3d: 26.11 -> 26.12
+Date: Sat, 12 Dec 2026 17:44:19 +0000
+Message-ID: <600518.merged.1797097459@nixpkgs.nixlore.dev>
+In-Reply-To: <600518@nixpkgs.nixlore.dev>
+References: <600518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575523
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600518
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a4f4bf08ada5eedda2c70427bafc2a9d48b49764.

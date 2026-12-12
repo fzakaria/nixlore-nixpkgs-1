@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mockito: 1.5.5 -> 2.0.4
-Date: Sat, 12 Dec 2026 04:22:27 +0000
-Message-ID: <601144.merged.1797049347@nixpkgs.nixlore.dev>
-In-Reply-To: <601144@nixpkgs.nixlore.dev>
-References: <601144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchGoModules: init, add consumer
+Date: Sat, 12 Dec 2026 04:22:48 +0000
+Message-ID: <578640.rc4896817534@nixpkgs.nixlore.dev>
+In-Reply-To: <578640.rc4403505510@nixpkgs.nixlore.dev>
+References: <578640@nixpkgs.nixlore.dev> <578640.rc4403505510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601144
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/578640#discussion_r4896817534
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fcb15d97fe7e5ea701fce708d33814e65f81218.
+> diff --git a/pkgs/build-support/go/fetchGoModules.nix b/pkgs/build-support/go/fetchGoModules.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +    deleteVendor ? false,
+> +
+> +    # Whether to fetch (go mod download) and proxy the vendor directory.
+> +    proxyVendor ? false,
+> +
+> +    nativeBuildInputs ? [ ],
+> +
+> +    ...
+
+I see.

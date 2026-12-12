@@ -1,16 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lego: 5.6.0 -> 5.10.0
-Date: Fri, 11 Dec 2026 18:02:19 +0000
-Message-ID: <600920.c7629880580@nixpkgs.nixlore.dev>
-In-Reply-To: <600920@nixpkgs.nixlore.dev>
-References: <600920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.fishtape_4: init at 4.1.1
+Date: Sat, 12 Dec 2026 00:40:10 +0000
+Message-ID: <597024.r6308972199@nixpkgs.nixlore.dev>
+In-Reply-To: <597024@nixpkgs.nixlore.dev>
+References: <597024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920#issuecomment-7629880580
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597024#pullrequestreview-6308972199
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211180219.OlL5xcKi9-JoEX-yFlTUG3T1gPMpn9pDtQcpGIgRWDQ@z>
 
-Fails the httpd, nginx and caddy tests and requires a more thorough look.
+Approved.
+
+Looks good to me; thanks!
+
+Reviewed-by: pacien <pacien@users.noreply.github.com>

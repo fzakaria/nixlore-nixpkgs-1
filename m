@@ -1,32 +1,15 @@
-From: "Mikhail Marasanov" <mihamar2005@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] hammer-editor: strictDeps and structuredAttrs added
-Date: Sat, 12 Dec 2026 13:37:57 +0000
-Message-ID: <601352.patch.f530b1ef9fa1@nixpkgs.nixlore.dev>
-In-Reply-To: <601352@nixpkgs.nixlore.dev>
-References: <601352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] atanks, blobby, bloodspilot-client, crrcsim and 6 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 15:50:49 +0000
+Message-ID: <600992.merged.1797090649@nixpkgs.nixlore.dev>
+In-Reply-To: <600992@nixpkgs.nixlore.dev>
+References: <600992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601352/commits/f530b1ef9fa1659a7f3baff2e44ea07ae6476e6d
-X-GitHub-Login: imizgun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600992
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hammer-editor/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/ha/hammer-editor/package.nix b/pkgs/by-name/ha/hammer-editor/package.nix
-index c651ab27615e..8e06520cf326 100644
---- a/pkgs/by-name/ha/hammer-editor/package.nix
-+++ b/pkgs/by-name/ha/hammer-editor/package.nix
-@@ -52,6 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   sourceRoot = "hammer";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     autoPatchelfHook
-     makeWrapper
+Merged into master as 8dd8ae33c23c293cc1fe8512dbfc95766526a31f.

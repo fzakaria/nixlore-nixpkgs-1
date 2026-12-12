@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.11] python3Packages.multipart: 2.0.1 -> 2.0.2
-Date: Sat, 12 Dec 2026 00:06:47 +0000
-Message-ID: <601045.merged.1797034007@nixpkgs.nixlore.dev>
-In-Reply-To: <601045@nixpkgs.nixlore.dev>
-References: <601045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.parallel-n64: 0-unstable-2026-12-01 -> 0-unstable-2026-12-10
+Date: Sat, 12 Dec 2026 00:07:34 +0000
+Message-ID: <600932.merged.1797034054@nixpkgs.nixlore.dev>
+In-Reply-To: <600932@nixpkgs.nixlore.dev>
+References: <600932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601045
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.11 as 54b1287b97427c5d5951987dc3ea0648ef5a0796.
+Merged into master as 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17.

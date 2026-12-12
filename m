@@ -9,6 +9,7 @@ X-GitHub-Login: elopez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212051323.f70wR9QGoi-fshB1PJVID9SsJKrG43xkRDeZjmg5Ifc@z>
 
 ### Nixpkgs version
 
@@ -74,8 +75,8 @@ pkgs.runCommand "ghc-27807-th-repro" {
 ''
 ```
 ### Minimal reproducer
-```nix
-nix-build --no-out-link th.nix --arg nixpkgs '(builtins.getFlake "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824").outPath
+```sh
+nix-build --no-out-link th.nix --arg nixpkgs '(builtins.getFlake "github:NixOS/nixpkgs/aa994752b26810444f71141fd14eb427c0748824").outPath'
 ```
 ### Expected behaviour
 

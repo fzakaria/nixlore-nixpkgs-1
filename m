@@ -1,18 +1,26 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecating aioredis as it was archived
-Date: Wed, 02 Sep 2026 18:54:21 +0000
-Message-ID: <293201.c5514723501@nixpkgs.nixlore.dev>
-In-Reply-To: <293201@nixpkgs.nixlore.dev>
-References: <293201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opsdroid: 0.30.0 -> 0.31.0
+Date: Sat, 12 Dec 2026 11:22:55 +0000
+Message-ID: <559242.r6312591947@nixpkgs.nixlore.dev>
+In-Reply-To: <559242@nixpkgs.nixlore.dev>
+References: <559242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293201#issuecomment-5514723501
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559242#pullrequestreview-6312591947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Remaining Items
-- [ ] `opsdriod` https://github.com/NixOS/nixpkgs/pull/559242
-- [ ] `python3Packages.automate-home` Upstream: https://github.com/majamassarini/automate-home/pull/14
-- [x] `python3Packages.pytelegrambotapi` https://github.com/NixOS/nixpkgs/pull/559206
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.

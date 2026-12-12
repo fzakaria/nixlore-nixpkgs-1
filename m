@@ -1,62 +1,51 @@
-From: "Cal Courtney" <calthejuggler@gmail.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-livesplit-one: 0.4.1 -> 0.5.3
-Date: Sat, 12 Dec 2026 11:10:32 +0000
-Message-ID: <601252.patch.a9672ad7c818@nixpkgs.nixlore.dev>
-In-Reply-To: <601252@nixpkgs.nixlore.dev>
-References: <601252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] liberation-circuit, msfpc, simbaplusplus and 1 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:10:33 +0000
+Message-ID: <601253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601252/commits/a9672ad7c8189d4ecde4ab48db8e6f84d3d9a4b8
-X-GitHub-Login: calthejuggler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601253
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LiveSplit/obs-livesplit-one/releases/tag/v0.5.3
-Diff: https://github.com/LiveSplit/obs-livesplit-one/compare/v0.4.1...v0.5.3
-Assisted-by: Claude Code (claude-opus-5-5)
----
- .../obs-studio/plugins/obs-livesplit-one/package.nix      | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Packages: liberation-circuit, linux-exploit-suggester, msfpc, simbaplusplus.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/package.nix b/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/package.nix
-index b5c5dac6d8d1..6cc2b234fbde 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/package.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-livesplit-one/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  aws-lc,
-   cmake,
-   fontconfig,
-   obs-studio,
-@@ -11,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "obs-livesplit-one";
--  version = "0.4.1";
-+  version = "0.5.3";
- 
-   __structuredAttrs = true;
- 
-@@ -19,16 +20,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "LiveSplit";
-     repo = "obs-livesplit-one";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4Ar4ChSl226BVFyAnqpWDLxsZF63bxl++sWD+6aENW8=";
-+    hash = "sha256-yK2o3W2rwalPbmPOiB4M6tuBBSxl9ztaWqvUqeoTqVg=";
-   };
- 
--  cargoHash = "sha256-e0FDa72vzRb5AMVmtkvAkiQ5GUXsq0LekqF+wDYDsr8=";
-+  cargoHash = "sha256-a3G/3R+Y5EPf0Gf40U2/Iehbqvsf6KzD2Vv/zqF/h/k=";
- 
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-   ];
-   buildInputs = [
-+    aws-lc
-     fontconfig
-     obs-studio
-   ];
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601253
+base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a

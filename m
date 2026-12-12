@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2026-11-09 -> 0-unstable-2026-12-02
-Date: Sat, 12 Dec 2026 17:52:46 +0000
-Message-ID: <601118.c7656880823@nixpkgs.nixlore.dev>
-In-Reply-To: <601118@nixpkgs.nixlore.dev>
-References: <601118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2026-12-01 -> 0-unstable-2026-12-11
+Date: Sat, 12 Dec 2026 17:52:47 +0000
+Message-ID: <601196.c7656881044@nixpkgs.nixlore.dev>
+In-Reply-To: <601196@nixpkgs.nixlore.dev>
+References: <601196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601118#issuecomment-7656880823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601196#issuecomment-7656881044
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

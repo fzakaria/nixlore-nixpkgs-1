@@ -1,51 +1,44 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] apbs: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:39:39 +0000
-Message-ID: <601194.patch.dd175bd70f85@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] blast-bin: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:39:40 +0000
+Message-ID: <601194.patch.1b187b8bd9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <601194@nixpkgs.nixlore.dev>
 References: <601194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601194/commits/dd175bd70f8501927a84287ef4e0f5dafe4ad339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601194/commits/1b187b8bd9aaa76e17c4534d5f234d0a71e1aa17
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apbs/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/bl/blast-bin/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ap/apbs/package.nix b/pkgs/by-name/ap/apbs/package.nix
-index 1b367e4fd744..848ce1d5f582 100644
---- a/pkgs/by-name/ap/apbs/package.nix
-+++ b/pkgs/by-name/ap/apbs/package.nix
-@@ -1,6 +1,7 @@
- {
+diff --git a/pkgs/by-name/bl/blast-bin/package.nix b/pkgs/by-name/bl/blast-bin/package.nix
+index a6a5151ac050..393ddb50a5d6 100644
+--- a/pkgs/by-name/bl/blast-bin/package.nix
++++ b/pkgs/by-name/bl/blast-bin/package.nix
+@@ -2,6 +2,7 @@
    lib,
    stdenv,
+   fetchurl,
 +  bashNonInteractive,
-   fetchFromGitHub,
-   cmake,
-   blas,
-@@ -77,15 +78,19 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace '"rU"' '"r"'
-   '';
+   python3,
+   perl,
+   blast,
+@@ -36,9 +37,13 @@ in
+ stdenv.mkDerivation {
+   inherit pname version src;
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     cmake
-+    python3 # Test runner
-   ];
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
  
    buildInputs = [
-+    bashNonInteractive # Shebangs of example scripts
-     fetk
-     suitesparse
-     blas
--    python3
++    bashNonInteractive # Shebang of get_species_taxids.sh
+     python3
+     perl
    ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     libintl

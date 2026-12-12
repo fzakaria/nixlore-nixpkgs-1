@@ -1,27 +1,31 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: split dev output
-Date: Sat, 12 Dec 2026 04:42:31 +0000
-Message-ID: <568868.rc4896889999@nixpkgs.nixlore.dev>
-In-Reply-To: <568868.rc4827263544@nixpkgs.nixlore.dev>
-References: <568868@nixpkgs.nixlore.dev> <568868.rc4827263544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.imap-tools: 1.16.0 -> 1.17.2
+Date: Sat, 12 Dec 2026 04:42:36 +0000
+Message-ID: <601153.c7644631272@nixpkgs.nixlore.dev>
+In-Reply-To: <601153@nixpkgs.nixlore.dev>
+References: <601153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568868#discussion_r4896889999
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601153#issuecomment-7644631272
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -305,13 +310,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      ''
-> -      rm -rf $out/lib/cmake/vtk/patches
-> -      rm $out/lib/cmake/vtk/Find{EXPAT,Freetype,utf8cpp,LibXml2,FontConfig,TBB}.cmake
-> +    # Libraries are in out, no longer relative to the CMake module prefix.
-> +    + ''
-> +      substituteInPlace $dev/lib/cmake/vtk/*-targets-*.cmake \
-> +        --replace-quiet "\''${_IMPORT_PREFIX}/lib/" "$out/lib/" \
-> +        --replace-quiet "\''${_IMPORT_PREFIX}/bin/" "$out/bin/"
+## `nixpkgs-review` result
 
-Makes sense, switched.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601153`
+Commit: `ac5f1235f5e78136c9537b6df31f6fa7aa7067f7`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- python314Packages.imap-tools
+- python313Packages.imap-tools
+- python314Packages.deltachat
+- python313Packages.deltachat
+- paperless-ngx

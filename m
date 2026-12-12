@@ -1,27 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmtime: fix build on aarch64
-Date: Sun, 18 Oct 2026 19:18:44 +0000
-Message-ID: <314409.rc4308374965@nixpkgs.nixlore.dev>
-In-Reply-To: <314409.rc1614422587@nixpkgs.nixlore.dev>
-References: <314409@nixpkgs.nixlore.dev> <314409.rc1614422587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badvpn: drop
+Date: Sat, 12 Dec 2026 08:53:22 +0000
+Message-ID: <601011.c7648682996@nixpkgs.nixlore.dev>
+In-Reply-To: <601011@nixpkgs.nixlore.dev>
+References: <601011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314409#discussion_r4308374965
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601011#issuecomment-7648682996
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-> @@ -21,11 +21,20 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  doCheck = with stdenv.buildPlatform; (isx86_64 -> sse3Support && ssse3Support && sse4_1Support);
-> -  cargoTestFlags = ["--package" "wasmtime-runtime"];
-> +  # rustfmt is brought into scope to fix the following
-> +  #   warning: cranelift-codegen@0.108.0:
-> +  #   Failed to run `rustfmt` on ISLE-generated code: Os
-> +  #   { code: 2, kind: NotFound, message: "No such file or directory" }
-> +  nativeBuildInputs = [ rustfmt ];
-> +
+"Not needing changes" is something you made up, and you know it. It's just not how things work.
 
-Thank you for the heads up @n0099. I have created https://github.com/NixOS/nixpkgs/pull/575716 to be more accurate.
+Anyway, I'm out. I'll just make a mental note to not interact with your packages anymore, since this is not the first time. There's more than enough to do anyway.

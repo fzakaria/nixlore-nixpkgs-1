@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyotp: 2.12.4 -> 2.12.5
-Date: Sat, 12 Dec 2026 03:02:34 +0000
-Message-ID: <601145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyotp: 2.12.4 -> 2.12.5
+Date: Sat, 12 Dec 2026 03:02:35 +0000
+Message-ID: <601145.patch.d1c431954cf7@nixpkgs.nixlore.dev>
+In-Reply-To: <601145@nixpkgs.nixlore.dev>
+References: <601145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601145/commits/d1c431954cf7324b652086a6b7174cade63ebc6c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/pyauth/pyotp/compare/v2.12.4...v2.12.5
 
 Changelog: https://github.com/pyauth/pyotp/blob/v2.12.5/Changes.rst
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601145
-base-commit: 77d8f48284514898ee8618d0dcbe986c2a79a1f9
+ pkgs/development/python-modules/pyotp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyotp/default.nix b/pkgs/development/python-modules/pyotp/default.nix
+index a268dbafe173..2f49bae5270e 100644
+--- a/pkgs/development/python-modules/pyotp/default.nix
++++ b/pkgs/development/python-modules/pyotp/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyotp";
+-  version = "2.12.4";
++  version = "2.12.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pyauth";
+     repo = "pyotp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A7bKutavleVOReBmS19YJWtE/k3YGR30Un46KZvAoRE=";
++    hash = "sha256-6uKuPLQmcm0AUdtrelF0GwrzCR7YpOWXVf2ozcYwPWw=";
+   };
+ 
+   build-system = [

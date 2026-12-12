@@ -1,49 +1,52 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] git-vendor: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:16:43 +0000
-Message-ID: <601255.patch.25f411baaf68@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] top-git: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:16:44 +0000
+Message-ID: <601255.patch.739f018b319f@nixpkgs.nixlore.dev>
 In-Reply-To: <601255@nixpkgs.nixlore.dev>
 References: <601255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601255/commits/25f411baaf688a4ab6a829ebb7549dc238ed27ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601255/commits/739f018b319f4c7926fcbf5d5c08906c76d379c9
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-vendor/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/to/top-git/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/gi/git-vendor/package.nix b/pkgs/by-name/gi/git-vendor/package.nix
-index a4ec7901f9f0..fd63730fc2bd 100644
---- a/pkgs/by-name/gi/git-vendor/package.nix
-+++ b/pkgs/by-name/gi/git-vendor/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
+diff --git a/pkgs/by-name/to/top-git/package.nix b/pkgs/by-name/to/top-git/package.nix
+index 9511ff17d862..27be93f37d1e 100644
+--- a/pkgs/by-name/to/top-git/package.nix
++++ b/pkgs/by-name/to/top-git/package.nix
+@@ -4,6 +4,8 @@
    fetchFromGitHub,
+   git,
+   perl,
 +  bashNonInteractive,
-   writeShellScriptBin,
-   skawarePackages,
++  gawk,
  }:
-@@ -35,11 +36,17 @@ stdenv.mkDerivation {
-     MANPREFIX = "${placeholder "man"}/share/man/man1";
-   };
  
--  buildInputs = [
+ stdenv.mkDerivation rec {
+@@ -19,11 +21,20 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "prefix=${placeholder "out"}" ];
+ 
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-     # stubbing out a `git config` check that `make install` tries to do
-     (writeShellScriptBin "git" "")
+   nativeBuildInputs = [
+     perl
+     git
    ];
  
-+  # Shebang of git-vendor
-+  buildInputs = [ bashNonInteractive ];
++  # Shebangs of tg, the tg-* commands and the awk scripts
++  buildInputs = [
++    bashNonInteractive
++    gawk
++  ];
 +
    postInstall = ''
-     ${
-       skawarePackages.cleanPackaging.commonFileActions {
+     install -Dm644 README -t "$out/share/doc/${pname}-${version}/"
+     install -Dm755 contrib/tg-completion.bash -t "$out/share/bash-completion/completions/"

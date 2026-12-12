@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpraWithNvenc: 7.0 -> 7.0.2
-Date: Sat, 12 Dec 2026 03:21:48 +0000
-Message-ID: <601148.patch.66420ebb07b8@nixpkgs.nixlore.dev>
-In-Reply-To: <601148@nixpkgs.nixlore.dev>
-References: <601148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.niquests: 3.21.3 -> 3.21.5
+Date: Sat, 12 Dec 2026 03:22:21 +0000
+Message-ID: <601149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601148/commits/66420ebb07b83d5dd7368dd1bdc7f0fff19473b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601149
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xp/xpra/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jawah/niquests/compare/v3.21.3...v3.21.5
 
-diff --git a/pkgs/by-name/xp/xpra/package.nix b/pkgs/by-name/xp/xpra/package.nix
-index abc74d3cb0b6..3d7664d6fd46 100644
---- a/pkgs/by-name/xp/xpra/package.nix
-+++ b/pkgs/by-name/xp/xpra/package.nix
-@@ -105,14 +105,14 @@ let
- in
- effectiveBuildPythonApplication (finalAttrs: {
-   pname = "xpra";
--  version = "7.0";
-+  version = "7.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Xpra-org";
-     repo = "xpra";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PAA5UqBW2opLULkF5K5z9k7of1QF3iDUsQfzB+iEMzw=";
-+    hash = "sha256-aftL/dBJr92nW8NG3gjGYFxCIZ6PQ4KwhHeD8k7dk7M=";
-   };
- 
-   patches = [
+Changelog: https://github.com/jawah/niquests/blob/v3.21.5/HISTORY.md
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601149
+base-commit: 82e7cb3859f2d01a7d2cd6f71ee48fab813d4900

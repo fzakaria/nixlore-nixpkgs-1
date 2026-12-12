@@ -1,26 +1,26 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] surelog: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:08:19 +0000
-Message-ID: <601300.patch.1b9b4798e22c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] uhdm: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:08:20 +0000
+Message-ID: <601300.patch.692866cdb263@nixpkgs.nixlore.dev>
 In-Reply-To: <601300@nixpkgs.nixlore.dev>
 References: <601300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601300/commits/1b9b4798e22cf5c094ead372acf40c82297cf228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601300/commits/692866cdb2639ecbf735ce059a925968717f017b
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/surelog/package.nix | 5 ++++-
+ pkgs/by-name/uh/uhdm/package.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/su/surelog/package.nix b/pkgs/by-name/su/surelog/package.nix
-index 7847262e6cb8..03a836e309da 100644
---- a/pkgs/by-name/su/surelog/package.nix
-+++ b/pkgs/by-name/su/surelog/package.nix
-@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/uh/uhdm/package.nix b/pkgs/by-name/uh/uhdm/package.nix
+index 945bb0a9cc44..85cf46bf02da 100644
+--- a/pkgs/by-name/uh/uhdm/package.nix
++++ b/pkgs/by-name/uh/uhdm/package.nix
+@@ -21,14 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
      fetchSubmodules = false; # we use all dependencies from nix
    };
  
@@ -29,20 +29,13 @@ index 7847262e6cb8..03a836e309da 100644
 +
    nativeBuildInputs = [
      cmake
-     pkg-config
-@@ -37,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
-         orderedmultidict
-       ]
-     ))
+     (python3.withPackages (p: with p; [ orderedmultidict ]))
 -    gtest
-     antlr4
    ];
  
-@@ -47,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
      capnproto
-     antlr4.runtime.cpp
-     nlohmann_json
 +    gtest
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ gperftools ];
+   ];
  
+   cmakeFlags = [

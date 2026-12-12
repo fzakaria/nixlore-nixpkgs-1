@@ -1,40 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sigma-cli: 4.1.2 -> 4.1.2
-Date: Sat, 12 Dec 2026 12:52:18 +0000
-Message-ID: <601329.patch.07391586a0a9@nixpkgs.nixlore.dev>
-In-Reply-To: <601329@nixpkgs.nixlore.dev>
-References: <601329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests: fix nixos-rebuild-target-host
+Date: Sat, 12 Dec 2026 12:52:58 +0000
+Message-ID: <601330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601329/commits/07391586a0a95452fded7c6b15a7472d163ad38a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601330
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SigmaHQ/sigma-cli/releases/tag/v4.1.2
----
- pkgs/by-name/si/sigma-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/si/sigma-cli/package.nix b/pkgs/by-name/si/sigma-cli/package.nix
-index 6640fc8f64a5..4ddd82ba5b43 100644
---- a/pkgs/by-name/si/sigma-cli/package.nix
-+++ b/pkgs/by-name/si/sigma-cli/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "sigma-cli";
--  version = "4.0.1";
-+  version = "4.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "sigma-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vzynkLHgBiKC6hFBd8XMGypXTu3OsBZHM0/cvnwT34M=";
-+    hash = "sha256-+/pNhgiN5F4JYAcoeyGATxq7A8nEunLpTyRavuNSGwA=";
-   };
- 
-   pythonRelaxDeps = [ "click" ];
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601330
+base-commit: dbaa3cd017689b25b77c33159b6bed67818c92d3

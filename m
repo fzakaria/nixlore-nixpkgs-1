@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_apko_versions_through_1.4.5_generate_the_APK_package_invent?= =?utf-8?q?ory_in_=E2=80=A6?=
-Date: Sat, 12 Dec 2026 11:45:23 +0000
-Message-ID: <599415.closed.1797075923@nixpkgs.nixlore.dev>
-In-Reply-To: <599415@nixpkgs.nixlore.dev>
-References: <599415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy: 2.4.1 -> 2.5.1
+Date: Sat, 12 Dec 2026 11:45:25 +0000
+Message-ID: <595181.c7650979523@nixpkgs.nixlore.dev>
+In-Reply-To: <595181@nixpkgs.nixlore.dev>
+References: <595181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599415
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595181#issuecomment-7650979523
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+- superseded by #596878

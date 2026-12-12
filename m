@@ -1,46 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] backrest: 1.14.1 -> 1.15.1
-Date: Sat, 12 Dec 2026 17:02:16 +0000
-Message-ID: <601399.c7656083502@nixpkgs.nixlore.dev>
-In-Reply-To: <601399@nixpkgs.nixlore.dev>
-References: <601399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 13.3.2 -> 13.4.0, fix CVE-2026-88965
+Date: Sat, 12 Dec 2026 17:03:07 +0000
+Message-ID: <600738.merged.1797094987@nixpkgs.nixlore.dev>
+In-Reply-To: <600738@nixpkgs.nixlore.dev>
+References: <600738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601399#issuecomment-7656083502
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600738
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bfa707b`](https://github.com/Defelo/nixpkgs-review-gha/commit/bfa707b6886559a5de1a37f382be1963e1d22ad8))
-
-Command: `nixpkgs-review pr 601399`
-Commit: [`f844ebc162b86b7ab762cdd091035380db112f19`](https://github.com/NixOS/nixpkgs/commit/f844ebc162b86b7ab762cdd091035380db112f19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f844ebc162b86b7ab762cdd091035380db112f19..pull/601399/head))
-Merge: [`5a6f9c9f807251213dc4cd10761fdfee5714f932`](https://github.com/NixOS/nixpkgs/commit/5a6f9c9f807251213dc4cd10761fdfee5714f932)
-
-Triggered by @iedame (60272)
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/49000401821/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- backrest
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- backrest
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- backrest
+Merged into master as d33a40ba9baf3985b57991fc313eeca8955722de.

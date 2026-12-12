@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.11] [staging] mbedtls: 3.6.7 -> 3.6.8, mbedtls_4: 4.2.0 -> 4.3.0
-Date: Sat, 12 Dec 2026 13:44:27 +0000
-Message-ID: <601355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mbedtls: 3.6.7 -> 3.6.8
+Date: Sat, 12 Dec 2026 13:44:28 +0000
+Message-ID: <601355.patch.7aa0b56bfa7d@nixpkgs.nixlore.dev>
+In-Reply-To: <601355@nixpkgs.nixlore.dev>
+References: <601355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601355/commits/7aa0b56bfa7db8c80f45a65e9a634873c6f320b7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #598090.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit 1a8daebc03d559e22ca03f114015e2038dc8ea19)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601355
-base-commit: 4665597c0fb3824838c8acb4e5dd05115fd431b8
+ pkgs/by-name/mb/mbedtls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mb/mbedtls/package.nix b/pkgs/by-name/mb/mbedtls/package.nix
+index bbf792d60a32..c32717a71cea 100644
+--- a/pkgs/by-name/mb/mbedtls/package.nix
++++ b/pkgs/by-name/mb/mbedtls/package.nix
+@@ -6,8 +6,8 @@
+ }:
+ 
+ callPackage ./generic.nix {
+-  version = "3.6.7";
+-  hash = "sha256-t1ZPeFA3ftKaEIaXQ7RXZEsiOAYK4KSSm55SFr9g17A=";
++  version = "3.6.8";
++  hash = "sha256-hbwD8EaAwsV8AyhmCKqR5IyPNt9daqAl+f0thD+63nY=";
+ 
+   patches = [
+     # Fixes the build with GCC 14 on aarch64.

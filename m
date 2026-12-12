@@ -1,17 +1,19 @@
-From: "fk29g" <fk29g@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak6-client: 6.0.0-beta5.1 -> 6.0.0-beta5.2
-Date: Sat, 12 Dec 2026 14:29:48 +0000
-Message-ID: <597631.c7653304241@nixpkgs.nixlore.dev>
-In-Reply-To: <597631@nixpkgs.nixlore.dev>
-References: <597631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 2.3.1 -> 2.4.0
+Date: Sat, 12 Dec 2026 14:31:25 +0000
+Message-ID: <601373.c7653328081@nixpkgs.nixlore.dev>
+In-Reply-To: <601373@nixpkgs.nixlore.dev>
+References: <601373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597631#issuecomment-7653304241
-X-GitHub-Login: fk29g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601373#issuecomment-7653328081
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should use web.archive.org URLs
+@Patryk27: First time I've had to do anything other than update the code/hashes in a long while. Not sure if you had a look at the derivation recently, but is there anything you think needs updating? 
 
-Agreed, https://github.com/NixOS/nixpkgs/pull/601375
+The pCloud client changed quite a bit and I have no grasp of the underlying application. You know your way much better around everything, you created it after all. 
+
+Would be grateful for any help

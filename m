@@ -1,15 +1,94 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "barraIhsan" <barraIhsan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] josh: 26.08.28 -> 26.12.04
-Date: Wed, 09 Dec 2026 21:13:39 +0000
-Message-ID: <600025.patch.05692a2c1ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <600025@nixpkgs.nixlore.dev>
-References: <600025@nixpkgs.nixlore.dev>
+Subject: firefoxpwa: Failed to launch without gtk3 on nix-ld
+Date: Sat, 12 Dec 2026 09:27:01 +0000
+Message-ID: <601214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600025/commits/05692a2c1ff9c1eb81d06e05a314af09dd4827fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601214
+X-GitHub-Login: barraIhsan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 05692a2c1ff9c1eb81d06e05a314af09dd4827fd is not available, so this message has no patch.]
+### Nixpkgs version
+
+- Unstable (27.05)
+
+### Describe the bug
+
+If you don't have `gtk3` on your `nix-ld` it will fail to launch any firefoxpwa app and it'll say something like this on console:
+```
+XPCOMGlueLoad error for file /home/<user>/.local/share/firefoxpwa/runtime/libmozgtk.so:
+libgtk-3.so.0: cannot open shared object file: No such file or directory
+Couldn't load XPCOM.
+```
+### Steps to reproduce
+
+1. Make sure not to have `gtk3` on `programs.nix-ld.libraries`
+2. Install `firefoxpwa`
+3. Install some web apps
+4. Try launching it via the browser extension popup or the cli (`firefoxpwa site launch <id>`)
+
+### Minimal reproducer
+```nix
+programs.firefox = {
+  enable = true;
+  nativeMessagingHosts.packages = [ pkgs.firefoxpwa ];
+};
+environment.systemPackages = [ pkgs.firefoxpwa ];
+```
+### Expected behaviour
+
+It will launch without the gtk3 ld dependencies
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+$ firefoxpwa site launch <id>
+09:20:33 [INFO] Patching the profile
+09:20:33 [INFO] Profile patched!
+09:20:33 [INFO] Launching the web app
+XPCOMGlueLoad error for file /home/<user>/.local/share/firefoxpwa/runtime/libmozgtk.so:
+libgtk-3.so.0: cannot open shared object file: No such file or directory
+Couldn't load XPCOM.
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.3.8, NixOS, 27.05 (Axolotl), 27.05.20261209.a349d4b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.35.6`
+ - nixpkgs: `/nix/store/agx186f1zsr1bwdq57bf1mcz1x4nr7x7-source`
+
+### Notify maintainers
+
+@camillemndn @pasqui23
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/601214

@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] teamviewer: 15.82.6 -> 15.84.7
-Date: Sat, 12 Dec 2026 15:06:27 +0000
-Message-ID: <601381.merged.1797087987@nixpkgs.nixlore.dev>
-In-Reply-To: <601381@nixpkgs.nixlore.dev>
-References: <601381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-pam: 1.7.3 -> 1.7.4
+Date: Sat, 12 Dec 2026 15:07:03 +0000
+Message-ID: <598451.c7653912833@nixpkgs.nixlore.dev>
+In-Reply-To: <598451@nixpkgs.nixlore.dev>
+References: <598451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601381
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598451#issuecomment-7653912833
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 6abba089567a2b6b704f42fa8685188c8d37dc02.
+I'm not against changing/improving this mechanism, but it seems not important enough to delay the security update itself.

@@ -1,50 +1,45 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] drumgizmo, jamin, meterbridge, non: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:14:23 +0000
-Message-ID: <601211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] drumgizmo: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:14:24 +0000
+Message-ID: <601211.patch.04a2200d4d37@nixpkgs.nixlore.dev>
+In-Reply-To: <601211@nixpkgs.nixlore.dev>
+References: <601211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601211/commits/04a2200d4d37c96da652fe5dca049614e2f6d0c1
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601211
-base-commit: e353c1182a03116ab466431d643f0b197fb34e94
+ pkgs/by-name/dr/drumgizmo/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/dr/drumgizmo/package.nix b/pkgs/by-name/dr/drumgizmo/package.nix
+index cec7e8fff649..8e5c5b1c8dee 100644
+--- a/pkgs/by-name/dr/drumgizmo/package.nix
++++ b/pkgs/by-name/dr/drumgizmo/package.nix
+@@ -5,6 +5,7 @@
+   fetchDebianPatch,
+   alsa-lib,
+   expat,
++  gettext,
+   glib,
+   libjack2,
+   libxext,
+@@ -40,7 +41,13 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--enable-lv2" ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    gettext
++    pkg-config
++  ];
+ 
+   buildInputs = [
+     alsa-lib

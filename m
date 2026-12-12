@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cdrtools, comical, freedv, freefilesync and 4 more: enable strictDeps and structuredAttrs
+Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.70.0.20261122 -> 4.70.0.20261204
 Date: Sat, 12 Dec 2026 10:50:36 +0000
-Message-ID: <601005.merged.1797072636@nixpkgs.nixlore.dev>
-In-Reply-To: <601005@nixpkgs.nixlore.dev>
-References: <601005@nixpkgs.nixlore.dev>
+Message-ID: <601155.merged.1797072636@nixpkgs.nixlore.dev>
+In-Reply-To: <601155@nixpkgs.nixlore.dev>
+References: <601155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601005
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601155
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f776415e31c147916be4ae29babf0d1b25e24324.
+Merged into master as 1b2392127817bdf961cca824a9339729e1a97de6.

@@ -1,27 +1,51 @@
-From: "Ty2357364" <Ty2357364@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't login to sync in LibreWolf
-Date: Mon, 30 Nov 2026 22:14:20 +0000
-Message-ID: <304575.c7293565476@nixpkgs.nixlore.dev>
-In-Reply-To: <304575@nixpkgs.nixlore.dev>
-References: <304575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osmium: 4.3.2 -> 4.4.0
+Date: Sat, 12 Dec 2026 10:48:59 +0000
+Message-ID: <601230.c7650216410@nixpkgs.nixlore.dev>
+In-Reply-To: <601230@nixpkgs.nixlore.dev>
+References: <601230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304575#issuecomment-7293565476
-X-GitHub-Login: Ty2357364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601230#issuecomment-7650216410
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I confirmed that https://github.com/NixOS/nixpkgs/pull/337061 fixes this.
->
->     Enabled Firefox Sync in the Librewolf settings pane
->     Restarted the browser
->     Confirmed that I was able to log in with a Mozilla account in the Sync settings panel
+## :white_check_mark: `nixpkgs-review` result
 
-Even after following what i quoted, this was still not working directly from the top right hamburger menu for me, yet going to settings>sync>sign in worked!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
 
-https://github.com/user-attachments/assets/c1e3002d-9096-4267-833f-e6392ece6565
+Command: `nixpkgs-review pr 601230`
+Commit: [`e6cdde23914b4c2ce94bc0deb816c63a52bf053d`](https://github.com/NixOS/nixpkgs/commit/e6cdde23914b4c2ce94bc0deb816c63a52bf053d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6cdde23914b4c2ce94bc0deb816c63a52bf053d..pull/601230/head))
+Merge: [`0767699a37c97fdd9ae9055ff31772caf9466cbe`](https://github.com/NixOS/nixpkgs/commit/0767699a37c97fdd9ae9055ff31772caf9466cbe)
 
-https://github.com/user-attachments/assets/69f8f69a-4d60-4fa3-879a-3354185d6372
-https://github.com/user-attachments/assets/506abb5b-bf2d-4956-8bf9-f968f03ca5bb
-https://github.com/user-attachments/assets/7bb2122f-b7b3-422c-900b-f891d6202487
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/48964152102/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.osmium
+- python314Packages.osmium
+- osm2pgsql
+- nominatim
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- python313Packages.osmium
+- python314Packages.osmium
+- osm2pgsql
+- nominatim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- nominatim
+- osm2pgsql
+- python313Packages.osmium
+- python314Packages.osmium

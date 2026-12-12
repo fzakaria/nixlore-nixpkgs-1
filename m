@@ -1,114 +1,16 @@
-From: "cleboost" <clement.balarot@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailcraft: init at 0.12.0
-Date: Sat, 12 Dec 2026 17:11:24 +0000
-Message-ID: <601428.patch.de9573f60282@nixpkgs.nixlore.dev>
-In-Reply-To: <601428@nixpkgs.nixlore.dev>
-References: <601428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcraft: init at 0.12.0
+Date: Sat, 12 Dec 2026 17:11:25 +0000
+Message-ID: <586654.c7656223520@nixpkgs.nixlore.dev>
+In-Reply-To: <586654@nixpkgs.nixlore.dev>
+References: <586654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601428/commits/de9573f602822c13f0c662cbcd0801798fb698f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/586654#issuecomment-7656223520
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8fc6c701108390a88a5bc31be3f7cd03fa2b0d2a)
----
- pkgs/by-name/ma/mailcraft/package.nix | 88 +++++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
- create mode 100644 pkgs/by-name/ma/mailcraft/package.nix
-
-diff --git a/pkgs/by-name/ma/mailcraft/package.nix b/pkgs/by-name/ma/mailcraft/package.nix
-new file mode 100644
-index 000000000000..ddb755e7606b
---- /dev/null
-+++ b/pkgs/by-name/ma/mailcraft/package.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  patchelf,
-+  versionCheckHook,
-+  dbus,
-+  libx11,
-+  libxcb,
-+  libxcursor,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  vulkan-loader,
-+  wayland,
-+  nix-update-script,
-+}:
-+
-+let
-+  runtimeDeps = [
-+    libxkbcommon
-+    libx11
-+    libxcb
-+    libxcursor
-+    libxi
-+    libxrandr
-+    wayland
-+    vulkan-loader
-+    dbus
-+  ];
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "mailcraft";
-+  version = "0.12.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "UCS-Care-Group";
-+    repo = "mailcraft";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iaG5B8NiTFTHt4OGOKNugweC55ctQoGFHukGmuVZkJ8=";
-+  };
-+
-+  cargoHash = "sha256-dUtr1uZJsXIlc2dnh6ZLHgku2w3v7IelAshP94uUsVs=";
-+
-+  cargoBuildFlags = [
-+    "--package=mailcraft"
-+    "--package=mailcraft-cli"
-+  ];
-+
-+  cargoTestFlags = [
-+    "--package=mailcraft-cli"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    install -Dm644 packaging/linux/io.github.billsecond.mailcraft.desktop \
-+      $out/share/applications/io.github.billsecond.mailcraft.desktop
-+    install -Dm644 packaging/linux/io.github.billsecond.mailcraft.mime.xml \
-+      $out/share/mime/packages/io.github.billsecond.mailcraft.xml
-+    mkdir -p $out/share/icons
-+    cp -R assets/app-icon/hicolor $out/share/icons/
-+  '';
-+
-+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    patchelf --add-rpath ${lib.makeLibraryPath runtimeDeps} $out/bin/mailcraft
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Mail, calendar and contacts client for Microsoft 365, Outlook.com and IMAP";
-+    homepage = "https://github.com/UCS-Care-Group/mailcraft";
-+    changelog = "https://github.com/UCS-Care-Group/mailcraft/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; mit;
-+    maintainers = with lib.maintainers; [ cleboost ];
-+    mainProgram = "mailcraft";
-+  };
-+})
+Successfully created backport PR for `release-26.11`:
+- #601428

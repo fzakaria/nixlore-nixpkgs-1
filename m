@@ -1,43 +1,21 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] profile-cleaner: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:07:35 +0000
-Message-ID: <601251.patch.03a04089bba5@nixpkgs.nixlore.dev>
-In-Reply-To: <601251@nixpkgs.nixlore.dev>
-References: <601251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] colmena: 0.4.0 -> 0.5.0
+Date: Sat, 12 Dec 2026 11:05:40 +0000
+Message-ID: <597706.c7650438642@nixpkgs.nixlore.dev>
+In-Reply-To: <597706@nixpkgs.nixlore.dev>
+References: <597706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601251/commits/03a04089bba5d5c3b01ff22e1caf726c71e8bac4
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597706#issuecomment-7650438642
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/profile-cleaner/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+iirc there shouldnt be any breaking changes in 0.4 to 0.5 bump
 
-diff --git a/pkgs/by-name/pr/profile-cleaner/package.nix b/pkgs/by-name/pr/profile-cleaner/package.nix
-index 1d9f77898739..2467c0819608 100644
---- a/pkgs/by-name/pr/profile-cleaner/package.nix
-+++ b/pkgs/by-name/pr/profile-cleaner/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   makeWrapper,
-   parallel,
-   sqlite,
-@@ -20,7 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-gY6fmm6B6H7tg3xENnqaoy1QEMIf+a3k/C+JcnkyZwo=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
-+  # Shebang of profile-cleaner
-+  buildInputs = [ bashNonInteractive ];
- 
-   installPhase = ''
-     PREFIX=\"\" DESTDIR=$out make install
+just to confirm are you overriding colmena with lix? asking bc i tried searching colmena in your config
+
+https://github.com/Atemu/nixos-config/blob/609f6fba649e50cf8a2fbc3a6ee8e3f6707cc552/modules/overlays/module.nix#L18
+
+IMHO as maintainer, i currently dont have capacity to "officially" provide lix support for colmena but this change for majority of the stable users using the stock packaging shouldn't see any difference

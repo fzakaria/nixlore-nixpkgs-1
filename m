@@ -1,27 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "mikepurvis" <mikepurvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.zstd: migrate to pyproject
-Date: Sat, 12 Dec 2026 04:44:03 +0000
-Message-ID: <531451.rc4896895818@nixpkgs.nixlore.dev>
-In-Reply-To: <531451.rc4894599812@nixpkgs.nixlore.dev>
-References: <531451@nixpkgs.nixlore.dev> <531451.rc4894599812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: split dev output
+Date: Sat, 12 Dec 2026 04:44:39 +0000
+Message-ID: <568868.c7644662232@nixpkgs.nixlore.dev>
+In-Reply-To: <568868@nixpkgs.nixlore.dev>
+References: <568868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531451#discussion_r4896895818
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568868#issuecomment-7644662232
+X-GitHub-Login: mikepurvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
-> @@ -3,18 +3,21 @@
-> [...]
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "zstd";
->    version = "1.5.7.3";
-> -  format = "setuptools";
-> +  pyproject = true;
-> +
-> +  __structuredAttrs = true;
-
-removed + rebased to staging tip
+@wentasah Thx for looking. I don't think the failures are coming from this change. The itk and gdcm packages are already failing with the same errors on master, and everything else is downtree of those. Might be the recent swig bump? Can look, but I don't think it should block this change.

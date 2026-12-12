@@ -1,74 +1,22 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/42] treewide: install upstream AppStream metainfo (CMake packages)
-Date: Tue, 27 Oct 2026 09:19:22 +0000
-Message-ID: <579597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.html2pdf4doc: 0.0.35 -> 0.1.2
+Date: Sat, 12 Dec 2026 16:33:02 +0000
+Message-ID: <601420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601420
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261027091922.Y5pb4nX2jXIzvtlwhG_kI32VYa3jHirz9VeeG6DDZTA@z>
 
-Expose AppStream files for packages that use CMake. Part of #574149.
+Updates html2pdf4doc to 0.1.2.
 
-Covers:
+This update is required by the upcoming strictdoc 0.30.4 -> 0.33.1 update (separate PR to follow): strictdoc pins `html2pdf4doc == 0.1.2` exactly for its HTML2PDF export. Runtime dependencies are unchanged (selenium, webdriver-manager, requests, pypdf).
 
-- `_86box`
-- `abaddon`
-- `anilibria-winmaclinux`
-- `beamerpresenter`
-- `beamerpresenter-poppler`
-- `bugdom`
-- `chatterino2`
-- `chatterino7`
-- `cro-mag-rally`
-- `dhewm3`
-- `dolphin-emu`
-- `dolphin-emu-primehack`
-- `dusklight`
-- `edb`
-- `eiskaltdcpp`
-- `far2l`
-- `feather`
-- `furnace`
-- `gittyup`
-- `inochi-session`
-- `ioquake3`
-- `jazz2`
-- `js8call`
-- `librum`
-- `m8c`
-- `mcontrolcenter`
-- `media-downloader`
-- `monero-gui`
-- `nanosaur`
-- `nanosaur2`
-- `neovim-unwrapped`
-- `notepad-next`
-- `nvidia-system-monitor-qt`
-- `odamex`
-- `openomf`
-- `orca-slicer`
-- `otto-matic`
-- `pcsx2`
-- `pokefinder`
-- `qelectrotech`
-- `quassel`
-- `quasselClient`
-- `rclone-browser`
-- `satdump`
-- `serious-sam-classic`
-- `serious-sam-classic-vulkan`
-- `supercell-wx`
-- `teeworlds`
-- `tev`
-- `tic-80`
-- `transmission_4-qt`
-- `vnote`
+Supersedes #592491, which targets the now outdated 0.1.0.
 
-Change assisted by Claude.
+Verified: builds on x86_64-linux, `pythonImportsCheck` and the `versionCheckHook` (`html2pdf4doc -v`) pass.
 
 ## Things done
 
@@ -79,9 +27,9 @@ Change assisted by Claude.
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
@@ -105,5 +53,5 @@ Change assisted by Claude.
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/579597
-base-commit: cbd8baf14435e788b7a4f427132b9f90b8ede8d4
+GitHub: https://github.com/NixOS/nixpkgs/pull/601420
+base-commit: 6958c5a1dccf8f4bc44bfc97e424442cd5e92876

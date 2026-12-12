@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/printing-firefox-remote: init
-Date: Sat, 12 Dec 2026 02:29:00 +0000
-Message-ID: <600500.merged.1797042540@nixpkgs.nixlore.dev>
-In-Reply-To: <600500@nixpkgs.nixlore.dev>
-References: <600500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tikz-editor: 1.3.0 -> 1.4.0
+Date: Sat, 12 Dec 2026 02:29:27 +0000
+Message-ID: <601121.r6309802059@nixpkgs.nixlore.dev>
+In-Reply-To: <601121@nixpkgs.nixlore.dev>
+References: <601121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600500
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601121#pullrequestreview-6309802059
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5c2325be1a143a2a0a5375e599bfa5416d156a8f.
+Approved.
+
+Simple change, proposed by the maintainer and it builds. Seems good :)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>

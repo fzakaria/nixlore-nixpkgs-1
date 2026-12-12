@@ -1,36 +1,30 @@
-From: "Skye Soss" <skye@soss.website>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] minimal-bootstrap.binutils-static: 2.46.1 -> 2.47
-Date: Sun, 06 Dec 2026 13:02:37 +0000
-Message-ID: <598304.patch.52a701dd7167@nixpkgs.nixlore.dev>
-In-Reply-To: <598304@nixpkgs.nixlore.dev>
-References: <598304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] shellhub-agent: 0.32.0 -> 0.33.0
+Date: Sat, 12 Dec 2026 15:26:26 +0000
+Message-ID: <601374.c7654281954@nixpkgs.nixlore.dev>
+In-Reply-To: <601374@nixpkgs.nixlore.dev>
+References: <601374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598304/commits/52a701dd71671ca37763cac7b97451f983d3a291
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601374#issuecomment-7654281954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@otavio wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-index e6e70e0eae94..740d286fe7a4 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-@@ -20,11 +20,11 @@
- let
-   inherit (import ./common.nix { inherit lib; }) meta;
-   pname = "binutils-static";
--  version = "2.46.1";
-+  version = "2.47";
- 
-   src = fetchurl {
-     url = "mirror://gnu/binutils/binutils-${version}.tar.xz";
--    hash = "sha256-4SenCcuiTHbeiTbLcIPddo8ozTfrAQSS4vGbcesSlOQ=";
-+    hash = "sha256-FUqyO2AHDo8nATwil38RKUJdZ9HorNbhMBDmF4EeTP8=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: otavio is a maintainer of all touched packages on the release-26.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)

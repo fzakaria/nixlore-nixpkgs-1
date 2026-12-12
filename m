@@ -1,45 +1,41 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pong3d: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:13:44 +0000
-Message-ID: <601254.patch.3e1e2a8467b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] teetertorture: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:13:45 +0000
+Message-ID: <601254.patch.6dfeb6d515d2@nixpkgs.nixlore.dev>
 In-Reply-To: <601254@nixpkgs.nixlore.dev>
 References: <601254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601254/commits/3e1e2a8467b78c6acc2cb51330a699e3e71966dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601254/commits/6dfeb6d515d21824316a02a77a5de795fe04eebc
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pong3d/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/te/teetertorture/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/po/pong3d/package.nix b/pkgs/by-name/po/pong3d/package.nix
-index d9aebcadbd02..e7bf29e055be 100644
---- a/pkgs/by-name/po/pong3d/package.nix
-+++ b/pkgs/by-name/po/pong3d/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
+diff --git a/pkgs/by-name/te/teetertorture/package.nix b/pkgs/by-name/te/teetertorture/package.nix
+index df7a98ff1f6d..7a7fc1116122 100644
+--- a/pkgs/by-name/te/teetertorture/package.nix
++++ b/pkgs/by-name/te/teetertorture/package.nix
+@@ -15,6 +15,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "175gdbkx3m82icyzvwpyzs4v2fd69c695k5n8ca0lnjv81wnw2hr";
+   };
  
-+  bashNonInteractive,
-   libx11,
- }:
- 
-@@ -32,7 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
-        #include <string.h>"
-   '';
- 
--  buildInputs = [ libx11 ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of the 3dpong-*.sh scripts
-+    libx11
-+  ];
+   buildInputs = [
+     SDL
+     SDL_image
+@@ -31,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   makeFlags = [
-     "PREFIX=$(out)"
+   patchPhase = ''
+     sed -i '/free(home)/d' src/teetertorture.c
++    substituteInPlace Makefile \
++      --replace-fail "sdl-config" "${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+   '';
+ 
+   installPhase = ''

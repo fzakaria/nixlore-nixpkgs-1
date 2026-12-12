@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] snx-rs: install desktop entry
-Date: Sat, 12 Dec 2026 17:28:32 +0000
-Message-ID: <601434.patch.740ad9f29986@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] voxtype: install desktop entry
+Date: Sat, 12 Dec 2026 17:28:33 +0000
+Message-ID: <601434.patch.b9b7c282d12c@nixpkgs.nixlore.dev>
 In-Reply-To: <601434@nixpkgs.nixlore.dev>
 References: <601434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434/commits/740ad9f299869df6d1594e6499b065ebcfd4f797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434/commits/b9b7c282d12ce754b145b049166c4179b370517c
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- pkgs/by-name/sn/snx-rs/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/vo/voxtype/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-index 4da282c3c059..4d1bb2bb4949 100644
---- a/pkgs/by-name/sn/snx-rs/package.nix
-+++ b/pkgs/by-name/sn/snx-rs/package.nix
-@@ -45,6 +45,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=platform::linux::tests::test_xfrm_check"
-   ];
+diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
+index fe38de297f1c..1a0a0edc8c75 100644
+--- a/pkgs/by-name/vo/voxtype/package.nix
++++ b/pkgs/by-name/vo/voxtype/package.nix
+@@ -160,6 +160,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -Dm644 config/default.toml \
+       $out/share/voxtype/default-config.toml
  
-+  postInstall = ''
-+    install -Dm644 package/snx-rs-gui.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/snx-rs-gui.desktop \
-+      --replace-fail "/usr/bin/snx-rs-gui" "snx-rs-gui"
-+  '';
++    install -Dm644 packaging/voxtype-configure.desktop -t $out/share/applications
++    install -Dm755 packaging/scripts/voxtype-configure-launcher -t $out/bin
++    wrapProgram $out/bin/voxtype-configure-launcher \
++      --prefix PATH : $out/bin:${lib.makeBinPath [ libnotify ]}
 +
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+     wrapProgram $out/bin/voxtype \
+       --prefix PATH : ${
+         (lib.makeBinPath (

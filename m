@@ -1,19 +1,36 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode: add aarch64-darwin support
-Date: Sat, 12 Dec 2026 13:56:05 +0000
-Message-ID: <600942.r6313212145@nixpkgs.nixlore.dev>
-In-Reply-To: <600942@nixpkgs.nixlore.dev>
-References: <600942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 9.19 -> 9.20
+Date: Sat, 12 Dec 2026 13:56:48 +0000
+Message-ID: <601350.c7652824116@nixpkgs.nixlore.dev>
+In-Reply-To: <601350@nixpkgs.nixlore.dev>
+References: <601350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600942#pullrequestreview-6313212145
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601350#issuecomment-7652824116
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested on x86_64-linux, see https://github.com/NixOS/nixpkgs/pull/600942#issuecomment-7635599716. Not tested on Darwin.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Command: `nixpkgs-review pr 601350`
+Commit: `c1f8d7ac7009526f7cc7235c8d61c536c2bac550`
+
+---
+### `x86_64-linux`
+
+  ✅ 2 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode

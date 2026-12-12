@@ -1,48 +1,38 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] asn: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:07:32 +0000
-Message-ID: <601251.patch.db5711e2661f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] iptraf-ng: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:07:33 +0000
+Message-ID: <601251.patch.9fae75c7d5c7@nixpkgs.nixlore.dev>
 In-Reply-To: <601251@nixpkgs.nixlore.dev>
 References: <601251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601251/commits/db5711e2661f848c8478dbe58976fa988030734d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601251/commits/9fae75c7d5c7de5294ae5ce73cf8a9f7bf3f86dc
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/asn/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ip/iptraf-ng/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/as/asn/package.nix b/pkgs/by-name/as/asn/package.nix
-index f9c2dc52f6f4..ea8b50fbd63b 100644
---- a/pkgs/by-name/as/asn/package.nix
-+++ b/pkgs/by-name/as/asn/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   makeWrapper,
-   curl,
-   whois,
-@@ -25,10 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-d1DlPX1FZNBh1u55DN3S/7/8Q0RElJ6os5J9XlH+EOU=";
+diff --git a/pkgs/by-name/ip/iptraf-ng/package.nix b/pkgs/by-name/ip/iptraf-ng/package.nix
+index 29baaf2cc269..abda6484d0d6 100644
+--- a/pkgs/by-name/ip/iptraf-ng/package.nix
++++ b/pkgs/by-name/ip/iptraf-ng/package.nix
+@@ -16,6 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-SM1cJYNnZlGl3eWaYd8DlPrV4AL9nck1tjdOn0CHVUw=";
    };
  
++  postPatch = ''
++    # Host ncursesw6-config, which is not on PATH with strictDeps
++    substituteInPlace Makefile \
++      --replace-fail "ncursesw6-config" "${lib.getExe' (lib.getDev ncurses) "ncursesw6-config"}"
++  '';
++
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     makeWrapper
-   ];
+   buildInputs = [ ncurses ];
  
-+  buildInputs = [
-+    bashNonInteractive # Shebang of asn
-+  ];
-+
-   installPhase = ''
-     install -Dv asn "$out/bin/asn"
- 
+   makeFlags = [

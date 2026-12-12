@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Bailey-Moir" <Bailey-Moir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fuse-t: init at 1.0.42
-Date: Mon, 13 Jul 2026 10:50:59 +0000
-Message-ID: <348804.c4957160376@nixpkgs.nixlore.dev>
-In-Reply-To: <348804@nixpkgs.nixlore.dev>
-References: <348804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dedalus: init at 3.0.5
+Date: Sat, 12 Dec 2026 02:05:58 +0000
+Message-ID: <600199.c7641966025@nixpkgs.nixlore.dev>
+In-Reply-To: <600199@nixpkgs.nixlore.dev>
+References: <600199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348804#issuecomment-4957160376
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600199#issuecomment-7641966025
+X-GitHub-Login: Bailey-Moir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone’s interested in picking up this PR, feel free to. I’m too busy to continue this anytime soon 🙂
+Thank you. I will roll back the buildInputs change and squash that into the original init commit.

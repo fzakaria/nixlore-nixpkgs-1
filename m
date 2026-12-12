@@ -1,26 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.orjson: turn into wrapper around meteorjson
-Date: Thu, 10 Dec 2026 19:07:30 +0000
-Message-ID: <600461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.openexr: fix build
+Date: Sat, 12 Dec 2026 17:18:44 +0000
+Message-ID: <601430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261210190730.s8heKJymvmyW-r-OxuASEwACKn3vQHXdg8hitY83rKU@z>
+Message-ID: <20261212171844.ivOplGRsTGeVDidi6I6Mg2IjG-0JTL3XvKWvSBh-bTM@z>
 
-see https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
-
-If I make orjson a wrapper around meteorjson-orjson, cattrs' tests fail with
-```
-ModuleNotFoundError: No module named 'orjson'
-```
-If I make it a wrapper around meteorjson and have the latter also distribute the orjson namespace, mashumaro's tests still fail with
-```
-NameError: name 'meteorjson' is not defined
-```
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
@@ -28,10 +18,10 @@ NameError: name 'meteorjson' is not defined
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -56,5 +46,5 @@ NameError: name 'meteorjson' is not defined
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600461
-base-commit: a4109c5b7b36f1caa02087b755947a9f32e72dd2
+GitHub: https://github.com/NixOS/nixpkgs/pull/601430
+base-commit: c35e25cb957eeab2efe75a63348bd11c977bc448

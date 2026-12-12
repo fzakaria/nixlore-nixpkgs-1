@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.restore: remove as deprecated
-Date: Sat, 12 Dec 2026 14:00:01 +0000
-Message-ID: <600115.r6313226999@nixpkgs.nixlore.dev>
-In-Reply-To: <600115@nixpkgs.nixlore.dev>
-References: <600115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntfy-sh: 2.38.3 -> 2.38.4
+Date: Sat, 12 Dec 2026 14:00:05 +0000
+Message-ID: <601299.r6313227240@nixpkgs.nixlore.dev>
+In-Reply-To: <601299@nixpkgs.nixlore.dev>
+References: <601299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600115#pullrequestreview-6313226999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601299#pullrequestreview-6313227240
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,19 +1,27 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awscrt: 0.36.2 -> 0.38.3
-Date: Sat, 12 Dec 2026 13:18:48 +0000
-Message-ID: <601339.r6313040237@nixpkgs.nixlore.dev>
-In-Reply-To: <601339@nixpkgs.nixlore.dev>
-References: <601339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add promptfont
+Date: Sat, 12 Dec 2026 13:19:44 +0000
+Message-ID: <601281.rc4898659507@nixpkgs.nixlore.dev>
+In-Reply-To: <601281.rc4898409301@nixpkgs.nixlore.dev>
+References: <601281@nixpkgs.nixlore.dev> <601281.rc4898409301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601339#pullrequestreview-6313040237
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601281#discussion_r4898659507
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/pr/promptfont/package.nix b/pkgs/by-name/pr/promptfont/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  pname = "promptfont";
+> +  version = version;
+> +
+> +  src = fetchzip {
+> +    url = "https://codeberg.org/shinmera/promptfont/releases/download/v${version}/promptfont.zip";
+> +    hash = "sha256-TsJRKQ9Erg4pnKxlsRAr5a4ORPJr/CcKI76Dy4ZNVYw=";
+> +    stripRoot = false;
+> +  };
 
-The PR's base branch is set to `master`, but this PR causes 3700 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Hm... Yeah, well. It’s fine. In this case—I think—it’s more important that you fix the linter check failures. It’s not a big deal.

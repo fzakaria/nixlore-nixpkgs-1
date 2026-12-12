@@ -1,43 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.pikepdf: 10.18.3 -> 10.18.4
-Date: Sat, 12 Dec 2026 15:19:54 +0000
-Message-ID: <601400.patch.d82a905c3ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nodejs_24: 24.23.0 -> 24.24.0
+Date: Sat, 12 Dec 2026 15:19:55 +0000
+Message-ID: <601400.patch.e7536e883fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/d82a905c3ed1c0718e99c9ed54776ccf62c23c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/e7536e883fd1e208c4e948bfc092520ee3cc7050
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v10.18.3...v10.18.4
-
-Changelog: https://github.com/pikepdf/pikepdf/blob/v10.18.4/docs/releasenotes/version10.md
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
+ pkgs/development/web/nodejs/v24.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index 437f3723ce1b..3bddc6eb011b 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pikepdf";
--  version = "10.18.3";
-+  version = "10.18.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-2JssGs0Q65rYmFhE46BHPmyrnvGFQF+fJEc6fbbKmxc=";
-+    hash = "sha256-X2M9ph3UbdrAvIxW2nec2PIbFQzPESvNLZgtIMsl/K4=";
-   };
- 
-   patches = [
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 247d7eda786e..38a698122766 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -25,8 +25,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "24.23.0";
+-  sha256 = "762120ef4b869f99a4225f6b5c469a6f62e103569b4888ae0f56da82e14b404e";
++  version = "24.24.0";
++  sha256 = "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";

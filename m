@@ -1,24 +1,62 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: remap Darwin libpython debug paths to reduce closure size
-Date: Sat, 12 Dec 2026 03:43:29 +0000
-Message-ID: <599884.rc4896670334@nixpkgs.nixlore.dev>
-In-Reply-To: <599884.patch.8ea46c68b472@nixpkgs.nixlore.dev>
-References: <599884@nixpkgs.nixlore.dev> <599884.patch.8ea46c68b472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3: omit debug info in stripped Darwin LTO builds
+Date: Sat, 12 Dec 2026 03:41:54 +0000
+Message-ID: <601154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599884#discussion_r4896670334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601154
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212034154.-aiA_ZB5op3X-MZlazuhnWdTDCy02ln-KMP_0_xanlk@z>
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -597,6 +598,13 @@ stdenv.mkDerivation (finalAttrs: {
->      # Ensure that modern platform features are enabled on Darwin in spite of having no version suffix.
->      sed -E -i -e 's|Darwin/\[12\]\[0-9\]\.\*|Darwin/*|' configure
->    ''
-> +  + optionalString remapLibpythonDebugPaths ''
-> +    # SDK and wrapper header paths in the LLVM archive retain the toolchain.
-> +    export NIX_CFLAGS_COMPILE+=" -fdebug-prefix-map=${stdenv.cc}=/usr/src/clang-wrapper"
+This is (yet another) attempt to get rid of references to apple-sdk and cc wrapper from python outputs on darwin. This version is, hopefully, the simplest so far: it disables debugging symbols with -g0 for non-debug LTO Darwin builds, so there are no undesired references in the bitcode to clean up in the first place. (It's ok to -g0 since we strip the final binaries anyway during fixup.)
 
-This still seems too bespoke. How about: https://github.com/NixOS/nixpkgs/pull/601154 ?
+This version also adds disallowedRequisites for both derivations (affects all platforms!)
+
+Result: 1,366.48 MiB → 107.58 MiB (92.1% reduction)
+
+Prior art:
+
+- #539444 — Stripping unpacked archives, then packing again.
+- #569465 — Rewrite store hashes in the archive.
+- #599884 - Remap using -fdebug-prefix-map.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601154
+base-commit: 4e05b71625b8c789e3093d878c5ed2449a0a6034

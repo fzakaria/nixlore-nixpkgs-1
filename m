@@ -1,28 +1,31 @@
-From: "AiroPi" <AiroPi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whatsapp-for-mac: 2.26.40.20 -> 2.26.48.19
-Date: Fri, 04 Dec 2026 08:41:14 +0000
-Message-ID: <597418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.syrupy: 6.1.1 -> 7.0.4
+Date: Sat, 12 Dec 2026 02:15:31 +0000
+Message-ID: <601133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597418
-X-GitHub-Login: AiroPi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601133
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204084114.o4Nse6Bszrc9BM0z1W8yre5f3OYQtEX0AKEzMx_t0vw@z>
+Message-ID: <20261212021531.QOllGdeoslzp40_iApC0SGW5rSdPYkRoZkUCrG-j3Yk@z>
 
+Diff: https://github.com/syrupy-project/syrupy/compare/v6.1.1...v7.0.4
+
+Changelog: https://github.com/syrupy-project/syrupy/blob/v7.0.4/CHANGELOG.md
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -31,22 +34,21 @@ Message-ID: <20261204084114.o4Nse6Bszrc9BM0z1W8yre5f3OYQtEX0AKEzMx_t0vw@z>
 - [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
-```
-nix-update whatsapp-for-mac --use-update-script --review --build
-```
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Command: `nixpkgs-review`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- whatsapp-for-mac
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/597418
-base-commit: f104b638f5c69e0a1fe5deefb714c841d9aaf1d5
+GitHub: https://github.com/NixOS/nixpkgs/pull/601133
+base-commit: aaf44e999a1229ffe6521e6c2a3c2cb5ec11ade7

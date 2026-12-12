@@ -1,22 +1,15 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {linux,kmod}: patches for buidling with `CONFIG_MODULES` disabled
-Date: Wed, 09 Dec 2026 14:35:54 +0000
-Message-ID: <587564.rc4858161185@nixpkgs.nixlore.dev>
-In-Reply-To: <587564.patch.04d62c3d4922@nixpkgs.nixlore.dev>
-References: <587564@nixpkgs.nixlore.dev> <587564.patch.04d62c3d4922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tornado: 6.5.8 -> 6.6.1
+Date: Sat, 12 Dec 2026 13:44:09 +0000
+Message-ID: <596160.merged.1797083049@nixpkgs.nixlore.dev>
+In-Reply-To: <596160@nixpkgs.nixlore.dev>
+References: <596160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587564#discussion_r4858161185
-X-GitHub-Login: beviu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596160
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261209143554.awYtgw0O1lVWUqk7HUR5tmGiPOHT27mBXFg07wrNs5A@z>
 
-> diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
-> @@ -1,7 +1,7 @@
->  # When no modules are built, the $out/lib/modules directory will not
->  # exist. Because the rest of the script assumes it does exist, we
->  # handle this special case first.
-
-The comment should be changed. `aggregateModules` creates `lib/modules` even for kernels that don't have one since 4c2edecc43ffdb7b8d1ae80a2872e436fdd34b67. It's just empty when modules are disabled.
+Merged into staging as c14419a79f4c67708e313667301eef05f65f3245.

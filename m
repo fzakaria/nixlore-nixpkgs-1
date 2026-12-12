@@ -1,17 +1,44 @@
-From: "NicholasFlamy" <NicholasFlamy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: Support systemd initrd
-Date: Mon, 03 Aug 2026 11:28:22 +0000
-Message-ID: <291750.c5165733546@nixpkgs.nixlore.dev>
-In-Reply-To: <291750@nixpkgs.nixlore.dev>
-References: <291750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libextractor: 1.13 -> 1.20
+Date: Sat, 12 Dec 2026 13:01:13 +0000
+Message-ID: <601287.r6312968023@nixpkgs.nixlore.dev>
+In-Reply-To: <601287@nixpkgs.nixlore.dev>
+References: <601287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291750#issuecomment-5165733546
-X-GitHub-Login: NicholasFlamy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601287#pullrequestreview-6312968023
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, the `findiso=` mechanism will not be supported with systemd initrd. This is a niche feature to begin with, and we intend to stop using grub for the ISO in the near future anyway.
+Approved.
 
-This OS is more niche than that.
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601287`
+Commit: `1102b8615592967b87c9019f5082e3d6322ec016`
+
+---
+### `aarch64-linux`
+
+  ✅ 12 packages built:
+
+- doodle
+- gnunet
+- gnunet-messenger-cli
+- libextractor
+- libgnunetchat
+- taler-challenger
+- taler-exchange
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-twister
+- vdrPlugins.xineliboutput
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

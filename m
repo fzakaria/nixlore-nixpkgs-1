@@ -1,39 +1,20 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.github.copilot-chat_vscodium: init at 0.71.0
-Date: Fri, 11 Dec 2026 21:43:02 +0000
-Message-ID: <601038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xterm: set luit path
+Date: Sat, 12 Dec 2026 02:43:26 +0000
+Message-ID: <601138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601038
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601138
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211214302.k4l4_zOnJ8NAJAnWE1kFsLIb1XEwnMxM0jfe78xqADA@z>
+Message-ID: <20261212024326.Vw1ydoV9lqm6LTCDP1aW5RnLUoKt3C5yD7ietaHP6KA@z>
 
-A followup on #600787 to make VSCodium able to use Copilot, using the method in https://github.com/VSCodium/vscodium/discussions/1487#discussioncomment-17121495.
+With strictDeps, configure cannot find luit in buildInputs and falls
+back to /usr/bin/luit. This breaks charset conversion.
 
-Test by trying this package (I tried on both Linux and Darwin):
-```nix
-{
-  vscode-with-extensions,
-  vscodium,
-  vscode-extensions,
-}:
-
-vscode-with-extensions.override {
-  vscode = vscodium;
-  vscodeExtensions = with vscode-extensions; [ github.copilot-chat_vscodium ];
-}
-```
-You may see an error:
-
-> An error occurred while setting up chat. Would you like to try again?
-> The extension 'GitHub.copilot-chat' cannot be installed because it was not found.
-
-This is a UI bug (coder/code-server#7660). The extension is still usable.
-
-Assisted-by: codex / gpt-6.1-sol
+Reported at: https://github.com/NixOS/nixpkgs/pull/600042#issuecomment-7639702865
 
 ## Things done
 
@@ -42,12 +23,12 @@ Assisted-by: codex / gpt-6.1-sol
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -70,5 +51,5 @@ Assisted-by: codex / gpt-6.1-sol
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601038
-base-commit: 5845f98838c97f955775009bea141c8e442b692c
+GitHub: https://github.com/NixOS/nixpkgs/pull/601138
+base-commit: 5c2325be1a143a2a0a5375e599bfa5416d156a8f

@@ -1,47 +1,40 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] syncthingtray: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:19:06 +0000
-Message-ID: <601097.patch.c257f6a68b24@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] wxmaxima: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 00:19:07 +0000
+Message-ID: <601097.patch.376b635363bb@nixpkgs.nixlore.dev>
 In-Reply-To: <601097@nixpkgs.nixlore.dev>
 References: <601097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097/commits/c257f6a68b24ff8f5ece9242daaee0b2c0694a84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601097/commits/376b635363bb4b43dfe54c0769bffa2405234737
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/syncthingtray/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/wx/wxmaxima/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/sy/syncthingtray/package.nix b/pkgs/by-name/sy/syncthingtray/package.nix
-index 487692da34f5..5b94d5e76fff 100644
---- a/pkgs/by-name/sy/syncthingtray/package.nix
-+++ b/pkgs/by-name/sy/syncthingtray/package.nix
-@@ -61,18 +61,19 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals kioPluginSupport [ kdePackages.kio ]
-   ++ lib.optionals plasmoidSupport [ kdePackages.libplasma ];
+diff --git a/pkgs/by-name/wx/wxmaxima/package.nix b/pkgs/by-name/wx/wxmaxima/package.nix
+index 6823254cc34f..78e95d6aabf8 100644
+--- a/pkgs/by-name/wx/wxmaxima/package.nix
++++ b/pkgs/by-name/wx/wxmaxima/package.nix
+@@ -32,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+   ];
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     kdePackages.wrapQtAppsHook
+     wrapGAppsHook3
      cmake
-     kdePackages.qttools
--    # Although these are test dependencies, we add them anyway so that we test
--    # whether the test units compile. On Darwin we don't run the tests but we
--    # still build them.
--    cppunit
--    syncthing
-+    syncthing # Server started by the tests
-   ]
-   ++ lib.optionals plasmoidSupport [ kdePackages.extra-cmake-modules ];
+@@ -40,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  checkInputs = [ cppunit ];
-+
-   # syncthing server seems to hang on darwin, causing tests to fail.
-   doCheck = !stdenv.hostPlatform.isDarwin;
-   preCheck = ''
+   cmakeFlags = [
+     "-DwxWidgets_LIBRARIES=${wxwidgets_3_3}/lib"
++    "-DwxWidgets_CONFIG_EXECUTABLE=${lib.getExe' (lib.getDev wxwidgets_3_3) "wx-config"}"
+   ];
+ 
+   preConfigure = ''

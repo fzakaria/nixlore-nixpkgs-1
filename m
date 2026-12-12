@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.niquests: 3.21.3 -> 3.21.5
-Date: Sat, 12 Dec 2026 03:22:21 +0000
-Message-ID: <601149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.niquests: 3.21.3 -> 3.21.5
+Date: Sat, 12 Dec 2026 03:22:22 +0000
+Message-ID: <601149.patch.72dba5db83d2@nixpkgs.nixlore.dev>
+In-Reply-To: <601149@nixpkgs.nixlore.dev>
+References: <601149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601149/commits/72dba5db83d2e9553d9200d43365d4298a2216fb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jawah/niquests/compare/v3.21.3...v3.21.5
 
 Changelog: https://github.com/jawah/niquests/blob/v3.21.5/HISTORY.md
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601149
-base-commit: 82e7cb3859f2d01a7d2cd6f71ee48fab813d4900
+ pkgs/development/python-modules/niquests/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/niquests/default.nix b/pkgs/development/python-modules/niquests/default.nix
+index f00ba20aeb59..1956bd6713d3 100644
+--- a/pkgs/development/python-modules/niquests/default.nix
++++ b/pkgs/development/python-modules/niquests/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "niquests";
+-  version = "3.21.3";
++  version = "3.21.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jawah";
+     repo = "niquests";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UzT2fUuhFxjGHsNFH3v8DZisrByHpgqGp7M6BjG3nVY=";
++    hash = "sha256-lOEuQpMJSzgKt8jw4swgxpmYoZAMROdF964/4nyxr6U=";
+   };
+ 
+   build-system = [ hatchling ];

@@ -1,34 +1,29 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchtorrent: add nix-prefetch-torrent; nix-prefetch-script: add nix-prefetch-torrent
-Date: Sat, 12 Dec 2026 17:56:09 +0000
-Message-ID: <601444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cuda-core: don't run cccl tests
+Date: Sat, 12 Dec 2026 18:09:16 +0000
+Message-ID: <601450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601450
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212175609.q_CP_PgcRzNSzOq0xOTPZXfJRojjgF4MQGIL9qVxee4@z>
 
-Stdout was able to be piped to `jq`.
+Fixes https://hydra.nixos-cuda.org/build/1567383
 
-Primary motivator is in the wake of potential legislation like the U.S.’s TRACE Act, I think we should start considering decentralized fetching more than we have been such that we aren’t forced to dox ourselves by using US-based platforms. \*looks around this Git forge\* Secondary motivator will be adding this as a fetcher type to Nixtamal, `pkgs.nixtamal`.
-
-For context I made the [nix-prefetch-darcs](https://github.com/NixOS/nixpkgs/pull/439865) & [nix-prefetch-pijul](https://github.com/NixOS/nixpkgs/pull/405600) scripts (+ improvements to both since) & borrows heavily from those scripts.
-
-What’s missing is that you can do like postFetch scripting & such & I didn’t want to think about that for this.
+cc @nixos/cuda-maintainers
 
 ## Things done
 
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
@@ -53,10 +48,6 @@ What’s missing is that you can do like postFetch scripting & such & I didn’t
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601444
+GitHub: https://github.com/NixOS/nixpkgs/pull/601450
 base-commit: 194be9793aace1a698f219b916ff90af21a83be1

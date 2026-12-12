@@ -1,42 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stakk: 3.0.10 -> 3.0.12
-Date: Sat, 12 Dec 2026 09:36:23 +0000
-Message-ID: <601216.patch.0d306500c419@nixpkgs.nixlore.dev>
-In-Reply-To: <601216@nixpkgs.nixlore.dev>
-References: <601216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.shimmy: 2.0.1 -> 2.1.0
+Date: Sat, 12 Dec 2026 00:34:54 +0000
+Message-ID: <601102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601216/commits/0d306500c4190a9efdaa42da2c56afa5e2e6295a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601102
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212003454.HcW1nBC7QJvJ1wruVxnh7OllJVBh7DuEz25olQqQlAg@z>
+
+
+Diff: https://github.com/Farama-Foundation/Shimmy/compare/v2.0.1...v2.1.0
+Changelog: https://github.com/Farama-Foundation/Shimmy/releases/tag/v2.1.0
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/st/stakk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/st/stakk/package.nix b/pkgs/by-name/st/stakk/package.nix
-index 4161fe83c6f0..a75b3f7e8c74 100644
---- a/pkgs/by-name/st/stakk/package.nix
-+++ b/pkgs/by-name/st/stakk/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stakk";
--  version = "3.0.10";
-+  version = "3.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "glennib";
-     repo = "stakk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gsD0Ggl/C9WTt/dyBBlqSt6LqsaAAEmKBGwICcBn7p8=";
-+    hash = "sha256-Msd26CH0HH1UD1OYGmEGRd3eYcAaLIybaUz9VYZQ8Mw=";
-   };
- 
--  cargoHash = "sha256-BEQb54EZDa7hj4opoFLauxGTwUIbxazhCYqtdBjfj8s=";
-+  cargoHash = "sha256-5WUrzkE2EaFGHgSwxU0v0F2uCiV3zY4HY21LPedUKEQ=";
- 
-   useNextest = true;
-   # The forgejo transport tests build a reqwest client, which needs a CA bundle.
+GitHub: https://github.com/NixOS/nixpkgs/pull/601102
+base-commit: e353c1182a03116ab466431d643f0b197fb34e94

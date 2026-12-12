@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt{5,6}.qtbase, qt5.wrapQtAppsHook: support strictDeps
-Date: Sat, 12 Dec 2026 13:43:34 +0000
-Message-ID: <601093.merged.1797083014@nixpkgs.nixlore.dev>
-In-Reply-To: <601093@nixpkgs.nixlore.dev>
-References: <601093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.grain: skip failing test
+Date: Sat, 12 Dec 2026 13:43:47 +0000
+Message-ID: <600757.r6313148879@nixpkgs.nixlore.dev>
+In-Reply-To: <600757@nixpkgs.nixlore.dev>
+References: <600757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601093
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600757#pullrequestreview-6313148879
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 491fe0ff4dcdda2810237d08d51811bd98e1f5cf.
+Approved.
+
+Reviewed-by: jys1670 <jys1670@users.noreply.github.com>

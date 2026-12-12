@@ -1,19 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system-path: Deprecate `environment.defaultPackages` option
-Date: Wed, 04 Nov 2026 11:30:03 +0000
-Message-ID: <263295.c6629451144@nixpkgs.nixlore.dev>
-In-Reply-To: <263295@nixpkgs.nixlore.dev>
-References: <263295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.11] kore: 4.2.3 -> 4.3.0
+Date: Sat, 12 Dec 2026 18:49:51 +0000
+Message-ID: <601468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263295#issuecomment-6629451144
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 I disagree that it's an abuse
+Bot-based backport to `release-26.11`, triggered by a label in #597494.
 
-Here's my suggestion for a `stateVersion` policy:
-- For changes in defaults only relevant to an opt-in feature (`foo.enable = true`), use a separate `foo.stateVersion`, like what [stalwart does](https://github.com/NixOS/nixpkgs/blob/ec6904f7924fd6ecd721824586ae5f988cccb8a7/nixos/modules/services/mail/stalwart.nix#L35) (though I think it should be 0, 1, ... instead of the release number), so that you only need to specify the option if you opted in, and can migrate that feature separately
-- For changes in defaults to features enabled by default, use `system.stateVersion`, so as to not bloat the minimum configuration for new users
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601468
+base-commit: 08d8c768827ad80b22c2537801a5b9f5635b6f65

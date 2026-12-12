@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Otavio Salvador" <otavio@ossystems.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.switchboard-plug-datetime: 8.1.0 -> 9.0.0
+Subject: [PATCH 1/1] python3Packages.spsdk-pyocd: fix runtime dependency check
 Date: Sat, 12 Dec 2026 14:00:57 +0000
-Message-ID: <601363.patch.880acf40429d@nixpkgs.nixlore.dev>
-In-Reply-To: <601363@nixpkgs.nixlore.dev>
-References: <601363@nixpkgs.nixlore.dev>
+Message-ID: <601364.patch.18f56b9a23c0@nixpkgs.nixlore.dev>
+In-Reply-To: <601364@nixpkgs.nixlore.dev>
+References: <601364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601363/commits/880acf40429d85a3b8ad5d1060c5a44b3a5976f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601364/commits/18f56b9a23c04ad4be12882335b22c1289ce84f1
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (claude-opus-5-5)
+(cherry picked from commit db9f80846fc1b66f2834f1a73f1a01f41b8fa84e)
 ---
- .../pantheon/apps/switchboard-plugs/datetime/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/spsdk-pyocd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-index 845d512375c3..e8a870d5c72b 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/python-modules/spsdk-pyocd/default.nix b/pkgs/development/python-modules/spsdk-pyocd/default.nix
+index b1c220c1c4a4..be25a3c09202 100644
+--- a/pkgs/development/python-modules/spsdk-pyocd/default.nix
++++ b/pkgs/development/python-modules/spsdk-pyocd/default.nix
+@@ -39,6 +39,9 @@ buildPythonPackage rec {
+     "pyocd"
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-datetime";
--  version = "8.1.0";
-+  version = "9.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "switchboard-plug-datetime";
-     rev = version;
--    hash = "sha256-VOL0F0obuXVz0G5hMI/hpUf2T3H8XUw64wu4MxRi57g=";
-+    hash = "sha256-QPt6ugcVvlTQwcnsgfjr7nXCRj0GE8PEKxPMzDfaUa4=";
-   };
- 
-   patches = [
++  # Prevent circular dependency: spsdk depends on spsdk-pyocd
++  pythonRemoveDeps = [ "spsdk" ];
++
+   dependencies = [
+     pyocd
+   ];

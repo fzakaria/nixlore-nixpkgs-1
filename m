@@ -1,22 +1,24 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lean4: 4.35.0 -> 4.36.0, unify with `leanPackages.lean4`
-Date: Wed, 18 Nov 2026 17:56:24 +0000
-Message-ID: <587419.c6986950221@nixpkgs.nixlore.dev>
-In-Reply-To: <587419@nixpkgs.nixlore.dev>
-References: <587419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.11] chatgpt: 26.1204.51411 -> 26.1209.32027
+Date: Sat, 12 Dec 2026 18:51:45 +0000
+Message-ID: <601469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587419#issuecomment-6986950221
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601469
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261118175624.QFbCIeX5mjelROe6QSfb9Qg3S9rGiGT49g0c1Urtyjg@z>
 
-> Seems like the main difference of `leanPackages.lean4` is that it's patched so that the Lean LSP uses a wrapped `lake` instead of an unwrapped `lake`.
+Bot-based backport to `release-26.11`, triggered by a label in #601335.
 
-As I understand it, the issue is that `lake` looked for the `leantar` and `cadical` executables in the "unwrapped" `leanPackages.lean4`'s `$out/bin`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I thought (incorrectly ^^') Lean would no longer shell out to `cadical` after https://github.com/leanprover/lean4/pull/15247. So my PR broke `bv_decide` for `leanPackages.lean4` (it was already broken on top-level `lean4` I think).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-I've pushed [a commit](https://github.com/NixOS/nixpkgs/pull/587419/commits/da0de88daa837bbc72faf003d08ee83132e62869) to fix it and took `leanPackages.lean4`'s existing [`smoke.lean`](https://github.com/NixOS/nixpkgs/blob/0bff4e3fa5015c63da8da99c9e90b18387a88242/pkgs/development/lean-modules/lean4/default.nix#L141) test and ~made it run in the `installCheckPhase`~ plopped it in `lean4.passthru.tests`.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601469
+base-commit: 08d8c768827ad80b22c2537801a5b9f5635b6f65

@@ -1,23 +1,25 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fetchtorrent: add nix-prefetch-torrent; nix-prefetch-script: add nix-prefetch-torrent
-Date: Sat, 12 Dec 2026 17:56:09 +0000
-Message-ID: <601444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.unstructured: 0.18.31 -> 0.27.39
+Date: Sat, 12 Dec 2026 17:56:41 +0000
+Message-ID: <601445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601445
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212175609.wT_fvN7aQUW4iz70lT6jF7bmFgZuePyl1kC1daCdhN8@z>
+Message-ID: <20261212175641.2t5zpLISnpbAddP_z_gmWeanMaJ4FOWn_loRzzQI5s0@z>
 
-Stdout was able to be piped to `jq`. I would post console outputs, but I didn’t want to download Linux ISO so I choose something smaller.
+Mitigates the vulnerability reported in #574291.
 
-Primary motivator is in the wake of potential legislation like the U.S.’s TRACE Act, I think we should start considering decentralized fetching more than we have been such that we aren’t forced to dox ourselves by using US-based platforms. \*looks around this Git forge\* Secondary motivator will be adding this as a fetcher type to Nixtamal, `pkgs.nixtamal`.
+This is a rather big change but it mostly comes down to updating dependencies and switching the python build system to hatchling.
 
-For context I made the [nix-prefetch-darcs](https://github.com/NixOS/nixpkgs/pull/439865) & [nix-prefetch-pijul](https://github.com/NixOS/nixpkgs/pull/405600) scripts (+ improvements to both since) & borrows heavily from those scripts.
+I also added a working subset of the test suite that does not require network access.
 
-What’s missing is that you can do like postFetch scripting & such & I didn’t want to think about that for this.
+Maintenance on this package still looks hard because of all the test exceptions. But an LLM can do it and this is already a mostly LLM related package I think.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
 
 ## Things done
 
@@ -53,10 +55,6 @@ What’s missing is that you can do like postFetch scripting & such & I didn’t
 [Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601444
+GitHub: https://github.com/NixOS/nixpkgs/pull/601445
 base-commit: 194be9793aace1a698f219b916ff90af21a83be1

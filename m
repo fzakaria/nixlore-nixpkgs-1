@@ -1,15 +1,15 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/containers: Reload container service when possible
-Date: Mon, 31 Aug 2026 08:18:42 +0000
-Message-ID: <307951.closed.1788164322@nixpkgs.nixlore.dev>
-In-Reply-To: <307951@nixpkgs.nixlore.dev>
-References: <307951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 2.10.1.0 -> 2.16.2.0
+Date: Sat, 12 Dec 2026 09:59:34 +0000
+Message-ID: <600650.merged.1797069574@nixpkgs.nixlore.dev>
+In-Reply-To: <600650@nixpkgs.nixlore.dev>
+References: <600650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307951
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600650
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c6aa7d77853f04dd504eaec874dc31bb65c86273.

@@ -1,52 +1,53 @@
-From: "jon" <jon.garmilla.dev@gmail.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apify-cli: 1.14.0 -> 1.15.0
-Date: Sat, 12 Dec 2026 11:23:10 +0000
-Message-ID: <601261.patch.527e68f4c1ba@nixpkgs.nixlore.dev>
-In-Reply-To: <601261@nixpkgs.nixlore.dev>
-References: <601261@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: albert
+Date: Sat, 12 Dec 2026 11:23:19 +0000
+Message-ID: <601191.c7650678310@nixpkgs.nixlore.dev>
+In-Reply-To: <601191@nixpkgs.nixlore.dev>
+References: <601191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601261/commits/527e68f4c1ba72029b613a98494202562e557ab8
-X-GitHub-Login: jon-garmilla-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601191#issuecomment-7650678310
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/apify/apify-cli/compare/v1.14.0...v1.15.0
+Hydra [doesn't build unfree software](https://github.com/NixOS/nixpkgs/blob/136cdd50224e5d0b1ee939034a369ac37546396a/ci/eval/outpaths.nix#L69), which [includes `albert`](https://github.com/NixOS/nixpkgs/blob/11b55e4cd0254555ff8a218eafca65210432d8ad/pkgs/by-name/al/albert/package.nix#L82).
 
-Changelog: https://github.com/apify/apify-cli/releases/tag/v1.15.0
----
- pkgs/by-name/ap/apify-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This said, I can indeed reproduce an error on `nixos-26.11` and I'll hopefully address it in the coming days:
 
-diff --git a/pkgs/by-name/ap/apify-cli/package.nix b/pkgs/by-name/ap/apify-cli/package.nix
-index 9b992b5c65ee..39dcb28b790a 100644
---- a/pkgs/by-name/ap/apify-cli/package.nix
-+++ b/pkgs/by-name/ap/apify-cli/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "apify-cli";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -22,7 +22,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "apify";
-     repo = "apify-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XnOIcfN/vytf8i2m+OkbrIbqauC7gGpsRxEZk6F5Bn0=";
-+    hash = "sha256-BBSXeDzXWjNcvZvPRprhaAciAiWljV+YnsaMnWy1u6k=";
-   };
- 
-   # The workspace also has the docs website, which the CLI does not need.
-@@ -36,7 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_12;
-     fetcherVersion = 5;
--    hash = "sha256-w/yRCeRdqkNkmGAEe8O8naNCq95oSgJWtkceKZ8bHzU=";
-+    hash = "sha256-YFNcRaB8ftCPR5xMICRbr3ekZkeeKI4MJUegSAycKZ4=";
-   };
- 
-   nativeBuildInputs = [
+```shellSession
+$ NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:nixos/nixpkgs/550d9db0aa2041ea06ccae392bb5f3f7c0dd584a#albert -L
+# ...
+       Reason: builder failed with exit code 2.
+       Output paths:
+         /nix/store/0r3fnad259z42cy4w9w7hxjdzkk93a9v-albert-35.2.0
+       Last 25 log lines:
+       >       |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       >    40 |         {{
+       >       |         ~~
+       >    41 |             "set",
+       >       |             ~~~~~~
+       >    42 |             tr("Set input text"),
+       >       |             ~~~~~~~~~~~~~~~~~~~~~
+       >    43 |             [&]{ app().show(h.trigger); },
+       >       |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       >    44 |             false
+       >       |             ~~~~~
+       >    45 |         }},
+       >       |         ~~~
+       >    46 |         h.trigger
+       >       |         ~~~~~~~~~
+       >    47 |         );
+       >       |         ~
+       > /build/source/include/albert/item.h:19:21: warning: inlining failed in call to 'albert::Action::~Action() noexcept': call is unlikely and code size would grow [-Winline]
+       >    19 | class ALBERT_EXPORT Action final
+       >       |                     ^~~~~~
+       > /build/source/src/app/triggersqueryhandler.cpp:48:1: note: called from here
+       >    48 | }
+       >       | ^
+       > make[1]: *** [CMakeFiles/Makefile2:1075: CMakeFiles/libalbert.dir/all] Error 2
+       > make: *** [Makefile:159: all] Error 2
+       For full logs, run:
+         nix log /nix/store/jznpxfzb019124irkpf0ifjl7hd27jhy-albert-35.2.0.drv
+```

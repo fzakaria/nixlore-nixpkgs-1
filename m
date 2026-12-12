@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] freetube: 0.26.0 -> 0.26.1
-Date: Sat, 12 Dec 2026 06:56:44 +0000
-Message-ID: <601182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: 0.26.0 -> 0.26.1
+Date: Sat, 12 Dec 2026 06:56:45 +0000
+Message-ID: <601182.patch.bf1e6ea1de29@nixpkgs.nixlore.dev>
+In-Reply-To: <601182@nixpkgs.nixlore.dev>
+References: <601182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601182/commits/bf1e6ea1de29db6e6a68a7a124a8a6eef5b3fa15
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601106.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.26.1-beta
+Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.26.0-beta...v0.26.1-beta
+(cherry picked from commit 083e58a4484b87266624e578192a7315f3bf4565)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601182
-base-commit: d2684e804d74786c6fb1307ad9f691a18d376768
+ pkgs/by-name/fr/freetube/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index 203d12acae24..b1ee8efd52db 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.26.0";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-RaDpx24z3x+PfPBbPMs8ob37e+FqE6JSvDGbT827S8Q=";
++    hash = "sha256-usQGw3BSiAhzUpFgew+bo50K2s4bSCJk0CvwLXnae20=";
+   };
+ 
+   __structuredAttrs = true;

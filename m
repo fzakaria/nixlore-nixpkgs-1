@@ -1,37 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] scrub: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:02:17 +0000
-Message-ID: <601295.patch.91e8e5a14192@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vul: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:02:18 +0000
+Message-ID: <601295.patch.24770dbb24c0@nixpkgs.nixlore.dev>
 In-Reply-To: <601295@nixpkgs.nixlore.dev>
 References: <601295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601295/commits/91e8e5a141927c9b991180eea7d252502391d52c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601295/commits/24770dbb24c027e31bc17361f4ba1dfa29062f72
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scrub/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/vu/vul/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/sc/scrub/package.nix b/pkgs/by-name/sc/scrub/package.nix
-index 24c9341999bc..663d0a7434b7 100644
---- a/pkgs/by-name/sc/scrub/package.nix
-+++ b/pkgs/by-name/sc/scrub/package.nix
-@@ -18,11 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "0ndcri2ddzqlsxvy1b607ajyd4dxpiagzx331yyi7hf3ijph129f";
+diff --git a/pkgs/by-name/vu/vul/package.nix b/pkgs/by-name/vu/vul/package.nix
+index 39fd55d1e10f..f6d95cf596d4 100644
+--- a/pkgs/by-name/vu/vul/package.nix
++++ b/pkgs/by-name/vu/vul/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -15,6 +16,12 @@ stdenv.mkDerivation {
+     sha256 = "sha256-NwRUx7WVvexrCdPtckq4Szf5ISy7NVBHX8uAsRtbE+0=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
-   nativeBuildInputs = [
-     autoconf
-     automake
-+    libtool
++
++  # Shebang of bin/vul
++  buildInputs = [ bashNonInteractive ];
++
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
    ];
--  buildInputs = [ libtool ];
- 
-   preConfigure = "./autogen.sh";
- 

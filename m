@@ -1,17 +1,30 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Sat, 12 Dec 2026 15:15:01 +0000
-Message-ID: <473285.c7654053904@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-css-languageserver: 1.149.0 -> 1.150.0
+Date: Sat, 12 Dec 2026 15:16:23 +0000
+Message-ID: <601048.c7654077306@nixpkgs.nixlore.dev>
+In-Reply-To: <601048@nixpkgs.nixlore.dev>
+References: <601048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-7654053904
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601048#issuecomment-7654077306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Darwin build succeeds without sandboxing, and I found a similar Gradle daemon connection issue in 89aec6e40d75e8d8734639e40840f3c7e66303e1.
+@ryota2357 wants to merge this PR.
 
-I've applied the same sandbox workaround to Jelu and will rerun the sandboxed build to verify it. :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryota2357 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: ryota2357 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

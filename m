@@ -1,48 +1,48 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lemon-graph: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:08:18 +0000
-Message-ID: <601300.patch.d7d2622c33f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] surelog: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:08:19 +0000
+Message-ID: <601300.patch.1b9b4798e22c@nixpkgs.nixlore.dev>
 In-Reply-To: <601300@nixpkgs.nixlore.dev>
 References: <601300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601300/commits/d7d2622c33f0b529a7cc0b829e400e3d6fed8c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601300/commits/1b9b4798e22cf5c094ead372acf40c82297cf228
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/le/lemon-graph/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/by-name/su/surelog/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/le/lemon-graph/package.nix b/pkgs/by-name/le/lemon-graph/package.nix
-index 58e08d50c58d..d89dc9350ad5 100644
---- a/pkgs/by-name/le/lemon-graph/package.nix
-+++ b/pkgs/by-name/le/lemon-graph/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  bashNonInteractive,
-   cmake,
-   python3,
- }:
-@@ -15,8 +16,15 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "1j6kp9axhgna47cfnmk1m7vnqn01hwh7pf1fp76aid60yhjwgdvi";
+diff --git a/pkgs/by-name/su/surelog/package.nix b/pkgs/by-name/su/surelog/package.nix
+index 7847262e6cb8..03a836e309da 100644
+--- a/pkgs/by-name/su/surelog/package.nix
++++ b/pkgs/by-name/su/surelog/package.nix
+@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = false; # we use all dependencies from nix
    };
  
--  buildInputs = [ python3 ];
--  nativeBuildInputs = [ cmake ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebang of lemon-0.x-to-1.x.sh
-+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+  ];
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -37,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
+         orderedmultidict
+       ]
+     ))
+-    gtest
+     antlr4
+   ];
  
-   # error: no viable conversion from ...
-   doCheck = !stdenv.hostPlatform.isDarwin;
+@@ -47,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     capnproto
+     antlr4.runtime.cpp
+     nlohmann_json
++    gtest
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ gperftools ];
+ 

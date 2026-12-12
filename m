@@ -1,74 +1,48 @@
-From: "Greizgh" <greizgh@ephax.org>
+From: "marc-alexis-com" <marc-alexis-com@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alps: 1 -> 1.3.1
-Date: Sat, 12 Dec 2026 16:02:23 +0000
-Message-ID: <601410.patch.6ad3493ca7c8@nixpkgs.nixlore.dev>
-In-Reply-To: <601410@nixpkgs.nixlore.dev>
-References: <601410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obsidian: fix font picker on Linux
+Date: Sat, 12 Dec 2026 16:03:28 +0000
+Message-ID: <601411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601410/commits/6ad3493ca7c8b23c36d6f4e4291e4c1835a4a728
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601411
+X-GitHub-Login: marc-alexis-com
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v1 tag doesn't exist upstream anymore
----
- pkgs/by-name/al/alps/package.nix | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Obsidian's font picker never shows the font actually installed, only Windows' and Mac's font names (Avenir, Menlo). Obsidian lists fonts through a native module, `get-fonts`, packed inside the `app.asar`. It needs `libstdc++` and `fontconfig`, but it can not find them on NixOS, and fails to load without any error shown to the user.
 
-diff --git a/pkgs/by-name/al/alps/package.nix b/pkgs/by-name/al/alps/package.nix
-index 5506537156bb..68f29ce3e11e 100644
---- a/pkgs/by-name/al/alps/package.nix
-+++ b/pkgs/by-name/al/alps/package.nix
-@@ -1,22 +1,22 @@
--{
--  lib,
--  buildGoModule,
--  buildNpmPackage,
--  fetchFromGitHub,
--  nixosTests,
--  util-linux,
--  versionCheckHook,
-+{ lib
-+, buildGoModule
-+, buildNpmPackage
-+, fetchFromGitHub
-+, nixosTests
-+, util-linux
-+, versionCheckHook
-+,
- }:
- buildGoModule (finalAttrs: {
-   pname = "alps";
--  version = "1";
-+  version = "1.3.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "migadu";
-     repo = "alps";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uzr0N50qKpIoOr7YFfuhnJ/CTaMvcP7TZujM5YpklMs=";
-+    hash = "sha256-g5ErChOZnwFGFPuSVVjp8feOg7gwljt3Aq5lXPmSSGE=";
-   };
- 
-   postPatch = ''
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     cp -r ${finalAttrs.passthru.frontend} frontend/dist
-   '';
- 
--  vendorHash = "sha256-Nm9TC0j/PSraO1AtxUJmFQWdhdLzeLP0CXY0FZZ6pV8=";
-+  vendorHash = "sha256-vsqTMmk9ErLHa0JoiowOtKDjoGMHV3OJnVEE5FQzaAI=";
- 
-   subPackages = [ "cmd/alps" ];
- 
-@@ -51,7 +51,7 @@ buildGoModule (finalAttrs: {
-       inherit (finalAttrs) version src;
-       sourceRoot = "${finalAttrs'.src.name}/frontend";
- 
--      npmDepsHash = "sha256-gR9leLQSPo/qBNf6Yy1b2klawwuhKIvofCSPYkHOJKk=";
-+      npmDepsHash = "sha256-UybfjBDE0+QKwvLOclGuasSKN9ZOcpmMaCCoGfVw1dw=";
- 
-       postPatch = ''
-         rm -r dist
+The fix is to run `autoPatchelf` on that module before repacking the `app.asar`.
+
+Conflicts with #581843, which removes the asar extract/pack step this change relies on.
+
+Smoke test: in Settings → Appearance → Text font → Manage, installed fonts are listed (before: only a fixed list of Windows/macOS names).
+
+Made with Claude Code (claude-opus-5-5); I reviewed and tested the change.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+
+nixpkgs-review result
+Commit: `60d647bb801eb36f0a09c42952e4460d6ce89007`
+
+`x86_64-linux`: ✅ 1 package built: obsidian
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601411
+base-commit: 8dd8ae33c23c293cc1fe8512dbfc95766526a31f

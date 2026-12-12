@@ -1,17 +1,33 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nsd: add protobufc to nativeBuildInputs
-Date: Sat, 12 Dec 2026 00:33:44 +0000
-Message-ID: <599482.r6308925083@nixpkgs.nixlore.dev>
-In-Reply-To: <599482@nixpkgs.nixlore.dev>
-References: <599482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
+Date: Sat, 12 Dec 2026 00:33:50 +0000
+Message-ID: <560397.c7640150303@nixpkgs.nixlore.dev>
+In-Reply-To: <560397@nixpkgs.nixlore.dev>
+References: <560397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599482#pullrequestreview-6308925083
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#issuecomment-7640150303
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ruuda <ruuda@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560397`
+Commit: `649b7f1b814e177d178449540e604fe749db5201`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 2 packages built:
+
+- suwayomi-webui
+- suwayomi-server

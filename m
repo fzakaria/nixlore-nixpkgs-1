@@ -1,30 +1,50 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discourse: patch shebang of share/discourse/bin/dev
-Date: Sat, 12 Dec 2026 12:17:26 +0000
-Message-ID: <601307.patch.c17485667b60@nixpkgs.nixlore.dev>
-In-Reply-To: <601307@nixpkgs.nixlore.dev>
-References: <601307@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] session-desktop: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:17:27 +0000
+Message-ID: <601306.patch.5b91be61d570@nixpkgs.nixlore.dev>
+In-Reply-To: <601306@nixpkgs.nixlore.dev>
+References: <601306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601307/commits/c17485667b605914f1c9ca799fd030ee2659be06
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601306/commits/5b91be61d5705a965d8b5378c6b6001b47386fd7
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/discourse/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/se/session-desktop/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index af6a5aa276ab..32811dcf9066 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -490,6 +490,7 @@ let
+diff --git a/pkgs/by-name/se/session-desktop/package.nix b/pkgs/by-name/se/session-desktop/package.nix
+index 78ff4b2c8fce..fa1087518789 100644
+--- a/pkgs/by-name/se/session-desktop/package.nix
++++ b/pkgs/by-name/se/session-desktop/package.nix
+@@ -4,6 +4,7 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   stdenv,
++  bashNonInteractive,
+   makeWrapper,
+   replaceVars,
+   pnpm_10,
+@@ -114,6 +115,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mv package.json.new package.json
+   '';
  
-     buildInputs = [
-       bashNonInteractive
-+      nodejs-slim_22
-       rubyEnv
-       rubyEnv.wrappedRuby
-       rubyEnv.bundler
++  strictDeps = true;
++  __structuredAttrs = true;
+   nativeBuildInputs = [
+     copyDesktopItems
+     makeWrapper
+@@ -129,6 +132,10 @@ stdenv.mkDerivation (finalAttrs: {
+     darwin.autoSignDarwinBinariesHook
+   ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebangs of the node_modules/.bin shims
++  ];
++
+   env = {
+     npm_config_nodedir = electron.headers;
+     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;

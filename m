@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hedgedoc hardening regresses Sqlite backend
-Date: Thu, 24 Sep 2026 15:30:59 +0000
-Message-ID: <280588.closed.1790263859@nixpkgs.nixlore.dev>
-In-Reply-To: <280588@nixpkgs.nixlore.dev>
-References: <280588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] cyberia: 0.2.8 -> 0.3.0
+Date: Sat, 12 Dec 2026 15:02:48 +0000
+Message-ID: <600586.merged.1797087768@nixpkgs.nixlore.dev>
+In-Reply-To: <600586@nixpkgs.nixlore.dev>
+References: <600586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280588
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600586
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-26.11 as dc144c7c22086e753f09ed241cd03e14e1639b19.

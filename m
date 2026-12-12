@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysigma-backend-splunk: 3.1.0 -> 3.2.0
-Date: Sat, 12 Dec 2026 16:11:46 +0000
-Message-ID: <601412.patch.671c3d0c09be@nixpkgs.nixlore.dev>
-In-Reply-To: <601412@nixpkgs.nixlore.dev>
-References: <601412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 1.14.0 -> 1.15.1, python3Packages.janome: init at 0.5.2
+Date: Sat, 12 Dec 2026 16:12:00 +0000
+Message-ID: <600440.r6313978588@nixpkgs.nixlore.dev>
+In-Reply-To: <600440@nixpkgs.nixlore.dev>
+References: <600440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601412/commits/671c3d0c09bef18d7568cc4fd0299db3ac338311
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600440#pullrequestreview-6313978588
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-backend-splunk/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-index a54b37766a14..51a324f880dd 100644
---- a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysigma-backend-splunk";
--  version = "3.1.0";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-splunk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9P07FtR8QkLUnS9aBehYvx+cBbmiz5kPyjbW70cbNeQ=";
-+    hash = "sha256-sC0NSaldyjbda60sh25FHyzUhP1XB02bWwjvqVM5pJQ=";
-   };
- 
-   build-system = [ poetry-core ];
+Reviewed-by: jansol <jansol@users.noreply.github.com>

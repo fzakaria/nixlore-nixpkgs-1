@@ -1,15 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gdcm with Swig update to 4.2.1
-Date: Wed, 18 Nov 2026 02:46:28 +0000
-Message-ID: <287880.closed.1794969988@nixpkgs.nixlore.dev>
-In-Reply-To: <287880@nixpkgs.nixlore.dev>
-References: <287880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode: add aarch64-darwin support
+Date: Sat, 12 Dec 2026 13:56:05 +0000
+Message-ID: <600942.r6313212145@nixpkgs.nixlore.dev>
+In-Reply-To: <600942@nixpkgs.nixlore.dev>
+References: <600942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287880
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600942#pullrequestreview-6313212145
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Tested on x86_64-linux, see https://github.com/NixOS/nixpkgs/pull/600942#issuecomment-7635599716. Not tested on Darwin.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

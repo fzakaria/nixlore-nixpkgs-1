@@ -1,59 +1,38 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.orjson: turn into wrapper around meteorjson
-Date: Sat, 12 Dec 2026 12:47:31 +0000
-Message-ID: <600461.c7651843178@nixpkgs.nixlore.dev>
-In-Reply-To: <600461@nixpkgs.nixlore.dev>
-References: <600461@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nspr: 4.40 -> 4.41
+Date: Sat, 12 Dec 2026 15:19:13 +0000
+Message-ID: <601400.patch.8730c5f00054@nixpkgs.nixlore.dev>
+In-Reply-To: <601400@nixpkgs.nixlore.dev>
+References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461#issuecomment-7651843178
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/8730c5f00054b42d8072adbdd5a7eff4f337d0b2
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212124731.yFdvvQSt7wxxy3xuHSz4evmW6BU3766EwbUo3X11IdU@z>
+Message-ID: <20261212151913.9-geABHftZIm8Uv6T0GOLkoFDRwg6fakvy6AkMHGHAw@z>
 
-The above causes conflicts in a buildEnv:
+https://github.com/mozilla/nspr/releases/tag/NSPR_4_41_RTM
+---
+ pkgs/by-name/ns/nspr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```
-pkgs.buildEnv error: two given paths contain a conflicting subpath:
-  `/nix/store/mh2ndf6sva35m5kp81lpldakkmx42q9c-python3.14-meteorjson-3.13.0/lib/python3.14/site-packages/orjson/__init__.pyi' and
-  `/nix/store/94464j2my4l97nm81m2aqqpv4q1jairf-python3.14-orjson-3.13.0/lib/python3.14/site-packages/orjson/__init__.pyi'
-```
-
-Possibly the `postInstall` of orjson needs to go away with the above approach?
-
-Further, it still refers to removed meteorjson-orjson and has a dependency loop between orjson and meteorjson. Trying out this atop as well:
-
-```diff
-diff --git a/pkgs/development/python-modules/meteorjson/default.nix b/pkgs/development/python-modules/meteorjson/default.nix
-index f93c43a73b95..4b767bacb130 100644
---- a/pkgs/development/python-modules/meteorjson/default.nix
-+++ b/pkgs/development/python-modules/meteorjson/default.nix
-@@ -2,7 +2,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
--  meteorjson-orjson,
-   numpy,
-   orjson,
-   pendulum,
-@@ -42,17 +41,8 @@ buildPythonPackage (finalAttrs: {
-     maturinBuildHook
-   ];
-
--  optional-dependencies = {
--    orjson = [ meteorjson-orjson ];
--  };
--
--  postInstall = ''
--    ln -s meteorjson "$out/${python.sitePackages}/orjson"
--  '';
--
-   pythonImportsCheck = [
-     "meteorjson"
--    "orjson"
-   ];
-
-   nativeCheckInputs = [
-```
+diff --git a/pkgs/by-name/ns/nspr/package.nix b/pkgs/by-name/ns/nspr/package.nix
+index 9784147f643b..681a8d373847 100644
+--- a/pkgs/by-name/ns/nspr/package.nix
++++ b/pkgs/by-name/ns/nspr/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nspr";
+-  version = "4.40";
++  version = "4.41";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${finalAttrs.version}/src/nspr-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-wMGITGJ/Pbeng/fHMUxpUiayBDaWeR0VUZ5+BXjBm9w=";
++    hash = "sha256-xWK43f6TcEt9wHe+AT8BRI/cbBJLGCHA8QRxpxyy6eY=";
+   };
+ 
+   patches = [

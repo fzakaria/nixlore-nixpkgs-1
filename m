@@ -9,7 +9,7 @@ X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212034154.-aiA_ZB5op3X-MZlazuhnWdTDCy02ln-KMP_0_xanlk@z>
+Message-ID: <20261212034154.O2wsrcnbTIEwTaRBgcnmAcvsRXdvM-yckjiwOOp-n6A@z>
 
 This is (yet another) attempt to get rid of references to apple-sdk and cc wrapper from python outputs on darwin. This version is, hopefully, the simplest so far: it disables debugging symbols with -g0 for non-debug LTO Darwin builds, so there are no undesired references in the bitcode to clean up in the first place. (It's ok to -g0 since we strip the final binaries anyway during fixup.)
 
@@ -59,4 +59,4 @@ Prior art:
 
 ---
 GitHub: https://github.com/NixOS/nixpkgs/pull/601154
-base-commit: 4e05b71625b8c789e3093d878c5ed2449a0a6034
+base-commit: 77d8f48284514898ee8618d0dcbe986c2a79a1f9

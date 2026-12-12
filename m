@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terraria: use config file instead of passing flags
-Date: Tue, 17 Feb 2026 09:10:56 +0000
-Message-ID: <314621.c3913235494@nixpkgs.nixlore.dev>
-In-Reply-To: <314621@nixpkgs.nixlore.dev>
-References: <314621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zabbix80.{server-mysql,server-pgsql,proxy-mysql,proxy-pgsql,proxy-sqlite,agent,agent2,web,plugins.{ember-plus,mongodb,mssql,postgresql}}: Init at 8.0.0
+Date: Sat, 12 Dec 2026 08:51:44 +0000
+Message-ID: <583646.c7648660922@nixpkgs.nixlore.dev>
+In-Reply-To: <583646@nixpkgs.nixlore.dev>
+References: <583646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314621#issuecomment-3913235494
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583646#issuecomment-7648660922
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still here, I just don't want to implement too much in one PR.
-If we think this is working, we should merge this and we can work on improving it in another PR, no?
+`gnumake` is not part of `buildInputs` anymore (well, it has never been, but that is another story). That commit does not exist, because I force-pushed over it. That diff is contained within this PR, even if the commit is not.

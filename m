@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyscraper: 3.21.1 -> 3.21.2
-Date: Sat, 12 Dec 2026 17:31:42 +0000
-Message-ID: <593747.merged.1797096702@nixpkgs.nixlore.dev>
-In-Reply-To: <593747@nixpkgs.nixlore.dev>
-References: <593747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gcovr: init at 8.4; gcovr: use python3Packages.gcovr
+Date: Sat, 12 Dec 2026 17:31:58 +0000
+Message-ID: <601345.merged.1797096718@nixpkgs.nixlore.dev>
+In-Reply-To: <601345@nixpkgs.nixlore.dev>
+References: <601345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593747
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601345
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 237cf0b6bde006722cc16eea19e5e962b8a1b6e4.
+Merged into master as 9c9b188bad951c1cfd3da9e2a26251fd46853685.

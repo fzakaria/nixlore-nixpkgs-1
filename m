@@ -1,35 +1,53 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "polyfloyd" <polyfloyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/42] dolphin-emu: install AppStream metainfo
-Date: Tue, 27 Oct 2026 09:20:04 +0000
-Message-ID: <579597.patch.504e4c897665@nixpkgs.nixlore.dev>
-In-Reply-To: <579597@nixpkgs.nixlore.dev>
-References: <579597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nanomsg: 1.1.5 -> 1.3.0
+Date: Sat, 12 Dec 2026 16:34:40 +0000
+Message-ID: <601422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/579597/commits/504e4c8976654f2b00278a328728719fa44097a9
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601422
+X-GitHub-Login: polyfloyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude:claude-opus-5-5
----
- pkgs/by-name/do/dolphin-emu/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Mitigation for #566790 -> CVE-2026-97152. Also enables the automatic updates through the bot.
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index 08cdf9742135..91c0f413efe1 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -266,6 +266,11 @@ stdenv.mkDerivation (
-       lib.optionalString stdenv.hostPlatform.isLinux ''
-         install -Dm644 $src/Data/51-usb-device.rules $out/etc/udev/rules.d/51-usb-device.rules
-       ''
-+      + lib.optionalString (stdenv.hostPlatform.isLinux && !isPrimehack) ''
-+        install -Dm644 -t $out/share/metainfo Flatpak/org.DolphinEmu.dolphin-emu.metainfo.xml
-+        substituteInPlace $out/share/metainfo/org.DolphinEmu.dolphin-emu.metainfo.xml \
-+          --replace-fail '<release version="${finalAttrs.version}" date="1980-01-01"/>' ""
-+      ''
-       + lib.optionalString stdenv.hostPlatform.isDarwin ''
-         # Only gets installed automatically if the standalone executable is used
-         appName=${variantInfo.darwinAppName}
+Made with the help of an LLM.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601422
+base-commit: 6958c5a1dccf8f4bc44bfc97e424442cd5e92876

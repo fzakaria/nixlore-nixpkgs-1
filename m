@@ -11,7 +11,9 @@ X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212032112.0RwUuKh3sL5obn4nPambrJNEyktFBqySVeJcJ5WV_us@z>
 
+`ieda` and `vllm` are broken on master
 
 ## `nixpkgs-review` result
 

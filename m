@@ -1,265 +1,51 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] timeshift: migrate to by-name
-Date: Thu, 26 Nov 2026 14:20:42 +0000
-Message-ID: <593653.patch.4a2511b153dd@nixpkgs.nixlore.dev>
-In-Reply-To: <593653@nixpkgs.nixlore.dev>
-References: <593653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: fix build with qt 6.12.1
+Date: Sat, 12 Dec 2026 16:13:27 +0000
+Message-ID: <601413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593653/commits/4a2511b153dd6ea887ec5fd3af91128c18934792
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601413
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/backup/timeshift/default.nix | 36 -----------
- .../applications/backup/timeshift/wrapper.nix | 62 -------------------
- pkgs/by-name/ti/timeshift/package.nix         | 37 +++++++++++
- pkgs/by-name/ti/timeshift/wrapper.nix         | 62 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  7 ---
- 5 files changed, 99 insertions(+), 105 deletions(-)
- delete mode 100644 pkgs/applications/backup/timeshift/default.nix
- delete mode 100644 pkgs/applications/backup/timeshift/wrapper.nix
- create mode 100644 pkgs/by-name/ti/timeshift/package.nix
- create mode 100644 pkgs/by-name/ti/timeshift/wrapper.nix
+Closes: https://github.com/NixOS/nixpkgs/issues/601191
 
-diff --git a/pkgs/applications/backup/timeshift/default.nix b/pkgs/applications/backup/timeshift/default.nix
-deleted file mode 100644
-index c5123672fbf2..000000000000
---- a/pkgs/applications/backup/timeshift/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  callPackage,
--  btrfs-progs,
--  coreutils,
--  cron,
--  debianutils,
--  grubPackage,
--  mount,
--  psmisc,
--  rsync,
--  timeshift-unwrapped,
--  umount,
--}:
--let
--  timeshift-wrapper = callPackage ./wrapper.nix { };
--in
--(timeshift-wrapper timeshift-unwrapped [
--  btrfs-progs
--  coreutils
--  cron
--  debianutils
--  grubPackage
--  mount
--  psmisc
--  rsync
--  umount
--]).overrideAttrs
--  (oldAttrs: {
--    meta = oldAttrs.meta // {
--      description = oldAttrs.meta.description;
--      longDescription = oldAttrs.meta.longDescription + ''
--        This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and btrfs.
--        If you want to use the commands provided by the system, use timeshift-minimal instead.
--      '';
--    };
--  })
-diff --git a/pkgs/applications/backup/timeshift/wrapper.nix b/pkgs/applications/backup/timeshift/wrapper.nix
-deleted file mode 100644
-index 144463b78da6..000000000000
---- a/pkgs/applications/backup/timeshift/wrapper.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{
--  stdenvNoCC,
--  lib,
--  wrapGAppsHook3,
--  gdk-pixbuf,
--  librsvg,
--  lndir,
--  shared-mime-info,
--  xapp-symbolic-icons,
--}:
--
--timeshift-unwrapped: runtimeDeps:
--stdenvNoCC.mkDerivation {
--  inherit (timeshift-unwrapped) pname version outputs;
--
--  dontUnpack = true;
--
--  nativeBuildInputs = [
--    wrapGAppsHook3
--    lndir
--  ];
--
--  installPhase = ''
--    runHook preInstall
--  ''
--  + lib.concatMapStrings (outputName: ''
--    mkdir -p "''$${outputName}"
--    lndir -silent "${timeshift-unwrapped.${outputName}}" "''$${outputName}"
--  '') timeshift-unwrapped.outputs
--  + ''
--    runHook postInstall
--  '';
--
--  dontWrapGApps = true;
--
--  preFixup = ''
--    makeWrapperArgs=(
--      ${lib.optionalString (runtimeDeps != [ ]) "--prefix PATH : ${lib.makeBinPath runtimeDeps}"}
--    )
--    gappsWrapperArgs+=(
--      # Thumbnailers
--      --prefix XDG_DATA_DIRS : "${
--        lib.makeSearchPath "share" [
--          gdk-pixbuf
--          librsvg
--          shared-mime-info
--          xapp-symbolic-icons
--        ]
--      }"
--      "''${makeWrapperArgs[@]}"
--    )
--    wrapProgram "$out/bin/timeshift" "''${makeWrapperArgs[@]}"
--    wrapProgram "$out/bin/timeshift-gtk" "''${gappsWrapperArgs[@]}"
--    # Substitute app_command to look for the `timeshift-gtk` in $out.
--    unlink "$out/bin/timeshift-launcher"
--    substitute ${lib.getExe' timeshift-unwrapped "timeshift-launcher"} "$out/bin/timeshift-launcher" \
--      --replace-fail "app_command=${lib.getExe' timeshift-unwrapped "timeshift-gtk"}" "app_command=$out/bin/timeshift-gtk"
--    chmod +x "$out/bin/timeshift-launcher"
--  '';
--
--  inherit (timeshift-unwrapped) meta;
--}
-diff --git a/pkgs/by-name/ti/timeshift/package.nix b/pkgs/by-name/ti/timeshift/package.nix
-new file mode 100644
-index 000000000000..7ca5cf4e7a2d
---- /dev/null
-+++ b/pkgs/by-name/ti/timeshift/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  callPackage,
-+  btrfs-progs,
-+  coreutils,
-+  cron,
-+  debianutils,
-+  grubPackage ? grub2,
-+  grub2,
-+  mount,
-+  psmisc,
-+  rsync,
-+  timeshift-unwrapped,
-+  umount,
-+}:
-+let
-+  timeshift-wrapper = callPackage ./wrapper.nix { };
-+in
-+(timeshift-wrapper timeshift-unwrapped [
-+  btrfs-progs
-+  coreutils
-+  cron
-+  debianutils
-+  grubPackage
-+  mount
-+  psmisc
-+  rsync
-+  umount
-+]).overrideAttrs
-+  (oldAttrs: {
-+    meta = oldAttrs.meta // {
-+      description = oldAttrs.meta.description;
-+      longDescription = oldAttrs.meta.longDescription + ''
-+        This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and btrfs.
-+        If you want to use the commands provided by the system, use timeshift-minimal instead.
-+      '';
-+    };
-+  })
-diff --git a/pkgs/by-name/ti/timeshift/wrapper.nix b/pkgs/by-name/ti/timeshift/wrapper.nix
-new file mode 100644
-index 000000000000..144463b78da6
---- /dev/null
-+++ b/pkgs/by-name/ti/timeshift/wrapper.nix
-@@ -0,0 +1,62 @@
-+{
-+  stdenvNoCC,
-+  lib,
-+  wrapGAppsHook3,
-+  gdk-pixbuf,
-+  librsvg,
-+  lndir,
-+  shared-mime-info,
-+  xapp-symbolic-icons,
-+}:
-+
-+timeshift-unwrapped: runtimeDeps:
-+stdenvNoCC.mkDerivation {
-+  inherit (timeshift-unwrapped) pname version outputs;
-+
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    lndir
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + lib.concatMapStrings (outputName: ''
-+    mkdir -p "''$${outputName}"
-+    lndir -silent "${timeshift-unwrapped.${outputName}}" "''$${outputName}"
-+  '') timeshift-unwrapped.outputs
-+  + ''
-+    runHook postInstall
-+  '';
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs=(
-+      ${lib.optionalString (runtimeDeps != [ ]) "--prefix PATH : ${lib.makeBinPath runtimeDeps}"}
-+    )
-+    gappsWrapperArgs+=(
-+      # Thumbnailers
-+      --prefix XDG_DATA_DIRS : "${
-+        lib.makeSearchPath "share" [
-+          gdk-pixbuf
-+          librsvg
-+          shared-mime-info
-+          xapp-symbolic-icons
-+        ]
-+      }"
-+      "''${makeWrapperArgs[@]}"
-+    )
-+    wrapProgram "$out/bin/timeshift" "''${makeWrapperArgs[@]}"
-+    wrapProgram "$out/bin/timeshift-gtk" "''${gappsWrapperArgs[@]}"
-+    # Substitute app_command to look for the `timeshift-gtk` in $out.
-+    unlink "$out/bin/timeshift-launcher"
-+    substitute ${lib.getExe' timeshift-unwrapped "timeshift-launcher"} "$out/bin/timeshift-launcher" \
-+      --replace-fail "app_command=${lib.getExe' timeshift-unwrapped "timeshift-gtk"}" "app_command=$out/bin/timeshift-gtk"
-+    chmod +x "$out/bin/timeshift-launcher"
-+  '';
-+
-+  inherit (timeshift-unwrapped) meta;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23cab8881724..94cec31ce056 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8458,13 +8458,6 @@ with pkgs;
-     versionSuffix = "esr";
-   };
- 
--  inherit
--    ({
--      timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
--    })
--    timeshift
--    ;
--
-   tlp = callPackage ../tools/misc/tlp {
-     inherit (linuxPackages) x86_energy_perf_policy;
-   };
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601413
+base-commit: 80f9e51f36c3f27121468df9fa25641b72fe88a8

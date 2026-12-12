@@ -1,18 +1,28 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add promptfont
-Date: Sat, 12 Dec 2026 12:05:14 +0000
-Message-ID: <601281.r6312744119@nixpkgs.nixlore.dev>
-In-Reply-To: <601281@nixpkgs.nixlore.dev>
-References: <601281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
+Date: Sat, 12 Dec 2026 12:39:00 +0000
+Message-ID: <581772.rc4898517129@nixpkgs.nixlore.dev>
+In-Reply-To: <581772.patch.70ff713659fe@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev> <581772.patch.70ff713659fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601281#pullrequestreview-6312744119
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#discussion_r4898517129
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212120514.mX12k71vPhl2Jgy0qx1ZqpQL4iPD2Xlflsoo8L4fp34@z>
+Message-ID: <20261212123900.tCf4Aw5TJ-2KcVkGsbw-2DC3ey-aHJ76PE5lkF4jTtc@z>
 
-Changes requested.
+> diff --git a/nixos/modules/services/matrix/mautrix/telegram.md b/nixos/modules/services/matrix/mautrix/telegram.md
+> @@ -0,0 +1,43 @@
+> [...]
+> +existing database. Verify the migration before starting the packaged bridge:
+> +Go releases starting with 26.10 cannot migrate the Python database.
+> +
+> +Port the migrated settings to NixOS: use `settings.network` for MTProto
+> +credentials and `settings.database` for the database connection. Preserve the
+> +original encryption pickle key if encryption was enabled. The Go module uses
+> +`config.yaml`, not the old `config.json`. Archive the old configuration
+> +securely after verifying the migration; moving it does not migrate the database.
 
-Give it a try
+Nit: IME how-tos are easier to read when you have one bullet point per migration step

@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.84.2
-Date: Thu, 29 Oct 2026 18:40:38 +0000
-Message-ID: <473285.rc4416456421@nixpkgs.nixlore.dev>
-In-Reply-To: <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev> <473285.patch.d8bdb2239bdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: 0.10.12 -> 0.12.0
+Date: Sat, 12 Dec 2026 13:08:20 +0000
+Message-ID: <601319.c7652131428@nixpkgs.nixlore.dev>
+In-Reply-To: <601319@nixpkgs.nixlore.dev>
+References: <601319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#discussion_r4416456421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601319#issuecomment-7652131428
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261029184038._G0mkOYCEogkS2UwQWBQjcStNVco77yF5rHqMV_7LfQ@z>
 
-> diff --git a/nixos/tests/jelu.nix b/nixos/tests/jelu.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, ... }:
-> +{
-> +  name = "jelu";
-> +  meta.maintainers = with lib.maintainers; [ m0streng0 ];
-> +
-> +  nodes.machine = {
+@aaronjheng wants to merge this PR.
 
-```suggestion
-  containers.machine = {
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

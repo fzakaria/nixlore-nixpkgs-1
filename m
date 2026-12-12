@@ -1,15 +1,15 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
-Date: Sat, 12 Dec 2026 15:44:03 +0000
-Message-ID: <473285.c7654718438@nixpkgs.nixlore.dev>
-In-Reply-To: <473285@nixpkgs.nixlore.dev>
-References: <473285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk8: build from source
+Date: Sat, 12 Dec 2026 15:44:17 +0000
+Message-ID: <601386.c7654723664@nixpkgs.nixlore.dev>
+In-Reply-To: <601386@nixpkgs.nixlore.dev>
+References: <601386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-7654718438
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601386#issuecomment-7654723664
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The relaxed sandbox build passed! Nix only permits custom sandbox profiles with `sandbox = relaxed`, which explains why `sandbox = true` failed...
+I don't think it is a good idea to copy non-trivial patches from guix

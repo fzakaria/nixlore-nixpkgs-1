@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] nettle: point attr to nettle 4.x
-Date: Sat, 12 Dec 2026 08:23:54 +0000
-Message-ID: <598990.c7648162206@nixpkgs.nixlore.dev>
-In-Reply-To: <598990@nixpkgs.nixlore.dev>
-References: <598990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libewf: 20231119 -> 20260924
+Date: Sat, 12 Dec 2026 08:25:40 +0000
+Message-ID: <598635.merged.1797063940@nixpkgs.nixlore.dev>
+In-Reply-To: <598635@nixpkgs.nixlore.dev>
+References: <598635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598990#issuecomment-7648162206
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598635
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to wait and see what the next nettle release will be. `master` has PQC stuff, but as it stands that might release as 4.1, it might release as 5.0. If the latter happens, we may want the nettle 4 pin still. My plan was to drop the attribute for it once PQC makes it to a release if that is 4.1 and compatible.
+Merged into master as 19297694a276962126aff84498cd16798f4ff4cf.

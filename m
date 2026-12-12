@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbd: enable strictDeps, structuredAttrs
-Date: Sat, 12 Dec 2026 03:47:29 +0000
-Message-ID: <600106.c7643739927@nixpkgs.nixlore.dev>
-In-Reply-To: <600106@nixpkgs.nixlore.dev>
-References: <600106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: 10.4.0 -> 10.5.0
+Date: Sat, 12 Dec 2026 03:47:46 +0000
+Message-ID: <601143.merged.1797047266@nixpkgs.nixlore.dev>
+In-Reply-To: <601143@nixpkgs.nixlore.dev>
+References: <601143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600106#issuecomment-7643739927
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601143
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay - this also fails on master so I'm not too concerned
+Merged into master as 45aa9242bb91a7e4372b3bb0ea268022975f8196.

@@ -1,33 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nftables: patch shebangs in examples
-Date: Sat, 12 Dec 2026 12:05:27 +0000
-Message-ID: <601297.patch.5e99bc6bda08@nixpkgs.nixlore.dev>
-In-Reply-To: <601297@nixpkgs.nixlore.dev>
-References: <601297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] treewide: install upstream AppStream metainfo (Rust packages)
+Date: Sat, 12 Dec 2026 12:05:57 +0000
+Message-ID: <574150.r6312753615@nixpkgs.nixlore.dev>
+In-Reply-To: <574150@nixpkgs.nixlore.dev>
+References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601297/commits/5e99bc6bda08fcb35fd3c6c15452be8a530d953a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150#pullrequestreview-6312753615
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nf/nftables/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/nf/nftables/package.nix b/pkgs/by-name/nf/nftables/package.nix
-index ad54c7d7cb53..bf8877526add 100644
---- a/pkgs/by-name/nf/nftables/package.nix
-+++ b/pkgs/by-name/nf/nftables/package.nix
-@@ -78,6 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional (!withDebugSymbols) "--disable-debug"
-   ++ lib.optional withXtables "--with-xtables";
- 
-+  preFixup = ''
-+    HOST_PATH=$out/bin patchShebangs --host $out/share/doc/nftables/examples
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   passthru.tests = {
+Reviewed-by: schembriaiden <schembriaiden@users.noreply.github.com>

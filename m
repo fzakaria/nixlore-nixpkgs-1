@@ -1,30 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytensor: 3.3.8 -> 3.4.1; python3Packages.pymc: 6.4.0 -> 6.5.0
-Date: Tue, 08 Dec 2026 09:42:23 +0000
-Message-ID: <599144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-otbr-api: 3.1.0 -> 3.2.0
+Date: Sat, 12 Dec 2026 10:59:39 +0000
+Message-ID: <601246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599144
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601246
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261208094223.rnIA5D4PSmxfEoszN14yal5iG7Nv0I3Z6vQSqd2mY3Q@z>
 
-- **python3Packages.pytensor: 3.3.8 -> 3.4.1** ([Diff](https://github.com/pymc-devs/pytensor/compare/rel-3.3.8...rel-3.4.1), [Changelog](https://github.com/pymc-devs/pytensor/releases/tag/rel-3.4.1))
-- **python3Packages.pymc: 6.4.0 -> 6.5.0** ([Diff](https://github.com/pymc-devs/pymc/compare/v6.4.0...v6.5.0), [Changelog](https://github.com/pymc-devs/pymc/releases/tag/v6.5.0))
+Diff: https://github.com/home-assistant-libs/python-otbr-api/compare/3.1.0...3.2.0
+
+Changelog: https://github.com/home-assistant-libs/python-otbr-api/releases/tag/3.2.0
 
 ## Things done
 
 - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [ ] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
@@ -49,5 +49,5 @@ Message-ID: <20261208094223.rnIA5D4PSmxfEoszN14yal5iG7Nv0I3Z6vQSqd2mY3Q@z>
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/599144
-base-commit: 8475a7883491cb02b0dd5f45403512c0ef6c34a9
+GitHub: https://github.com/NixOS/nixpkgs/pull/601246
+base-commit: 515874847b4a29eb63ffa417820de7c5ae5cc8f9

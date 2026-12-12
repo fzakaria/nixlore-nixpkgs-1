@@ -1,115 +1,30 @@
-From: "Dr. Jonathan Berrisch" <Jonathan@Berrisch.biz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.secretspec: init at 0.22.0
-Date: Sat, 12 Dec 2026 13:32:28 +0000
-Message-ID: <601349.patch.70d5be51253b@nixpkgs.nixlore.dev>
-In-Reply-To: <601349@nixpkgs.nixlore.dev>
-References: <601349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neo4j: 2026.10.2 -> 2026.11.0
+Date: Sat, 12 Dec 2026 13:33:12 +0000
+Message-ID: <600730.c7652487012@nixpkgs.nixlore.dev>
+In-Reply-To: <600730@nixpkgs.nixlore.dev>
+References: <600730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601349/commits/70d5be51253b979a63607af252171ec9ef6af7e3
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600730#issuecomment-7652487012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/secretspec/default.nix     | 76 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/secretspec/default.nix
+@c2fc2f wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/secretspec/default.nix b/pkgs/development/python-modules/secretspec/default.nix
-new file mode 100644
-index 000000000000..5e8daca23bab
---- /dev/null
-+++ b/pkgs/development/python-modules/secretspec/default.nix
-@@ -0,0 +1,76 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  buildPythonPackage,
-+  rustPlatform,
-+  cmake,
-+  llvmPackages,
-+  pkg-config,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "secretspec";
-+  version = "0.22.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cachix";
-+    repo = "secretspec";
-+    tag = "v${version}";
-+    hash = "sha256-87nFqYWoIu9G5gdzIkH/AsrF/cHDk6O4KG3UvFzduXw=";
-+  };
-+
-+  postPatch = ''
-+    cd secretspec-py
-+  '';
-+
-+  cargoRoot = "..";
-+  cargoDeps = rustPlatform.importCargoLock {
-+    lockFile = src + "/Cargo.lock";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustPlatform.bindgenHook
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    llvmPackages.libclang.lib
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  preBuild = ''
-+    unset AWS_LC_SYS_USE_SYSTEM
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  preCheck = ''
-+    cd tests
-+  '';
-+
-+  # The installed wheel already contains the extension. The upstream conftest
-+  # rebuilds it with `maturin develop`, which is only needed for source trees.
-+  pytestFlags = [
-+    "--noconftest"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "secretspec"
-+  ];
-+
-+  meta = {
-+    description = "Python bindings for SecretSpec, a declarative secrets manager.";
-+    homepage = "https://github.com/cachix/secretspec";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ berrij ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbdcd2a07b33..0efcda3fc9be 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19236,6 +19236,8 @@ self: super: with self; {
- 
-   secp256k1 = callPackage ../development/python-modules/secp256k1 { inherit (pkgs) secp256k1; };
- 
-+  secretspec = callPackage ../development/python-modules/secretspec { };
-+
-   secretstorage = callPackage ../development/python-modules/secretstorage { };
- 
-   sectools = callPackage ../development/python-modules/sectools { };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: c2fc2f is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: c2fc2f is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

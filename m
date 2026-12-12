@@ -1,36 +1,19 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "yueyinqiu" <yueyinqiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ladybird: 0-unstable-2026-11-01 -> 2026.50.1
-Date: Sat, 07 Nov 2026 16:30:00 +0000
-Message-ID: <584562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sub: init at 2.3.1
+Date: Sat, 12 Dec 2026 09:39:22 +0000
+Message-ID: <601219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/584562
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601219
+X-GitHub-Login: yueyinqiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261107163000._t5hxWF9A4i_34FcIlDDOJznK0zpHl2azyxWgdEj40c@z>
+Message-ID: <20261212093922.w6Sckk591f5_OA54la0ekMRiX-7vs1WwT9oG3ekWNBQ@z>
 
-Changelog:
+sub is a tool for organizing scripts into a unified command-line interface. It allows the dynamic creation of a CLI from a directory (and subdirectories) of scripts with support for documentation, argument validation, and completions.
 
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.7
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.47.8
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.0
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.1
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.48.2
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.0
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.1
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.49.2
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.0
-- https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.50.1
-
-It does add a new file which gets the llvm-libc header needed, I don't know if that should be its own package or not so please let me know.
-
-Fixes WebGL errors on multiple graphics card.
-
-I removed the ICU patch because ICU is now on version 79 so I don't think there will be any more updates to 78.
-
-Resolves: https://github.com/NixOS/nixpkgs/issues/592645
+https://github.com/juanibiapina/sub
 
 ## Things done
 
@@ -38,17 +21,17 @@ Resolves: https://github.com/NixOS/nixpkgs/issues/592645
 - [x] Follows the [automation/AI policy].
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
   - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
+- [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
+- [NixOS Release Notes]
   - [ ] Module addition: when adding a new NixOS module.
   - [ ] Module update: when the change is significant.
 
@@ -63,7 +46,9 @@ Resolves: https://github.com/NixOS/nixpkgs/issues/592645
 [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
 [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/584562
-base-commit: cc8a66cc0c3aa69bf030fa56206eb035b76a89d7
+GitHub: https://github.com/NixOS/nixpkgs/pull/601219
+base-commit: d5d2a6db8cd5e0b62eea45aa4163c3f5aaf76056

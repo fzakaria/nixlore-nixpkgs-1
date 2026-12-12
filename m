@@ -1,30 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MateusRodCosta" <MateusRodCosta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] shellhub-agent: 0.32.0 -> 0.33.0
-Date: Sat, 12 Dec 2026 15:26:26 +0000
-Message-ID: <601374.c7654281954@nixpkgs.nixlore.dev>
-In-Reply-To: <601374@nixpkgs.nixlore.dev>
-References: <601374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bign-handheld-thumbnailer: 1.2.1 -> 2.0.0
+Date: Sat, 12 Dec 2026 15:26:28 +0000
+Message-ID: <597340.c7654282933@nixpkgs.nixlore.dev>
+In-Reply-To: <597340@nixpkgs.nixlore.dev>
+References: <597340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601374#issuecomment-7654281954
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597340#issuecomment-7654282933
+X-GitHub-Login: MateusRodCosta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio wants to merge this PR.
+Hi I am the maintainer of upstream.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: otavio is a maintainer of all touched packages on the release-26.11 branch.
+I have two notes:
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+1) The project doesn't rely on gio anymore, I managed to drop that dependency for 2.0.0
+2) I have been trying to standardize the description to "Thumbnailer for Nintendo handheld game consoles (DS and 3DS) roms and homebrew", this is because "roms and files" was too generic

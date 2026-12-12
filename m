@@ -1,51 +1,50 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] textlint: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:39:43 +0000
-Message-ID: <601194.patch.8101e4554ce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] zenn-cli: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:39:44 +0000
+Message-ID: <601194.patch.4a92bfbf88fc@nixpkgs.nixlore.dev>
 In-Reply-To: <601194@nixpkgs.nixlore.dev>
 References: <601194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601194/commits/8101e4554ce267fa28e8de79cb814a85ac901898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601194/commits/4a92bfbf88fc2df20afb1b1c5f089cca0d32dd70
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/textlint/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ze/zenn-cli/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
-index 5978ed07c317..5e77348a41a6 100644
---- a/pkgs/by-name/te/textlint/package.nix
-+++ b/pkgs/by-name/te/textlint/package.nix
+diff --git a/pkgs/by-name/ze/zenn-cli/package.nix b/pkgs/by-name/ze/zenn-cli/package.nix
+index 6eded228a5d7..83f288702e8b 100644
+--- a/pkgs/by-name/ze/zenn-cli/package.nix
++++ b/pkgs/by-name/ze/zenn-cli/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
    fetchFromGitHub,
 +  bashNonInteractive,
    makeWrapper,
-   nodejs-slim,
+   nodejs,
    pnpm_10,
-@@ -63,6 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-dWcLm8cTo8LC6IqMEe1zDxVJ7ioytKigEwYna6hiO8A=";
+@@ -24,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-U5rKmDi1FSWA/QBeKkVOIJYYeySjDwT9yvEWgPD6YsA=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
+     nodejs
+     pnpmConfigHook
+@@ -31,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
      makeWrapper
-     nodejs-slim
-@@ -70,6 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpm_10
    ];
  
-+  buildInputs = [
-+    bashNonInteractive # Shebangs of the node_modules/.bin shims
-+  ];
++  # Shebangs of the node_modules/.bin shims and of xdg-open in open
++  buildInputs = [ bashNonInteractive ];
 +
-   buildPhase = ''
-     runHook preBuild
+   pnpmWorkspaces = [ "zenn-cli..." ];
  
+   pnpmDeps = fetchPnpmDeps {

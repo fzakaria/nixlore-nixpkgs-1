@@ -1,22 +1,19 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetube: 0.26.0 -> 0.26.1
-Date: Sat, 12 Dec 2026 00:45:39 +0000
-Message-ID: <601106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rauthy: 0.38.2 -> 0.38.3
+Date: Sat, 12 Dec 2026 04:00:50 +0000
+Message-ID: <601156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601106
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601156
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212004539.FoQwIhyEVeADmPYgVdXzLq_Gl96B2nifHIRDvERQpkc@z>
 
-Fixes #601151
-
-Changelog: https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.26.1-beta
-Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.26.0-beta...v0.26.1-beta
+https://github.com/sebadob/rauthy/releases/tag/v0.38.3
 
 ## Things done
+
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
@@ -50,5 +47,5 @@ Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.26.0-beta...v0.26.1-bet
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601106
-base-commit: 02f1fcbf9073e3b9473b3ba47b0b095205321376
+GitHub: https://github.com/NixOS/nixpkgs/pull/601156
+base-commit: 45aa9242bb91a7e4372b3bb0ea268022975f8196

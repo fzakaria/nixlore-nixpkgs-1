@@ -1,47 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pysigma: 2.4.0 -> 2.4.0
-Date: Sat, 12 Dec 2026 12:52:17 +0000
-Message-ID: <601329.patch.c3952858ddc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sigma-cli: 4.1.2 -> 4.1.2
+Date: Sat, 12 Dec 2026 12:52:18 +0000
+Message-ID: <601329.patch.07391586a0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <601329@nixpkgs.nixlore.dev>
 References: <601329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601329/commits/c3952858ddc70c4d2ef8e046b2b4fdc9724fe1cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601329/commits/07391586a0a95452fded7c6b15a7472d163ad38a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SigmaHQ/pySigma/releases/tag/v2.4.0
+Changelog: https://github.com/SigmaHQ/sigma-cli/releases/tag/v4.1.2
 ---
- pkgs/development/python-modules/pysigma/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/sigma-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
-index 974da2938e77..dfb573593e0e 100644
---- a/pkgs/development/python-modules/pysigma/default.nix
-+++ b/pkgs/development/python-modules/pysigma/default.nix
-@@ -19,17 +19,20 @@
+diff --git a/pkgs/by-name/si/sigma-cli/package.nix b/pkgs/by-name/si/sigma-cli/package.nix
+index 6640fc8f64a5..4ddd82ba5b43 100644
+--- a/pkgs/by-name/si/sigma-cli/package.nix
++++ b/pkgs/by-name/si/sigma-cli/package.nix
+@@ -7,14 +7,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pysigma";
--  version = "2.1.2";
-+  version = "2.4.0";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "sigma-cli";
+-  version = "4.0.1";
++  version = "4.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "SigmaHQ";
-     repo = "pySigma";
+     repo = "sigma-cli";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Jg2ESiZCCsA1JJZPypCARgU/7U8cm0wnofZyb1QLVfM=";
-+    hash = "sha256-S1ndFHhn3LLr8ugodS5C9afpQU37zX22SOdGaiKrou4=";
+-    hash = "sha256-vzynkLHgBiKC6hFBd8XMGypXTu3OsBZHM0/cvnwT34M=";
++    hash = "sha256-+/pNhgiN5F4JYAcoeyGATxq7A8nEunLpTyRavuNSGwA=";
    };
  
--  pythonRelaxDeps = [ "types-pyyaml" ];
-+  pythonRelaxDeps = [
-+    "packaging"
-+    "types-pyyaml"
-+  ];
- 
-   build-system = [ poetry-core ];
- 
+   pythonRelaxDeps = [ "click" ];

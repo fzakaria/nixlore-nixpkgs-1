@@ -1,45 +1,39 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] colormake: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:48:46 +0000
-Message-ID: <601199.patch.382ad62a8359@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] geteltorito: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:48:47 +0000
+Message-ID: <601199.patch.5e3fae5ab1d1@nixpkgs.nixlore.dev>
 In-Reply-To: <601199@nixpkgs.nixlore.dev>
 References: <601199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601199/commits/382ad62a835907928511da57b08b21f0bef5a643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601199/commits/5e3fae5ab1d113a8e7e72c72d2d5e149b2c0e210
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/colormake/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/by-name/ge/geteltorito/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/co/colormake/package.nix b/pkgs/by-name/co/colormake/package.nix
-index 956426095036..c34e3b8948bc 100644
---- a/pkgs/by-name/co/colormake/package.nix
-+++ b/pkgs/by-name/co/colormake/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   perl,
- }:
+diff --git a/pkgs/by-name/ge/geteltorito/package.nix b/pkgs/by-name/ge/geteltorito/package.nix
+index 51f042c097ed..f1e21e260a87 100644
+--- a/pkgs/by-name/ge/geteltorito/package.nix
++++ b/pkgs/by-name/ge/geteltorito/package.nix
+@@ -15,10 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "1gkbm9ahj2mgqrkrfpibzclsriqgsbsvjh19fr815vpd9f6snkxv";
+   };
  
-@@ -9,7 +10,13 @@ stdenv.mkDerivation {
-   pname = "colormake";
-   version = "2.1.0";
- 
--  buildInputs = [ perl ];
+-  buildInputs = [
+-    perl
+-    ronn
+-  ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  buildInputs = [
-+    bashNonInteractive # Shebang of colormake
-+    perl
-+  ];
++  nativeBuildInputs = [ ronn ];
++
++  buildInputs = [ perl ];
  
-   src = fetchFromGitHub {
-     owner = "pagekite";
+   unpackCmd = "";
+   dontBuild = true;

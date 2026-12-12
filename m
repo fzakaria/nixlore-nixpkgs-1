@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] muffin: 6.8.6 -> 6.8.8
-Date: Sat, 12 Dec 2026 15:42:04 +0000
-Message-ID: <601406.patch.8801995b52ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] nemo: 6.8.5 -> 6.8.6
+Date: Sat, 12 Dec 2026 15:42:05 +0000
+Message-ID: <601406.patch.a7b2c9eae92f@nixpkgs.nixlore.dev>
 In-Reply-To: <601406@nixpkgs.nixlore.dev>
 References: <601406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601406/commits/8801995b52ac54cd594e26c4492442d916e400fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601406/commits/a7b2c9eae92fb33981203738c2daacaea3e98a10
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/muffin/compare/6.8.6...6.8.8
+https://github.com/linuxmint/nemo/compare/6.8.5...6.8.6
 ---
- pkgs/by-name/mu/muffin/package.nix | 4 ++--
+ pkgs/by-name/ne/nemo/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
-index 4201103bfa48..516a3dd77367 100644
---- a/pkgs/by-name/mu/muffin/package.nix
-+++ b/pkgs/by-name/mu/muffin/package.nix
-@@ -46,7 +46,7 @@ let
+diff --git a/pkgs/by-name/ne/nemo/package.nix b/pkgs/by-name/ne/nemo/package.nix
+index c22c8ee460c7..96f1e7d291cc 100644
+--- a/pkgs/by-name/ne/nemo/package.nix
++++ b/pkgs/by-name/ne/nemo/package.nix
+@@ -40,13 +40,13 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "muffin";
--  version = "6.8.6";
-+  version = "6.8.8";
+   pname = "nemo";
+-  version = "6.8.5";
++  version = "6.8.6";
  
-   outputs = [
-     "out"
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "muffin";
+     repo = "nemo";
      rev = finalAttrs.version;
--    hash = "sha256-QgLBqb+VuYOxsAkiFw/leL8vQK6nlmIiYgTs2uHiIv8=";
-+    hash = "sha256-opQ445w/er8ifWkboXIEbNlPhKNJItkWy8CkjZZp9qo=";
+-    hash = "sha256-Xop7ODd3nKr7rxVD4EwfdbA6Y8DYmpV1Dfejh0Sb39Y=";
++    hash = "sha256-WqPr6/LVo9NIGmsjvA6HqUqjX+uyBOh+x6arBEFtcbI=";
    };
  
    patches = [

@@ -1,16 +1,51 @@
-From: "kleinbem" <kleinbem@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mesh-llm-ffi, mesh-llm-nodejs: init at 0.81.0; python3Packages.mesh-llm: init at 0.76.1
-Date: Wed, 02 Dec 2026 18:32:15 +0000
-Message-ID: <582939.c7354753399@nixpkgs.nixlore.dev>
-In-Reply-To: <582939@nixpkgs.nixlore.dev>
-References: <582939@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] barrage, cuyo, kobodeluxe, lbreakout2 and 6 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:13:36 +0000
+Message-ID: <601254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/582939#issuecomment-7354753399
-X-GitHub-Login: kleinbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601254
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261202183215.zJzvhkmVXdiTrX3kY3YzSpAT0QaNpC_mQZj4AiZHuCs@z>
 
-pinging @NixOS/rust since there are no default reviewers, I added FFI, Node.js, and Python bindings for mesh-llm, nixpkgs-review is green today on x86_64-linux, aarch64-linux, and aarch64-darwin (4 built each)
+Packages: barrage, cuyo, kobodeluxe, lbreakout2, lbreakouthd, lpairs2, njam, pong3d, teetertorture, vectoroids.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601254
+base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a

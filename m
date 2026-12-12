@@ -1,162 +1,56 @@
-From: "poz" <poz@poz.pet>
+From: "vv01f" <vv01f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-tasks: 0.13.0 -> 2.0.4, rename to vault-tasks-tui
-Date: Sat, 12 Dec 2026 14:57:09 +0000
-Message-ID: <601388.patch.056d4dfa95ea@nixpkgs.nixlore.dev>
-In-Reply-To: <601388@nixpkgs.nixlore.dev>
-References: <601388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cozy: fix album artwork sizing
+Date: Sat, 12 Dec 2026 15:00:27 +0000
+Message-ID: <601389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601388/commits/056d4dfa95ea1dfc9c0dfb84b8fd3da110a2c9d4
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601389
+X-GitHub-Login: vv01f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212150027.hLp8RPClBhTD0U3Goy59RUmKXZ-fW6NHdaydGgLVaiA@z>
+
+## cozy: fix album artwork sizing
+
+Backport of the fix for a minor but annoying bug in upstream PR [geigi/cozy#1050](https://github.com/geigi/cozy/pull/1050) to the currently packaged Cozy version (1.3.0).
+
+The original upstream change targets a newer source layout. This patch adapts the fix to the older Python implementation in `cozy/ui/widgets/album_element.py` as shown in [issue 1058](https://github.com/geigi/cozy/issues/1058).
+
+### Testing
+
+- [x] Built the package successfully.
+- [x] Tested the application locally.
+- [ ] Tested on additional platforms.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
- pkgs/by-name/va/vault-tasks-tui/package.nix | 65 +++++++++++++++++++++
- pkgs/by-name/va/vault-tasks/package.nix     | 64 --------------------
- 2 files changed, 65 insertions(+), 64 deletions(-)
- create mode 100644 pkgs/by-name/va/vault-tasks-tui/package.nix
- delete mode 100644 pkgs/by-name/va/vault-tasks/package.nix
-
-diff --git a/pkgs/by-name/va/vault-tasks-tui/package.nix b/pkgs/by-name/va/vault-tasks-tui/package.nix
-new file mode 100644
-index 000000000000..3109174394b0
---- /dev/null
-+++ b/pkgs/by-name/va/vault-tasks-tui/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  stdenv,
-+  buildPackages,
-+  installShellFiles,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "vault-tasks-tui";
-+  version = "2.0.4";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "louis-thevenet";
-+    repo = "vault-tasks";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-pDDhrF3HXr+jaC8+ZutXYtY4wDbZv2i400Y54mKhXCs=";
-+  };
-+
-+  cargoHash = "sha256-DpSFP5tt3dWpGK0Cdz3Xy9QcQU258RieDXb0DNGrqTI=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = ''
-+    install -Dm444 desktop/vault-tasks-tui.desktop -t $out/share/applications
-+  ''
-+  + (
-+    let
-+      vault-tasks-tui =
-+        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
-+          placeholder "out"
-+        else
-+          buildPackages.vault-tasks-tui;
-+    in
-+    ''
-+      # vault-tasks tries to load a config file from ~/.config/ before generating completions
-+      export HOME="$(mktemp -d)"
-+
-+      installShellCompletion --cmd vault-tasks \
-+        --bash <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions bash) \
-+        --fish <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions fish) \
-+        --zsh <(${vault-tasks-tui}/bin/vault-tasks-tui generate-completions zsh)
-+    ''
-+  );
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "TUI Markdown Task Manager";
-+    longDescription = ''
-+      vault-tasks-tui is a TUI Markdown task manager.
-+      It will parse any Markdown file or vault and display the tasks it contains.
-+    '';
-+    homepage = "https://github.com/louis-thevenet/vault-tasks";
-+    license = lib.licenses.mit;
-+    mainProgram = "vault-tasks-tui";
-+    maintainers = with lib.maintainers; [ louis-thevenet ];
-+  };
-+})
-diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
-deleted file mode 100644
-index 3fbe4a5a4533..000000000000
---- a/pkgs/by-name/va/vault-tasks/package.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--  stdenv,
--  buildPackages,
--  installShellFiles,
--  nix-update-script,
--}:
--let
--  version = "0.13.0";
--in
--rustPlatform.buildRustPackage {
--  pname = "vault-tasks";
--  inherit version;
--  src = fetchFromGitHub {
--    owner = "louis-thevenet";
--    repo = "vault-tasks";
--    rev = "v${version}";
--    hash = "sha256-XWeY2l82n51O4/LKPOJZOXf7PCRPOUshFg832iDvmuA=";
--  };
--
--  cargoHash = "sha256-znc2oKpovsXyrUhKvBVMorv7yWM39xNgaNDiq/5I6Dg=";
--
--  nativeBuildInputs = [
--    installShellFiles
--  ];
--
--  postInstall = ''
--    install -Dm444 desktop/vault-tasks.desktop -t $out/share/applications
--  ''
--  + (
--    let
--      vault-tasks =
--        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
--          placeholder "out"
--        else
--          buildPackages.vault-tasks;
--    in
--    ''
--      # vault-tasks tries to load a config file from ~/.config/ before generating completions
--      export HOME="$(mktemp -d)"
--
--      installShellCompletion --cmd vault-tasks \
--        --bash <(${vault-tasks}/bin/vault-tasks generate-completions bash) \
--        --fish <(${vault-tasks}/bin/vault-tasks generate-completions fish) \
--        --zsh <(${vault-tasks}/bin/vault-tasks generate-completions zsh)
--    ''
--  );
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = {
--    description = "TUI Markdown Task Manager";
--    longDescription = ''
--      vault-tasks is a TUI Markdown task manager.
--      It will parse any Markdown file or vault and display the tasks it contains.
--    '';
--    homepage = "https://github.com/louis-thevenet/vault-tasks";
--    license = lib.licenses.mit;
--    mainProgram = "vault-tasks";
--    maintainers = with lib.maintainers; [ louis-thevenet ];
--  };
--}
+GitHub: https://github.com/NixOS/nixpkgs/pull/601389
+base-commit: 32e5dff1f1177321ecb48a51f881ff871328b4d6

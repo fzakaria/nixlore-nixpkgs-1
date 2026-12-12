@@ -1,51 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.nh3: 0.3.7 -> 0.3.8
-Date: Sat, 12 Dec 2026 15:19:25 +0000
-Message-ID: <601400.patch.9fb8b05b2ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python315: 3.15.2 -> 3.15.3
+Date: Sat, 12 Dec 2026 15:19:26 +0000
+Message-ID: <601400.patch.05c4409a16a3@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9fb8b05b2ce5ecb08f98d8507bd243cc3c7bc07d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/05c4409a16a31c807ff32e3c17b09a724ffc7c7f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/messense/nh3/compare/v0.3.7...v0.3.8
+https://docs.python.org/release/3.15.3/whatsnew/changelog.html
 
-Changelog: https://github.com/messense/nh3/releases/tag/v0.3.8
+Fixes:
+CVE-2026-107784, CVE-2026-113351, CVE-2026-115506, CVE-2026-115559,
+CVE-2026-115791, CVE-2026-116566, CVE-2026-117610, CVE-2026-118370,
+CVE-2026-124249, CVE-2026-124317, CVE-2026-124851, CVE-2026-128241,
+CVE-2026-134703, CVE-2026-16052
 ---
- pkgs/development/python-modules/nh3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/python/cpython/default.nix | 2 +-
+ pkgs/development/interpreters/python/default.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nh3/default.nix b/pkgs/development/python-modules/nh3/default.nix
-index e165e1c45198..f70402be9bd9 100644
---- a/pkgs/development/python-modules/nh3/default.nix
-+++ b/pkgs/development/python-modules/nh3/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 2be478f5141f..bf8c157aabc4 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -397,7 +397,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # errors.
+     ./virtualenv-permissions.patch
+   ]
+-  ++ optionals (pythonAtLeast "3.13") [
++  ++ optionals (pythonAtLeast "3.13" && pythonOlder "3.15") [
+     ./3.13/virtualenv-permissions.patch
+   ]
+   ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 8ddce68bd172..34899c3ad595 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -79,10 +79,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "15";
+-        patch = "2";
++        patch = "3";
+         suffix = "";
+       };
+-      hash = "sha256-i1U20oAULs9s3+FdEqIbocZeMAu/eyio0M24SVdXl94=";
++      hash = "sha256-VmYvmqQQ4Ed5d7IdzaX4GITl4Ag8kV5yWdL0zN5Psag=";
+       inherit passthruFun;
+     };
  
- buildPythonPackage (finalAttrs: {
-   pname = "nh3";
--  version = "0.3.7";
-+  version = "0.3.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "messense";
-     repo = "nh3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ta3si1wiRmKQbpbDiu7+WM2pa1AfK3pYSd+Hf8xL5ss=";
-+    hash = "sha256-FXtVtnugEG3NIx2ljOENLSX6gR42XDvPs/PX/GfK6zo=";
-   };
- 
-   build-system = with rustPlatform; [
-@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-Fp8DaZp5LdaqPH9HUExxdjSJlM0IkkkZn0Owc4k4G0c=";
-+    hash = "sha256-g1q3o7sjzgiUy/ayuHvIR+rJ5bCeArbYhg1bBaQe+3c=";
-   };
- 
-   nativeCheckInputs = [

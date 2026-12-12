@@ -1,27 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt-lint: fix nativeCheckInputs attribute
-Date: Sat, 12 Dec 2026 09:32:21 +0000
-Message-ID: <601073.c7649202955@nixpkgs.nixlore.dev>
-In-Reply-To: <601073@nixpkgs.nixlore.dev>
-References: <601073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umockdev: enable structuredAttrs, modernize, fix shebang
+Date: Sat, 12 Dec 2026 09:32:23 +0000
+Message-ID: <600331.c7649203243@nixpkgs.nixlore.dev>
+In-Reply-To: <600331@nixpkgs.nixlore.dev>
+References: <600331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601073#issuecomment-7649202955
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600331#issuecomment-7649203243
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601073`
-Commit: `a72577f57e1e27e1afb078c893ffcfcfa93a6207`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- salt-lint
+Done, thanks.

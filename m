@@ -1,122 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.docutils: use finalAttrs
-Date: Sat, 12 Dec 2026 15:19:33 +0000
-Message-ID: <601400.patch.44b677f8c090@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] dbus: 1.16.4 -> 1.16.6
+Date: Sat, 12 Dec 2026 15:19:34 +0000
+Message-ID: <601400.patch.5d7958becbe4@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/44b677f8c090b5cc6f52fa96a42d1f8ca910d102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5d7958becbe4a76b442709146576f8284fee72bb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/docutils/default.nix       | 95 +++++++++----------
- 1 file changed, 46 insertions(+), 49 deletions(-)
+changelog: https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.6/NEWS
+diff: https://gitlab.freedesktop.org/dbus/dbus/-/compare/dbus-1.16.4...dbus-1.16.6
 
-diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
-index 72d0155dce70..3f6aeebef56f 100644
---- a/pkgs/development/python-modules/docutils/default.nix
-+++ b/pkgs/development/python-modules/docutils/default.nix
-@@ -10,53 +10,50 @@
- # Note: this package is used to build LLVM’s documentation, which is part of the Darwin stdenv.
- # It cannot use `fetchgit` because that would pull curl into the bootstrap, which is disallowed.
+Fixes: CVE-2026-143951, CVE-2026-143952
+---
+ pkgs/by-name/db/dbus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
+index 3365f016ed9e..e9dc8a852b2a 100644
+--- a/pkgs/by-name/db/dbus/package.nix
++++ b/pkgs/by-name/db/dbus/package.nix
+@@ -25,7 +25,7 @@
  
--let
--  self = buildPythonPackage rec {
--    pname = "docutils";
--    version = "0.23.1";
--    pyproject = true;
--
--    src = fetchurl {
--      url = "mirror://sourceforge/docutils/docutils-${version}.tar.gz";
--      hash = "sha256-ioOsiBDkEii28g6WoYOr0kYKF1f3jiYD49SzH+fSliI=";
--    };
--
--    build-system = [ flit-core_3 ];
--
--    # infinite recursion via sphinx and pillow
--    doCheck = false;
--    passthru.tests.pytest = self.overridePythonAttrs { doCheck = true; };
--
--    nativeCheckInputs = [ pillow ];
--
--    checkPhase = ''
--      runHook preCheck
--      ${python.interpreter} test/alltests.py
--      runHook postCheck
--    '';
--
--    # Create symlinks lacking a ".py" suffix, many programs depend on these names
--    postFixup = ''
--      for f in $out/bin/*.py; do
--        ln -s $(basename $f) $out/bin/$(basename $f .py)
--      done
--    '';
--
--    pythonImportsCheck = [ "docutils" ];
--
--    meta = {
--      description = "Python Documentation Utilities";
--      homepage = "http://docutils.sourceforge.net/";
--      changelog = "https://sourceforge.net/projects/docutils/files/docutils/${version}";
--      license = with lib.licenses; [
--        publicDomain
--        bsd2
--        psfl
--        gpl3Plus
--      ];
--      maintainers = with lib.maintainers; [ jherland ];
--      mainProgram = "docutils";
--    };
-+buildPythonPackage (finalAttrs: {
-+  pname = "docutils";
-+  version = "0.23.1";
-+  pyproject = true;
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/docutils/docutils-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-ioOsiBDkEii28g6WoYOr0kYKF1f3jiYD49SzH+fSliI=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dbus";
+-  version = "1.16.4";
++  version = "1.16.6";
+ 
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-0IsFUmwst5ZqX7eSENYRKxrKPRNfMVwbMC4UtLApfaw=";
++    sha256 = "sha256-siiGVI7CGiqDR7R/MvC5fskRxMrIbEIdwemsUu1NNUo=";
    };
--in
--self
-+
-+  build-system = [ flit-core_3 ];
-+
-+  # infinite recursion via sphinx and pillow
-+  doCheck = false;
-+  passthru.tests.pytest = finalAttrs.finalPackage.overrideAttrs { doInstallCheck = true; };
-+
-+  nativeCheckInputs = [ pillow ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} test/alltests.py
-+    runHook postCheck
-+  '';
-+
-+  # Create symlinks lacking a ".py" suffix, many programs depend on these names
-+  postFixup = ''
-+    for f in $out/bin/*.py; do
-+      ln -s $(basename $f) $out/bin/$(basename $f .py)
-+    done
-+  '';
-+
-+  pythonImportsCheck = [ "docutils" ];
-+
-+  meta = {
-+    description = "Python Documentation Utilities";
-+    homepage = "http://docutils.sourceforge.net/";
-+    changelog = "https://sourceforge.net/projects/docutils/files/docutils/${finalAttrs.version}";
-+    license = with lib.licenses; [
-+      publicDomain
-+      bsd2
-+      psfl
-+      gpl3Plus
-+    ];
-+    maintainers = with lib.maintainers; [ jherland ];
-+    mainProgram = "docutils";
-+  };
-+})
+ 
+   patches = [

@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.tideways: 5.48.0 -> 5.49.0
-Date: Sat, 12 Dec 2026 17:41:25 +0000
-Message-ID: <600680.merged.1797097285@nixpkgs.nixlore.dev>
-In-Reply-To: <600680@nixpkgs.nixlore.dev>
-References: <600680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fceux: 2.8.0 -> 2.8.1
+Date: Sat, 12 Dec 2026 17:41:58 +0000
+Message-ID: <600603.merged.1797097318@nixpkgs.nixlore.dev>
+In-Reply-To: <600603@nixpkgs.nixlore.dev>
+References: <600603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600680
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600603
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60087e52fbbd39325196794029e70addeeebce1e.
+Merged into master as ec59d20b9b782da4b340ea61c83891e011dc3627.

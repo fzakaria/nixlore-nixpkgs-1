@@ -1,43 +1,45 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] restream: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:04:31 +0000
-Message-ID: <601249.patch.81ee7a7dd133@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] trino-cli: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:04:32 +0000
+Message-ID: <601249.patch.24a67ae5f555@nixpkgs.nixlore.dev>
 In-Reply-To: <601249@nixpkgs.nixlore.dev>
 References: <601249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601249/commits/81ee7a7dd1336bf489b7f55858988ab8ca3e25f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601249/commits/24a67ae5f555ced3b6c208c44abd485b1eeaef8f
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/restream/package.nix | 7 +++++++
+ pkgs/by-name/tr/trino-cli/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/re/restream/package.nix b/pkgs/by-name/re/restream/package.nix
-index 295c9c9b00d9..036eb555cda5 100644
---- a/pkgs/by-name/re/restream/package.nix
-+++ b/pkgs/by-name/re/restream/package.nix
-@@ -4,6 +4,7 @@
-   lz4,
-   ffmpeg-full,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/tr/trino-cli/package.nix b/pkgs/by-name/tr/trino-cli/package.nix
+index 6bf706c5207c..e8824f98e167 100644
+--- a/pkgs/by-name/tr/trino-cli/package.nix
++++ b/pkgs/by-name/tr/trino-cli/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
 +  bashNonInteractive,
-   openssh,
-   netcat,
+   jre_headless,
+   makeWrapper,
  }:
-@@ -19,6 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-8YSZCekviquol0cggJPN60+PDCxcDxm42UKAgAC6YpU=";
-   };
+@@ -12,8 +13,14 @@ stdenv.mkDerivation rec {
+ 
+   jarfilename = "${pname}-${version}-executable.jar";
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebang of bin/restream
+   nativeBuildInputs = [ makeWrapper ];
+ 
++  # Shebang of the shell stub at the start of the executable jar
 +  buildInputs = [ bashNonInteractive ];
 +
-   dontConfigure = true;
-   dontBuild = true;
- 
+   src = fetchurl {
+     url = "mirror://maven/io/trino/${pname}/${version}/${jarfilename}";
+     sha256 = "sha256-/k6cf7VpzWdnOvoWIpRfYwjh5ZvbglQZNSuAiHZhdXs=";

@@ -1,44 +1,16 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curlMinimal: 8.23.0 -> 8.24.0
-Date: Sat, 12 Dec 2026 13:48:51 +0000
-Message-ID: <601357.patch.a953813b7e82@nixpkgs.nixlore.dev>
-In-Reply-To: <601357@nixpkgs.nixlore.dev>
-References: <601357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curlMinimal: 8.23.0 -> 8.24.0
+Date: Sat, 12 Dec 2026 13:48:54 +0000
+Message-ID: <599881.c7652710458@nixpkgs.nixlore.dev>
+In-Reply-To: <599881@nixpkgs.nixlore.dev>
+References: <599881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601357/commits/a953813b7e822e8a05f6465a24370c13418b35a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599881#issuecomment-7652710458
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/ch/8.24.0.html
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 3e62b16d26712f510c577461d82b8c66560b47b9)
----
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index f0218f5b2f3f..c1df737cb35b 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -88,7 +88,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.23.0";
-+  version = "8.24.0";
- 
-   src = fetchurl {
-     urls = [
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-ja3X0lNqMU+YKtBaZRtxP0Jr99Aswsds/7l5byIY5sU=";
-+    hash = "sha256-/CGGgXo5ZsyZVn2l1yhLzV7QU41lSmNPZm6+7uvksXQ=";
-   };
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+Successfully created backport PR for `staging-26.11`:
+- #601357

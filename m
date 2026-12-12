@@ -1,55 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bacon: 3.26.0 -> 3.27.0
-Date: Sat, 12 Dec 2026 18:03:19 +0000
-Message-ID: <601447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bacon: 3.26.0 -> 3.27.0
+Date: Sat, 12 Dec 2026 18:03:20 +0000
+Message-ID: <601447.patch.29ba96d5178f@nixpkgs.nixlore.dev>
+In-Reply-To: <601447@nixpkgs.nixlore.dev>
+References: <601447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601447/commits/29ba96d5178f51001b65385c078d2f1d514b01ae
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/Canop/bacon/compare/v3.26.0...v3.27.0
+
 Changelog: https://github.com/Canop/bacon/blob/v3.27.0/CHANGELOG.md
-
-cc @FlorianFranzen @matthiasbeyer
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601447
-base-commit: 38d5dd78bfd1b413fc9806dfe5478af79b2907e9
+ pkgs/by-name/ba/bacon/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bacon/package.nix b/pkgs/by-name/ba/bacon/package.nix
+index 208d89f456f3..3b3bfb72e674 100644
+--- a/pkgs/by-name/ba/bacon/package.nix
++++ b/pkgs/by-name/ba/bacon/package.nix
+@@ -27,17 +27,17 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bacon";
+-  version = "3.26.0";
++  version = "3.27.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Canop";
+     repo = "bacon";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PFPHGY8akIZntz/LHUyQph6c+YD4OlppAPd3ols8Htg=";
++    hash = "sha256-G7eqk/KLM9qNnd6EeETovcpFxlHoDJrkdl8uAZpEVFY=";
+   };
+ 
+-  cargoHash = "sha256-Sl7122Z8irYPVTGUlkwTyrt/f3ZCPlLJG6GP+C7ENGM=";
++  cargoHash = "sha256-LdGgAoz7HpO901NYqgHUxH1nwmFe1H8Dyo3a9M+kIQk=";
+ 
+   buildFeatures = lib.optionals withSound [
+     "sound"

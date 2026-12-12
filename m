@@ -1,24 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] json-glib: fix CVE-2026-120194
-Date: Sat, 12 Dec 2026 13:51:07 +0000
-Message-ID: <601359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] json-glib: fix CVE-2026-120194
+Date: Sat, 12 Dec 2026 13:51:08 +0000
+Message-ID: <601359.patch.a86e3f3f5d6a@nixpkgs.nixlore.dev>
+In-Reply-To: <601359@nixpkgs.nixlore.dev>
+References: <601359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601359/commits/a86e3f3f5d6aa3fc6c6cb7e0d199aa2d06bf3aa7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #601065.
+CVE-2026-120194
+https://github.com/NixOS/nixpkgs/issues/581718
+https://gitlab.gnome.org/GNOME/json-glib/-/issues/96
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d7dd6632bb139c5af24a728b255e93253f629fad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601359
-base-commit: aa2d3b91c8af9a07af4b7c6f0e2df40ffc6267ca
+ pkgs/by-name/js/json-glib/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/by-name/js/json-glib/package.nix b/pkgs/by-name/js/json-glib/package.nix
+index 1439ceb1e8fc..8c839d6d8442 100644
+--- a/pkgs/by-name/js/json-glib/package.nix
++++ b/pkgs/by-name/js/json-glib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   docutils,
+   glib,
+   meson,
+@@ -40,6 +41,22 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Add option for changing installation path of installed tests.
+     ./meson-add-installed-tests-prefix-option.patch
++
++    # Required for the CVE-2026-120194 patch to apply
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/105.patch";
++      hash = "sha256-YvVgLSCS+TxQECSt0HgF3oiDdcjAfIGcIJxIr1Sw7rI=";
++    })
++    # Required for the CVE-2026-120194 patch to apply
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/commit/9ca49338a42b0ffa63bfa96cebc3756d9bab3b7d.patch";
++      hash = "sha256-xyDqvJZGMSi8CroDc1Wwk+2u4l84VVmFCUmUOmDFseM=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-120194.patch";
++      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/109.diff";
++      hash = "sha256-BHVuGEqakzFDivwZ/+afKgX2tvBoox6RQ2whv06eyXw=";
++    })
+   ];
+ 
+   strictDeps = true;

@@ -1,49 +1,45 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lilo: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:19:42 +0000
-Message-ID: <601257.patch.18f537725527@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] passage: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:19:43 +0000
+Message-ID: <601257.patch.eacaba6c828f@nixpkgs.nixlore.dev>
 In-Reply-To: <601257@nixpkgs.nixlore.dev>
 References: <601257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601257/commits/18f537725527200482f54e26aa7961eb60c9bea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601257/commits/eacaba6c828f08a75c201f7c7ca6a5a4e3f7d1d3
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/lilo/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/pa/passage/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/li/lilo/package.nix b/pkgs/by-name/li/lilo/package.nix
-index 9e7c74519222..bea796051a42 100644
---- a/pkgs/by-name/li/lilo/package.nix
-+++ b/pkgs/by-name/li/lilo/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   dev86,
-   sharutils,
+diff --git a/pkgs/by-name/pa/passage/package.nix b/pkgs/by-name/pa/passage/package.nix
+index 72f556375c96..754d849ed228 100644
+--- a/pkgs/by-name/pa/passage/package.nix
++++ b/pkgs/by-name/pa/passage/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   makeBinaryWrapper,
 +  bashNonInteractive,
- }:
+   replaceVars,
+   pass,
+   passage,
+@@ -58,8 +59,14 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail 'SYSTEM_EXTENSION_DIR=""' 'SYSTEM_EXTENSION_DIR="''${SYSTEM_EXTENSION_DIR:-${placeholder "out"}/lib/password-store/extensions}"'
+   '';
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -13,11 +14,18 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "https://www.joonet.de/lilo/ftp/sources/lilo-${finalAttrs.version}.tar.gz";
-     hash = "sha256-4VjxneRWDJNevgUHwht5v/F2GLkjDYB2/oxf/5/b1bE=";
-   };
-+
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     dev86
-     sharutils
-   ];
+   nativeBuildInputs = [ makeBinaryWrapper ];
  
-+  # Shebangs of mkrescue and the kernel and initramfs hooks
++  # Shebang of passage
 +  buildInputs = [ bashNonInteractive ];
 +
-   # Workaround build failure on -fno-common toolchains:
-   #   ld: identify.o:(.bss+0x0): multiple definition of `identify';
-   #     common.o:(.bss+0x160): first defined here
+   extraPath = lib.makeBinPath (
+     [
+       age

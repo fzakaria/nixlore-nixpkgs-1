@@ -1,16 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "toimine" <toimine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] leancrypto: init at 1.9.1, gnutls: build with leancrypto for PQC
-Date: Mon, 29 Sep 2025 18:04:57 +0000
-Message-ID: <388091.c3348329450@nixpkgs.nixlore.dev>
-In-Reply-To: <388091@nixpkgs.nixlore.dev>
-References: <388091@nixpkgs.nixlore.dev>
+Subject: Re: mesa: many apps fail on a new Wine prefix as it can no longer initialise OpenGL
+Date: Sat, 12 Dec 2026 07:31:43 +0000
+Message-ID: <578819.c7647323034@nixpkgs.nixlore.dev>
+In-Reply-To: <578819@nixpkgs.nixlore.dev>
+References: <578819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388091#issuecomment-3348329450
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/578819#issuecomment-7647323034
+X-GitHub-Login: toimine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20250929180457.caeKww02f7yciy_khtKRbwFfrFo1wbLkEDvkRPq1m7w@z>
 
-Whats your opinion @SuperSandro2000 after some time has passed here?
+Just updated to 26.3.2, and apps work properly now, closing the issue

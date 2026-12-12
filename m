@@ -1,15 +1,16 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] statix: 0.6.0-unstable-2026-11-20 -> push-unstable-2026-12-11
-Date: Sat, 12 Dec 2026 16:18:23 +0000
-Message-ID: <601414.patch.f3f2c34c9c41@nixpkgs.nixlore.dev>
-In-Reply-To: <601414@nixpkgs.nixlore.dev>
-References: <601414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyvex: build with bitstring 4
+Date: Sat, 12 Dec 2026 16:18:19 +0000
+Message-ID: <601396.c7655407686@nixpkgs.nixlore.dev>
+In-Reply-To: <601396@nixpkgs.nixlore.dev>
+References: <601396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601414/commits/f3f2c34c9c417fca18a506d8dd07bbcae5186f69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601396#issuecomment-7655407686
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212161819.vKUEB5gxtTAc9P7BzjbOuL5-RbXd-zwrPeqBoLsOF3g@z>
 
-[nixlore: commit f3f2c34c9c417fca18a506d8dd07bbcae5186f69 is not available, so this message has no patch.]
+Please rebase on top of https://github.com/NixOS/nixpkgs/pull/601051 which has been merged to master (you can drop fff694eee07918c3be70ec1007120003a53b51f4)

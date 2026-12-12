@@ -1,15 +1,17 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101321
-Date: Sat, 12 Dec 2026 00:29:22 +0000
-Message-ID: <600743.c7640054696@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: use in tree build of google-client-java-api
+Date: Sat, 12 Dec 2026 00:31:44 +0000
+Message-ID: <592051.r6308910581@nixpkgs.nixlore.dev>
+In-Reply-To: <592051@nixpkgs.nixlore.dev>
+References: <592051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7640054696
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592051#pullrequestreview-6308910581
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, it looks like the icon is not packaged. Is this an upstream issue?
+Approved.
+
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>

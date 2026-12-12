@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.11] openvswitch: fix bash completion autoloading
-Date: Sat, 12 Dec 2026 03:08:16 +0000
-Message-ID: <600060.merged.1797044896@nixpkgs.nixlore.dev>
-In-Reply-To: <600060@nixpkgs.nixlore.dev>
-References: <600060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] redshift: drop and rename service to gammastep
+Date: Sat, 12 Dec 2026 03:08:28 +0000
+Message-ID: <569651.c7643076414@nixpkgs.nixlore.dev>
+In-Reply-To: <569651@nixpkgs.nixlore.dev>
+References: <569651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600060
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/569651#issuecomment-7643076414
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 5160d23fef324a7b170031828ec09dba6cf78e31.
+Rebased! Relnotes are ripe for conflicts soon after branch-off.

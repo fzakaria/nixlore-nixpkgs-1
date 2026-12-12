@@ -1,20 +1,19 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libmbim: enable structuredAttrs, modernize, use bashNonInteractive
-Date: Fri, 11 Dec 2026 17:28:27 +0000
-Message-ID: <600308.r6303298141@nixpkgs.nixlore.dev>
-In-Reply-To: <600308@nixpkgs.nixlore.dev>
-References: <600308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] tpnote: 1.27.5 -> 1.27.6
+Date: Sat, 12 Dec 2026 09:41:18 +0000
+Message-ID: <596325.r6312227711@nixpkgs.nixlore.dev>
+In-Reply-To: <596325@nixpkgs.nixlore.dev>
+References: <596325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600308#pullrequestreview-6303298141
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596325#pullrequestreview-6312227711
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211172827.PD_Q8vMCvaWEY1yvnyNFT4H2ZgBgZoz6alJNhmBhkPU@z>
 
 Approved.
 
-LGTM. Package name in nixpkgs is `libmbim` not `mbim-glib`.
+looks good. by the way, there is no need to have an LLM write such a long description for a backport
 
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,38 +1,94 @@
 From: "Callie Cameron" <callie@calliecameron.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add calliecameron
-Date: Sat, 12 Dec 2026 11:47:20 +0000
-Message-ID: <601281.patch.08cb62e9cc81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] promptfont: init at 1.16
+Date: Sat, 12 Dec 2026 11:47:21 +0000
+Message-ID: <601281.patch.20b610235b6b@nixpkgs.nixlore.dev>
 In-Reply-To: <601281@nixpkgs.nixlore.dev>
 References: <601281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601281/commits/08cb62e9cc81704ad974d94dfd50626aedac59e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601281/commits/20b610235b6ba4656b08c529a2982c818ad54aa7
 X-GitHub-Login: calliecameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/pr/promptfont/package.nix | 69 ++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/pr/promptfont/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1e1e15166a61..2a93b3402eaa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4800,6 +4800,15 @@
-     githubId = 1516457;
-     name = "Christian Albrecht";
-   };
-+  calliecameron = {
-+    email = "callie@calliecameron.com";
-+    github = "calliecameron";
-+    githubId = 1798307;
-+    name = "Callie Cameron";
-+    keys = [
-+      { fingerprint = "265F 51F7 CC6C 70DA C9A3  C996 A45F 0E71 2345 0001"; }
-+    ];
+diff --git a/pkgs/by-name/pr/promptfont/package.nix b/pkgs/by-name/pr/promptfont/package.nix
+new file mode 100644
+index 000000000000..c1f1dc23efba
+--- /dev/null
++++ b/pkgs/by-name/pr/promptfont/package.nix
+@@ -0,0 +1,69 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++  installFonts,
++}:
++let
++  version = "1.16";
++in
++stdenvNoCC.mkDerivation {
++  pname = "promptfont";
++  version = version;
++
++  src = fetchzip {
++    url = "https://codeberg.org/shinmera/promptfont/releases/download/v${version}/promptfont.zip";
++    hash = "sha256-TsJRKQ9Erg4pnKxlsRAr5a4ORPJr/CcKI76Dy4ZNVYw=";
++    stripRoot = false;
 +  };
-   callumio = {
-     email = "git@cleslie.uk";
-     github = "callumio";
++
++  nativeBuildInputs = [ installFonts ];
++
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -m444 -Dt $out/share/doc/promptfont \
++        README.md \
++        directory.html \
++        editor.js \
++        index.css \
++        index.html \
++        index.js \
++        preview.png
++
++    install -m444 -Dt $out/share/promptfont \
++        glyphs.json \
++        promptfont.cs \
++        promptfont.css \
++        promptfont.gd \
++        promptfont.gml \
++        promptfont.lisp \
++        promptfont.lua \
++        promptfont.py \
++        promptfont.rs \
++        promptfont.txt \
++        tags.txt
++
++    install -m444 -Dt $out/include *.h
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Font for button prompts and glyphs in games and game-related applications";
++    longDescription = ''
++      This is a font designed for user interfaces and button prompts in games. It includes the
++      base alphabet, icons for keys, gamepad buttons, devices, and a wide variety of general
++      user interface icons like stats, actions, items, attributes, and more.
++    '';
++    homepage = "https://shinmera.com/docs/promptfont/";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ calliecameron ];
++  };
++}

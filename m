@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/_1password-gui: add 1Password Environments MCP server support
-Date: Sat, 12 Dec 2026 03:35:26 +0000
-Message-ID: <565408.r6310222457@nixpkgs.nixlore.dev>
-In-Reply-To: <565408@nixpkgs.nixlore.dev>
-References: <565408@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_freetube_0.26.0_=E2=86=92_0.26.1?=
+Date: Sat, 12 Dec 2026 03:35:30 +0000
+Message-ID: <601151.c7643541144@nixpkgs.nixlore.dev>
+In-Reply-To: <601151@nixpkgs.nixlore.dev>
+References: <601151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#pullrequestreview-6310222457
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/601151#issuecomment-7643541144
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-should be good after rebase
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+#601106

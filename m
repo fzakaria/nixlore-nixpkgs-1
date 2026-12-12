@@ -1,77 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyvex: build with bitstring 4
-Date: Sat, 12 Dec 2026 15:41:53 +0000
-Message-ID: <601396.c7654669183@nixpkgs.nixlore.dev>
-In-Reply-To: <601396@nixpkgs.nixlore.dev>
-References: <601396@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Cinnamon updates 2026-12-12
+Date: Sat, 12 Dec 2026 15:41:56 +0000
+Message-ID: <601406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601396#issuecomment-7654669183
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601406
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Command: `nixpkgs-review pr 601396`
-Commit: [`b7e10e7f911d96544035dabb59421b114263d0cb`](https://github.com/NixOS/nixpkgs/commit/b7e10e7f911d96544035dabb59421b114263d0cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7e10e7f911d96544035dabb59421b114263d0cb..pull/601396/head))
-Merge: [`6cb34ff6b19323c68ad140e4f04a4064160f19ab`](https://github.com/NixOS/nixpkgs/commit/6cb34ff6b19323c68ad140e4f04a4064160f19ab)
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @MishowHD (84620724)
-Logs: https://github.com/MishowHD/nixpkgs-review-gha/actions/runs/48991053973/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 13 packages built:
-
-- python313Packages.angr
-- python313Packages.angrcli
-- python313Packages.bitstring_4
-- python313Packages.cle
-- python313Packages.pyvex
-- python314Packages.angr
-- python314Packages.angrcli
-- python313Packages.angrop
-- python314Packages.angrop
-- python314Packages.cle
-- python314Packages.pyvex
-- python314Packages.bitstring_4
-- angr-management
-
----
-### `aarch64-linux`
-:white_check_mark: 13 packages built:
-
-- python313Packages.angr
-- python313Packages.angrcli
-- python313Packages.bitstring_4
-- python313Packages.cle
-- python313Packages.pyvex
-- python314Packages.angr
-- python314Packages.angrcli
-- python314Packages.angrop
-- python314Packages.bitstring_4
-- python314Packages.cle
-- python314Packages.pyvex
-- python313Packages.angrop
-- angr-management
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 12 packages built:
-
-- python313Packages.angr
-- python313Packages.angrcli
-- python313Packages.angrop
-- python313Packages.bitstring_4
-- python313Packages.cle
-- python313Packages.pyvex
-- python314Packages.angr
-- python314Packages.angrcli
-- python314Packages.angrop
-- python314Packages.bitstring_4
-- python314Packages.cle
-- python314Packages.pyvex
+GitHub: https://github.com/NixOS/nixpkgs/pull/601406
+base-commit: 4447645af70b868a35625e31a180c787590405df

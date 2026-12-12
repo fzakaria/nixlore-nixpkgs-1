@@ -1,36 +1,22 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3: disallow compiler wrapper and apple-sdk at runtime
-Date: Sat, 12 Dec 2026 03:41:56 +0000
-Message-ID: <601154.patch.e6fa76ff7488@nixpkgs.nixlore.dev>
-In-Reply-To: <601154@nixpkgs.nixlore.dev>
-References: <601154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3: remap Darwin libpython debug paths to reduce closure size
+Date: Sat, 12 Dec 2026 02:59:24 +0000
+Message-ID: <599884.rc4896454741@nixpkgs.nixlore.dev>
+In-Reply-To: <599884.patch.8ea46c68b472@nixpkgs.nixlore.dev>
+References: <599884@nixpkgs.nixlore.dev> <599884.patch.8ea46c68b472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601154/commits/e6fa76ff748899ff39c594a220b2b7f84058856a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599884#discussion_r4896454741
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex-6.3-Astra high
----
- pkgs/development/interpreters/python/cpython/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -90,6 +89,8 @@
+>      !withMinimalDeps
+>      && (stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.is64bit && stdenv.hostPlatform.isLinux)),
+>  
+> +  remapLibpythonDebugPaths ? stdenv.hostPlatform.isDarwin && stdenv.cc.isClang && enableLTO,
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 24374a78d999..c8cabe03140e 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -818,6 +818,12 @@ stdenv.mkDerivation (finalAttrs: {
-       buildPackages.bashNonInteractive
-     ];
- 
-+  disallowedRequisites = optionals (isStripped finalAttrs) (
-+    [ stdenv.cc ]
-+    # Referring to apple-sdk directly creates a cycle during Darwin bootstrap.
-+    ++ lib.optional (stdenv.cc ? fallback_sdk) stdenv.cc.fallback_sdk
-+  );
-+
-   # Optionally set allowedReferences to guarantee minimal dependencies
-   # Allows python3Minimal to stay minimal and not have deps added by accident
-   # Doesn't do anything if allowedReferenceNames is empty (was not set)
+Why does it need to be an argument and not inlined conditional below?

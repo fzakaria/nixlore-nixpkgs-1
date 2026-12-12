@@ -11,9 +11,10 @@ X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212143125.An07-pWvOD386x8LATjrpW1tO4b1G7gc-6IcpAWbN1o@z>
 
 @Patryk27: First time I've had to do anything other than update the code/hashes in a long while. Not sure if you had a look at the derivation recently, but is there anything you think needs updating? 
 
-The pCloud client changed quite a bit and I have no grasp of the underlying application. You know your way much better around everything, you created it after all. 
+The pCloud client changed quite a bit and I have no grasp of the underlying application. You know your way much better around everything, you created the derivation after all. 
 
 Would be grateful for any help

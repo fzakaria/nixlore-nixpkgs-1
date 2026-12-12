@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.11] dokieli, filesender, rosenpass-tools and 2 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 05:58:43 +0000
-Message-ID: <601174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dokieli: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 05:58:44 +0000
+Message-ID: <601174.patch.60e555f94aae@nixpkgs.nixlore.dev>
+In-Reply-To: <601174@nixpkgs.nixlore.dev>
+References: <601174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601174/commits/60e555f94aaea371629dbc4dc38767d4d6e2a807
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601092.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5a6b8e934774dd7d2b45407950ea90ed01504892)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601174
-base-commit: 8ec8996f7da5d53ffbc8b86206be230303e1cf63
+ pkgs/by-name/do/dokieli/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+index 5988b7b288d0..4ba883a4fc15 100644
+--- a/pkgs/by-name/do/dokieli/package.nix
++++ b/pkgs/by-name/do/dokieli/package.nix
+@@ -10,6 +10,7 @@
+   stdenv,
+   xsel,
+   yarn-berry_4,
++  bashNonInteractive,
+ }:
+ let
+   yarn-berry = yarn-berry_4;
+@@ -59,12 +60,19 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+     yarn-berry
+     yarn-berry.yarnBerryConfigHook
+   ];
+ 
++  buildInputs = [
++    bashNonInteractive # Shebang of scripts/package-extension.sh
++  ];
++
+   postFixup = ''
+     makeWrapper ${lib.getExe serve} $out/bin/dokieli \
+       --prefix PATH : ${lib.makeBinPath [ xsel ]} \

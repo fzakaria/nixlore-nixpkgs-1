@@ -1,60 +1,58 @@
-From: "rodrada" <daniel.ramos.rodrig@gmail.com>
+From: "rodrada" <rodrada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireplumber: harden system service
-Date: Sat, 12 Dec 2026 11:19:49 +0000
-Message-ID: <601258.patch.cb4363f7d635@nixpkgs.nixlore.dev>
-In-Reply-To: <601258@nixpkgs.nixlore.dev>
-References: <601258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pipewire: harden system services
+Date: Sat, 12 Dec 2026 11:19:47 +0000
+Message-ID: <601258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601258/commits/cb4363f7d6358fd8b4fd784d47fbc7d8f31d5d10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601258
 X-GitHub-Login: rodrada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212111947.ezKF43LAtuW35WTkSgCO-YT_YnE22Z41qfKXYm0mgdE@z>
+
+## Things done
+
+Added hardening options to `pipewire`, `pipewire-pulse` and `wireplumber` system services, as a contribution to overall system hardening (#377827). Note that:
+
+1. Some options like `MemoryDenyWriteExecute` are not set because [the upstream service](https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/5eda524bb22eb7728131288aff1f70aade6ff705/src/daemon/systemd/system/pipewire.service.in) already sets them.
+2. We explicitly require the user to acknowledge that they need IP connectivity for `pipewire` (i.e. setting `raopOpenFirewall`) or override `serviceConfig`.
+3. Basic functionality (audio playback, microphone capture, Bluetooth headsets, screen sharing) has been tested, but advanced plugins have not. I'd appreciate it if people who use advanced features could help test this PR.
 
 ---
- .../desktops/pipewire/wireplumber.nix         | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
 
-diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-index 376cc483e8c6..1b8cfb1b3709 100644
---- a/nixos/modules/services/desktops/pipewire/wireplumber.nix
-+++ b/nixos/modules/services/desktops/pipewire/wireplumber.nix
-@@ -51,6 +51,29 @@ let
-         relativePath
-       ]) value
-     ) scripts;
-+
-+  serviceHardeningOpts = {
-+    # Upstream service sets `AmbientCapabilities=CAP_SYS_NICE`
-+    CapabilityBoundingSet = [ "CAP_SYS_NICE" ];
-+    PrivateTmp = true;
-+    ProtectClock = true;
-+    ProtectControlGroups = true;
-+    ProtectHome = true;
-+    ProtectHostname = true;
-+    ProtectKernelLogs = true;
-+    ProtectKernelModules = true;
-+    ProtectKernelTunables = true;
-+    ProtectSystem = "strict";
-+    ReadWritePaths = [ "-/var/lib/pipewire" ];
-+    RestrictAddressFamilies = [
-+      "AF_BLUETOOTH"
-+      "AF_NETLINK"
-+      "AF_UNIX"
-+    ];
-+    RestrictNamespaces = true;
-+    RestrictSUIDSGID = true;
-+    UMask = "0007";
-+  };
- in
- {
-   meta.maintainers = [ maintainers.k900 ];
-@@ -331,6 +354,7 @@ in
-           DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/dbus/system_bus_socket";
-         }
-       );
-+      systemd.services.wireplumber.serviceConfig = mkIf pwCfg.systemWide serviceHardeningOpts;
- 
-       systemd.user.services.wireplumber.environment = mkIf (!pwCfg.systemWide) pluginsEnv;
-     };
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601258
+base-commit: 136cdd50224e5d0b1ee939034a369ac37546396a

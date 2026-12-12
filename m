@@ -1,23 +1,45 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyln-proto: build against bitstring 4.4.0
-Date: Fri, 11 Dec 2026 23:34:25 +0000
-Message-ID: <601051.c7638831324@nixpkgs.nixlore.dev>
-In-Reply-To: <601051@nixpkgs.nixlore.dev>
-References: <601051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mihomo: 1.19.34 -> 1.19.35
+Date: Sat, 12 Dec 2026 14:13:10 +0000
+Message-ID: <601367.patch.e922bd455515@nixpkgs.nixlore.dev>
+In-Reply-To: <601367@nixpkgs.nixlore.dev>
+References: <601367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601051#issuecomment-7638831324
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601367/commits/e922bd455515bcde816518a2084826377ad8a830
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-@prusnak  To be honest, I'm not sure which approach is better from the nixpkgs point of view. I can open a second PR with the override and we can decide which one to merge.
+Message-ID: <20261212141310.GjyOgJrgaNbqSOe1hME-IOB69Gy2nML1FKyzt4L6fVw@z>
 
 ---
+ pkgs/by-name/mi/mihomo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Some downsides of the override (Assisted-by: Claude Code (Claude Opus 5.5)):
-
-1. **nixpkgs advises against it.** `pkgs/README.md` says overrides like this break easily, bitstring's maintainer won't be asked to review them, and people forget to remove them later.
-2. **It is not shorter.** It has to change the version, source, dependencies, test inputs and test list.
-3. **It can break without warning.** Anything it doesn't change comes from the bitstring 5 package, so a later edit there can break pyln-proto without anyone noticing.
+diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
+index cb6c17bb1d0f..d48929d71579 100644
+--- a/pkgs/by-name/mi/mihomo/package.nix
++++ b/pkgs/by-name/mi/mihomo/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildGoModule rec {
+   pname = "mihomo";
+-  version = "1.19.34";
++  version = "1.19.35";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,10 @@ buildGoModule rec {
+     owner = "MetaCubeX";
+     repo = "mihomo";
+     rev = "v${version}";
+-    hash = "sha256-5sdl+Zodfvo/qaa5zLlj2PaaFoOf3xFScyRLw5a2Oqo=";
++    hash = "sha256-9qdvpoXf/dfU8UjiHXNicX+l5t5eArSjPpZQI7X7DW0=";
+   };
+ 
+-  vendorHash = "sha256-29dWXUPyrlzHIxhss8aYuVmb8Wx4rPyNxjT2mmUI/LI=";
++  vendorHash = "sha256-a1YA0QtLPLDMMoixidqeMQEAlWZjsYKkXxuBJm66tmU=";
+ 
+   excludedPackages = [ "./test" ];
+ 

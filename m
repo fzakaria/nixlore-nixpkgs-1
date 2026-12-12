@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.11] valkey: 9.2.0 -> 9.2.2
-Date: Sat, 12 Dec 2026 13:50:07 +0000
-Message-ID: <601358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valkey: 9.2.0 -> 9.2.2
+Date: Sat, 12 Dec 2026 13:50:08 +0000
+Message-ID: <601358.patch.112f17cb33a4@nixpkgs.nixlore.dev>
+In-Reply-To: <601358@nixpkgs.nixlore.dev>
+References: <601358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601358/commits/112f17cb33a425bf71afcaa0468a88ee5b166c66
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.11`, triggered by a label in #600047.
+changelog: https://github.com/valkey-io/valkey/releases/tag/9.2.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+diff: https://github.com/valkey-io/valkey/compare/9.2.0...9.2.2
+(cherry picked from commit 9256d82c7c78f215de8f4f20bbef5fdc1fbab3d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601358
-base-commit: 4665597c0fb3824838c8acb4e5dd05115fd431b8
+ pkgs/by-name/va/valkey/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index af76100539cf..359b57b80d6a 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "valkey";
+-  version = "9.2.0";
++  version = "9.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "valkey-io";
+     repo = "valkey";
+     rev = finalAttrs.version;
+-    hash = "sha256-w64NFcv8n2+gdAOZpc6uWzbd2uoGcevD4ooXS3gh9oY=";
++    hash = "sha256-hGtcm02Ir8xRULg/vBD0p4uqZT3qyOAfSiY8O57uF0I=";
+   };
+ 
+   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;

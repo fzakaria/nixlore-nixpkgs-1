@@ -1,27 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: remove gold
-Date: Fri, 04 Dec 2026 21:12:46 +0000
-Message-ID: <597660.r6196908022@nixpkgs.nixlore.dev>
-In-Reply-To: <597660@nixpkgs.nixlore.dev>
-References: <597660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] grafana: 13.0.13 -> 13.0.15; fixes CVE-2026-111006, CVE-2026-88965, CVE-2026-88965
+Date: Sat, 12 Dec 2026 15:48:00 +0000
+Message-ID: <600802.r6313839201@nixpkgs.nixlore.dev>
+In-Reply-To: <600802@nixpkgs.nixlore.dev>
+References: <600802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597660#pullrequestreview-6196908022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600802#pullrequestreview-6313839201
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261204211246.HqcyIxwIX6ckyRhVvT1g7BBMXoa79YOhBKo9Y3h0NR0@z>
 
-Thanks for contributing to the documentation.
+Approved.
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Simple update with tests running. Seems good to me. Thanks :)
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+```
+https://github.com/NixOS/nixpkgs/pull/600802
+--------- Report for 'aarch64-linux' ---------
+2 tests built:
+grafana.tests.grafana.provision grafana.tests.grafana.basic
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+1 package built:
+grafana
+```
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>

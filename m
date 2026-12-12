@@ -1,47 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-language-server: 0.18.8 -> 0.19.0
-Date: Sat, 12 Dec 2026 18:38:46 +0000
-Message-ID: <601464.patch.7d0026519ee0@nixpkgs.nixlore.dev>
-In-Reply-To: <601464@nixpkgs.nixlore.dev>
-References: <601464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daisydisk: 4.34.2 -> 4.34.5
+Date: Sat, 12 Dec 2026 18:40:33 +0000
+Message-ID: <601460.c7657617151@nixpkgs.nixlore.dev>
+In-Reply-To: <601460@nixpkgs.nixlore.dev>
+References: <601460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601464/commits/7d0026519ee0132c37c51663181ee4f2e4bd9764
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601460#issuecomment-7657617151
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svelte-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
-index 41be56538766..4bd1c942a958 100644
---- a/pkgs/by-name/sv/svelte-language-server/package.nix
-+++ b/pkgs/by-name/sv/svelte-language-server/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svelte-language-server";
--  version = "0.18.8";
-+  version = "0.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "sveltejs";
-     repo = "language-tools";
-     tag = "svelte-language-server@${finalAttrs.version}";
--    hash = "sha256-acqwp1WZ//ydZnA8tIn3e0upLsd8pkiGM2bKREUobsI=";
-+    hash = "sha256-8u6gmWLXOCCG1VJ8ywtnFEzBKr5xvzIlktFy9GFFjyw=";
-   };
- 
-   pnpmWorkspaces = [ "svelte-language-server..." ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-/sEHGim4bSlg77qUeOFAPbTjH88gncTXuMcJBABLwdM=";
-+    hash = "sha256-NhtLRDoUWsKMpb7nVun4blGkbWfMOzOe/c8hdzobAdM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 601460`
+Commit: [`7b6d5a389defb2ace9cdcdb0e6d2f80839c54935`](https://github.com/NixOS/nixpkgs/commit/7b6d5a389defb2ace9cdcdb0e6d2f80839c54935) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b6d5a389defb2ace9cdcdb0e6d2f80839c54935..pull/601460/head))
+Merge: [`f9d34dee1b570adc520f99fe2e10205ca4e88c32`](https://github.com/NixOS/nixpkgs/commit/f9d34dee1b570adc520f99fe2e10205ca4e88c32)
+
+Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/49010825747/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
+  ' \
+  /nix/store/z77vmff7vnq2lzq6aqqbyx8isnn7hcm9-daisydisk-4.34.5
+```
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- daisydisk

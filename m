@@ -1,25 +1,30 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alejandra: 4.1.0 -> 5.0.0
-Date: Sat, 12 Dec 2026 17:34:29 +0000
-Message-ID: <600589.r6314393054@nixpkgs.nixlore.dev>
-In-Reply-To: <600589@nixpkgs.nixlore.dev>
-References: <600589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] do-agent: 3.18.17 -> 3.18.18
+Date: Sat, 12 Dec 2026 17:34:48 +0000
+Message-ID: <601113.c7656607971@nixpkgs.nixlore.dev>
+In-Reply-To: <601113@nixpkgs.nixlore.dev>
+References: <601113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600589#pullrequestreview-6314393054
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601113#issuecomment-7656607971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@kamadorueda wants to merge this PR.
 
-- [x] Source hash matches `nix hash path` of the upstream git tag 5.0.0
-- [x] cargoHash correct: the vendor fetch and build worked
-- [x] `nixpkgs-review rev HEAD` on x86_64-linux: 4 packages built (alejandra, vscode-extensions.kamadorueda.alejandra, python313Packages.mdformat-nix-alejandra, python314Packages.mdformat-nix-alejandra)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
+  - :white_check_mark: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kamadorueda is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
+- :white_check_mark: kamadorueda is a maintainer of all touched packages on the master branch.
 
-Not tested: aarch64-linux, darwin.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: kamadorueda <kamadorueda@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)

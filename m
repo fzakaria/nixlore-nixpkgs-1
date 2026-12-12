@@ -1,41 +1,15 @@
-From: "Split7fire" <Split7fire@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages.vmware: package does not generate the .ko.cer files needed for NixOS 26.11+
-Date: Sat, 12 Dec 2026 08:26:53 +0000
-Message-ID: <599366.c7648214760@nixpkgs.nixlore.dev>
-In-Reply-To: <599366@nixpkgs.nixlore.dev>
-References: <599366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.11.3 -> 2.11.4
+Date: Sat, 12 Dec 2026 08:27:06 +0000
+Message-ID: <600780.c7648218544@nixpkgs.nixlore.dev>
+In-Reply-To: <600780@nixpkgs.nixlore.dev>
+References: <600780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/599366#issuecomment-7648214760
-X-GitHub-Login: Split7fire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600780#issuecomment-7648218544
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, 10 minutes with Google AI and I found a workaround:
-
-```nix
-nixpkgs.overlays = [
-    (final: prev: {
-      linuxKernel = prev.linuxKernel // {
-        packagesFor =
-          kernel:
-          (prev.linuxKernel.packagesFor kernel).extend (
-            kfinal: kprev: {
-              vmware = kprev.vmware.overrideAttrs (old: {
-                postInstall = (old.postInstall or "") + ''
-                  find "$out/lib/modules" -type f \( -name "*.ko" -o -name "*.ko.xz" -o -name "*.ko.zst" \) | while read -r mod; do
-                    base="''${mod%.xz}"
-                    base="''${base%.zst}"
-                    touch "$base.cer"
-                  done
-                '';
-              });
-            }
-          );
-      };
-    })
-  ];
-```
-
-Tested on 26.11 — VMware launches and runs fine. It'll do for now while we wait for a proper fix from the maintainers.
+Yes, glad to see this new update hasn't break the PHP builder. I remember it has already been the case in the past, and it was not a fun moment.

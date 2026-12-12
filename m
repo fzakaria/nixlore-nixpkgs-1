@@ -1,158 +1,75 @@
-From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meme-suite: adopt and modernize
-Date: Sat, 12 Dec 2026 04:31:42 +0000
-Message-ID: <601160.patch.e9754ddbed7c@nixpkgs.nixlore.dev>
-In-Reply-To: <601160@nixpkgs.nixlore.dev>
-References: <601160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meme-suite: adopt and modernize
+Date: Sat, 12 Dec 2026 04:31:41 +0000
+Message-ID: <601160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601160/commits/e9754ddbed7cd5495563acf00a899377b579d859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601160
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212043141.K1Vq3nUqSRW4I_ZjWXoAktV4ZCauB0LSZUrAXriquMc@z>
 
-Package was orphaned since 8e77949010dd. Add mimame as maintainer.
+meme-suite: adopt and modernize
 
-Switch to finalAttrs style, add mainProgram, changelog and a
-nix-update updateScript reading the release notes page. Enable
-strictDeps and parallel building.
+The package was orphaned since 8e77949010dd, I take over maintainership.
 
-Link against nixpkgs libxml2 and libxslt: MEME only probes for
-xml2-config and xslt-config, which current releases of those
-packages no longer ship, so provide small stub scripts and pass
-their paths through XML2_CONFIG and XSLT_CONFIG.
+Version stays at 5.5.9. Changes to the expression:
 
-Add passthru.tests running mast and fimo on the bundled crp
-example motif; mast additionally needs a hostname stub in the
-builder.
+- finalAttrs style, mainProgram, changelog, nix-update updateScript
+  scraping https://meme-suite.org/meme/doc/release-notes.html
+- strictDeps and parallel building
+- link against nixpkgs libxml2 and libxslt. MEME only probes for
+  xml2-config and xslt-config, which current releases of those
+  libraries no longer ship, so the expression passes stub scripts
+  through XML2_CONFIG and XSLT_CONFIG. The bundled copy is a libxml2
+  2.7.8 fork from 2010
+- passthru.tests running mast and fimo against the sample crp motif
+  from $out/share, scanning a small FASTA defined in the expression.
+  mast calls hostname to stamp its output, which the build sandbox
+  lacks, so the test provides a stub
+- platforms: linux -> unix, upstream supports macOS
 
-Widen platforms to unix. Verified on x86_64-linux (builder NixOS)
-and aarch64-darwin: meme -version prints 5.5.9, fimo finds the crp
-motif at position 2 with p-value 0.00188 on both, tests pass on
-both, readelf and otool show libxml2 and libxslt from the store.
+## Things done
 
-Assisted-by: OpenCode:qwen3.8-flash
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+
+### Not verified
+
+- updateScript end to end: the scrape regex and the nix-update flags
+  were checked separately
+- `make test`, the upstream regression suite
+
+### AI disclosure
+
+The diff, commit message and this description were drafted with an AI
+assistant (OpenCode, model Qwen3.8 Flash). Every build, test run and
+documentation audit listed above was executed and checked.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/me/meme-suite/package.nix | 90 +++++++++++++++++++++++---
- 1 file changed, 82 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/me/meme-suite/package.nix b/pkgs/by-name/me/meme-suite/package.nix
-index c456c2055ac4..91a8279b2327 100644
---- a/pkgs/by-name/me/meme-suite/package.nix
-+++ b/pkgs/by-name/me/meme-suite/package.nix
-@@ -1,32 +1,106 @@
- {
-   lib,
-+  runCommand,
-   stdenv,
-   fetchurl,
--  python3,
-+  libxml2,
-+  libxslt,
-+  nix-update-script,
-   perl,
-+  python3,
-+  writeShellScript,
-   zlib,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "meme-suite";
-   version = "5.5.9";
- 
-   src = fetchurl {
--    url = "https://meme-suite.org/meme-software/${version}/meme-${version}.tar.gz";
--    sha256 = "sha256-BAb7ex3Cf2qrPW06KezfYXu92UZpDPqXyiEpvCEL/RI=";
-+    url = "https://meme-suite.org/meme-software/${finalAttrs.version}/meme-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-BAb7ex3Cf2qrPW06KezfYXu92UZpDPqXyiEpvCEL/RI=";
-   };
- 
--  buildInputs = [ zlib ];
-   nativeBuildInputs = [
-     perl
-     python3
-   ];
- 
-+  buildInputs = [
-+    libxml2
-+    libxslt
-+    zlib
-+  ];
-+
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-+
-+  xml2Config = writeShellScript "xml2-config" ''
-+    case "$1" in
-+      --version) echo "${libxml2.version}" ;;
-+      --cflags) echo "-I${libxml2.dev}/include/libxml2" ;;
-+      --libs) echo "-L${libxml2.out}/lib -lxml2" ;;
-+    esac
-+  '';
-+
-+  xsltConfig = writeShellScript "xslt-config" ''
-+    case "$1" in
-+      --version) echo "${libxslt.version}" ;;
-+      --cflags) echo "-I${libxslt.dev}/include -I${libxml2.dev}/include/libxml2" ;;
-+      --libs) echo "-L${libxslt.out}/lib -lxslt -L${libxml2.out}/lib -lxml2" ;;
-+    esac
-+  '';
-+
-+  # MEME only probes for xml2-config and xslt-config, which modern libxml2 and
-+  # libxslt no longer ship, so point it at the system copies by hand.
-+  configureFlags = [
-+    "XML2_CONFIG=${finalAttrs.xml2Config}"
-+    "XSLT_CONFIG=${finalAttrs.xsltConfig}"
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--url"
-+        "https://meme-suite.org/meme/doc/release-notes.html"
-+        "--version-regex"
-+        "MEME version ([0-9]+\\.[0-9]+\\.[0-9]+)"
-+      ];
-+    };
-+
-+    tests =
-+      let
-+        sequences = builtins.toFile "meme-suite-test-sequences.fa" ''
-+          >seq1
-+          ACGTACGTTGGCCCAAAATTAAGGGCCCTTTACGTACGTTGGCCC
-+        '';
-+        motif = "${finalAttrs.finalPackage}/share/meme-${finalAttrs.version}/doc/examples/sample-dna-motif.meme";
-+        # mast calls hostname to stamp its output and aborts without it
-+        hostnameStub = runCommand "meme-suite-test-hostname" { } ''
-+          mkdir -p $out/bin
-+          printf '%s\n' '#!/bin/sh' 'echo nixbld' > $out/bin/hostname
-+          chmod +x $out/bin/hostname
-+        '';
-+      in
-+      {
-+        mast = runCommand "meme-suite-test-mast" { nativeBuildInputs = [ hostnameStub ]; } ''
-+          ${finalAttrs.finalPackage}/bin/mast ${motif} ${sequences} -oc $out >/dev/null
-+          grep -q "<mast" $out/mast.xml
-+        '';
-+        fimo = runCommand "meme-suite-test-fimo" { } ''
-+          ${finalAttrs.finalPackage}/bin/fimo --oc $out --thresh 1e-2 ${motif} ${sequences} >/dev/null
-+          grep -q "crp" $out/fimo.tsv
-+        '';
-+      };
-+  };
-+
-   meta = {
-     description = "Motif-based sequence analysis tools";
-     homepage = "https://meme-suite.org/meme/meme-software/";
-+    changelog = "https://meme-suite.org/meme/doc/release-notes.html";
-     license = lib.licenses.unfree;
--    maintainers = [ ];
--    platforms = lib.platforms.linux;
-+    maintainers = [ lib.maintainers.mimame ];
-+    mainProgram = "meme";
-+    platforms = lib.platforms.unix;
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/601160
+base-commit: a2a5f50d60c1419018165951ec920af0ef7e9642

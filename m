@@ -1,45 +1,15 @@
-From: "Polyfloyd" <floyd@polyfloyd.nl>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grav: homepage should be getgrav.org
-Date: Sat, 12 Dec 2026 18:17:16 +0000
-Message-ID: <601452.patch.fb793d3f236f@nixpkgs.nixlore.dev>
-In-Reply-To: <601452@nixpkgs.nixlore.dev>
-References: <601452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] fceux: 2.8.0 -> 2.8.1
+Date: Sat, 12 Dec 2026 18:17:20 +0000
+Message-ID: <601440.merged.1797099440@nixpkgs.nixlore.dev>
+In-Reply-To: <601440@nixpkgs.nixlore.dev>
+References: <601440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601452/commits/fb793d3f236f3ce79b3e3f648811afcc126212fd
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601440
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grav/package.nix   | 2 +-
- pkgs/by-name/gr/grav_2/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gr/grav/package.nix b/pkgs/by-name/gr/grav/package.nix
-index d44810de6a92..88baf5c8460f 100644
---- a/pkgs/by-name/gr/grav/package.nix
-+++ b/pkgs/by-name/gr/grav/package.nix
-@@ -35,7 +35,7 @@ stdenvNoCC.mkDerivation {
- 
-   meta = {
-     description = "Fast, simple, and flexible, file-based web platform";
--    homepage = "https://getgrav.com";
-+    homepage = "https://getgrav.org";
-     maintainers = with lib.maintainers; [ rycee ];
-     license = lib.licenses.mit;
-     knownVulnerabilities = [
-diff --git a/pkgs/by-name/gr/grav_2/package.nix b/pkgs/by-name/gr/grav_2/package.nix
-index be53174529dd..bdb771415c77 100644
---- a/pkgs/by-name/gr/grav_2/package.nix
-+++ b/pkgs/by-name/gr/grav_2/package.nix
-@@ -40,7 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   meta = {
-     description = "Fast, simple, and flexible, file-based web platform";
--    homepage = "https://getgrav.com";
-+    homepage = "https://getgrav.org";
-     maintainers = with lib.maintainers; [ rycee ];
-     license = lib.licenses.mit;
-   };
+Merged into release-26.11 as 08d8c768827ad80b22c2537801a5b9f5635b6f65.

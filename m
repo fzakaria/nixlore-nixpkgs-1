@@ -1,18 +1,27 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mautrix: unify bridge modules
-Date: Sat, 12 Dec 2026 07:10:44 +0000
-Message-ID: <581772.r6311584608@nixpkgs.nixlore.dev>
-In-Reply-To: <581772@nixpkgs.nixlore.dev>
-References: <581772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syslinux: enable strictDeps, enable structuredAttrs
+Date: Sat, 12 Dec 2026 10:36:05 +0000
+Message-ID: <600051.c7650048159@nixpkgs.nixlore.dev>
+In-Reply-To: <600051@nixpkgs.nixlore.dev>
+References: <600051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-6311584608
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600051#issuecomment-7650048159
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212071044.xtyGrwsceIrq7K7F0qv1dPbM6wMwYJ_udvIsBQzgh0g@z>
 
-Changes requested.
+## `nixpkgs-review` result
 
-You need some documentation for the common.nix file. just as a mautrix.md file. but it is needed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 600051 --package syslinux.tests`
+Commit: `5ae7c8acc4fb83a3cf8362c9e236675e56761af9`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- syslinux.tests.biosCdrom

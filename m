@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nchat: add libpng for pasting images from clipboard
-Date: Sat, 12 Dec 2026 17:15:02 +0000
-Message-ID: <601348.merged.1797095702@nixpkgs.nixlore.dev>
-In-Reply-To: <601348@nixpkgs.nixlore.dev>
-References: <601348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfspeedtest: 2.3.0 -> 2.3.1
+Date: Sat, 12 Dec 2026 17:16:23 +0000
+Message-ID: <600024.c7656300954@nixpkgs.nixlore.dev>
+In-Reply-To: <600024@nixpkgs.nixlore.dev>
+References: <600024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601348
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600024#issuecomment-7656300954
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad17a8d93a674df67461c7fcf214716de8d2eb1b.
+https://github.com/code-inflation/cfspeedtest/releases/tag/v2.3.2

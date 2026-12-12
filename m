@@ -1,42 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.turbohtml: 1.16.5 -> 1.17.0
-Date: Sat, 12 Dec 2026 06:38:37 +0000
-Message-ID: <601180.patch.35442f8bbe45@nixpkgs.nixlore.dev>
-In-Reply-To: <601180@nixpkgs.nixlore.dev>
-References: <601180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] telegram-desktop: 7.4.4 -> 7.5.3
+Date: Sat, 12 Dec 2026 06:40:45 +0000
+Message-ID: <595331.c7646547530@nixpkgs.nixlore.dev>
+In-Reply-To: <595331@nixpkgs.nixlore.dev>
+References: <595331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601180/commits/35442f8bbe457e7dcdf705ca3b999716cae98a94
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595331#issuecomment-7646547530
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tox-dev/turbohtml/compare/1.16.5...1.17.0
+> I did some more debugging with gemini 4 neon and your patch now works! The trick is
 
-Changelog: https://github.com/tox-dev/turbohtml/blob/1.17.0/docs/changelog.rst
----
- pkgs/development/python-modules/turbohtml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Yeah, AI told me that stripping would help, too. But then you're breaking the trust chain as the recursive deps don't get verified. It's better to explicitly disable signing than hiding the broken trust chain.
 
-diff --git a/pkgs/development/python-modules/turbohtml/default.nix b/pkgs/development/python-modules/turbohtml/default.nix
-index f4c23ce16338..97f53c37dad2 100644
---- a/pkgs/development/python-modules/turbohtml/default.nix
-+++ b/pkgs/development/python-modules/turbohtml/default.nix
-@@ -30,14 +30,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "turbohtml";
--  version = "1.16.5";
-+  version = "1.17.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "turbohtml";
-     tag = finalAttrs.version;
--    hash = "sha256-UhGdE/hX5djJunYsUHXdt+KjJnESmbcWTwI0DGRqbC0=";
-+    hash = "sha256-R8eQ8J1I+Z2hzzuUhfqe/HMwaGacpv3eJ/fEbChPFPk=";
-   };
- 
-   postPatch = ''
+The root problem is that nixpkgs provides its own libs that are ad-hoc signed and don't get through library validation. While official builds depend only on system libraries that are signed by Apple of course.

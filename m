@@ -1,58 +1,46 @@
-From: "imikado" <imikado@users.noreply.github.com>
+From: "imikado" <imikado@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] godot_4_8: init at 4.8-stable
-Date: Sat, 12 Dec 2026 12:27:07 +0000
-Message-ID: <601314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] godot: use .NET 10 SDK for 4.8+
+Date: Sat, 12 Dec 2026 12:27:08 +0000
+Message-ID: <601314.patch.099076feb04d@nixpkgs.nixlore.dev>
+In-Reply-To: <601314@nixpkgs.nixlore.dev>
+References: <601314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601314/commits/099076feb04dafd19e2b2ee8fd01e650bff9e4e2
 X-GitHub-Login: imikado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add godot 4.8 release (https://godotengine.org/releases/4.8/)
-- godot 4.8 target net10.0, common.nix use now SDK .net 10 because SDK .net 8 fail, no existing package are re compiled
-- godot and godot_4 stay with 4.7.
-- passthru.tests  are ok
-- add dbus and udev on buildInputs to fix export-bin-runs (4.8 templates, SDL3 declare libdbus-1.so.3 and libudev.so.1)
-- test done: headless editor, gdscript script , export linux and web, project c# compiled and launched (dotnet 10)
-- i used claude code (opus 5.5) to create this version, i hope it will help you to release this latest godot release
-cc @corngood @shiryel (if it can help you)
-
-## Things done
-
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601314
-base-commit: b87562a3f61fbf8183b05d79be42f15d8df5308d
+ pkgs/development/tools/godot/common.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+index 60247f87622f..d2dffb51ce67 100644
+--- a/pkgs/development/tools/godot/common.nix
++++ b/pkgs/development/tools/godot/common.nix
+@@ -95,8 +95,20 @@ let
+ 
+   arch = stdenv.hostPlatform.linuxArch;
+ 
+-  dotnet-sdk = if withMono then dotnetCorePackages.sdk_8_0-source else null;
+-  dotnet-sdk_alt = if withMono then dotnetCorePackages.sdk_9_0-source else null;
++  dotnet-sdk =
++    if !withMono then
++      null
++    else if lib.versionAtLeast version "4.8" then
++      dotnetCorePackages.sdk_10_0-source
++    else
++      dotnetCorePackages.sdk_8_0-source;
++  dotnet-sdk_alt =
++    if !withMono then
++      null
++    else if lib.versionAtLeast version "4.8" then
++      dotnetCorePackages.sdk_11_0-source
++    else
++      dotnetCorePackages.sdk_9_0-source;
+ 
+   dottedVersion = lib.replaceStrings [ "-" ] [ "." ] version + lib.optionalString withMono ".mono";
+ 

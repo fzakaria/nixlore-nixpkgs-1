@@ -1,27 +1,30 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kore: 4.2.3 -> 4.3.0
-Date: Sat, 12 Dec 2026 16:00:21 +0000
-Message-ID: <597494.rc4899321783@nixpkgs.nixlore.dev>
-In-Reply-To: <597494.rc4898287008@nixpkgs.nixlore.dev>
-References: <597494@nixpkgs.nixlore.dev> <597494.rc4898287008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unparam: 0-unstable-2025-03-01 -> 0-unstable-2026-11-02
+Date: Sat, 12 Dec 2026 16:00:57 +0000
+Message-ID: <601383.c7655134229@nixpkgs.nixlore.dev>
+In-Reply-To: <601383@nixpkgs.nixlore.dev>
+References: <601383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597494#discussion_r4899321783
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601383#issuecomment-7655134229
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kore/package.nix b/pkgs/by-name/ko/kore/package.nix
-> @@ -11,26 +10,13 @@
-> [...]
-> +  version = "4.3.0";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "jorisvink";
-> -    repo = "kore";
-> -    rev = finalAttrs.version;
-> -    sha256 = "sha256-p0M2P02xwww5EnT28VnEtj5b+/jkPW3YkJMuK79vp4k=";
-> +  src = fetchurl {
+## :white_check_mark: `nixpkgs-review` result
 
-Done. Left a message on their Discord.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`624a2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/624a2c3d2cfeaf2d4263ff894a3558f5bab91778))
+
+Command: `nixpkgs-review pr 601383`
+Commit: [`ffe8838403fc497aa7599b354b7c67ad82fa81fe`](https://github.com/NixOS/nixpkgs/commit/ffe8838403fc497aa7599b354b7c67ad82fa81fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffe8838403fc497aa7599b354b7c67ad82fa81fe..pull/601383/head))
+Merge: [`4a09d233038a55263185ddeaccdecb21f8d13b74`](https://github.com/NixOS/nixpkgs/commit/4a09d233038a55263185ddeaccdecb21f8d13b74)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/48994614207/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unparam

@@ -1,15 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: add libedit
-Date: Sat, 28 Nov 2026 01:06:06 +0000
-Message-ID: <300157.merged.1795827966@nixpkgs.nixlore.dev>
-In-Reply-To: <300157@nixpkgs.nixlore.dev>
-References: <300157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: 0.12.13 -> 0.13.0
+Date: Sat, 12 Dec 2026 11:46:57 +0000
+Message-ID: <601181.r6312682513@nixpkgs.nixlore.dev>
+In-Reply-To: <601181@nixpkgs.nixlore.dev>
+References: <601181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300157
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601181#pullrequestreview-6312682513
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 167b51fe3c2ca213858190995747309e5c969c42.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

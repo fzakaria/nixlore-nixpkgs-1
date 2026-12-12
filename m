@@ -1,38 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zammad: fix unpatched bash shebangs
-Date: Sat, 12 Dec 2026 12:24:59 +0000
-Message-ID: <601312.patch.d101d2593d41@nixpkgs.nixlore.dev>
-In-Reply-To: <601312@nixpkgs.nixlore.dev>
-References: <601312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: Add update script which updates all variants
+Date: Sat, 12 Dec 2026 12:25:05 +0000
+Message-ID: <426948.c7651529451@nixpkgs.nixlore.dev>
+In-Reply-To: <426948@nixpkgs.nixlore.dev>
+References: <426948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601312/commits/d101d2593d4115e3232beec2f4626ce6a7ba0d6c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426948#issuecomment-7651529451
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zammad/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Closing as superseded by https://github.com/NixOS/nixpkgs/pull/464409 and https://github.com/NixOS/nixpkgs/pull/554995
 
-diff --git a/pkgs/by-name/za/zammad/package.nix b/pkgs/by-name/za/zammad/package.nix
-index 9cc3ca48a241..51a2d510efd7 100644
---- a/pkgs/by-name/za/zammad/package.nix
-+++ b/pkgs/by-name/za/zammad/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   applyPatches,
-+  bashNonInteractive,
-   bundlerEnv,
-   callPackage,
-   procps,
-@@ -66,6 +67,7 @@ stdenvNoCC.mkDerivation {
-   inherit pname version src;
- 
-   buildInputs = [
-+    bashNonInteractive
-     rubyEnv
-     rubyEnv.wrappedRuby
-     rubyEnv.bundler
+The current update script already updates all four Discord variants across both Linux and Darwin in a single commit

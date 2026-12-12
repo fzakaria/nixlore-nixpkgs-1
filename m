@@ -1,8 +1,8 @@
 From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lazygit: 0.66.3 -> 0.67.0
-Date: Sat, 12 Dec 2026 12:01:44 +0000
-Message-ID: <596717.closed.1797076904@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 12:01:47 +0000
+Message-ID: <596717.reopened.1797076907@nixpkgs.nixlore.dev>
 In-Reply-To: <596717@nixpkgs.nixlore.dev>
 References: <596717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

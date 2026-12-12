@@ -1,19 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stats: 3.0.21 -> 3.1.2, fix missing English localization
-Date: Sat, 12 Dec 2026 12:41:40 +0000
-Message-ID: <597448.r6312882947@nixpkgs.nixlore.dev>
-In-Reply-To: <597448@nixpkgs.nixlore.dev>
-References: <597448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub: init at 2.3.1
+Date: Sat, 12 Dec 2026 12:42:13 +0000
+Message-ID: <601219.r6312885129@nixpkgs.nixlore.dev>
+In-Reply-To: <601219@nixpkgs.nixlore.dev>
+References: <601219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597448#pullrequestreview-6312882947
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601219#pullrequestreview-6312885129
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, tested locally
+LGTM.
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Reviewed-by: Guelakais <Guelakais@users.noreply.github.com>

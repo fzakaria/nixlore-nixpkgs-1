@@ -1,43 +1,44 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "karlbeecken" <karlbeecken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimv: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:11:23 +0000
-Message-ID: <601301.patch.bf6f4ecbd900@nixpkgs.nixlore.dev>
-In-Reply-To: <601301@nixpkgs.nixlore.dev>
-References: <601301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazygit: 0.66.3 -> 0.67.0
+Date: Sat, 12 Dec 2026 12:11:38 +0000
+Message-ID: <596717.c7651345230@nixpkgs.nixlore.dev>
+In-Reply-To: <596717@nixpkgs.nixlore.dev>
+References: <596717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601301/commits/bf6f4ecbd9001b48e0f5000429874d7d546c756b
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/596717#issuecomment-7651345230
+X-GitHub-Login: karlbeecken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vimv/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vimv/package.nix b/pkgs/by-name/vi/vimv/package.nix
-index 724b36f5db31..001b3c6c80d1 100644
---- a/pkgs/by-name/vi/vimv/package.nix
-+++ b/pkgs/by-name/vi/vimv/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchFromGitHub,
-+  bashNonInteractive,
- }:
- 
- stdenvNoCC.mkDerivation {
-@@ -15,6 +16,12 @@ stdenvNoCC.mkDerivation {
-     sha256 = "1fsrfx2gs6bqx7wk7pgcji2i2x4alqpsi66aif4kqvnpqfhcfzjd";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # Shebang of bin/vimv, patched in installPhase
-+  buildInputs = [ bashNonInteractive ];
-+
-   installPhase = ''
-     install -d $out/bin
-     install $src/vimv $out/bin/vimv
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 596717`
+Commit: [`df23352236c07af9d27a3d9c944d8e37d2edb5d4`](https://github.com/NixOS/nixpkgs/commit/df23352236c07af9d27a3d9c944d8e37d2edb5d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df23352236c07af9d27a3d9c944d8e37d2edb5d4..pull/596717/head))
+Merge: [`cb859d15d1b0d6b71498101388a328945e70199a`](https://github.com/NixOS/nixpkgs/commit/cb859d15d1b0d6b71498101388a328945e70199a)
+
+Logs: https://github.com/karlbeecken/nixpkgs-review-gha/actions/runs/48885553806/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lazygit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lazygit

@@ -1,10 +1,12 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icloudpd: 1.35.0 -> 1.36.1
-Date: Sat, 12 Dec 2026 13:55:35 +0000
-Message-ID: <601362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icloudpd: 1.35.0 -> 1.36.1
+Date: Sat, 12 Dec 2026 13:55:36 +0000
+Message-ID: <601362.patch.54b8d7f9d05d@nixpkgs.nixlore.dev>
+In-Reply-To: <601362@nixpkgs.nixlore.dev>
+References: <601362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601362/commits/54b8d7f9d05d101c602cab35c161ea8b1734b9e0
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +16,28 @@ upstream changelogs:
 
 - https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases#release-v1.36.1
 - https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases#release-v1.36.0
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601362
-base-commit: 66553f8044afbd873fb8ad677d408270cae1d889
+ pkgs/by-name/ic/icloudpd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ic/icloudpd/package.nix b/pkgs/by-name/ic/icloudpd/package.nix
+index b1cf539bbe89..1495d6e761a5 100644
+--- a/pkgs/by-name/ic/icloudpd/package.nix
++++ b/pkgs/by-name/ic/icloudpd/package.nix
+@@ -9,14 +9,14 @@
+ 
+ python314Packages.buildPythonApplication (finalAttrs: {
+   pname = "icloudpd";
+-  version = "1.35.0";
++  version = "1.36.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "icloud-photos-downloader";
+     repo = "icloud_photos_downloader";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rhX+8RdiwhnwSUEwXBOiABDv67t44PAIcYhlTVLd8Mw=";
++    hash = "sha256-TFUBjgk+W43AVhvjWhkVdXdtBiVSMGW+nmtPSNrWKbg=";
+   };
+ 
+   pythonRelaxDeps = true;

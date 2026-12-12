@@ -1,42 +1,44 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] kafka-cmak: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:02:15 +0000
-Message-ID: <601295.patch.06691922ea5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] mlvwm: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:02:16 +0000
+Message-ID: <601295.patch.2d1fb5eaddea@nixpkgs.nixlore.dev>
 In-Reply-To: <601295@nixpkgs.nixlore.dev>
 References: <601295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601295/commits/06691922ea5aa27702737eb2e21ad6ce55358b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601295/commits/2d1fb5eaddead7e6b0718a96e9eda6e373837bfd
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kafka-cmak/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ml/mlvwm/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ka/kafka-cmak/package.nix b/pkgs/by-name/ka/kafka-cmak/package.nix
-index 45433c183098..00928f239beb 100644
---- a/pkgs/by-name/ka/kafka-cmak/package.nix
-+++ b/pkgs/by-name/ka/kafka-cmak/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  bashNonInteractive,
-   jdk,
-   gawk,
-   makeBinaryWrapper,
-@@ -16,7 +17,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-jMF1v2WV8ataFkz2VuVXOE6/QV+Kb0KBVRfj8yKdkUQ=";
-   };
+diff --git a/pkgs/by-name/ml/mlvwm/package.nix b/pkgs/by-name/ml/mlvwm/package.nix
+index 9c6fd1a00fed..074d9d5a48bd 100644
+--- a/pkgs/by-name/ml/mlvwm/package.nix
++++ b/pkgs/by-name/ml/mlvwm/package.nix
+@@ -27,14 +27,18 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "void (*action)();" "void (*action)(char *);"
+   '';
  
+-  nativeBuildInputs = [ installShellFiles ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
-+
++  nativeBuildInputs = [
++    gccmakedep
++    imake
++    installShellFiles
++  ];
+ 
    buildInputs = [
-+    bashNonInteractive # Shebangs of cmak and the log-config scripts
-     gawk
-     jdk
+-    gccmakedep
+     libx11
+     libxext
+     libxpm
+-    imake
    ];
+ 
+   buildPhase = ''

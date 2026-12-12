@@ -1,57 +1,50 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cockpit-zfs: fix cross compile
-Date: Sat, 12 Dec 2026 16:33:22 +0000
-Message-ID: <601421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cockpit-zfs: fix crosscompile
+Date: Sat, 12 Dec 2026 16:33:23 +0000
+Message-ID: <601421.patch.2f125cdbc43e@nixpkgs.nixlore.dev>
+In-Reply-To: <601421@nixpkgs.nixlore.dev>
+References: <601421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601421/commits/2f125cdbc43e4b0bb8469829008d04ee5f18ec74
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212163322.figyjrRyh2f4ojtDtGjtsF0JIZ_YBIKE-0I_FfTAaVc@z>
-
-Followup of #600989
-
-## Things done
-
-Fix cockpit-zfs cross compilation error : 
-```log
-
-```
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601421
-base-commit: 40047146c796fbcf56a401cd21fda618b672c5d7
+ pkgs/by-name/co/cockpit-zfs/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/cockpit-zfs/package.nix b/pkgs/by-name/co/cockpit-zfs/package.nix
+index 36e56f743a09..efca55593ab7 100644
+--- a/pkgs/by-name/co/cockpit-zfs/package.nix
++++ b/pkgs/by-name/co/cockpit-zfs/package.nix
+@@ -2,6 +2,7 @@
+   acl,
+   bash,
+   bashNonInteractive,
++  buildPackages,
+   cockpit,
+   coreutils,
+   fetchFromGitHub,
+@@ -42,8 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   missingHashes = ./missing-hashes.json;
+ 
+-  # Use buildPackages for cross-compilation support
+-  offlineCache = yarn-berry.fetchYarnBerryDeps {
++  offlineCache = buildPackages.yarn-berry.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes;
+     hash = "sha256-nm3iHf9Rm5JFKzH0HAvglkQPFIV6Fl1e9WvNdqevTug=";
+   };
+@@ -56,7 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
+     nodejs
+     jq
+     yarn-berry
+-    yarn-berry.yarnBerryConfigHook
++    # Install native JS dependencies for the Node.js that runs the build.
++    buildPackages.yarn-berry.yarnBerryConfigHook
+   ];
+ 
+   # Shebangs of the zed.d scripts

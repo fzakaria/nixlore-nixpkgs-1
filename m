@@ -1,25 +1,51 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: restore wrapper flags dropped by #596428
-Date: Sat, 12 Dec 2026 12:19:39 +0000
-Message-ID: <598925.r6312803484@nixpkgs.nixlore.dev>
-In-Reply-To: <598925@nixpkgs.nixlore.dev>
-References: <598925@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] antiword, html-xml-utils, libpagemaker, libqxp and 6 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:20:26 +0000
+Message-ID: <601308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598925#pullrequestreview-6312803484
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601308
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Packages: antiword, html-xml-utils, libpagemaker, libqxp, libwmf, pstoedit, psutils, uni2ascii, wv, wv2.
 
-LGTM, I tested this on my linux laptop (x86_64-linux)
+## Things done
 
-I got the EPIPE error on Linux before the fix and confirmed that this resolves it
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
 
-Custom `commandLineArgs` also work again, both with and without `useFHSEnv`
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Thanks a lot for the PR!
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601308
+base-commit: b87562a3f61fbf8183b05d79be42f15d8df5308d

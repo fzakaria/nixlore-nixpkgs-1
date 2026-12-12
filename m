@@ -1,48 +1,83 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ucblogo: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:25:49 +0000
-Message-ID: <601264.patch.b66ac5a1598b@nixpkgs.nixlore.dev>
-In-Reply-To: <601264@nixpkgs.nixlore.dev>
-References: <601264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyzotero: 1.13.0 -> 1.18.0
+Date: Sat, 12 Dec 2026 11:19:48 +0000
+Message-ID: <601258.patch.7255f9ae1f26@nixpkgs.nixlore.dev>
+In-Reply-To: <601258@nixpkgs.nixlore.dev>
+References: <601258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601264/commits/b66ac5a1598b1a44e2f60d765b1e919dc574f053
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601258/commits/7255f9ae1f26cc3d700cd523fde02f1344decc97
+X-GitHub-Login: rodrada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212111948.IWrnrcp4gw9MjopK_2SAJzHU5iwzUNDbisa3WNFYptU@z>
 
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/uc/ucblogo/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../python-modules/pyzotero/default.nix       | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/uc/ucblogo/package.nix b/pkgs/by-name/uc/ucblogo/package.nix
-index 2c2af232cfb6..782027616dbf 100644
---- a/pkgs/by-name/uc/ucblogo/package.nix
-+++ b/pkgs/by-name/uc/ucblogo/package.nix
-@@ -21,16 +21,24 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-QofC7G6IS5TNxwRm23uhuThLou05etGuG/S3Wm29yUI=";
+diff --git a/pkgs/development/python-modules/pyzotero/default.nix b/pkgs/development/python-modules/pyzotero/default.nix
+index c9a9dfc2d59a..f681b118abe3 100644
+--- a/pkgs/development/python-modules/pyzotero/default.nix
++++ b/pkgs/development/python-modules/pyzotero/default.nix
+@@ -7,13 +7,14 @@
+   uv-build,
+ 
+   # dependencies
+-  bibtexparser,
++  bibtexparser_2,
+   feedparser,
+-  httpx,
++  httpx2,
++  pylatexenc,
+   whenever,
+-  pytest-asyncio,
+ 
+   # tests
++  pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+   python-dateutil,
+@@ -22,29 +23,35 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pyzotero";
+-  version = "1.13.0";
++  version = "1.18.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "urschrei";
+     repo = "pyzotero";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5Ew5u6+a+8wv0scyQ4IOcZWCimEQLbe9OuKBIKrPoXc=";
++    hash = "sha256-DIgMPXGLbd6N77gDz033eHJgU6da9cS+esC85bLT1Vc=";
    };
  
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     autoconf-archive
-     texinfo
-     texliveTeTeX
-     wrapGAppsHook3
-+    wxwidgets_3_2 # WX_CONFIG_CHECK
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail "uv_build>=0.8.14,<0.9.0" "uv-build"
++      --replace-fail \
++        "uv_build>=0.8.14,<0.12.0" \
++        "uv-build"
+   '';
+ 
+   build-system = [
+     uv-build
    ];
  
-   buildInputs = [
--    wxwidgets_3_2
-+    wxwidgets_3_2 # Linked library
++  pythonRelaxDeps = [
++    "httpx2"
 +  ];
-+
-+  configureFlags = [
-+    "--with-wx-config=${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}"
+   dependencies = [
+-    bibtexparser
++    bibtexparser_2
+     feedparser
+-    httpx
++    httpx2
++    pylatexenc
+     whenever
    ];
  
-   meta = {

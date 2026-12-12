@@ -1,15 +1,15 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipy: 1.01 -> 1.2
-Date: Sat, 12 Dec 2026 05:08:38 +0000
-Message-ID: <585892.closed.1797052118@nixpkgs.nixlore.dev>
-In-Reply-To: <585892@nixpkgs.nixlore.dev>
-References: <585892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] activitywatch: v0.14.1 hacked WIP
+Date: Sat, 12 Dec 2026 05:08:42 +0000
+Message-ID: <573019.c7645077418@nixpkgs.nixlore.dev>
+In-Reply-To: <573019@nixpkgs.nixlore.dev>
+References: <573019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585892
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/573019#issuecomment-7645077418
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you very much!

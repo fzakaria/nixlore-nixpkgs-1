@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unsloth-desktop: 0.1.926-beta -> 0.1.933-beta
+Subject: Re: [PATCH 0/1] commafeed: 7.6.2 -> 7.7.1
 Date: Sat, 12 Dec 2026 17:00:16 +0000
-Message-ID: <600900.merged.1797094816@nixpkgs.nixlore.dev>
-In-Reply-To: <600900@nixpkgs.nixlore.dev>
-References: <600900@nixpkgs.nixlore.dev>
+Message-ID: <601298.merged.1797094816@nixpkgs.nixlore.dev>
+In-Reply-To: <601298@nixpkgs.nixlore.dev>
+References: <601298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601298
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dbed9889bbc56624acc6a2c2c39a9af874beeca.
+Merged into master as 5687b633542e2a1e3d120a0132431125f7f16b55.

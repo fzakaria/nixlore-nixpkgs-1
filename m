@@ -1,17 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbeehive: init at 0.12.1
-Date: Sat, 12 Dec 2026 17:48:44 +0000
-Message-ID: <595400.r6314452962@nixpkgs.nixlore.dev>
-In-Reply-To: <595400@nixpkgs.nixlore.dev>
-References: <595400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] microsoft-edge: 158.0.4370.61 -> 159.0.4402.55
+Date: Sat, 12 Dec 2026 17:48:47 +0000
+Message-ID: <601274.r6314453183@nixpkgs.nixlore.dev>
+In-Reply-To: <601274@nixpkgs.nixlore.dev>
+References: <601274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/595400#pullrequestreview-6314452962
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601274#pullrequestreview-6314453183
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>

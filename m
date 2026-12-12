@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewalld: Fix zones not allowing for target=default
-Date: Sat, 12 Dec 2026 05:26:17 +0000
-Message-ID: <600389.r6310979872@nixpkgs.nixlore.dev>
-In-Reply-To: <600389@nixpkgs.nixlore.dev>
-References: <600389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 18.2.1 -> 18.2.4
+Date: Sat, 12 Dec 2026 05:35:59 +0000
+Message-ID: <600689.r6311046875@nixpkgs.nixlore.dev>
+In-Reply-To: <600689@nixpkgs.nixlore.dev>
+References: <600689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600389#pullrequestreview-6310979872
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600689#pullrequestreview-6311046875
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Mostly LGTM.
+Reviewed-by: rc-zb <rc-zb@users.noreply.github.com>

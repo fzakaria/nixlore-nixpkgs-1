@@ -1,124 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.orjson: turn into wrapper around meteorjson
-Date: Thu, 10 Dec 2026 19:07:31 +0000
-Message-ID: <600461.patch.ba1fe4de474c@nixpkgs.nixlore.dev>
-In-Reply-To: <600461@nixpkgs.nixlore.dev>
-References: <600461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchtorrent: add nix-prefetch-torrent; nix-prefetch-script: add nix-prefetch-torrent
+Date: Sat, 12 Dec 2026 17:56:09 +0000
+Message-ID: <601444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600461/commits/ba1fe4de474c8d7581faef85dda80c39b7baa703
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212175609.atVLvki_3ZopK2Q07pXU0wcNmSD-XMdHRudZ3craqI8@z>
+
+Stdout was able to be piped to `jq`.
+
+Primary motivator is in the wake of potential legislation like the U.S.’s TRACE Act, I think we should start considering decentralized fetching more than we have been such that we aren’t forced to dox ourselves by using US-based platforms. \*looks around this Git forge\*
+
+Secondary motivator will be adding this as a fetcher type to Nixtamal, `pkgs.nixtamal`.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
 
 ---
- .../python-modules/orjson/default.nix         | 64 ++++++++-----------
- 1 file changed, 25 insertions(+), 39 deletions(-)
-
-diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
-index 52c6d9d67991..6d8845adb7bf 100644
---- a/pkgs/development/python-modules/orjson/default.nix
-+++ b/pkgs/development/python-modules/orjson/default.nix
-@@ -1,21 +1,16 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-   # build-system
--  rustPlatform,
-+  flit-core,
- 
--  # native dependencies
--  libiconv,
-+  # dependencies
-+  meteorjson,
- 
-   # tests
--  numpy,
--  psutil,
-   pytestCheckHook,
--  python-dateutil,
--  pytz,
- 
-   # for passthru.tests
-   falcon,
-@@ -27,39 +22,36 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "orjson";
--  version = "3.13.0";
-+  inherit (meteorjson) version;
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "ijl";
--    repo = "orjson";
--    tag = finalAttrs.version;
--    hash = "sha256-AFHhZWHDAmSH1TFm4YOnUCpXaAmTgbjPus3GnMTSqA4=";
-+    owner = "conda-forge";
-+    repo = "orjson-feedstock";
-+    # https://github.com/conda-forge/orjson-feedstock/pull/1
-+    rev = "51622bfa44eb4ee01cab2403ca89cf4a498330c7";
-+    hash = "sha256-5v/EDgETeUu7077eUUPn6K3MEx+UWNPdxeJuL5vE7FA=";
-   };
- 
--  patches = [
--    # fix missing target_arch checks for avx512 feature
--    ./cross-arch-compat.patch
--  ];
-+  sourceRoot = "${finalAttrs.src.name}/recipe/orjson-shim";
- 
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) pname version src;
--    hash = "sha256-2D+P3TyJkJuLexikbwJZ9Og9dIoQVEKTtIp3xPT2VYM=";
--  };
-+  postPatch = ''
-+    ls -al
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'flit_core>=3.4,<4' flit_core
-+  '';
- 
--  nativeBuildInputs = with rustPlatform; [
--    cargoSetupHook
--    maturinBuildHook
--  ];
-+  build-system = [ flit-core ];
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-+  dependencies = [ meteorjson ];
- 
-   nativeCheckInputs = [
--    numpy
--    psutil
-     pytestCheckHook
--    python-dateutil
--    pytz
-+  ];
-+
-+  enabledTestPaths = [
-+    "../test_orjson_alias.py"
-+    "../test_security_fixes.py"
-   ];
- 
-   pythonImportsCheck = [ "orjson" ];
-@@ -75,14 +67,8 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
--    homepage = "https://github.com/ijl/orjson";
--    changelog = "https://github.com/ijl/orjson/blob/${finalAttrs.src.tag}/CHANGELOG.md";
--    license = with lib.licenses; [
--      asl20
--      mit
--    ];
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ misuzu ];
-+    description = "Alias that makes `import orjson` load meteorjson";
-+    license = lib.licenses.mpl20;
-+    inherit (meteorjson.meta) changelog homepage maintainers;
-   };
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/601444
+base-commit: 194be9793aace1a698f219b916ff90af21a83be1

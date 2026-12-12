@@ -1,37 +1,45 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] dl-poly-classic-mpi: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:08:20 +0000
-Message-ID: <601206.patch.76f2137e8c27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] findent: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:08:21 +0000
+Message-ID: <601206.patch.6938f1352e41@nixpkgs.nixlore.dev>
 In-Reply-To: <601206@nixpkgs.nixlore.dev>
 References: <601206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601206/commits/76f2137e8c27747f222bda0be0fb2cb4b1abffca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601206/commits/6938f1352e41d61e392f1a270b3a8606c99073e0
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dl/dl-poly-classic-mpi/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/fi/findent/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/dl/dl-poly-classic-mpi/package.nix b/pkgs/by-name/dl/dl-poly-classic-mpi/package.nix
-index 3ec63f344cd5..1cd67947605c 100644
---- a/pkgs/by-name/dl/dl-poly-classic-mpi/package.nix
-+++ b/pkgs/by-name/dl/dl-poly-classic-mpi/package.nix
-@@ -15,7 +15,13 @@ stdenv.mkDerivation {
-     sha256 = "1r76zvln3bwycxlmqday0sqzv5j260y7mdh66as2aqny6jzd5ld7";
+diff --git a/pkgs/by-name/fi/findent/package.nix b/pkgs/by-name/fi/findent/package.nix
+index 694bc9c2acd5..32d59e55dc6d 100644
+--- a/pkgs/by-name/fi/findent/package.nix
++++ b/pkgs/by-name/fi/findent/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fetchurl,
+   buildPackages,
++  bashNonInteractive,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -14,8 +15,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-N9ht5oJUO6VlXAOQfCiIwtZvKaBpndDZUffTJ7RnjSg=";
    };
  
--  nativeBuildInputs = [ gfortran ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    gfortran
-+    mpi # mpif90
-+  ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
  
-   buildInputs = [ mpi ];
++  # Shebang of wfindent
++  buildInputs = [ bashNonInteractive ];
++
+   enableParallelBuilding = true;
  
+   doCheck = true;

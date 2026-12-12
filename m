@@ -1,40 +1,32 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] licensedigger: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:28:50 +0000
-Message-ID: <601265.patch.8019af6018b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] memorado: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:28:51 +0000
+Message-ID: <601265.patch.e9d5f924452e@nixpkgs.nixlore.dev>
 In-Reply-To: <601265@nixpkgs.nixlore.dev>
 References: <601265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601265/commits/8019af6018b74640bb3cbd36b2ec56f8e8ab0a78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601265/commits/e9d5f924452efec33b94a8f5fb4ffae4a2801def
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/licensedigger/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/me/memorado/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/li/licensedigger/package.nix b/pkgs/by-name/li/licensedigger/package.nix
-index 296cf780454a..2da1f0c95397 100644
---- a/pkgs/by-name/li/licensedigger/package.nix
-+++ b/pkgs/by-name/li/licensedigger/package.nix
-@@ -18,13 +18,16 @@ stdenv.mkDerivation {
-     hash = "sha256-IuH7K2Hhhdzw01fypiabv8/tClt+0rr4j94JAy8VKN4=";
+diff --git a/pkgs/by-name/me/memorado/package.nix b/pkgs/by-name/me/memorado/package.nix
+index 79f10c8ca66b..813542cab749 100644
+--- a/pkgs/by-name/me/memorado/package.nix
++++ b/pkgs/by-name/me/memorado/package.nix
+@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-/AGrtVULG8rnfdd3dYqftv2YU+SjhdCQMQSlc8oY8zI=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
    nativeBuildInputs = [
-     cmake
--    kdePackages.extra-cmake-modules
-     qt6.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
-+    kdePackages.extra-cmake-modules
-     qt6.qtbase
-   ];
- 
+     blueprint-compiler
+     desktop-file-utils

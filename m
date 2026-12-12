@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sphinx-lint: init at 1.1.0; sphinx-lint: use python3Packages.sphinx-lint
-Date: Sat, 12 Dec 2026 15:03:42 +0000
-Message-ID: <592731.c7653837885@nixpkgs.nixlore.dev>
-In-Reply-To: <592731@nixpkgs.nixlore.dev>
-References: <592731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] adminer: 6.3.0 -> 6.3.1
+Date: Sat, 12 Dec 2026 15:03:59 +0000
+Message-ID: <600108.merged.1797087839@nixpkgs.nixlore.dev>
+In-Reply-To: <600108@nixpkgs.nixlore.dev>
+References: <600108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731#issuecomment-7653837885
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600108
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 592731`
-Commit: `d6b831701e3b0e88789db811a3b986659b88a12d`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.sphinx-lint
-- sphinx-lint
-- python313Packages.sphinx-lint
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.sphinx-lint
-- python313Packages.sphinx-lint
-- sphinx-lint
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- sphinx-lint
-- python313Packages.sphinx-lint
-- python314Packages.sphinx-lint
+Merged into release-26.11 as 4b3b51d1e28bf9a5b5420aa684bd1463f93fe3eb.

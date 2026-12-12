@@ -1,58 +1,16 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] json-glib: fix CVE-2026-120194
-Date: Sat, 12 Dec 2026 13:51:22 +0000
-Message-ID: <601360.patch.675070352893@nixpkgs.nixlore.dev>
-In-Reply-To: <601360@nixpkgs.nixlore.dev>
-References: <601360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-glib: fix CVE-2026-120194
+Date: Sat, 12 Dec 2026 13:51:24 +0000
+Message-ID: <601065.c7652748782@nixpkgs.nixlore.dev>
+In-Reply-To: <601065@nixpkgs.nixlore.dev>
+References: <601065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601360/commits/6750703528935e762a6b4859e420dbaed1fd4d87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601065#issuecomment-7652748782
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2026-120194
-https://github.com/NixOS/nixpkgs/issues/581718
-https://gitlab.gnome.org/GNOME/json-glib/-/issues/96
-
-(cherry picked from commit d7dd6632bb139c5af24a728b255e93253f629fad)
----
- pkgs/by-name/js/json-glib/package.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/by-name/js/json-glib/package.nix b/pkgs/by-name/js/json-glib/package.nix
-index 1439ceb1e8fc..8c839d6d8442 100644
---- a/pkgs/by-name/js/json-glib/package.nix
-+++ b/pkgs/by-name/js/json-glib/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   docutils,
-   glib,
-   meson,
-@@ -40,6 +41,22 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Add option for changing installation path of installed tests.
-     ./meson-add-installed-tests-prefix-option.patch
-+
-+    # Required for the CVE-2026-120194 patch to apply
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/105.patch";
-+      hash = "sha256-YvVgLSCS+TxQECSt0HgF3oiDdcjAfIGcIJxIr1Sw7rI=";
-+    })
-+    # Required for the CVE-2026-120194 patch to apply
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/commit/9ca49338a42b0ffa63bfa96cebc3756d9bab3b7d.patch";
-+      hash = "sha256-xyDqvJZGMSi8CroDc1Wwk+2u4l84VVmFCUmUOmDFseM=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2026-120194.patch";
-+      url = "https://gitlab.gnome.org/GNOME/json-glib/-/merge_requests/109.diff";
-+      hash = "sha256-BHVuGEqakzFDivwZ/+afKgX2tvBoox6RQ2whv06eyXw=";
-+    })
-   ];
- 
-   strictDeps = true;
+Successfully created backport PR for `staging-26.11`:
+- #601360

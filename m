@@ -1,43 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] psutils: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:20:33 +0000
-Message-ID: <601308.patch.debda4fb5168@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] uni2ascii: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:20:34 +0000
+Message-ID: <601308.patch.78f4d8651101@nixpkgs.nixlore.dev>
 In-Reply-To: <601308@nixpkgs.nixlore.dev>
 References: <601308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601308/commits/debda4fb5168e49f7ba99eedeceb61ab311687c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601308/commits/78f4d8651101fc6e99673af8f0b44add035dce2e
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ps/psutils/package.nix | 7 +++++++
+ pkgs/by-name/un/uni2ascii/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ps/psutils/package.nix b/pkgs/by-name/ps/psutils/package.nix
-index 61fab899a8d9..faf315084956 100644
---- a/pkgs/by-name/ps/psutils/package.nix
-+++ b/pkgs/by-name/ps/psutils/package.nix
-@@ -1,6 +1,7 @@
- {
+diff --git a/pkgs/by-name/un/uni2ascii/package.nix b/pkgs/by-name/un/uni2ascii/package.nix
+index e1e251b8200d..227f19228357 100644
+--- a/pkgs/by-name/un/uni2ascii/package.nix
++++ b/pkgs/by-name/un/uni2ascii/package.nix
+@@ -2,6 +2,7 @@
    lib,
    stdenv,
-+  bashNonInteractive,
    fetchurl,
-   perl,
++  bashNonInteractive,
  }:
-@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-OFPreVhLqPvieoFUJbZan38Vsljg1DoFqFa9t11YiuQ=";
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -13,6 +14,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-7tjYOpwdLb0NfKTFJRmYg9cxfWiLQhtXjQmKJ7b/cFY=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  # Shebangs of getafm and showchar
++  # Shebang of bin/u2a
 +  buildInputs = [ bashNonInteractive ];
 +
-   postPatch = ''
-     sed -i 's/void main/int main/' *.c
-   '';
+   patches = [
+     (fetchurl {
+       url = "https://github.com/Homebrew/formula-patches/raw/bb92449ad6b3878b4d6f472237152df28080df86/uni2ascii/uni2ascii-4.20.patch";

@@ -1,23 +1,27 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: deprecate latestCompatibleLinuxPackages
-Date: Mon, 23 Nov 2026 15:48:16 +0000
-Message-ID: <341596.c7106134025@nixpkgs.nixlore.dev>
-In-Reply-To: <341596@nixpkgs.nixlore.dev>
-References: <341596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqb: enable strictDeps, structuredAttrs, modernize
+Date: Sat, 12 Dec 2026 03:49:29 +0000
+Message-ID: <600071.c7643773285@nixpkgs.nixlore.dev>
+In-Reply-To: <600071@nixpkgs.nixlore.dev>
+References: <600071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341596#issuecomment-7106134025
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600071#issuecomment-7643773285
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it’s tested against the included META file to be correct.
+## `nixpkgs-review` result
 
-Done in #352399
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> I plan on exposing the min+max supported Kernel versions
+Command: `nixpkgs-review pr 600071`
+Commit: `e021b8f0fc4825f9267414e1e60d6014308510b9`
 
-let binding `kernelIsCompatible` and `callPackage` param `kernelM{in,ax}SupportedMajorMinor` are not including in `passthru` as for now:
-https://github.com/NixOS/nixpkgs/blob/0228ce407f1a9ce2f12261588748953a89ee6f0b/pkgs/os-specific/linux/zfs/generic.nix#L82-L85
-https://github.com/NixOS/nixpkgs/blob/0228ce407f1a9ce2f12261588748953a89ee6f0b/pkgs/os-specific/linux/zfs/generic.nix#L395
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- libqb

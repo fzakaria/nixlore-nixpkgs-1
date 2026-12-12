@@ -1,12 +1,12 @@
 From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] openmeters: install desktop entry
-Date: Sat, 12 Dec 2026 17:28:29 +0000
-Message-ID: <601434.patch.8f935e363112@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] pw-viz: install desktop entry
+Date: Sat, 12 Dec 2026 17:28:30 +0000
+Message-ID: <601434.patch.479d1193766c@nixpkgs.nixlore.dev>
 In-Reply-To: <601434@nixpkgs.nixlore.dev>
 References: <601434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434/commits/8f935e363112d9f5989acde4fd87716b924251de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601434/commits/479d1193766ccbec2a8678379671717e838f866f
 X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude:claude-fable-5-2
 ---
- pkgs/by-name/op/openmeters/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/pw/pw-viz/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/op/openmeters/package.nix b/pkgs/by-name/op/openmeters/package.nix
-index dbdc14ed215f..33341f57cfb0 100644
---- a/pkgs/by-name/op/openmeters/package.nix
-+++ b/pkgs/by-name/op/openmeters/package.nix
-@@ -39,6 +39,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libxkbcommon
+diff --git a/pkgs/by-name/pw/pw-viz/package.nix b/pkgs/by-name/pw/pw-viz/package.nix
+index 38a292c6d20b..5cc78f804769 100644
+--- a/pkgs/by-name/pw/pw-viz/package.nix
++++ b/pkgs/by-name/pw/pw-viz/package.nix
+@@ -50,6 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libxrandr
    ];
  
 +  postInstall = ''
-+    install -Dm644 misc/openmeters.desktop -t $out/share/applications
-+    install -Dm644 misc/openmeters.svg -t $out/share/icons/hicolor/scalable/apps
++    install -Dm644 assets/pw-viz.desktop -t $out/share/applications
 +  '';
 +
    postFixup = ''
-     patchelf --add-rpath '${
-       lib.makeLibraryPath [
+     patchelf $out/bin/pw-viz \
+       --add-rpath ${

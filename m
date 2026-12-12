@@ -1,41 +1,25 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "NikoPit" <NikoPit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.github.copilot-chat_vscodium: init at 0.71.0
-Date: Fri, 11 Dec 2026 21:43:02 +0000
-Message-ID: <601038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codex: 0.175.0 -> 0.177.3
+Date: Sat, 12 Dec 2026 01:43:19 +0000
+Message-ID: <601122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601038
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601122
+X-GitHub-Login: NikoPit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211214302.1rmOuoj03HR8koUR9NX5AaJPL-jLdTVRGtq-kP-uGEo@z>
+Message-ID: <20261212014319.7RcAUCR-ql6skAneLoJRMJkDmzkOgdb5RF1QacAdbWE@z>
 
-A followup on #600787 to make VSCodium able to use Copilot, using the method in https://github.com/VSCodium/vscodium/discussions/1487#discussioncomment-17121495.
-
-Test by trying this package:
-```nix
-{
-  vscode-with-extensions,
-  vscodium,
-  vscode-extensions,
-}:
-
-vscode-with-extensions.override {
-  vscode = vscodium;
-  vscodeExtensions = with vscode-extensions; [ github.copilot-chat_vscodium ];
-}
-```
-Assisted-by: codex / gpt-6.1-sol
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -63,5 +47,5 @@ Assisted-by: codex / gpt-6.1-sol
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601038
-base-commit: 5845f98838c97f955775009bea141c8e442b692c
+GitHub: https://github.com/NixOS/nixpkgs/pull/601122
+base-commit: 626c55680dea09bd25a82d9c119c093cfcb9a75c

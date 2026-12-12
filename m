@@ -1,34 +1,73 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 19.5.0 -> 19.5.1
-Date: Sat, 12 Dec 2026 01:49:52 +0000
-Message-ID: <601043.c7641663009@nixpkgs.nixlore.dev>
-In-Reply-To: <601043@nixpkgs.nixlore.dev>
-References: <601043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove redundant -w from ldflags
+Date: Sat, 12 Dec 2026 01:15:39 +0000
+Message-ID: <601119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601043#issuecomment-7641663009
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601119
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212011539.SosnaCSmAmHfdxTXWHX7iCxLxN6qG6WmxfA-w8nO88c@z>
 
-## `nixpkgs-review` result
+`-w` is implied by `-s` since Go 1.22 ([source](https://go.dev/doc/go1.22#linker)), so setting it has no effect. Best reviewed through the .diff or in the CLI rather than on GH's webui.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Done by this AI-generated ast-grep rule, then running `nix fmt`:
+```yaml
+id: remove-ldflags-w-if-s
+language: nix
+rule:
+  pattern: '[ $$$A "-w" $$$B ]'
+  has:
+    kind: string_expression
+    regex: '^"-s"$'
+  inside:
+    stopBy: end
+    kind: binding
+    has:
+      field: attrpath
+      regex: '^ldflags$'
+fix: '[ $$$A $$$B ]'
+```
+(Drop `"-w`" from lists named `ldflags` when `"-s"` is another element)
 
-Command: `nixpkgs-review pr 601043`
-Commit: `2013aa6482c1ece8d1b0a9bf76e2eb6f23fe469d`
+`nix fmt` revealed that the rule interacted poorly with `tfsec`, `frankenphp`, and `githooks`, which I manually fixed up. After that, I scrolled through the entire output and saw no signifcant issues.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- omp
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- omp
+GitHub: https://github.com/NixOS/nixpkgs/pull/601119
+base-commit: f47c79f41ea5f676c0d92f9f1d547f7468566c80

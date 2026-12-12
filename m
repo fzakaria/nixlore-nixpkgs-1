@@ -1,40 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odhcpd: 0-unstable-2026-11-30 -> 0-unstable-2026-12-06
-Date: Sat, 12 Dec 2026 18:30:40 +0000
-Message-ID: <601456.patch.0ce3b1ac0b02@nixpkgs.nixlore.dev>
-In-Reply-To: <601456@nixpkgs.nixlore.dev>
-References: <601456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oci: 2.192.0 -> 2.194.0
+Date: Sat, 12 Dec 2026 18:32:04 +0000
+Message-ID: <600889.c7657486839@nixpkgs.nixlore.dev>
+In-Reply-To: <600889@nixpkgs.nixlore.dev>
+References: <600889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601456/commits/0ce3b1ac0b022446c4d91cb8dc76f3de4d6ce4f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600889#issuecomment-7657486839
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odhcpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/od/odhcpd/package.nix b/pkgs/by-name/od/odhcpd/package.nix
-index 427c44150401..de6fdff5a33e 100644
---- a/pkgs/by-name/od/odhcpd/package.nix
-+++ b/pkgs/by-name/od/odhcpd/package.nix
-@@ -16,14 +16,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "odhcpd";
--  version = "0-unstable-2026-11-30";
-+  version = "0-unstable-2026-12-06";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchgit {
-     url = "https://git.openwrt.org/project/odhcpd.git";
--    rev = "d81c530cac648d4b35c6b63c902cc8f9f94cc90b";
--    hash = "sha256-JcKcnFGkTp7jDqafq6FBEpQqjyt+ZSsfJl6i9pFEgWY=";
-+    rev = "2ff11d6b41d2bd53e6d5a2336694438e9b0e33a0";
-+    hash = "sha256-gVc4J/ZGZYR8Qhf1HgKXB8Ji1m7Kp+/8iy7pP1lWHDg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600889`
+Commit: [`fec543fcab0974a6677ac46a4989e48bf9c963a7`](https://github.com/NixOS/nixpkgs/commit/fec543fcab0974a6677ac46a4989e48bf9c963a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fec543fcab0974a6677ac46a4989e48bf9c963a7..pull/600889/head))
+Merge: [`82d3484ec1a7e94c673a1dfdc40f7487f6bb16c5`](https://github.com/NixOS/nixpkgs/commit/82d3484ec1a7e94c673a1dfdc40f7487f6bb16c5)
+
+Triggered by @FKouhai (24593008)
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/49003430471/attempts/3
+
+---
+### `x86_64-linux`
+:white_check_mark: 15 packages built:
+
+- lexicon
+- certbot-full
+- oci-cli
+- ocinferno
+- python313Packages.certbot-dns-ovh
+- python313Packages.dns-lexicon
+- python313Packages.oci
+- python313Packages.ocifs
+- python314Packages.certbot-dns-ovh
+- python314Packages.dns-lexicon
+- python314Packages.oci
+- python314Packages.ocifs
+- scoutsuite
+- cartography
+- prowler
+
+---
+### `aarch64-linux`
+:white_check_mark: 15 packages built:
+
+- certbot-full
+- lexicon
+- ocinferno
+- oci-cli
+- cartography
+- python313Packages.certbot-dns-ovh
+- python313Packages.oci
+- python313Packages.ocifs
+- python313Packages.dns-lexicon
+- python314Packages.dns-lexicon
+- python314Packages.oci
+- python314Packages.ocifs
+- python314Packages.certbot-dns-ovh
+- scoutsuite
+- prowler
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- cartography
+:white_check_mark: 14 packages built:
+
+- certbot-full
+- lexicon
+- oci-cli
+- ocinferno
+- prowler
+- python313Packages.certbot-dns-ovh
+- python313Packages.dns-lexicon
+- python313Packages.oci
+- python313Packages.ocifs
+- python314Packages.certbot-dns-ovh
+- python314Packages.dns-lexicon
+- python314Packages.oci
+- python314Packages.ocifs
+- scoutsuite

@@ -1,39 +1,35 @@
 From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] cups: add update script
-Date: Sat, 12 Dec 2026 15:19:45 +0000
-Message-ID: <601400.patch.1b7c8fa0cb77@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] maintainers: add kafu-densha
+Date: Sat, 12 Dec 2026 15:19:46 +0000
+Message-ID: <601400.patch.84f8cabf7aef@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/1b7c8fa0cb775233ad0316f3e50320fd34df898e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/84f8cabf7aeff6f996cb3d18c28cb8a0b8aba692
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cups/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index 79712d97ccab..a570a279ab0b 100644
---- a/pkgs/by-name/cu/cups/package.nix
-+++ b/pkgs/by-name/cu/cups/package.nix
-@@ -22,6 +22,7 @@
-   libpaper ? null,
-   coreutils,
-   nixosTests,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -185,6 +186,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 64b02f202878..875ea6638df1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15138,6 +15138,12 @@
+     github = "fractal-l";
+     githubId = 99148867;
    };
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     homepage = "https://openprinting.github.io/cups/";
-     description = "Standards-based printing system for UNIX";
++  kafu-densha = {
++    name = "elena";
++    email = "git@kafu.observer";
++    github = "kafu-densha";
++    githubId = 33404760;
++  };
+   kagehisa = {
+     name = "Sven Woelfel";
+     email = "woelfel.pub@gmail.com";

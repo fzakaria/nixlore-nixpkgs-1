@@ -1,30 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] python3Packages.spsdk-pyocd: fix runtime dependency check
-Date: Sat, 12 Dec 2026 15:10:38 +0000
-Message-ID: <601364.c7653978180@nixpkgs.nixlore.dev>
-In-Reply-To: <601364@nixpkgs.nixlore.dev>
-References: <601364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.sphinx-lint: init at 1.1.0; sphinx-lint: use python3Packages.sphinx-lint
+Date: Sat, 12 Dec 2026 15:10:52 +0000
+Message-ID: <592731.merged.1797088252@nixpkgs.nixlore.dev>
+In-Reply-To: <592731@nixpkgs.nixlore.dev>
+References: <592731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601364#issuecomment-7653978180
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601364`
-Commit: `18f56b9a23c04ad4be12882335b22c1289ce84f1`
-
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.spsdk-pyocd
-- python313Packages.spsdk-pyocd
-- python314Packages.spsdk
-- python313Packages.spsdk
+Merged into master as ea811e59e6b498ec225a625ab379e19d955adfdc.

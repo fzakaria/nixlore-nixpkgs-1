@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worktrunk: 0.83.0 -> 0.84.0
-Date: Sat, 12 Dec 2026 17:27:35 +0000
-Message-ID: <601168.merged.1797096455@nixpkgs.nixlore.dev>
-In-Reply-To: <601168@nixpkgs.nixlore.dev>
-References: <601168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount-format: init at 0.2.2
+Date: Sat, 12 Dec 2026 17:27:45 +0000
+Message-ID: <600986.closed.1797096465@nixpkgs.nixlore.dev>
+In-Reply-To: <600986@nixpkgs.nixlore.dev>
+References: <600986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601168
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600986
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0cd2c4ad467af974f39cadbc9e39bf6526a3d41.
+Closed without merging.

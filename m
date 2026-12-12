@@ -1,16 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 413 -> 414
+Subject: [PATCH 1/1] xterm: 413 -> 414
 Date: Sat, 12 Dec 2026 02:53:55 +0000
-Message-ID: <600097.c7642818756@nixpkgs.nixlore.dev>
-In-Reply-To: <600097@nixpkgs.nixlore.dev>
-References: <600097@nixpkgs.nixlore.dev>
+Message-ID: <601142.patch.0ea00b6eaccb@nixpkgs.nixlore.dev>
+In-Reply-To: <601142@nixpkgs.nixlore.dev>
+References: <601142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600097#issuecomment-7642818756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601142/commits/0ea00b6eaccbd6e626da0c93fee061fb6c4fa096
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.11`:
-- #601142
+Changes: https://invisible-island.net/xterm/xterm.log.html#xterm_414
+(cherry picked from commit 97bde840c47d3bcb249caff68113f158d3ebf5d2)
+---
+ pkgs/by-name/xt/xterm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
+index a2e80184a79c..41d3ca054c50 100644
+--- a/pkgs/by-name/xt/xterm/package.nix
++++ b/pkgs/by-name/xt/xterm/package.nix
+@@ -24,14 +24,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xterm";
+-  version = "413";
++  version = "414";
+ 
+   src = fetchurl {
+     urls = [
+       "https://invisible-island.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
+       "https://invisible-mirror.net/archives/xterm/xterm-${finalAttrs.version}.tgz"
+     ];
+-    hash = "sha256-x/a23Zrqto6M8j8VKxCjnTZinI6BtQFwOYAkJkTeCG4=";
++    hash = "sha256-HFGzH6BeB8xNnxjXKxzrXLe+u2V1EY+Z5v4lOUZ60rQ=";
+   };
+ 
+   patches = [ ./sixel-256.support.patch ];

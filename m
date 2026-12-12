@@ -1,60 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.httpx2: 2.16.2 -> 2.18.1
-Date: Sat, 12 Dec 2026 15:19:30 +0000
-Message-ID: <601400.patch.07c0a734b7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.filelock: 4.2.6 -> 4.3.3
+Date: Sat, 12 Dec 2026 15:19:31 +0000
+Message-ID: <601400.patch.29b9e0631572@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/07c0a734b7f78b6e1e730808fd514c749c777163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/29b9e06315723d5c025119c46fcfb59e12a4197f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/httpx2/compare/v2.16.2...v2.18.1
+Diff: https://github.com/tox-dev/filelock/compare/4.2.6...4.3.3
 
-Changelog: https://github.com/pydantic/httpx2/blob/v2.18.1/src/httpx2/CHANGELOG.md
+Changelog: https://github.com/tox-dev/filelock/blob/4.3.3/docs/changelog.rst
 ---
- pkgs/development/python-modules/httpx2/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../python-modules/filelock/default.nix       | 23 +++++++++++++------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpx2/default.nix b/pkgs/development/python-modules/httpx2/default.nix
-index 60cf0cf8ff11..307b951e546e 100644
---- a/pkgs/development/python-modules/httpx2/default.nix
-+++ b/pkgs/development/python-modules/httpx2/default.nix
-@@ -3,7 +3,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   isPyPy,
-   pythonOlder,
- 
-@@ -44,24 +43,16 @@
+diff --git a/pkgs/development/python-modules/filelock/default.nix b/pkgs/development/python-modules/filelock/default.nix
+index 9a64e6a18183..0c7e64cfc903 100644
+--- a/pkgs/development/python-modules/filelock/default.nix
++++ b/pkgs/development/python-modules/filelock/default.nix
+@@ -14,16 +14,23 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "httpx2";
--  version = "2.16.2";
-+  version = "2.18.1";
+   pname = "filelock";
+-  version = "4.2.6";
++  version = "4.3.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "httpx2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2wvTzI8E+/QLzlwPKWLqI6uxgGTP6/9Sb2/q4u872tw=";
-+    hash = "sha256-ydotOA0Sh+Me/9RHhA3xgFWVvwG1+P+h7T8lLf2ggYs=";
+     owner = "tox-dev";
+     repo = "filelock";
+     tag = finalAttrs.version;
+-    hash = "sha256-JGmjNe6Q+QZ2cAxbhbZDCwT6u4AU+LVp5K0FJIlYHbk=";
++    hash = "sha256-AI4N1G4CMdUnpzlvcCUCzqQmzK/TsdBl9c/Y3GHKHm4=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "anyio-4.16-compat.patch";
--      url = "https://github.com/pydantic/httpx2/commit/cabbaca8888c32f33371fc85fb86c46cfb571559.patch";
--      hash = "sha256-1X66DVHgQB3Ef1iyU2gg95qOR0n0gdTQUbbCWZd6tCU=";
--    })
--  ];
--
-   postPatch = ''
-     pushd src/httpx2
-   '';
++  postPatch = ''
++    # adding python-sbom to build-system would cause infinite recursion
++    substituteInPlace pyproject.toml \
++      --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
++      --replace-fail 'build.hooks.python-sbom = {}' ""
++  '';
++
+   build-system = [
+     hatch-fancy-pypi-readme
+     hatchling
+@@ -41,11 +48,13 @@ buildPythonPackage (finalAttrs: {
+ 
+   disabledTestPaths = [
+     # Circular dependency with virtualenv
+-    "tests/test_virtualenv.py"
+-    # Very prone to timeouts on busy machines
+-    "tests/test_filelock.py"
+-    "tests/test_read_write.py"
+-    "tests/test_strict_soft_failures.py"
++    "tests/test_installed_package.py"
++  ];
++
++  disabledTests = [
++    # tries to create a hard link from /build to /tmp:
++    #     OSError: [Errno 18] Invalid cross-device link
++    "test_read_write_lock_checks_owner_of_reused_probe"
+   ];
+ 
+   doCheck = !stdenv.hostPlatform.isFreeBSD;

@@ -1,45 +1,44 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos-shell: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:47:05 +0000
-Message-ID: <601280.patch.53bcdb2b402a@nixpkgs.nixlore.dev>
-In-Reply-To: <601280@nixpkgs.nixlore.dev>
-References: <601280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libextractor: 1.13 -> 1.20
+Date: Sat, 12 Dec 2026 11:47:16 +0000
+Message-ID: <597241.r6312683822@nixpkgs.nixlore.dev>
+In-Reply-To: <597241@nixpkgs.nixlore.dev>
+References: <597241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601280/commits/53bcdb2b402a2172bca3ddc254953fa48bd26c6f
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597241#pullrequestreview-6312683822
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-shell/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nixos-shell/package.nix b/pkgs/by-name/ni/nixos-shell/package.nix
-index 237195bb2014..d9cc826ea6d8 100644
---- a/pkgs/by-name/ni/nixos-shell/package.nix
-+++ b/pkgs/by-name/ni/nixos-shell/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  bashNonInteractive,
-   nix,
-   jq,
-   fetchFromGitHub,
-@@ -19,8 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-sVlbbhRVpAJ8fcjdwJFXlw9MOpb9aqFmAzDCzDi0jqo=";
-   };
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Shebang of nixos-shell
-+  buildInputs = [ bashNonInteractive ];
-+
-   postInstall = ''
-     wrapProgram $out/bin/nixos-shell \
-       --prefix PATH : ${
+Looks fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 597241`
+Commit: `e2ff353f4ce34dcfa8337513e4d39a24fe3074e2`
+
+---
+### `aarch64-linux`
+
+  ✅ 12 packages built:
+
+- doodle
+- gnunet
+- gnunet-messenger-cli
+- libextractor
+- libgnunetchat
+- taler-challenger
+- taler-exchange
+- taler-mdb
+- taler-merchant
+- taler-sync
+- taler-twister
+- vdrPlugins.xineliboutput
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

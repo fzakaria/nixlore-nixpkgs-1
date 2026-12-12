@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bzip3, cutemaze, gpx-viewer, recoverjpeg and 6 more: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 00:00:59 +0000
-Message-ID: <600997.merged.1797033659@nixpkgs.nixlore.dev>
-In-Reply-To: <600997@nixpkgs.nixlore.dev>
-References: <600997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mautrix: unify bridge modules
+Date: Sat, 12 Dec 2026 00:01:05 +0000
+Message-ID: <581772.r6308650828@nixpkgs.nixlore.dev>
+In-Reply-To: <581772@nixpkgs.nixlore.dev>
+References: <581772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600997
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581772#pullrequestreview-6308650828
+X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92074f8cbfa22f84189f57528a75679d32de4483.
+Approved.
+
+Approving wrt mautrix-signal and mautrix-whatsapp changes. I cannot attest to the quality of the NixOS modules.
+
+Reviewed-by: thetayloredman <thetayloredman@users.noreply.github.com>

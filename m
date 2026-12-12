@@ -1,115 +1,15 @@
-From: "staticdev" <staticdev-support@proton.me>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aurral: 3.2.0 -> 3.4.0
-Date: Sat, 12 Dec 2026 17:34:13 +0000
-Message-ID: <601436.patch.e2d5a1943744@nixpkgs.nixlore.dev>
-In-Reply-To: <601436@nixpkgs.nixlore.dev>
-References: <601436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] backrest: 1.14.1 -> 1.15.1
+Date: Sat, 12 Dec 2026 17:34:16 +0000
+Message-ID: <601399.c7656599551@nixpkgs.nixlore.dev>
+In-Reply-To: <601399@nixpkgs.nixlore.dev>
+References: <601399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601436/commits/e2d5a1943744c403f11c0025c37d98a8c36b3137
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601399#issuecomment-7656599551
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/aurral.nix             |  1 +
- pkgs/by-name/au/aurral/package.nix | 26 ++++++++++++++++++--------
- 2 files changed, 19 insertions(+), 8 deletions(-)
-
-diff --git a/nixos/tests/aurral.nix b/nixos/tests/aurral.nix
-index 4a3019fe73ee..49e357629b1b 100644
---- a/nixos/tests/aurral.nix
-+++ b/nixos/tests/aurral.nix
-@@ -29,6 +29,7 @@
-     machine.wait_for_open_port(3001)
- 
-     machine.succeed('curl --fail http://localhost:3001/api/health')
-+    machine.succeed('curl --fail http://localhost:3001/')
- 
-     api = "http://localhost:3001/api"
-     credentials = json.dumps({"authUser": "admin", "authPassword": "test-password"})
-diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
-index e152fbbf65e3..8cc7cabeeef2 100644
---- a/pkgs/by-name/au/aurral/package.nix
-+++ b/pkgs/by-name/au/aurral/package.nix
-@@ -33,7 +33,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aurral";
--  version = "3.2.0";
-+  version = "3.4.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -42,17 +42,24 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "lklynet";
-     repo = "aurral";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-F8Ua3NhkTB/4wkDq56R9nvGYRG4nKlldDfor9Gxf43w=";
-+    hash = "sha256-BCPdf6MSHiJ/GS5tbItatyul8BhM+1dr8b7kvJfIR4A=";
-   };
- 
--  postPatch = relaxNodeVersion;
-+  postPatch = relaxNodeVersion + ''
-+    # One generated slskd test executable still uses an impure shebang.
-+    substituteInPlace .tests/download/managed-slskd.test.ts \
-+      --replace-fail '#!/usr/bin/env node' '#!${lib.getExe nodejs_26}'
-+  '';
-+
-+  # The server does not need Electron or the desktop installers.
-+  pnpmWorkspaces = [ "!aurral-desktop" ];
- 
-   pnpmDeps = fetchPnpmDeps {
--    inherit (finalAttrs) pname version src;
-+    inherit (finalAttrs) pname version src pnpmWorkspaces;
-     inherit pnpm;
-     postPatch = relaxNodeVersion;
-     fetcherVersion = 5;
--    hash = "sha256-4x70UJyASgVsSnN354ACRIuNCh2+4yyU8HqJ22YDI7w=";
-+    hash = "sha256-ZDtYGIRX2VULi1zzVmgM1/TVpKi/v4UcUMSvjgs/oYE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -63,12 +70,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildPhase = ''
-     runHook preBuild
--    pnpm rebuild
-+    pnpm --filter='!aurral-desktop' rebuild
-     pnpm --filter aurral-frontend run build
-+    pnpm run build:backend
-     runHook postBuild
-   '';
- 
-   env.VITE_APP_VERSION = finalAttrs.version;
-+  env.pnpm_config_verify_deps_before_run = "false";
-   env.LD_LIBRARY_PATH = lib.makeLibraryPath [ sqlite ];
-   env.FONTCONFIG_FILE = makeFontsConf {
-     fontDirectories = [
-@@ -118,6 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cat > $out/bin/aurral <<EOL
-     #!${runtimeShell} -e
-     export LD_PRELOAD=${lib.getLib jemalloc}/lib/libjemalloc.so
-+    export MALLOC_CONF="\''${MALLOC_CONF:-narenas:2,background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0}"
-     export LD_LIBRARY_PATH=${
-       lib.makeLibraryPath [
-         sqlite
-@@ -139,7 +149,7 @@ stdenv.mkDerivation (finalAttrs: {
-         exec node $out/lib/aurral/backend/scripts/resetAdminPassword.ts "\$@"
-         ;;
-         server|"")
--        exec node --max-semi-space-size=4 $out/lib/aurral/backend/server.ts
-+        exec node --max-semi-space-size=4 --optimize-for-size $out/lib/aurral/backend/dist/server.mjs
-         ;;
-         -h|--help|*)
-         echo "Usage: (server|resetAdminPassword)"
-@@ -154,7 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = nixosTests.aurral;
--    updateScript = nix-update-script { };
-+    updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-   };
- 
-   meta = {
+@NixOS/nixpkgs-merge-bot merge

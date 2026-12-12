@@ -1,88 +1,41 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xterm: set luit path
-Date: Sat, 12 Dec 2026 02:43:27 +0000
-Message-ID: <601138.patch.6c2f07f62d65@nixpkgs.nixlore.dev>
-In-Reply-To: <601138@nixpkgs.nixlore.dev>
-References: <601138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-cli: 2.42.0 -> 2.43.0
+Date: Sat, 12 Dec 2026 02:44:51 +0000
+Message-ID: <599718.c7642655392@nixpkgs.nixlore.dev>
+In-Reply-To: <599718@nixpkgs.nixlore.dev>
+References: <599718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601138/commits/6c2f07f62d65da9b4098bd61f7e81e473e3aa8d6
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599718#issuecomment-7642655392
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212024327.ZhWzcW71GIIL0f0Q0mGbxK2dYFJxzmzgEyV7An3oM6I@z>
 
-With strictDeps, configure cannot find luit in buildInputs and falls
-back to /usr/bin/luit. This breaks charset conversion.
+## `nixpkgs-review` result
 
-Assisted-by: Codex, GPT-6.3-Astra high
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 599718`
+Commit: `df5025ca92a8735dc7921c98625499578e1d7f08`
+
 ---
- nixos/tests/xterm.nix             | 28 ++++++++++++++++++++++------
- pkgs/by-name/xt/xterm/package.nix |  4 +++-
- 2 files changed, 25 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/tests/xterm.nix b/nixos/tests/xterm.nix
-index 753f37022322..c59c6e010a75 100644
---- a/nixos/tests/xterm.nix
-+++ b/nixos/tests/xterm.nix
-@@ -5,15 +5,31 @@
-   nodes.machine = {
-     imports = [ ./common/x11.nix ];
-     services.xserver.desktopManager.xterm.enable = false;
-+    environment.systemPackages = [ pkgs.xclip ];
-   };
- 
-   testScript = ''
-     machine.wait_for_x()
--    machine.succeed("DISPLAY=:0 xterm -title testterm -class testterm -fullscreen >&2 &")
--    machine.sleep(2)
--    machine.send_chars("echo $XTERM_VERSION >> /tmp/xterm_version\n")
--    machine.wait_for_file("/tmp/xterm_version")
--    assert "${pkgs.xterm.version}" in machine.succeed("cat /tmp/xterm_version")
--    machine.screenshot("window")
-+
-+    with subtest("Paste UTF-8 text into an ISO-8859-5 application"):
-+        machine.succeed(
-+            "DISPLAY=:0 xterm -en ISO-8859-5 "
-+            "-e sh -c 'head -n 1 > /tmp/paste' >&2 &"
-+        )
-+        machine.wait_for_file("/tmp/paste")
-+        machine.succeed("echo Ў | DISPLAY=:0 xclip >&2")
-+        machine.send_key("shift-insert")
-+        machine.wait_until_succeeds("test -s /tmp/paste")
-+
-+        pasted = machine.succeed("od -An -tx1 /tmp/paste").strip()
-+        t.assertEqual(pasted, "Ў\n".encode("iso8859-5").hex(" "))
-+
-+    with subtest("Check XTERM_VERSION in the shell"):
-+        machine.succeed("DISPLAY=:0 xterm -title testterm -class testterm -fullscreen >&2 &")
-+        machine.sleep(2)
-+        machine.send_chars("echo $XTERM_VERSION >> /tmp/xterm_version\n")
-+        machine.wait_for_file("/tmp/xterm_version")
-+        assert "${pkgs.xterm.version}" in machine.succeed("cat /tmp/xterm_version")
-+        machine.screenshot("window")
-   '';
- }
-diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-index 09a33cd070bd..e055ff47aa37 100644
---- a/pkgs/by-name/xt/xterm/package.nix
-+++ b/pkgs/by-name/xt/xterm/package.nix
-@@ -55,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ncurses
-     freetype
-     libxft
--    luit
-   ];
- 
-   configureFlags = [
-@@ -74,6 +73,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional enableDecLocator "--enable-dec-locator";
- 
-   env = {
-+    # Configure embeds the path to the host's locale converter.
-+    LUIT = lib.getExe luit;
-+
-     # Work around broken "plink.sh".
-     NIX_LDFLAGS = "-lXmu -lXt -lICE -lX11 -lfontconfig";
-   }
+  ✅ 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- _1password-cli
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- _1password-cli

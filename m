@@ -1,15 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] copyparty: 1.20.28 -> 1.20.29
-Date: Sat, 12 Dec 2026 10:46:50 +0000
-Message-ID: <600687.merged.1797072410@nixpkgs.nixlore.dev>
-In-Reply-To: <600687@nixpkgs.nixlore.dev>
-References: <600687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb-apache: 2.32.2 -> 2.32.3
+Date: Sat, 12 Dec 2026 10:47:31 +0000
+Message-ID: <601212.c7650197866@nixpkgs.nixlore.dev>
+In-Reply-To: <601212@nixpkgs.nixlore.dev>
+References: <601212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600687
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601212#issuecomment-7650197866
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.11 as 355ee4205b9f4859350aa529c72178c35d3abd82.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 601212`
+Commit: `5882d5b09e7c1a08e4d51d8853fe8cb021252550`
+
+---
+### `x86_64-linux`
+
+  ✅ 6 packages built:
+
+- postgresql16Packages.timescaledb
+- postgresql17Packages.timescaledb-apache
+- postgresql17Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql18Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql18Packages.timescaledb-apache)

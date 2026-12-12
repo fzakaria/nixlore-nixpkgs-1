@@ -1,45 +1,35 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] scipopt-scip: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:08:25 +0000
-Message-ID: <601206.patch.e31ebeed20c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] scipopt-ug: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:08:26 +0000
+Message-ID: <601206.patch.da6cd59f94ed@nixpkgs.nixlore.dev>
 In-Reply-To: <601206@nixpkgs.nixlore.dev>
 References: <601206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601206/commits/e31ebeed20c7daa578f77c3da5d4fd51c1581c8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601206/commits/da6cd59f94ed2365aa953e093c1d39fb61004b7f
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scipopt-scip/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/sc/scipopt-ug/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/sc/scipopt-scip/package.nix b/pkgs/by-name/sc/scipopt-scip/package.nix
-index 01c7858ffa87..eb4df2774f08 100644
---- a/pkgs/by-name/sc/scipopt-scip/package.nix
-+++ b/pkgs/by-name/sc/scipopt-scip/package.nix
-@@ -29,7 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-dR2H18xLbLko3AQMiEwAL5mzLYcUD9U9g3AjWDT5Kz8=";
-   };
+diff --git a/pkgs/by-name/sc/scipopt-ug/package.nix b/pkgs/by-name/sc/scipopt-ug/package.nix
+index 28c0b668b0db..d86a5882c54c 100644
+--- a/pkgs/by-name/sc/scipopt-ug/package.nix
++++ b/pkgs/by-name/sc/scipopt-ug/package.nix
+@@ -24,8 +24,12 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ cmake ];
+   sourceRoot = "${src.name}/ug";
+ 
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+  ];
+   nativeBuildInputs = [
+     cmake
++    mpi # mpicc and mpicxx for FindMPI
+   ];
  
    buildInputs = [
-     scipopt-soplex
-@@ -40,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
-     zlib
-     onetbb
-     boost
--    gfortran
-     criterion
-   ]
-   ++ lib.optional enableZimpl scipopt-zimpl;

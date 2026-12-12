@@ -1,31 +1,50 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] qt5.qtModule: enable strictDeps
-Date: Sat, 12 Dec 2026 00:14:39 +0000
-Message-ID: <601094.patch.2483aef408b3@nixpkgs.nixlore.dev>
-In-Reply-To: <601094@nixpkgs.nixlore.dev>
-References: <601094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] dict, gnuastro, gpscorrelate, mepo and 2 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 00:15:57 +0000
+Message-ID: <601095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601094/commits/2483aef408b36af8c09661f1219ac6c59d46bd59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601095
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/qtModule.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-5/qtModule.nix b/pkgs/development/libraries/qt-5/qtModule.nix
-index db3519cdda51..38cf377e6e22 100644
---- a/pkgs/development/libraries/qt-5/qtModule.nix
-+++ b/pkgs/development/libraries/qt-5/qtModule.nix
-@@ -30,6 +30,8 @@ mkDerivation (
- 
-     buildInputs = args.buildInputs or [ ];
- 
-+    strictDeps = true;
-+
-     nativeBuildInputs =
-       (args.nativeBuildInputs or [ ])
-       ++ [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601095
+base-commit: 5f9d1f822b7bc6a69943f2de75118a7ca4aa5e17

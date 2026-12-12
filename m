@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: codelldb (standalone binary)
-Date: Thu, 18 Sep 2025 15:43:14 +0000
-Message-ID: <264141.closed.1758210194@nixpkgs.nixlore.dev>
-In-Reply-To: <264141@nixpkgs.nixlore.dev>
-References: <264141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] Nextcloud updates
+Date: Sat, 12 Dec 2026 18:08:41 +0000
+Message-ID: <600673.c7657125925@nixpkgs.nixlore.dev>
+In-Reply-To: <600673@nixpkgs.nixlore.dev>
+References: <600673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264141
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600673#issuecomment-7657125925
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Ping @dotlambda

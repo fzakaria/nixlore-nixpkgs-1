@@ -1,21 +1,55 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sphinx-lint: init at 1.1.0; sphinx-lint: use python3Packages.sphinx-lint
-Date: Sat, 12 Dec 2026 13:21:16 +0000
-Message-ID: <592731.c7652317642@nixpkgs.nixlore.dev>
-In-Reply-To: <592731@nixpkgs.nixlore.dev>
-References: <592731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.17.4 -> 0.17.7
+Date: Sat, 12 Dec 2026 13:21:51 +0000
+Message-ID: <601344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592731#issuecomment-7652317642
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601344
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe you'd like to add a package for it in this PR too?
 
-Thank you for the offer. Zephyr is not a single package. It has two parts: a source tree that `west` manages (Zephyr and its modules, pinned by a manifest), and the Zephyr SDK with toolchains for many architectures. Each project selects its own versions of both. nixpkgs already has `python3Packages.west`, and [nix-community/zephyr-nix](https://github.com/nix-community/zephyr-nix) supplies the SDK and a Python environment built from the Zephyr requirements files with `python3.withPackages`.
+Diff: https://github.com/astral-sh/ruff/compare/0.17.4...0.17.7
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.17.7
 
-What nixpkgs can do is to make all the Zephyr Python requirements available in `python3Packages`, so that zephyr-nix does not have to keep its own copies. Some of them are available only as applications. This PR fixes `sphinx-lint`. I will send separate PRs for `gcovr` and `gitlint-core` with the same `toPythonApplication` pattern, and I will ping you on them. #592738 (spsdk-pyocd) and #592744 (canopen) fix two more.
+cc @bengsparks
 
-I also rebased on master and added the bump to 1.1.0 in a separate commit.
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601344
+base-commit: aa927a1a636d8064ab0d0a955d376287ebaad315

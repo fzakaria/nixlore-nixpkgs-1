@@ -1,44 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] dbus: 1.16.4 -> 1.16.6
-Date: Sat, 12 Dec 2026 15:19:34 +0000
-Message-ID: <601400.patch.5d7958becbe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] rtmpdump: enable strictDeps, enable structuredAttrs (#597936)
+Date: Sat, 12 Dec 2026 15:19:35 +0000
+Message-ID: <601400.patch.315f6044aac0@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/5d7958becbe4a76b442709146576f8284fee72bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/315f6044aac012fece7b79256058c15505baff86
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.6/NEWS
-diff: https://gitlab.freedesktop.org/dbus/dbus/-/compare/dbus-1.16.4...dbus-1.16.6
-
-Fixes: CVE-2026-143951, CVE-2026-143952
----
- pkgs/by-name/db/dbus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/db/dbus/package.nix b/pkgs/by-name/db/dbus/package.nix
-index 3365f016ed9e..e9dc8a852b2a 100644
---- a/pkgs/by-name/db/dbus/package.nix
-+++ b/pkgs/by-name/db/dbus/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dbus";
--  version = "1.16.4";
-+  version = "1.16.6";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-0IsFUmwst5ZqX7eSENYRKxrKPRNfMVwbMC4UtLApfaw=";
-+    sha256 = "sha256-siiGVI7CGiqDR7R/MvC5fskRxMrIbEIdwemsUu1NNUo=";
-   };
- 
-   patches = [
+[nixlore: commit 315f6044aac012fece7b79256058c15505baff86 is a merge and has no patch of its own.]

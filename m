@@ -1,15 +1,24 @@
-From: "stefan-matic" <stefan-matic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.175.0 -> 0.177.3
-Date: Sat, 12 Dec 2026 13:48:28 +0000
-Message-ID: <601122.c7652704658@nixpkgs.nixlore.dev>
-In-Reply-To: <601122@nixpkgs.nixlore.dev>
-References: <601122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] curlMinimal: 8.23.0 -> 8.24.0
+Date: Sat, 12 Dec 2026 13:48:39 +0000
+Message-ID: <601356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601122#issuecomment-7652704658
-X-GitHub-Login: stefan-matic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested and working on x86_64-linux, able to use the new 6.3-Astra
+Bot-based backport to `staging-26.05`, triggered by a label in #599881.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601356
+base-commit: aa2d3b91c8af9a07af4b7c6f0e2df40ffc6267ca

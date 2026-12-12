@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgit: 26.2.027 -> 26.2.030
+Subject: Re: [PATCH 0/2] quadrapassel: 50.2 -> 51.1
 Date: Sat, 12 Dec 2026 17:29:26 +0000
-Message-ID: <600982.merged.1797096566@nixpkgs.nixlore.dev>
-In-Reply-To: <600982@nixpkgs.nixlore.dev>
-References: <600982@nixpkgs.nixlore.dev>
+Message-ID: <601334.merged.1797096566@nixpkgs.nixlore.dev>
+In-Reply-To: <601334@nixpkgs.nixlore.dev>
+References: <601334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600982
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601334
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2b7e2af8f91d4aa1d35d03f0061bdaa436e44f6.
+Merged into master as dea7ab31ee40b786bc77f023e3166455b0d18ee1.

@@ -1,12 +1,12 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3: omit debug info in stripped Darwin LTO builds
-Date: Sat, 12 Dec 2026 03:41:55 +0000
-Message-ID: <601154.patch.452f19dd1992@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3: disallow compiler wrapper and apple-sdk at runtime
+Date: Sat, 12 Dec 2026 03:41:56 +0000
+Message-ID: <601154.patch.e6fa76ff7488@nixpkgs.nixlore.dev>
 In-Reply-To: <601154@nixpkgs.nixlore.dev>
 References: <601154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601154/commits/452f19dd1992413abab85ab8d53e84ddca87740d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601154/commits/e6fa76ff748899ff39c594a220b2b7f84058856a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex-6.3-Astra high
 ---
- .../interpreters/python/cpython/default.nix           | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/interpreters/python/cpython/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 5ed4be532cd6..24374a78d999 100644
+index 24374a78d999..c8cabe03140e 100644
 --- a/pkgs/development/interpreters/python/cpython/default.nix
 +++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -151,6 +151,8 @@ let
+@@ -818,6 +818,12 @@ stdenv.mkDerivation (finalAttrs: {
+       buildPackages.bashNonInteractive
+     ];
  
-   tzdataSupport = !withMinimalDeps && tzdata != null && passthru.pythonAtLeast "3.9";
- 
-+  isStripped = attrs: !enableDebug && !(attrs.dontStrip or false) && !(attrs.dontStripHost or false);
++  disallowedRequisites = optionals (isStripped finalAttrs) (
++    [ stdenv.cc ]
++    # Referring to apple-sdk directly creates a cycle during Darwin bootstrap.
++    ++ lib.optional (stdenv.cc ? fallback_sdk) stdenv.cc.fallback_sdk
++  );
 +
-   passthru =
-     let
-       # Memoization of the splices to avoid re-evaluating this function for all combinations of splices e.g.
-@@ -596,6 +598,15 @@ stdenv.mkDerivation (finalAttrs: {
-     # Ensure that modern platform features are enabled on Darwin in spite of having no version suffix.
-     sed -E -i -e 's|Darwin/\[12\]\[0-9\]\.\*|Darwin/*|' configure
-   ''
-+  +
-+    optionalString
-+      (stdenv.hostPlatform.isDarwin && stdenv.cc.isClang && enableLTO && isStripped finalAttrs)
-+      ''
-+        # llvm-strip cannot strip debug info from the bitcode in libpython.a.
-+        # https://github.com/llvm/llvm-project/issues/42035
-+        # Override CPython's -g so header paths don't retain the SDK and compiler.
-+        export NIX_CFLAGS_COMPILE+=" -g0"
-+      ''
-   + optionalString (pythonAtLeast "3.11" && pythonOlder "3.16") ''
-     # Also override the auto-detection in `configure`.
-     substituteInPlace configure \
+   # Optionally set allowedReferences to guarantee minimal dependencies
+   # Allows python3Minimal to stay minimal and not have deps added by accident
+   # Doesn't do anything if allowedReferenceNames is empty (was not set)

@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.11] cliproxyapi: 8.1.20 -> 8.1.23
-Date: Sat, 12 Dec 2026 07:07:30 +0000
-Message-ID: <601183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cliproxyapi: 8.1.20 -> 8.1.23
+Date: Sat, 12 Dec 2026 07:07:31 +0000
+Message-ID: <601183.patch.9cc7276ff543@nixpkgs.nixlore.dev>
+In-Reply-To: <601183@nixpkgs.nixlore.dev>
+References: <601183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601183/commits/9cc7276ff54343037e922c2e4a6e34da8b5eb655
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.11`, triggered by a label in #601175.
+https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.21
+https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.22
+https://github.com/router-for-me/CLIProxyAPI/releases/tag/v8.1.23
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+vendorHash is unchanged: go.mod and go.sum are identical between the two
+tags.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Claude Code (Claude Opus 5.5)
+(cherry picked from commit e9f708f6bb2ac3ae055ae2f36d03da9163ec659b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601183
-base-commit: d2684e804d74786c6fb1307ad9f691a18d376768
+ pkgs/by-name/cl/cliproxyapi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
+index 01431d5c2593..95efefb111f6 100644
+--- a/pkgs/by-name/cl/cliproxyapi/package.nix
++++ b/pkgs/by-name/cl/cliproxyapi/package.nix
+@@ -11,13 +11,13 @@ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "cliproxyapi";
+-  version = "8.1.20";
++  version = "8.1.23";
+ 
+   src = fetchFromGitHub {
+     owner = "router-for-me";
+     repo = "CLIProxyAPI";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-NkvZzUjD8KxiBgcsiIq5/D2JXfYFSUJ4BwQlQ28XAF4=";
++    hash = "sha256-MqB8aR2GRjB3o5FFb/g2XFBRc5JAFgFn5vSGrp9LMHY=";
+   };
+ 
+   vendorHash = "sha256-WUbMD30d1CU1KWFey8dIG0K/lO4TCObiuDJowITRwk8=";

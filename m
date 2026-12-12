@@ -1,242 +1,228 @@
 From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] dolphin-emu-slippi: init at 4.0.0-mainline-beta.21
-Date: Sat, 12 Dec 2026 07:17:42 +0000
-Message-ID: <601184.patch.94bcf10d89eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] slippi-ishiiruka: init at 3.7.0
+Date: Sat, 12 Dec 2026 07:17:43 +0000
+Message-ID: <601184.patch.2abcffbd3369@nixpkgs.nixlore.dev>
 In-Reply-To: <601184@nixpkgs.nixlore.dev>
 References: <601184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601184/commits/94bcf10d89eb886adc90dde10e39c3c8d591ecaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601184/commits/2abcffbd33698e7d03e8e019d8896d925079a475
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/dolphin-emu/package.nix       | 106 +++++++++++++++++-
- .../do/dolphin-emu/slippi-sys-dir.patch       |  36 ++++++
- pkgs/top-level/all-packages.nix               |   4 +
- 3 files changed, 144 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/do/dolphin-emu/slippi-sys-dir.patch
+ pkgs/by-name/sl/slippi-ishiiruka/package.nix | 189 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |   4 +
+ 2 files changed, 193 insertions(+)
+ create mode 100644 pkgs/by-name/sl/slippi-ishiiruka/package.nix
 
-diff --git a/pkgs/by-name/do/dolphin-emu/package.nix b/pkgs/by-name/do/dolphin-emu/package.nix
-index 08cdf9742135..45e450c1b395 100644
---- a/pkgs/by-name/do/dolphin-emu/package.nix
-+++ b/pkgs/by-name/do/dolphin-emu/package.nix
-@@ -9,6 +9,10 @@
-   pkg-config,
-   qt6,
-   wrapGAppsHook3,
-+  # slippi-only
+diff --git a/pkgs/by-name/sl/slippi-ishiiruka/package.nix b/pkgs/by-name/sl/slippi-ishiiruka/package.nix
+new file mode 100644
+index 000000000000..8383af1643df
+--- /dev/null
++++ b/pkgs/by-name/sl/slippi-ishiiruka/package.nix
+@@ -0,0 +1,189 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
 +  rustPlatform,
++
++  # nativeBuildInputs
++  cmake,
++  pkg-config,
 +  cargo,
 +  rustc,
-   # darwin-only
-   re-plistbuddy,
- 
-@@ -148,9 +152,61 @@ let
-         teams = with lib.teams; [ gaming ];
-       };
-     };
++  wrapGAppsHook3,
 +
-+    "slippi" = finalAttrs: {
-+      pname = "dolphin-emu-slippi";
-+      # Keep in step with upstream: Slippi matchmaking refuses outdated clients.
-+      version = "4.0.0-mainline-beta.21";
++  # buildInputs
++  alsa-lib,
++  bluez,
++  curl,
++  ffmpeg,
++  glib,
++  gtk3,
++  libao,
++  libevdev,
++  libGL,
++  libpng,
++  libpulseaudio,
++  libusb1,
++  libx11,
++  libxext,
++  libxi,
++  libxrandr,
++  libxxf86vm,
++  lzo,
++  miniupnpc,
++  openal,
++  portaudio,
++  udev,
++  vulkan-loader,
++  zlib,
 +
-+      src = fetchFromGitHub {
-+        owner = "project-slippi";
-+        repo = "dolphin";
-+        tag = "v${finalAttrs.version}";
-+        hash = "sha256-8Ga9uUdyzeDGNTBz6QnFcg4x5Jtg/20zcrEXvWFig+E=";
-+        fetchSubmodules = true;
-+        leaveDotGit = true;
-+        postFetch = ''
-+          pushd $out
-+          git rev-parse HEAD 2>/dev/null >$out/COMMIT
-+          find $out -name .git -print0 | xargs -0 rm -rf
-+          popd
-+        '';
-+      };
++  testers,
++  nix-update-script,
++  xvfb-run,
 +
-+      patches = [
-+        # Read Sys from the install's datadir rather than ~/.config/SlippiOnline/Sys,
-+        # which only their AppImage populates.
-+        ./slippi-sys-dir.patch
-+      ];
++  # Build the replay-playback flavour instead of the netplay one.
++  playback ? false,
++}:
 +
-+      darwinAppName = "Slippi_Dolphin";
++let
++  exeName = if playback then "slippi-ishiiruka-playback" else "slippi-ishiiruka";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = exeName;
++  # Netplay and playback ship together from this tag; slippi-launcher serves both
++  # to its stable channel. Keep in step with upstream: matchmaking refuses outdated clients.
++  version = "3.7.0";
 +
-+      versionTestAttrs = {
-+        command = "${lib.getExe xvfb-run} slippi-dolphin --version";
-+        version = finalAttrs.version;
-+      };
++  src = fetchFromGitHub {
++    owner = "project-slippi";
++    repo = "Ishiiruka";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0KF+xdezp8NW71NKg39qiY+2zh3AC1770qTZZ9chNHM=";
++    fetchSubmodules = true;
++  };
 +
-+      meta = {
-+        homepage = "https://slippi.gg";
-+        changelog = "https://github.com/project-slippi/dolphin/releases/tag/v${finalAttrs.version}";
-+        description = "Dolphin fork for Super Smash Bros. Melee with rollback netplay and replay recording";
-+        longDescription = ''
-+          The mainline-based Slippi Dolphin, still in beta upstream. slippi-launcher
-+          runs it for Slippi Online when its Dolphin beta setting is on; otherwise it
-+          uses slippi-ishiiruka, which also provides replay playback.
-+        '';
-+        mainProgram = "slippi-dolphin";
-+        license = lib.licenses.gpl2Plus;
-+        # Darwin needs the in-tree MoltenVK and app-bundle handling; not done yet.
-+        platforms = lib.platforms.linux;
-+        maintainers = with lib.maintainers; [ mistyttm ];
-+        teams = with lib.teams; [ gaming ];
-+      };
++  cargoRoot = "Externals/SlippiRustExtensions";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    # Shared by both flavours.
++    pname = "slippi-ishiiruka";
++    inherit (finalAttrs) version src;
++    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
++    hash = "sha256-uhNOvB8CHgrJqxjkEr93U3Dbo/ShcQ6G8Ysb/jp6K+w=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    cargo
++    rustc
++    rustPlatform.cargoSetupHook
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    alsa-lib
++    bluez
++    curl
++    ffmpeg
++    gtk3
++    libao
++    libevdev
++    libGL
++    libpng
++    libpulseaudio
++    libusb1
++    libx11
++    libxext
++    libxi
++    libxrandr
++    libxxf86vm
++    lzo
++    miniupnpc
++    openal
++    portaudio
++    udev
++    vulkan-loader
++    zlib
++  ];
++
++  postPatch = ''
++    # CMake 4 no longer allows mixing plain and keyword target_link_libraries on a target.
++    substituteInPlace Source/Core/DolphinWX/CMakeLists.txt \
++      --replace-fail '"''${DOLPHIN_EXE}" PUBLIC slippi_rust_extensions' '"''${DOLPHIN_EXE}" slippi_rust_extensions'
++    substituteInPlace Source/Core/VideoCommon/CMakeLists.txt \
++      --replace-fail 'videocommon PRIVATE' 'videocommon'
++    substituteInPlace Source/Core/VideoBackends/Vulkan/CMakeLists.txt \
++      --replace-fail 'videovulkan PRIVATE' 'videovulkan'
++  '';
++
++  cmakeFlags = [
++    (lib.cmakeBool "IS_PLAYBACK" playback)
++    # Upstream links its bundled wxWidgets 3.1 statically; do the same.
++    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_wxWidgets" true)
++    # Keep Sys apart from dolphin-emu's share/dolphin-emu, and from the other flavour.
++    (lib.cmakeFeature "datadir" "${placeholder "out"}/share/${exeName}")
++    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
++    # Old sources lean on <cstdint> arriving transitively, which newer GCCs no longer do.
++    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-include cstdint")
++    # The bundled FindGTK3 doesn't look in glib's split-out config header dir.
++    (lib.cmakeFeature "GTK3_GLIBCONFIG_INCLUDE_DIR" "${lib.getLib glib}/lib/glib-2.0/include")
++  ];
++
++  postInstall = ''
++    # Built by corrosion but not installed by upstream's CMake.
++    install -Dm755 Source/Core/DolphinWX/libslippi_rust_extensions.so -t $out/lib
++    # Static libs and CMake config from the bundled cubeb and open-vcdiff.
++    rm -r $out/lib/cmake $out/lib/*.a
++
++    # Rename everything that would collide with dolphin-emu.
++    mv $out/bin/dolphin-emu $out/bin/${exeName}
++
++    # The launcher starts these itself; no desktop entry, as upstream's AppImages.
++    rm -r $out/share/applications
++    for f in $out/share/icons/hicolor/*/apps/dolphin-emu.* $out/share/man/man6/dolphin-emu*.6; do
++      name=$(basename "$f")
++      mv "$f" "$(dirname "$f")/${exeName}''${name#dolphin-emu}"
++    done
++  ''
++  + lib.optionalString playback ''
++    # As upstream's build-linux.sh: playback replaces the netplay gecko codes.
++    rm -r $out/share/${exeName}/sys/GameSettings
++    cp -r $src/Data/PlaybackGeckoCodes $out/share/${exeName}/sys/GameSettings
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]})
++  '';
++
++  passthru = {
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      # Prints the version, then exits non-zero.
++      command = "${lib.getExe xvfb-run} ${exeName} --version || true";
 +    };
-   };
- 
-   isPrimehack = dolphinVariant == "primehack";
-+  isSlippi = dolphinVariant == "slippi";
- in
- stdenv.mkDerivation (
-   finalAttrs:
-@@ -178,6 +234,11 @@ stdenv.mkDerivation (
-       substituteInPlace Source/Core/InputCommon/ControllerInterface/Quartz/QuartzKeyboardAndMouse.h --replace-fail \
-         '#include <QuartzCore/QuartzCore.h>' \
-         $'#include <QuartzCore/QuartzCore.h>\n#include <AppKit/AppKit.h>'
-+    ''
-+    + lib.optionalString isSlippi ''
-+      # slippi-launcher's system-dolphin.patch assumes this user dir; update both together.
-+      grep -q '"slippi-dolphin/netplay-beta"' Source/Core/Common/CommonPaths.h \
-+        || { echo "NETPLAY_USER_DIR changed; update slippi-launcher's system-dolphin.patch" >&2; exit 1; }
-     '';
- 
-     strictDeps = true;
-@@ -188,6 +249,11 @@ stdenv.mkDerivation (
-       qt6.wrapQtAppsHook
-       wrapGAppsHook3
-     ]
-+    ++ lib.optionals isSlippi [
-+      cargo
-+      rustc
-+      rustPlatform.cargoSetupHook
-+    ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       re-plistbuddy # for plutil as well
-     ];
-@@ -240,11 +306,17 @@ stdenv.mkDerivation (
-     cmakeFlags = [
-       (lib.cmakeFeature "DISTRIBUTOR" "NixOS")
-       (lib.cmakeFeature "DOLPHIN_WC_DESCRIBE" finalAttrs.version)
--      (lib.cmakeFeature "DOLPHIN_WC_BRANCH" "master")
-+      (lib.cmakeFeature "DOLPHIN_WC_BRANCH" (if isSlippi then "slippi" else "master"))
-       # CMake 4 dropped support of versions lower than 3.5,
-       # versions lower than 3.10 are deprecated.
-       (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
-     ]
-+    ++ lib.optionals isSlippi [
-+      # Keep Sys and friends apart from dolphin-emu's share/dolphin-emu.
-+      (lib.cmakeFeature "datadir" "${placeholder "out"}/share/slippi-dolphin")
-+      # The fork predates dolphin's fmt 12 fixes; use the fmt it pins.
-+      (lib.cmakeFeature "USE_SYSTEM_FMT" "OFF")
-+    ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       (lib.cmakeBool "OSX_USE_DEFAULT_SEARCH_PATH" true)
-       (lib.cmakeBool "USE_BUNDLED_MOLTENVK" false)
-@@ -263,9 +335,31 @@ stdenv.mkDerivation (
-     doInstallCheck = true;
- 
-     postInstall =
--      lib.optionalString stdenv.hostPlatform.isLinux ''
-+      lib.optionalString (stdenv.hostPlatform.isLinux && !isSlippi) ''
-         install -Dm644 $src/Data/51-usb-device.rules $out/etc/udev/rules.d/51-usb-device.rules
-       ''
-+      # Rename everything that would collide with dolphin-emu.
-+      # The udev rules are dolphin-emu's, so they are left out here.
-+      + lib.optionalString (stdenv.hostPlatform.isLinux && isSlippi) ''
-+        # Built by corrosion but not installed by upstream's CMake.
-+        install -Dm755 Source/Core/libslippi_rust_extensions.so -t $out/lib
-+        # Static libs installed by the bundled open-vcdiff.
-+        rm $out/lib/libvcd*.a
++    updateScript = nix-update-script { };
++  };
 +
-+        mv $out/bin/dolphin-emu $out/bin/slippi-dolphin
-+        mv $out/bin/dolphin-emu-nogui $out/bin/slippi-dolphin-nogui
-+
-+        rm $out/share/applications/dolphin-emu.desktop
-+        install -Dm644 $src/Data/slippi-dolphin.desktop $out/share/applications/slippi-dolphin.desktop
-+        substituteInPlace $out/share/applications/slippi-dolphin.desktop \
-+          --replace-fail "Icon=dolphin-emu" "Icon=slippi-dolphin" \
-+          --replace-fail "Exec=dolphin-emu" "Exec=slippi-dolphin"
-+
-+        for f in $out/share/icons/hicolor/*/apps/dolphin-emu.* $out/share/man/man6/dolphin-emu*.6; do
-+          name=$(basename "$f")
-+          mv "$f" "$(dirname "$f")/slippi-dolphin''${name#dolphin-emu}"
-+        done
-+      ''
-       + lib.optionalString stdenv.hostPlatform.isDarwin ''
-         # Only gets installed automatically if the standalone executable is used
-         appName=${variantInfo.darwinAppName}
-@@ -302,4 +396,12 @@ stdenv.mkDerivation (
-       );
-     };
-   }
-+  // lib.optionalAttrs isSlippi {
-+    cargoRoot = "Externals/SlippiRustExtensions";
-+    cargoDeps = rustPlatform.fetchCargoVendor {
-+      inherit (finalAttrs) pname version src;
-+      sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-+      hash = "sha256-uhNOvB8CHgrJqxjkEr93U3Dbo/ShcQ6G8Ysb/jp6K+w=";
-+    };
-+  }
- )
-diff --git a/pkgs/by-name/do/dolphin-emu/slippi-sys-dir.patch b/pkgs/by-name/do/dolphin-emu/slippi-sys-dir.patch
-new file mode 100644
-index 000000000000..a11d5d9dff41
---- /dev/null
-+++ b/pkgs/by-name/do/dolphin-emu/slippi-sys-dir.patch
-@@ -0,0 +1,36 @@
-+diff --git a/Source/Core/Common/FileUtil.cpp b/Source/Core/Common/FileUtil.cpp
-+index 10abba8..dc21c64 100644
-+--- a/Source/Core/Common/FileUtil.cpp
-++++ b/Source/Core/Common/FileUtil.cpp
-+@@ -863,30 +863,21 @@ static std::string CreateSysDirectoryPath()
-+ #endif
-+ 
-+ #if defined(__APPLE__)
-+   const std::string sys_directory = GetBundleDirectory() + DIR_SEP SYSDATA_DIR DIR_SEP;
-+ #elif defined(_WIN32) || defined(LINUX_LOCAL_DEV)
-+   const std::string sys_directory = GetExeDirectory() + DIR_SEP SYSDATA_DIR DIR_SEP;
-+ #elif defined ANDROID
-+   const std::string sys_directory = s_android_sys_directory + DIR_SEP;
-+   ASSERT_MSG(COMMON, !s_android_sys_directory.empty(), "Sys directory has not been set");
-+ #else
-+-  const char* home = getenv("HOME");
-+-  if (!home)
-+-    home = getenv("PWD");
-+-  if (!home)
-+-    home = "";
-+-  std::string home_path = std::string(home) + DIR_SEP;
-+-  const char* config_home = getenv("XDG_CONFIG_HOME");
-+-  const std::string sys_directory =
-+-      std::string(config_home && config_home[0] == '/' ? config_home : (home_path + ".config")) +
-+-      DIR_SEP DOLPHIN_DATA_DIR DIR_SEP "Sys" DIR_SEP;
-++  const std::string sys_directory = SYSDATA_DIR DIR_SEP;
-+ #endif
-+ 
-+   INFO_LOG_FMT(COMMON, "CreateSysDirectoryPath: Setting to {}", sys_directory);
-+   return sys_directory;
-+ }
-+ 
-+ const std::string& GetSysDirectory()
-+ {
-+   static const std::string sys_directory = CreateSysDirectoryPath();
-+   return sys_directory;
++  meta = {
++    homepage = "https://slippi.gg";
++    changelog = "https://github.com/project-slippi/Ishiiruka/releases/tag/v${finalAttrs.version}";
++    description =
++      "Ishiiruka-based Slippi Dolphin for Super Smash Bros. Melee"
++      + (if playback then ", replay playback build" else ", netplay build");
++    longDescription = ''
++      The Dolphin builds slippi-launcher uses by default: one for Slippi Online
++      netplay, and a separate one for watching replays.
++    '';
++    license = lib.licenses.gpl2Plus;
++    mainProgram = exeName;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    maintainers = with lib.maintainers; [ mistyttm ];
++    teams = with lib.teams; [ gaming ];
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a700efc3be2a..11ac3d54526d 100644
+index 11ac3d54526d..2ea1e064b969 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1149,6 +1149,10 @@ with pkgs;
-     dolphinVariant = "primehack";
+@@ -1153,6 +1153,10 @@ with pkgs;
+     dolphinVariant = "slippi";
    };
  
-+  dolphin-emu-slippi = callPackage ../by-name/do/dolphin-emu/package.nix {
-+    dolphinVariant = "slippi";
++  slippi-ishiiruka-playback = callPackage ../by-name/sl/slippi-ishiiruka/package.nix {
++    playback = true;
 +  };
 +
    libretro = recurseIntoAttrs (callPackage ../by-name/li/libretroPackages/packages.nix { });

@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] xapp: 3.4.3 -> 3.4.4
-Date: Sat, 12 Dec 2026 15:42:11 +0000
-Message-ID: <601406.patch.61fdb35befca@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] clockenstein: 2.0.6 -> 2.0.8
+Date: Sat, 12 Dec 2026 15:42:12 +0000
+Message-ID: <601406.patch.55e60a5e86b9@nixpkgs.nixlore.dev>
 In-Reply-To: <601406@nixpkgs.nixlore.dev>
 References: <601406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601406/commits/61fdb35befcad3fe5bf539e3616287a663a538e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601406/commits/55e60a5e86b94a8d52127a9abf93fddd68f3f2e6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xapp/compare/3.4.3...3.4.4
+https://github.com/xapp-project/clockenstein/compare/2.0.6...2.0.8
 ---
- pkgs/by-name/xa/xapp/package.nix | 4 ++--
+ pkgs/by-name/cl/clockenstein/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
-index 10146537ec94..c34a1708e3ef 100644
---- a/pkgs/by-name/xa/xapp/package.nix
-+++ b/pkgs/by-name/xa/xapp/package.nix
-@@ -27,7 +27,7 @@
- 
+diff --git a/pkgs/by-name/cl/clockenstein/package.nix b/pkgs/by-name/cl/clockenstein/package.nix
+index 13d416e12770..a4214c12739d 100644
+--- a/pkgs/by-name/cl/clockenstein/package.nix
++++ b/pkgs/by-name/cl/clockenstein/package.nix
+@@ -42,13 +42,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xapp";
--  version = "3.4.3";
-+  version = "3.4.4";
+   pname = "clockenstein";
+-  version = "2.0.6";
++  version = "2.0.8";
  
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linuxmint";
-     repo = "xapp";
-     rev = finalAttrs.version;
--    hash = "sha256-3uBBZ2DZtew/MKwavu5jxqEToK0MIa8SNgxeVAARBek=";
-+    hash = "sha256-HEiJB8r8O5O6KsMuN7yqbfjzYVCk39EjjIbbS9nUkRs=";
+   src = fetchFromGitHub {
+     owner = "xapp-project";
+     repo = "clockenstein";
+     tag = finalAttrs.version;
+-    hash = "sha256-0GVIWLWZvE5w/HMAdYpkt0/lcUig61DwffvbySvvOgQ=";
++    hash = "sha256-9mW6LvmD+V9GVdSnOaKYVT3tu6Fq+/MOR992lEUR0WQ=";
    };
  
-   # Recommended by upstream, which enables the build of xapp-debug.
+   strictDeps = true;

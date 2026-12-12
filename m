@@ -1,42 +1,47 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] libqxp: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:20:30 +0000
-Message-ID: <601308.patch.dc8fc5724a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] libwmf: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:20:31 +0000
+Message-ID: <601308.patch.1017b235ff88@nixpkgs.nixlore.dev>
 In-Reply-To: <601308@nixpkgs.nixlore.dev>
 References: <601308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601308/commits/dc8fc5724a5c3025b2078be733e9aef875c2dfa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601308/commits/1017b235ff889fe61841d75ef894681ea3db26c5
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libqxp/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libwmf/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/li/libqxp/package.nix b/pkgs/by-name/li/libqxp/package.nix
-index dc6c5a49c43e..4f96563853de 100644
---- a/pkgs/by-name/li/libqxp/package.nix
-+++ b/pkgs/by-name/li/libqxp/package.nix
-@@ -18,12 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-cdf9URJUXANhTIbpmeBycaicmNb6YS4sOZc2u1lshUc=";
+diff --git a/pkgs/by-name/li/libwmf/package.nix b/pkgs/by-name/li/libwmf/package.nix
+index 180dba8dca6d..fe5c0832fe2a 100644
+--- a/pkgs/by-name/li/libwmf/package.nix
++++ b/pkgs/by-name/li/libwmf/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   autoreconfHook,
+   pkg-config,
++  bashNonInteractive,
+   expat,
+   freetype,
+   glib,
+@@ -30,12 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-cQY0DFG+S35G7vblbBxWMTWFp8WqnpNSvjohQSLzijU=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    doxygen
-+  ];
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+   ];
  
    buildInputs = [
-     boost
-     cppunit
--    doxygen
-     icu
-     librevenge
-   ];
++    bashNonInteractive # Shebangs of libwmf-config and libwmf-fontmap
+     zlib
+     imagemagick
+     libpng

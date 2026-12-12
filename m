@@ -1,15 +1,53 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: 2.11.3 -> 2.11.4
-Date: Sat, 12 Dec 2026 08:27:06 +0000
-Message-ID: <600780.c7648218544@nixpkgs.nixlore.dev>
-In-Reply-To: <600780@nixpkgs.nixlore.dev>
-References: <600780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slippi-launcher: init at 2.15.2
+Date: Sat, 12 Dec 2026 08:11:43 +0000
+Message-ID: <601184.c7647958715@nixpkgs.nixlore.dev>
+In-Reply-To: <601184@nixpkgs.nixlore.dev>
+References: <601184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600780#issuecomment-7648218544
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601184#issuecomment-7647958715
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, glad to see this new update hasn't break the PHP builder. I remember it has already been the case in the past, and it was not a fun moment.
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 601184`
+Commit: [`5d615971d6b88310261084c995b82eaf93539bf9`](https://github.com/NixOS/nixpkgs/commit/5d615971d6b88310261084c995b82eaf93539bf9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d615971d6b88310261084c995b82eaf93539bf9..pull/601184/head))
+Merge: [`678e7a95988cb2301342ab23ea4fe87636ca0ead`](https://github.com/NixOS/nixpkgs/commit/678e7a95988cb2301342ab23ea4fe87636ca0ead)
+
+Logs: https://github.com/Mistyttm/nixpkgs-review-gha/actions/runs/48946252030/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- slippi-ishiiruka
+- slippi-ishiiruka-playback
+- dolphin-emu-slippi
+- slippi-launcher
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- slippi-ishiiruka-playback
+- slippi-ishiiruka
+- slippi-launcher
+
+  :white_check_mark: 1 package built:
+
+- dolphin-emu-slippi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- slippi-launcher

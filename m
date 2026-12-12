@@ -1,25 +1,25 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] spring-boot-cli: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 09:11:24 +0000
-Message-ID: <601209.patch.df3c5cf481c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] sshoogr: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 09:11:25 +0000
+Message-ID: <601209.patch.50154b3e127c@nixpkgs.nixlore.dev>
 In-Reply-To: <601209@nixpkgs.nixlore.dev>
 References: <601209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601209/commits/df3c5cf481c624964f38971636814e18b4a5b3a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601209/commits/50154b3e127c174e69385fc511010747d52efff5
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spring-boot-cli/package.nix | 7 +++++++
+ pkgs/by-name/ss/sshoogr/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/sp/spring-boot-cli/package.nix b/pkgs/by-name/sp/spring-boot-cli/package.nix
-index c60010d0da54..82261bcf5571 100644
---- a/pkgs/by-name/sp/spring-boot-cli/package.nix
-+++ b/pkgs/by-name/sp/spring-boot-cli/package.nix
+diff --git a/pkgs/by-name/ss/sshoogr/package.nix b/pkgs/by-name/ss/sshoogr/package.nix
+index f53ebfd7e1a2..d826a6ea67ee 100644
+--- a/pkgs/by-name/ss/sshoogr/package.nix
++++ b/pkgs/by-name/ss/sshoogr/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
@@ -27,22 +27,19 @@ index c60010d0da54..82261bcf5571 100644
 +  bashNonInteractive,
    jdk,
    makeWrapper,
-   installShellFiles,
-@@ -19,11 +20,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-0QexrxlQBOq917CyFFZzt6AV/HCwxIafNAPGLnOlN/o=";
+ }:
+@@ -15,8 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "134qlx90y82g1rfxhyn12z9r2imm1l3fz09hrrn3pgcdcq5jz2s1";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     makeWrapper
-     installShellFiles
-   ];
+   nativeBuildInputs = [ makeWrapper ];
  
-+  # Shebang of spring
++  # Shebang of the wrapped sshoogr
 +  buildInputs = [ bashNonInteractive ];
 +
    installPhase = ''
-     runHook preInstall
-     rm bin/spring.bat
+     rm bin/sshoogr.bat
+     cp -r . $out

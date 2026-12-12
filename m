@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fk29g" <fk29g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opnborg: 0.1.240 -> 0.1.250
-Date: Sat, 12 Dec 2026 01:29:21 +0000
-Message-ID: <601120.patch.28dad88482e1@nixpkgs.nixlore.dev>
-In-Reply-To: <601120@nixpkgs.nixlore.dev>
-References: <601120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_server: 3.13.7 -> 3.13.9
+Date: Sat, 12 Dec 2026 01:29:27 +0000
+Message-ID: <599580.r6309361270@nixpkgs.nixlore.dev>
+In-Reply-To: <599580@nixpkgs.nixlore.dev>
+References: <599580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601120/commits/28dad88482e16dbe1cf5d284e1bd87e96ad67f27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599580#pullrequestreview-6309361270
+X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opnborg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/op/opnborg/package.nix b/pkgs/by-name/op/opnborg/package.nix
-index 59421dfd2dc6..7e25a4af5d13 100644
---- a/pkgs/by-name/op/opnborg/package.nix
-+++ b/pkgs/by-name/op/opnborg/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "opnborg";
--  version = "0.1.240";
-+  version = "0.1.250";
- 
-   src = fetchFromGitHub {
-     owner = "paepckehh";
-     repo = "opnborg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-39gK6nEzCs+yGiOi945htFscGi/NEekwHKpU11Uz41c=";
-+    hash = "sha256-RGiB7TCyydR67OTBml1u9Zhji+Arfq6DyBKtkStXPpM=";
-   };
- 
--  vendorHash = "sha256-z0WPtp7yu3sJwA1ymb8HucKntP3yXGxFwESR4qiholE=";
-+  vendorHash = "sha256-/L2gILqnf6U2Jnn9fq8fhmlvUCYj412zh8yIuADMB6I=";
- 
-   ldflags = [
-     "-s"
+This screams AI.
+
+Did you use an LLM for this? If yes, then disclose that, as
+described in the [AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+And make sure that your patch complies with the rest of the policy as well.
+
+Honestly, it's quite obvious that the entire thing is AI generated, including
+the PR description and commit message, both of which are not permitted.
+
+In either case, please don't delete the entire PR template.

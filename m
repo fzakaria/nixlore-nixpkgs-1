@@ -1,27 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.32.0 -> 0.33.0
-Date: Sat, 12 Dec 2026 09:10:33 +0000
-Message-ID: <600576.c7648914663@nixpkgs.nixlore.dev>
-In-Reply-To: <600576@nixpkgs.nixlore.dev>
-References: <600576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.11] grav_2: 2.2.29 -> 2.2.35
+Date: Sat, 12 Dec 2026 09:10:52 +0000
+Message-ID: <601203.c7648918945@nixpkgs.nixlore.dev>
+In-Reply-To: <601203@nixpkgs.nixlore.dev>
+References: <601203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600576#issuecomment-7648914663
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601203#issuecomment-7648918945
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 600576`
-Commit: `3637303fba1026cb6a870932873f3b057bd94b82`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- shellhub-agent
+@NixOS/nixpkgs-merge-bot merge

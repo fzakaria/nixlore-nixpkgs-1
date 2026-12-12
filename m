@@ -1,15 +1,15 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "Fijxu" <Fijxu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli-unwrapped: 3.8.0 -> 3.10.2
-Date: Sat, 12 Dec 2026 00:32:49 +0000
-Message-ID: <601080.c7640129300@nixpkgs.nixlore.dev>
-In-Reply-To: <601080@nixpkgs.nixlore.dev>
-References: <601080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: add crystal 1_22
+Date: Sat, 12 Dec 2026 00:33:07 +0000
+Message-ID: <575447.c7640135875@nixpkgs.nixlore.dev>
+In-Reply-To: <575447@nixpkgs.nixlore.dev>
+References: <575447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601080#issuecomment-7640129300
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/575447#issuecomment-7640135875
+X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+So, are we getting crystal_1_22 merged?

@@ -1,52 +1,36 @@
-From: "imizgun" <imizgun@users.noreply.github.com>
+From: "Mikhail Marasanov" <mihamar2005@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Hammer editor init
-Date: Sat, 12 Dec 2026 13:37:53 +0000
-Message-ID: <601352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add imizgun
+Date: Sat, 12 Dec 2026 13:37:54 +0000
+Message-ID: <601352.patch.32d992992d43@nixpkgs.nixlore.dev>
+In-Reply-To: <601352@nixpkgs.nixlore.dev>
+References: <601352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601352/commits/32d992992d43d621e0fd76865d4fe8675441fa6e
 X-GitHub-Login: imizgun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212133753.09kcUzyyAiKn-liYZqKGg8V4UoxcReY0WgjphKheDiY@z>
-
-Init a [Hammer Editor](https://hammer.ink/), a convenient tool for writing books, at 4.0.3.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux (wasn't tested, but hashes are the same)
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+Message-ID: <20261212133754.X7Q-e1OOn-Tp52-KndrU_25X7xE1h_qYltvLsNvpYlI@z>
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601352
-base-commit: aa927a1a636d8064ab0d0a955d376287ebaad315
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1e1e15166a61..209b3b1b9142 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12583,6 +12583,12 @@
+     githubId = 476346;
+     name = "Ivan Mincik";
+   };
++  imizgun = {
++    email = "mihamar2005@gmail.com";
++    github = "imizgun";
++    githubId = 110565276;
++    name = "Mikhail Marasanov";
++  };
+   imlonghao = {
+     email = "nixos@esd.cc";
+     github = "imlonghao";

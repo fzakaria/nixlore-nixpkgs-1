@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins.restore: remove as deprecated
-Date: Sat, 12 Dec 2026 14:17:14 +0000
-Message-ID: <600115.c7653121612@nixpkgs.nixlore.dev>
-In-Reply-To: <600115@nixpkgs.nixlore.dev>
-References: <600115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dasht, fbcat, hr, mwic and 5 more: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 14:17:16 +0000
+Message-ID: <600701.c7653122103@nixpkgs.nixlore.dev>
+In-Reply-To: <600701@nixpkgs.nixlore.dev>
+References: <600701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600115#issuecomment-7653121612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600701#issuecomment-7653122103
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

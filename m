@@ -1,50 +1,50 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] guile_1_8: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:05:16 +0000
-Message-ID: <601296.patch.f6eb9d51d98b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] guile_2_0: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:05:17 +0000
+Message-ID: <601296.patch.f94698cb3bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <601296@nixpkgs.nixlore.dev>
 References: <601296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601296/commits/f6eb9d51d98b6d987384e7550799ff89d94f81a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601296/commits/f94698cb3bfc167de6ef1995845d9d45e89e4b80
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/guile/1.8.nix | 7 ++++++-
+ pkgs/development/interpreters/guile/2.0.nix | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
-index 939c17af21ad..51c9185ac56f 100644
---- a/pkgs/development/interpreters/guile/1.8.nix
-+++ b/pkgs/development/interpreters/guile/1.8.nix
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index 0110357541fc..270b82cd2f3a 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
 @@ -3,6 +3,7 @@
    stdenv,
    fetchurl,
-   buildPackages,
+   fetchpatch,
 +  bashNonInteractive,
+   boehmgc,
+   buildPackages,
    gawk,
-   gmp,
-   libtool,
-@@ -41,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
-     buildPackages.stdenv.cc
+@@ -38,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
    ]
-   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) pkgsBuildBuild.guile_1_8;
+   ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) pkgsBuildBuild.guile_2_0;
+ 
 +  strictDeps = true;
 +  __structuredAttrs = true;
    nativeBuildInputs = [
      makeWrapper
      pkg-config
-@@ -48,7 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
+@@ -47,7 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
      libtool
-     readline
+     libunistring
+     libffi
 -  ];
 +  ]
-+  # Shebangs of guile-snarf, guile-tools and share/guile/1.8/scripts
++  # Shebangs of guild, guile-config and guile-snarf
 +  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
    propagatedBuildInputs = [
+     boehmgc
      gmp
- 

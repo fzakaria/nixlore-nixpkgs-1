@@ -1,58 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] niftyreg: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 08:36:39 +0000
-Message-ID: <601193.patch.e7cc8d063990@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] niftyseg: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 08:36:40 +0000
+Message-ID: <601193.patch.ea130bc80f99@nixpkgs.nixlore.dev>
 In-Reply-To: <601193@nixpkgs.nixlore.dev>
 References: <601193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601193/commits/e7cc8d063990fd9351244ff3eb9be149d0df3980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601193/commits/ea130bc80f99a03ec2561359cd636e82cd5d0d96
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/niftyreg/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/niftyseg/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ni/niftyreg/package.nix b/pkgs/by-name/ni/niftyreg/package.nix
-index d4bc27630f67..c174783aef99 100644
---- a/pkgs/by-name/ni/niftyreg/package.nix
-+++ b/pkgs/by-name/ni/niftyreg/package.nix
-@@ -1,6 +1,7 @@
- {
+diff --git a/pkgs/by-name/ni/niftyseg/package.nix b/pkgs/by-name/ni/niftyseg/package.nix
+index 3d2f1cdc869d..9f77bf1b540d 100644
+--- a/pkgs/by-name/ni/niftyseg/package.nix
++++ b/pkgs/by-name/ni/niftyseg/package.nix
+@@ -2,6 +2,7 @@
    lib,
    stdenv,
-+  bashNonInteractive,
    fetchFromGitHub,
-   catch2_3,
++  bashNonInteractive,
    cmake,
-@@ -25,13 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'message(FATAL_ERROR "Git not found. Please install Git to get the version information.")' 'set(''${PROJECT_NAME}_VERSION ${finalAttrs.src.tag})'
-   '';
+   eigen,
+   zlib,
+@@ -18,8 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-FDthq1ild9XOw3E3O7Lpfn6hBF1Frhv1NxfEA8500n8=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [
-     cmake
-     ctestCheckHook
--    catch2_3
-   ];
- 
+   nativeBuildInputs = [ cmake ];
    buildInputs = [
-+    bashNonInteractive # Shebangs of the groupwise_niftyreg scripts
-+    catch2_3 # Tests are always configured
-     libpng
++    bashNonInteractive # Shebang of LoAd_brainonly.sh
+     eigen
      zlib
    ];
-@@ -41,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = true;
- 
-   # fails due to very slight numerical tolerance issue
--  ctestFlags = [ "--exclude-regex=Regression Deformation Field" ];
-+  ctestFlags = [ "--exclude-regex=Regression" ];
- 
-   meta = {
-     homepage = "https://github.com/KCL-BMEIS/niftyreg";

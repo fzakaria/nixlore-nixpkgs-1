@@ -1,83 +1,78 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "rodrada" <daniel.ramos.rodrig@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyzotero: 1.13.0 -> 1.18.0
-Date: Sat, 12 Dec 2026 11:19:48 +0000
-Message-ID: <601258.patch.7255f9ae1f26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/pipewire: harden system service
+Date: Sat, 12 Dec 2026 11:19:49 +0000
+Message-ID: <601258.patch.c5d860700207@nixpkgs.nixlore.dev>
 In-Reply-To: <601258@nixpkgs.nixlore.dev>
 References: <601258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601258/commits/7255f9ae1f26cc3d700cd523fde02f1344decc97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601258/commits/c5d8607002078a885f34510c6eef18439d8d1856
 X-GitHub-Login: rodrada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212111948.IWrnrcp4gw9MjopK_2SAJzHU5iwzUNDbisa3WNFYptU@z>
+Message-ID: <20261212111949.VReA-QGFIo3OH230cPV9M3BXPdB7r-WtKqeTH5uILO0@z>
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../python-modules/pyzotero/default.nix       | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ .../services/desktops/pipewire/pipewire.nix   | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyzotero/default.nix b/pkgs/development/python-modules/pyzotero/default.nix
-index c9a9dfc2d59a..f681b118abe3 100644
---- a/pkgs/development/python-modules/pyzotero/default.nix
-+++ b/pkgs/development/python-modules/pyzotero/default.nix
-@@ -7,13 +7,14 @@
-   uv-build,
- 
-   # dependencies
--  bibtexparser,
-+  bibtexparser_2,
-   feedparser,
--  httpx,
-+  httpx2,
-+  pylatexenc,
-   whenever,
--  pytest-asyncio,
- 
-   # tests
-+  pytest-asyncio,
-   pytest-cov-stub,
-   pytestCheckHook,
-   python-dateutil,
-@@ -22,29 +23,35 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyzotero";
--  version = "1.13.0";
-+  version = "1.18.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "urschrei";
-     repo = "pyzotero";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5Ew5u6+a+8wv0scyQ4IOcZWCimEQLbe9OuKBIKrPoXc=";
-+    hash = "sha256-DIgMPXGLbd6N77gDz033eHJgU6da9cS+esC85bLT1Vc=";
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index 951e2e4a29c9..d6433dbcb82d 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -108,6 +108,35 @@ let
+     LV2_PATH = "${lv2Plugins}/lib/lv2";
+     LADSPA_PATH = "${ladspaPlugins}/lib/ladspa";
    };
++
++  serviceHardeningOpts = {
++    # Upstream service sets `AmbientCapabilities=CAP_SYS_NICE`
++    CapabilityBoundingSet = [ "CAP_SYS_NICE" ];
++    PrivateTmp = true;
++    ProtectClock = true;
++    ProtectControlGroups = true;
++    ProtectHome = true;
++    ProtectHostname = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectSystem = "strict";
++    ReadWritePaths = [ "-/var/lib/pipewire" ];
++    RestrictAddressFamilies = [
++      "AF_BLUETOOTH"
++      "AF_NETLINK"
++      "AF_UNIX"
++    ]
++    # Since IP isolation is very important for hardening, we require the user
++    # to explicitly enable Internet connectivity or override `RestrictAddressFamilies`.
++    ++ optionals cfg.raopOpenFirewall [
++      "AF_INET"
++      "AF_INET6"
++    ];
++    RestrictNamespaces = true;
++    RestrictSUIDSGID = true;
++    UMask = "0007";
++  };
+ in
+ {
+   meta.teams = [ teams.freedesktop ];
+@@ -411,6 +440,7 @@ in
+     systemd.user.services.pipewire.enable = !cfg.systemWide;
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.8.14,<0.9.0" "uv-build"
-+      --replace-fail \
-+        "uv_build>=0.8.14,<0.12.0" \
-+        "uv-build"
-   '';
+     systemd.services.pipewire.environment = mkIf cfg.systemWide pluginsEnv;
++    systemd.services.pipewire.serviceConfig = mkIf cfg.systemWide serviceHardeningOpts;
+     systemd.user.services.pipewire.environment = mkIf (!cfg.systemWide) pluginsEnv;
+     systemd.user.services.filter-chain.environment = pluginsEnv;
  
-   build-system = [
-     uv-build
-   ];
+@@ -420,6 +450,10 @@ in
+     systemd.user.services.pipewire-pulse.enable = cfg.pulse.enable && !cfg.systemWide;
+     systemd.user.sockets.pipewire-pulse.enable = cfg.pulse.enable && !cfg.systemWide;
  
-+  pythonRelaxDeps = [
-+    "httpx2"
-+  ];
-   dependencies = [
--    bibtexparser
-+    bibtexparser_2
-     feedparser
--    httpx
-+    httpx2
-+    pylatexenc
-     whenever
-   ];
- 
++    systemd.services.pipewire-pulse.serviceConfig = mkIf (
++      cfg.pulse.enable && cfg.systemWide
++    ) serviceHardeningOpts;
++
+     systemd.sockets.pipewire.wantedBy = mkIf cfg.socketActivation [ "sockets.target" ];
+     systemd.sockets.pipewire-pulse.wantedBy = mkIf cfg.socketActivation [ "sockets.target" ];
+     systemd.user.sockets.pipewire.wantedBy = mkIf cfg.socketActivation [ "sockets.target" ];

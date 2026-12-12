@@ -1,15 +1,25 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk8: bootstrap
-Date: Sat, 12 Dec 2026 14:56:33 +0000
-Message-ID: <601386.patch.090039093aed@nixpkgs.nixlore.dev>
-In-Reply-To: <601386@nixpkgs.nixlore.dev>
-References: <601386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnu-cim, pokemonsay, pulsar, rmate-sh, silice: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 15:06:08 +0000
+Message-ID: <601267.rc4899048462@nixpkgs.nixlore.dev>
+In-Reply-To: <601267.patch.2a094bfe6198@nixpkgs.nixlore.dev>
+References: <601267@nixpkgs.nixlore.dev> <601267.patch.2a094bfe6198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601386/commits/090039093aed9d3e1315c7923937c9c08b110121
-X-GitHub-Login: airone01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601267#discussion_r4899048462
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 090039093aed9d3e1315c7923937c9c08b110121 is not available, so this message has no patch.]
+> diff --git a/pkgs/by-name/si/silice/package.nix b/pkgs/by-name/si/silice/package.nix
+> @@ -37,7 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>    buildInputs = [
+>      libuuid
+> -  ];
+> +  ]
+> +  # Shebangs of the board scripts under frameworks
+> +  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
+
+why the availableOn logic here?

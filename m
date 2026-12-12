@@ -1,33 +1,33 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-surgeon: init at 0.1.17
-Date: Sat, 12 Dec 2026 17:21:28 +0000
-Message-ID: <528046.rc4899656545@nixpkgs.nixlore.dev>
-In-Reply-To: <528046.patch.6d0d97dd3c89@nixpkgs.nixlore.dev>
-References: <528046@nixpkgs.nixlore.dev> <528046.patch.6d0d97dd3c89@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aurral: 3.2.0 -> 3.4.0
+Date: Sat, 12 Dec 2026 17:34:12 +0000
+Message-ID: <601436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046#discussion_r4899656545
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601436
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212173412.-o5P6jVs3pRarggO6G7j70Iji_eRrHXCwGpq9ILmsT8@z>
 
-> diff --git a/pkgs/by-name/gi/git-surgeon/package.nix b/pkgs/by-name/gi/git-surgeon/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    ]))
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +
-> +  postInstallCheck = ''
-> +    # The tests assume Git initializes repositories with a main branch.
-> +    export GIT_CONFIG_GLOBAL=$(mktemp)
+Updates Aurral to [3.4.0](https://github.com/lklynet/aurral/releases/tag/v3.4.0), superseding #600581. Builds the bundled backend, excludes desktop dependencies, and fixes the remaining generated test executable's shebang.
 
-Nit; not blocking, and with my apologies for not spotting this first time around: this construction means that if `mktemp` fails, it won't be immediately spotted, and instead we'll get some confusing errors later. This is [ShellCheck SC2155](https://www.shellcheck.net/wiki/SC2155).
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested:
+  - [x] Package build, including unit and integration tests.
+  - [x] NixOS VM test (using a package build with package checks disabled; the full package checks passed separately).
+  - [ ] Ran nixpkgs-review.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition or significant update.
 
-```suggestion
-    GIT_CONFIG_GLOBAL=$(mktemp)
-    export GIT_CONFIG_GLOBAL
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601436
+base-commit: 6f3abe6bc7a94ef3a97a8da369d439f159b14dd3

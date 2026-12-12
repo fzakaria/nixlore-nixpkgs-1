@@ -1,40 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lego: 5.6.0 -> 5.10.2
-Date: Fri, 11 Dec 2026 17:30:21 +0000
-Message-ID: <600920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioredis: drop
+Date: Sat, 12 Dec 2026 11:56:34 +0000
+Message-ID: <601290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600920
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601290
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261211173021.utEKq9kLq2fe6EFZllUnVUb6HKKQsYbUDTmGwioH88A@z>
 
-https://github.com/go-acme/lego/releases/tag/v5.7.0
-https://github.com/go-acme/lego/releases/tag/v5.8.0
-https://github.com/go-acme/lego/releases/tag/v5.8.1
-https://github.com/go-acme/lego/releases/tag/v5.8.2
-https://github.com/go-acme/lego/releases/tag/v5.9.0
-https://github.com/go-acme/lego/releases/tag/v5.10.0
-https://github.com/go-acme/lego/releases/tag/v5.10.1
-https://github.com/go-acme/lego/releases/tag/v5.10.2
-
-https://github.com/go-acme/lego/compare/v5.6.0...v5.10.0
+Closes: #293201
 
 ## Things done
 
 - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
 - [x] Follows the [automation/AI policy].
 - Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
   - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [Nixpkgs Release Notes]
   - [ ] Package update: when the change is major or breaking.
@@ -57,5 +47,5 @@ https://github.com/go-acme/lego/compare/v5.6.0...v5.10.0
 [NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/600920
-base-commit: 626c55680dea09bd25a82d9c119c093cfcb9a75c
+GitHub: https://github.com/NixOS/nixpkgs/pull/601290
+base-commit: c95de8b469653c0af1fd8432b3a181c1e13f54d0

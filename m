@@ -1,18 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvmtool: 0-unstable-2026-08-06 -> 0-unstable-2026-12-11
-Date: Sun, 29 Nov 2026 15:29:15 +0000
-Message-ID: <581013.r6103531221@nixpkgs.nixlore.dev>
-In-Reply-To: <581013@nixpkgs.nixlore.dev>
-References: <581013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWow64: enable arm64ec and preserve ARM64X headers on aarch64-linux
+Date: Sat, 12 Dec 2026 03:29:35 +0000
+Message-ID: <601129.c7643439266@nixpkgs.nixlore.dev>
+In-Reply-To: <601129@nixpkgs.nixlore.dev>
+References: <601129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581013#pullrequestreview-6103531221
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601129#issuecomment-7643439266
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261129152915.t75IqOp0wAhnfBiIwRBzBy-_Y-ZVtTsmLZHvr6M4alY@z>
 
-Approved.
+Does the issue still occur with https://github.com/NixOS/nixpkgs/pull/598316?
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+I’m not seeing it on Darwin, but Darwin uses (more or less) LLVM binutils, so I might have missed it. It would be good to get some testing from aarch64-linux users.

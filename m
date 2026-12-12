@@ -1,15 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "shiryel" <shiryel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Permissions for instance-specific folders on AWS EC2 AMIs are incorrect
-Date: Thu, 23 Jul 2026 00:07:35 +0000
-Message-ID: <348565.closed.1784765255@nixpkgs.nixlore.dev>
-In-Reply-To: <348565@nixpkgs.nixlore.dev>
-References: <348565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: fix H.264 stream decoding on Linux
+Date: Sat, 12 Dec 2026 02:05:02 +0000
+Message-ID: <581099.c7641948326@nixpkgs.nixlore.dev>
+In-Reply-To: <581099@nixpkgs.nixlore.dev>
+References: <581099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348565
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581099#issuecomment-7641948326
+X-GitHub-Login: shiryel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Did this code get merged? I don't see it on master at all, not even on the history of the file.

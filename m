@@ -1,13 +1,13 @@
-From: "Cleboost" <Cleboost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: 0.17.3 -> 0.18.0
-Date: Sat, 12 Dec 2026 10:31:28 +0000
-Message-ID: <601228.c7649986233@nixpkgs.nixlore.dev>
-In-Reply-To: <601228@nixpkgs.nixlore.dev>
-References: <601228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.20.0 -> 1.20.1
+Date: Sat, 12 Dec 2026 10:32:02 +0000
+Message-ID: <601161.c7649993666@nixpkgs.nixlore.dev>
+In-Reply-To: <601161@nixpkgs.nixlore.dev>
+References: <601161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601228#issuecomment-7649986233
-X-GitHub-Login: Cleboost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601161#issuecomment-7649993666
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,49 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 601228`
-Commit: `0adda7e5e21210889a64911fc1a47895ae93b490`
+Command: `nixpkgs-review pr 601161`
+Commit: `de111367b3064a90be345ef74360103fabc3eebd`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  ✅ 10 packages built:
 
-- spotifast
+- python313Packages.warp-lang
+- python314Packages.warp-lang
+- python314Packages.mujoco-warp
+- python313Packages.warp-nn
+- python313Packages.mujoco-warp
+- python314Packages.warp-nn
+- python314Packages.skrl
+- python314Packages.torchmd-net
+- python313Packages.torchmd-net
+- python313Packages.skrl
+
+---
+### `aarch64-linux`
+
+  ✅ 10 packages built:
+
+- python314Packages.warp-nn
+- python314Packages.warp-lang
+- python314Packages.mujoco-warp
+- python314Packages.torchmd-net
+- python313Packages.warp-lang
+- python313Packages.warp-nn
+- python313Packages.mujoco-warp
+- python313Packages.torchmd-net
+- python313Packages.skrl
+- python314Packages.skrl
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python314Packages.warp-lang
+- python314Packages.warp-nn
+- python313Packages.warp-lang
+- python313Packages.warp-nn
+- python314Packages.torchmd-net
+- python313Packages.torchmd-net

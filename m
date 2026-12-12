@@ -1,52 +1,70 @@
-From: "h0rv" <h0rv@users.noreply.github.com>
+From: "robby" <rhorv@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auto-patchelf: prefer matching $ORIGIN paths for duplicate libraries
-Date: Sat, 12 Dec 2026 17:34:52 +0000
-Message-ID: <601437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] auto-patchelf: prefer matching $ORIGIN paths for duplicate libraries
+Date: Sat, 12 Dec 2026 17:34:53 +0000
+Message-ID: <601437.patch.e88f8062448a@nixpkgs.nixlore.dev>
+In-Reply-To: <601437@nixpkgs.nixlore.dev>
+References: <601437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601437/commits/e88f8062448aa0c48f5de40e3da73746a310a71a
 X-GitHub-Login: h0rv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
-Related: #556272, #392940
-
+Assisted-by: Pi (OpenAI GPT-6.3 Astra, gpt-6.3-astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601437
-base-commit: cbd8baf14435e788b7a4f427132b9f90b8ede8d4
+ .../au/auto-patchelf/source/auto-patchelf.py   | 18 ++++++++++++------
+ .../default.nix                                |  3 +++
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+index bd0ca4ce7948..e8c6e6d27677 100644
+--- a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
++++ b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+@@ -207,11 +207,17 @@ def populate_cache(initial: list[Path], recursive: bool =False) -> None:
+                     raise
+ 
+ 
+-def find_dependency(soname: str, soarch: str, soabi: str) -> Optional[Path]:
+-    for lib, libabi in soname_cache[(soname, soarch)]:
+-        if osabi_are_compatible(soabi, libabi):
+-            return lib
+-    return None
++def find_dependency(soname: str, soarch: str, soabi: str, binary: Path, rpaths: list[str]) -> Optional[Path]:
++    libs = [lib for lib, libabi in soname_cache[(soname, soarch)]
++            if osabi_are_compatible(soabi, libabi)]
++    if len(libs) > 1:
++        for rpath in rpaths:
++            if "$ORIGIN" not in rpath:
++                continue
++            for lib in libs:
++                if find_first_matching_rpath_with_origin(binary, lib, [rpath]):
++                    return lib
++    return libs[0] if libs else None
+ 
+ 
+ def find_first_matching_rpath_with_origin(binary: Path, lib_dir: Path, rpaths: list[str]) -> Optional[Path]:
+@@ -453,7 +459,7 @@ def auto_patchelf_file(
+             elif is_libc and not keep_libc:
+                 was_found = True
+                 break
+-            elif found_dependency := find_dependency(candidate.name, file_arch, file_osabi):
++            elif found_dependency := find_dependency(candidate.name, file_arch, file_osabi, path, existing_rpaths):
+                 origin_rpath_entry = find_first_matching_rpath_with_origin(path, found_dependency, existing_rpaths) if preserve_origin else None
+                 rpath.append(origin_rpath_entry or found_dependency)
+                 dep = Dependency(file=path, name=candidate, found=True, location=found_dependency)
+diff --git a/pkgs/test/auto-patchelf-hook-preserve-origin/default.nix b/pkgs/test/auto-patchelf-hook-preserve-origin/default.nix
+index 7685f41e91c9..9d43fa66f1a2 100644
+--- a/pkgs/test/auto-patchelf-hook-preserve-origin/default.nix
++++ b/pkgs/test/auto-patchelf-hook-preserve-origin/default.nix
+@@ -37,6 +37,9 @@ let
+       cp ${lib.getDev foo}/lib/* ${lib.getDev bar}/lib/* $out/lib/
+       cp lib-check $out/bin/
+ 
++      # bin sorts before lib, but only the libfoo.so in $ORIGIN/../lib exports foo.
++      cp $out/lib/libbar.so $out/bin/libfoo.so
++
+       # Make sure the binary still works
+       $out/bin/lib-check
+     '';

@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-alloy: 1.22.0 -> 1.22.1
-Date: Sat, 12 Dec 2026 00:33:14 +0000
-Message-ID: <601101.patch.154ede2750a9@nixpkgs.nixlore.dev>
-In-Reply-To: <601101@nixpkgs.nixlore.dev>
-References: <601101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsd: add protobufc to nativeBuildInputs
+Date: Sat, 12 Dec 2026 00:33:44 +0000
+Message-ID: <599482.r6308925083@nixpkgs.nixlore.dev>
+In-Reply-To: <599482@nixpkgs.nixlore.dev>
+References: <599482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601101/commits/154ede2750a96f35451fc8b280beec2b7449a323
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599482#pullrequestreview-6308925083
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-alloy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
-index c47eaf51602f..f853d7a06b2a 100644
---- a/pkgs/by-name/gr/grafana-alloy/package.nix
-+++ b/pkgs/by-name/gr/grafana-alloy/package.nix
-@@ -17,7 +17,7 @@
- }:
- buildGo127Module (finalAttrs: {
-   pname = "grafana-alloy";
--  version = "1.22.0";
-+  version = "1.22.1";
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-@@ -25,7 +25,7 @@ buildGo127Module (finalAttrs: {
-     owner = "grafana";
-     repo = "alloy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Zo/eZHvo5achk1/Li/1SnFGmbggU+sklV09tsAfBalg=";
-+    hash = "sha256-MQYqpMZO/apQ99Q3p8cMJDTCquqIxM06aV+GcyCsh9Y=";
-   };
- 
-   postUnpack = lib.optionalString withBeyla (
-@@ -80,7 +80,7 @@ buildGo127Module (finalAttrs: {
-   modRoot = "collector";
- 
-   proxyVendor = true;
--  vendorHash = "sha256-CBLfxNm85Ah6gXHBtgk5tgEozd0fAUjUClv9Ic2AvtM=";
-+  vendorHash = "sha256-LPBMvcWP9M8mWUM+buonYnrmT+wa9SyReBnyx6SQIWM=";
- 
-   subPackages = [ "." ];
- 
+Reviewed-by: ruuda <ruuda@users.noreply.github.com>

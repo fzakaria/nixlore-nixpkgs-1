@@ -1,17 +1,29 @@
-From: "kradalby" <kradalby@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/headscale: add nginx config
-Date: Sat, 05 Dec 2026 19:48:39 +0000
-Message-ID: <313017.c7444290641@nixpkgs.nixlore.dev>
-In-Reply-To: <313017@nixpkgs.nixlore.dev>
-References: <313017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.warp-lang: modernize libmathdx
+Date: Sat, 12 Dec 2026 09:00:19 +0000
+Message-ID: <594904.c7648773748@nixpkgs.nixlore.dev>
+In-Reply-To: <594904@nixpkgs.nixlore.dev>
+References: <594904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313017#issuecomment-7444290641
-X-GitHub-Login: kradalby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/594904#issuecomment-7648773748
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> or I just procrastinated this until grpc was dropped 😂
+## `nixpkgs-review` result
 
-Ha, yes, I will endorse this now. When gRPC is gone, we are gonna redo our recommendations and having the correct and blessed way in the repo is then great!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 594904 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.warp-lang.tests.cuda.cudaWithLibmathDx --package python3Packages.warp-lang.tests.cuda.cudaOnly --package python3Packages.warp-lang.passthru.tests`
+Commit: `6bc37f168f7dd36d53c29cedaa68ae3e2ab641c1`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- python3Packages.warp-lang.passthru.tests.cpu
+- python3Packages.warp-lang.tests.cuda.cudaOnly
+- python3Packages.warp-lang.tests.cuda.cudaWithLibmathDx

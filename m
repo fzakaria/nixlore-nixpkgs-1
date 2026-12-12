@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.orjson: turn into wrapper around meteorjson
-Date: Sat, 12 Dec 2026 17:42:36 +0000
-Message-ID: <600461.closed.1797097356@nixpkgs.nixlore.dev>
+Date: Sat, 12 Dec 2026 17:42:37 +0000
+Message-ID: <600461.reopened.1797097357@nixpkgs.nixlore.dev>
 In-Reply-To: <600461@nixpkgs.nixlore.dev>
 References: <600461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

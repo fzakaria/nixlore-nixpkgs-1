@@ -1,44 +1,58 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.106.4 -> 1.106.5
-Date: Sat, 12 Dec 2026 13:24:59 +0000
-Message-ID: <601347.patch.6a08d4f3824f@nixpkgs.nixlore.dev>
-In-Reply-To: <601347@nixpkgs.nixlore.dev>
-References: <601347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
+Date: Sat, 12 Dec 2026 13:25:20 +0000
+Message-ID: <473285.c7652374933@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601347/commits/6a08d4f3824f8dfc7cf40b7e2f445f0d8fb9beff
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#issuecomment-7652374933
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tailscale/compare/v1.106.4...v1.106.5
-Changelog: https://tailscale.com/changelog#client
+## :x: `nixpkgs-review` result for [#473285](https://github.com/NixOS/nixpkgs/pull/473285)
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 473285`
+Commit: [`d8bdb2239bdfc2238d70175e40d65a5b572b2b10`](https://github.com/NixOS/nixpkgs/commit/d8bdb2239bdfc2238d70175e40d65a5b572b2b10) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8bdb2239bdfc2238d70175e40d65a5b572b2b10..pull/473285/head))
+Merge: [`994a7243010565f576fd852edc359826aa72ec2a`](https://github.com/NixOS/nixpkgs/commit/994a7243010565f576fd852edc359826aa72ec2a)
+
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/48978927838/attempts/1
+
 ---
- pkgs/by-name/ta/tailscale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ta/tailscale/package.nix b/pkgs/by-name/ta/tailscale/package.nix
-index 25359ad8aaa4..32eed9dfbb3a 100644
---- a/pkgs/by-name/ta/tailscale/package.nix
-+++ b/pkgs/by-name/ta/tailscale/package.nix
-@@ -28,7 +28,7 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "tailscale";
--  version = "1.106.4";
-+  version = "1.106.5";
- 
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ buildGo127Module (finalAttrs: {
-     owner = "tailscale";
-     repo = "tailscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Mgi9NeM+U/Abkz1HCHg0vTrEOS4FJpASmJBGIvIVnPE=";
-+    hash = "sha256-A8aF0VnBCGVS4tUPtZhesNIFZhhA/Yy6vyNmVWJBV3I=";
-   };
- 
-   vendorHash = "sha256-NCb6McDN52eo4QAeLyMTg7U7pNPeX91yy85LGv9sNJA=";
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- jelu
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- jelu
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- jelu

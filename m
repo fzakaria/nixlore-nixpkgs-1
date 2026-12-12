@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.11] free42: 3.5.4 -> 3.5.5
-Date: Sat, 12 Dec 2026 12:30:51 +0000
-Message-ID: <601305.c7651609217@nixpkgs.nixlore.dev>
-In-Reply-To: <601305@nixpkgs.nixlore.dev>
-References: <601305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discord: fix update blocking on Darwin
+Date: Sat, 12 Dec 2026 12:30:53 +0000
+Message-ID: <583412.r6312841481@nixpkgs.nixlore.dev>
+In-Reply-To: <583412@nixpkgs.nixlore.dev>
+References: <583412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601305#issuecomment-7651609217
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/583412#pullrequestreview-6312841481
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elfenermarcell wants to merge this PR.
+I applied the diff locally, resolved the conflict and tested on my mac (`aarch64-darwin`)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/NixOS/nixpkgs-committers/tree/main/members).
-  - :white_large_square: Opened by [@r-ryantm](https://nixos.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: elfenermarcell is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) (_see [requesting a new invitation](https://github.com/NixOS/rfc39-record/blob/main/README.md#requesting-a-new-invitation)_).
-- :white_check_mark: elfenermarcell is a maintainer of all touched packages on the release-26.11 branch.
+Can confirm this fixes https://github.com/NixOS/nixpkgs/issues/576234 when launching through `bin/Discord`
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.11) for merge (#306934)
+One thing I ran into though is that setting `NEW_UPDATE_ENDPOINT` replaces the `settings.json` symlink with a regular file, which breaks declarative configuration through home manager
+
+Could we avoid that?

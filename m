@@ -1,117 +1,62 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gcovr: 8.4 -> 8.9
-Date: Sun, 01 Feb 2026 01:49:06 +0000
-Message-ID: <485804.patch.cb179ad1015f@nixpkgs.nixlore.dev>
-In-Reply-To: <485804@nixpkgs.nixlore.dev>
-References: <485804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchtorrent: add nix-prefetch-torrent; nix-prefetch-script: add nix-prefetch-torrent
+Date: Sat, 12 Dec 2026 17:56:09 +0000
+Message-ID: <601444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485804/commits/cb179ad1015f6fa12a3cfc768e66fb26f1a58332
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601444
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212175609.UL2ibsZg0s56zZebDULW6_o7G6kYOkzQ-ziFyUnQFv0@z>
+
+Stdout was able to be piped to `jq`. I would post console outputs, but I didn’t want to download Linux ISO so I choose something smaller.
+
+Primary motivator is in the wake of potential legislation like the U.S.’s TRACE Act, I think we should start considering decentralized fetching more than we have been such that we aren’t forced to dox ourselves by using US-based platforms. \*looks around this Git forge\* Secondary motivator will be adding this as a fetcher type to Nixtamal, `pkgs.nixtamal`.
+
+For context I made the [nix-prefetch-darcs](https://github.com/NixOS/nixpkgs/pull/439865) & [nix-prefetch-pijul](https://github.com/NixOS/nixpkgs/pull/405600) scripts (+ improvements to both since) & borrows heavily from those scripts.
+
+What’s missing is that you can do like postFetch scripting & such; I didn’t want to think about that for this merge request.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
 
 ---
- .../python-modules/gcovr/default.nix          | 43 +++++++++++++------
- 1 file changed, 30 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gcovr/default.nix b/pkgs/development/python-modules/gcovr/default.nix
-index c415cb93f965..d8b12d382b18 100644
---- a/pkgs/development/python-modules/gcovr/default.nix
-+++ b/pkgs/development/python-modules/gcovr/default.nix
-@@ -10,10 +10,16 @@
-   jinja2,
-   lxml,
-   pygments,
-+  addBinToPathHook,
-   writableTmpDirAsHomeHook,
-   pytestCheckHook,
-+  pytest-check,
-+  pytest-env,
-   pytest-timeout,
-+  pytest-xdist,
-   yaxmldiff,
-+  cmake,
-+  ninja,
-   nox,
-   requests,
-   gitMinimal,
-@@ -21,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gcovr";
--  version = "8.4";
-+  version = "8.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "gcovr";
-     repo = "gcovr";
-     tag = finalAttrs.version;
--    hash = "sha256-v3jNODYD9qa3mwttfuldhhIHrfR5LcsZ+WNWiOWb35E=";
-+    hash = "sha256-+Td58+YAOYv35d+OKnHBF2lYEkWHqVoHOqmPAY6zezg=";
-   };
- 
-   build-system = [
-@@ -40,11 +46,11 @@ buildPythonPackage (finalAttrs: {
-   # pythonRelaxDeps do not work on pyproject.toml
-   preBuild = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "hatchling==1.26.3" "hatchling"
-+      --replace-fail "hatchling==1.27.0" "hatchling"
-     substituteInPlace pyproject.toml \
--      --replace-fail "hatch-fancy-pypi-readme==24.1.0" "hatch-fancy-pypi-readme>=24.1.0"
-+      --replace-fail "hatch-fancy-pypi-readme==25.1.0" "hatch-fancy-pypi-readme"
-     substituteInPlace pyproject.toml \
--      --replace-fail "hatch-vcs==0.4.0" "hatch-vcs>=0.4.0"
-+      --replace-fail "hatch-vcs==0.5.0" "hatch-vcs"
-   '';
- 
-   dependencies = [
-@@ -62,26 +68,37 @@ buildPythonPackage (finalAttrs: {
-   preCheck = ''
-     rm -rf src # this causes some pycache issues
-     rm -rf admin/bump_version.py
--    export CC_REFERENCE="gcc-${lib.versions.major stdenv.cc.version}"
-+
-+    patchShebangs tests
-+
-+    substituteInPlace tests/conftest.py --replace-fail \
-+      'GCOV = [CC.parent / CC.name.replace("clang", "llvm-cov").replace("gcc", "gcov")]' \
-+      'GCOV = [Path("${lib.getExe' stdenv.cc.cc "gcov"}")]'
-   '';
- 
-   nativeCheckInputs = [
-+    addBinToPathHook
-     writableTmpDirAsHomeHook
-     pytestCheckHook
-+    pytest-check
-+    pytest-env
-     pytest-timeout
-+    pytest-xdist
-     yaxmldiff
-+    cmake
-+    ninja
-     nox
--    requests
-     gitMinimal
-   ];
- 
-+  dontUseCmakeConfigure = true; # cmake is invoked within the tests
-+
-+  # mess with the compiler output, and thus the tests
-+  hardeningDisable = [ "fortify" ];
-+
-   disabledTests = [
--    # too fragile
--    "test_build"
--    "test_example"
--    # assert 40 == 30 on log levels
--    "test_multiple_output_formats_to_stdout"
--    "test_multiple_output_formats_to_stdout_1"
-+    # expect upstream WORKDIR setup `/gcovr`, test hashes use abspath
-+    "test_different_branches"
-   ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/601444
+base-commit: 194be9793aace1a698f219b916ff90af21a83be1

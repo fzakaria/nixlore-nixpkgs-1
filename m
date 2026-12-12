@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stefan-matic" <stefan-matic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlMinimal: 8.23.0 -> 8.24.0
-Date: Sat, 12 Dec 2026 13:48:15 +0000
-Message-ID: <599881.merged.1797083295@nixpkgs.nixlore.dev>
-In-Reply-To: <599881@nixpkgs.nixlore.dev>
-References: <599881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.175.0 -> 0.177.3
+Date: Sat, 12 Dec 2026 13:48:28 +0000
+Message-ID: <601122.c7652704658@nixpkgs.nixlore.dev>
+In-Reply-To: <601122@nixpkgs.nixlore.dev>
+References: <601122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599881
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601122#issuecomment-7652704658
+X-GitHub-Login: stefan-matic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 75022d87ca1b59efe4d7f6f9082eff9962ad79b9.
+tested and working on x86_64-linux, able to use the new 6.3-Astra

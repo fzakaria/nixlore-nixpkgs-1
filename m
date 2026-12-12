@@ -1,43 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeroclaw: 0.8.7 -> 0.9.0
-Date: Sat, 12 Dec 2026 07:37:35 +0000
-Message-ID: <601187.patch.1200e73e0bc8@nixpkgs.nixlore.dev>
-In-Reply-To: <601187@nixpkgs.nixlore.dev>
-References: <601187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.114.0 -> 0.117.0
+Date: Sat, 12 Dec 2026 07:42:44 +0000
+Message-ID: <598091.c7647495028@nixpkgs.nixlore.dev>
+In-Reply-To: <598091@nixpkgs.nixlore.dev>
+References: <598091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601187/commits/1200e73e0bc825e7a9350bb025f7e6bca6df481e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598091#issuecomment-7647495028
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212073735.u6p6l9_bTDew1tNwsCZEH5ahsSLn_7Iixbi4wqLrN_o@z>
+
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+
+Command: `nixpkgs-review pr 598091`
+Commit: [`b9fd97efd3fc5761738b4024e4330fa931a7668b`](https://github.com/NixOS/nixpkgs/commit/b9fd97efd3fc5761738b4024e4330fa931a7668b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9fd97efd3fc5761738b4024e4330fa931a7668b..pull/598091/head))
+Merge: [`03b73eed0f56289be092855e26b9b493e5fa46fc`](https://github.com/NixOS/nixpkgs/commit/03b73eed0f56289be092855e26b9b493e5fa46fc)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/48947873398/attempts/1
 
 ---
- pkgs/by-name/ze/zeroclaw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
-index 7472307d374c..5c3665407dd8 100644
---- a/pkgs/by-name/ze/zeroclaw/package.nix
-+++ b/pkgs/by-name/ze/zeroclaw/package.nix
-@@ -23,16 +23,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zeroclaw";
--  version = "0.8.7";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "zeroclaw-labs";
-     repo = "zeroclaw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ntONOqywlcJXLO4/v+212xUn637ipnw7Fi1ejfpstNo=";
-+    hash = "sha256-h5x5+ubEHLS6//Fge30wp2b+MBXSasXC/YNS3uk05bM=";
-   };
- 
--  cargoHash = "sha256-FY77N8KhBmfm9IwNvpb6G49gj4f8lqGKlb91i6CfeqA=";
-+  cargoHash = "sha256-w0g8THP4Dg59dMPMVeK3hTQciZ2+1ldRZ8bBmFAIr9I=";
- 
-   # zerocode is a separate workspace member and expects the daemon beside it.
-   cargoBuildFlags = [
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- claude-agent-acp

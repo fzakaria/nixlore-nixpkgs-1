@@ -1,17 +1,15 @@
-From: "artogahr" <artogahr@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apify-cli: 1.14.0 -> 1.15.0
-Date: Sat, 12 Dec 2026 11:33:11 +0000
-Message-ID: <601261.r6312624800@nixpkgs.nixlore.dev>
-In-Reply-To: <601261@nixpkgs.nixlore.dev>
-References: <601261@nixpkgs.nixlore.dev>
+Subject: Re: apko dirFS has a symlink-following path traversal that allows multiple entry points to escape the build root
+Date: Sat, 12 Dec 2026 11:33:19 +0000
+Message-ID: <518746.closed.1797075199@nixpkgs.nixlore.dev>
+In-Reply-To: <518746@nixpkgs.nixlore.dev>
+References: <518746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601261#pullrequestreview-6312624800
-X-GitHub-Login: artogahr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518746
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: artogahr <artogahr@users.noreply.github.com>
+Closed.

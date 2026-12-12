@@ -1,15 +1,24 @@
-From: "float3" <float3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openvr: init at 1.26.701
-Date: Sun, 01 Nov 2026 15:16:52 +0000
-Message-ID: <288676.closed.1793546212@nixpkgs.nixlore.dev>
-In-Reply-To: <288676@nixpkgs.nixlore.dev>
-References: <288676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.11] json-glib: fix CVE-2026-120194
+Date: Sat, 12 Dec 2026 13:51:21 +0000
+Message-ID: <601360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288676
-X-GitHub-Login: float3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601360
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `staging-26.11`, triggered by a label in #601065.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/601360
+base-commit: 4665597c0fb3824838c8acb4e5dd05115fd431b8

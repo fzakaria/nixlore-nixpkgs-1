@@ -1,25 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.grain: skip failing test
-Date: Sat, 12 Dec 2026 13:00:04 +0000
-Message-ID: <600757.rc4898594587@nixpkgs.nixlore.dev>
-In-Reply-To: <600757.patch.8ea9e7a38920@nixpkgs.nixlore.dev>
-References: <600757@nixpkgs.nixlore.dev> <600757.patch.8ea9e7a38920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jelu: init at 0.90.5
+Date: Sat, 12 Dec 2026 13:09:02 +0000
+Message-ID: <473285.r6312995905@nixpkgs.nixlore.dev>
+In-Reply-To: <473285@nixpkgs.nixlore.dev>
+References: <473285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600757#discussion_r4898594587
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473285#pullrequestreview-6312995905
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212130004.011ZMrXvZCShTH5I7NXZCt0_Dxtld09PJbEPWB0KRvU@z>
 
-> diff --git a/pkgs/development/python-modules/grain/default.nix b/pkgs/development/python-modules/grain/default.nix
-> @@ -99,9 +99,12 @@ buildPythonPackage (finalAttrs: {
->      # Requires tensorflow
->      "${placeholder "out"}/${python.sitePackages}/grain/_src/core/tf_import_smoke_test.py"
->    ];
-> +  # these tests should fail
->    disabledTests = [
-> -    # AssertionError: no logs of level INFO or higher triggered on root
+Thanks for contributing to the documentation.
 
-Please add the error message, and eventually a link to a PR/issue upstream
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.

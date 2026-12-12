@@ -11,9 +11,10 @@ X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20261212064045.7LYDE2PmASMJBwie_5Gfjc71X4-rwF46WW3_K3QdQbA@z>
 
 > I did some more debugging with gemini 4 neon and your patch now works! The trick is
 
 Yeah, AI told me that stripping would help, too. But then you're breaking the trust chain as the recursive deps don't get verified. It's better to explicitly disable signing than hiding the broken trust chain.
 
-The root problem is that nixpkgs provides its own libs that are ad-hoc signed and don't get through library validation. While official builds depend only on system libraries that are signed by Apple of course.
+The root problem is that nixpkgs provides its own libs that are signed ad-hoc and don't pass library validation. While official builds depend only on system libraries that are signed by Apple of course.

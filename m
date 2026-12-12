@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.filelock: 4.2.6 -> 4.3.3 (#599549)
-Date: Sat, 12 Dec 2026 15:19:59 +0000
-Message-ID: <601400.patch.4fd27cbf2e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.httpx2: 2.16.2 -> 2.18.1 (#599541)
+Date: Sat, 12 Dec 2026 15:20:00 +0000
+Message-ID: <601400.patch.727eca9bb3a4@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/4fd27cbf2e30b6d0be2a82546ece0f801d7dd864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151959.oQBPByWCjQn-VCrfzcjy9iAhb3QsAtuQCLPxw5M1cMA@z>
+Message-ID: <20261212152000.y3wN6XA4EoERvU5G0ZXuuIEa3N6jAUx9DAwU-VmwM_o@z>
 
-[nixlore: commit 4fd27cbf2e30b6d0be2a82546ece0f801d7dd864 is a merge and has no patch of its own.]
+[nixlore: commit 727eca9bb3a43a861aba1a3baeac7ca7d4a3aa2a is a merge and has no patch of its own.]

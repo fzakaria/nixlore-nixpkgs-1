@@ -1,20 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-phoenix: init at 2.0.101555
-Date: Sat, 12 Dec 2026 09:53:28 +0000
-Message-ID: <600743.c7649480644@nixpkgs.nixlore.dev>
-In-Reply-To: <600743@nixpkgs.nixlore.dev>
-References: <600743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] treewide: install upstream AppStream metainfo (Rust packages)
+Date: Sat, 12 Dec 2026 12:04:39 +0000
+Message-ID: <574150.c7651246926@nixpkgs.nixlore.dev>
+In-Reply-To: <574150@nixpkgs.nixlore.dev>
+References: <574150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600743#issuecomment-7649480644
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150#issuecomment-7651246926
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212095328.e5Sk_6muXa59gOE7koTEEc5-I-8MDuGgRl-7MyAU_UI@z>
 
-> I've tested it, works well. Also, since it's being rolled out to Nitro users and (new) users who haven't claimed a Nitro free trial yet, I think getting this out as discord-phoenix makes more sense. I would rather not have the legacy discord reach a new stable release tho, discord-phoenix should be the default pkgs.discord as soon as possible. It sounds to me like discord will make the new client the default in less than a month and the legacy client would likely be dropped pretty fast.
-
-Yeah, I was initially thinking of bolting Phoenix onto `pkgs/by-name/di/discord`, but given how different the two clients are and how little we'd actually get out of sharing the packaging logic, I figured it'd make more sense to keep Phoenix in its own directory for now
-
-Once Discord starts shipping Phoenix as the default client to everyone, we can just move it over to `pkgs.discord` and either move the Electron client to something like `discord-electron` or `discord-legacy` if they plan on supporting it for a while longer, or drop it entirely depending on what Discord ends up doing
+I think you changed the `zed-editor` one to use `substituteInPlace` now which I agree with more than `sed` so to me it looks good.

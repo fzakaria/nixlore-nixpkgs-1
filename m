@@ -1,37 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyvex: unpin scikit-build-core
-Date: Sat, 12 Dec 2026 18:44:43 +0000
-Message-ID: <601466.patch.3c76ba4d5f86@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.build: 1.5.1 -> 1.6.1
+Date: Sat, 12 Dec 2026 18:44:44 +0000
+Message-ID: <601466.patch.d4e89000f702@nixpkgs.nixlore.dev>
 In-Reply-To: <601466@nixpkgs.nixlore.dev>
 References: <601466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601466/commits/3c76ba4d5f866dfd13885414186147c2f93374d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601466/commits/d4e89000f7023a89af68a3ff65ffb923965d395b
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212184443.tG41BpNQNjCyOBtWX4TDrzbZ2d3h0GqziuxFZyB6Jtk@z>
+Message-ID: <20261212184444.B1gcqhUKTvlrUZqIPZsixLktxBMrO5qe_UjwNGEnNWI@z>
 
-(cherry picked from commit cc4df418c4ba56790373227f7fd2c3c08883b6ce)
+https://github.com/pypa/build/blob/1.6.1/CHANGELOG.rst
+
+(cherry picked from commit 6ceb9265818d7002ad883dd942ae9bb6b31ea01b)
 ---
- pkgs/development/python-modules/pyvex/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/build/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index bcb92bdf1c57..cb18a98c3987 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -49,7 +49,11 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/build/default.nix b/pkgs/development/python-modules/build/default.nix
+index a422cbfd6dd0..927cd80af263 100644
+--- a/pkgs/development/python-modules/build/default.nix
++++ b/pkgs/development/python-modules/build/default.nix
+@@ -20,14 +20,14 @@
  
-   dontUseCmakeConfigure = true;
+ buildPythonPackage rec {
+   pname = "build";
+-  version = "1.5.1";
++  version = "1.6.1";
+   pyproject = true;
  
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'scikit-build-core ~= 1.0.2' scikit-build-core
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace vex/Makefile-gcc \
-       --replace-fail '/usr/bin/ar' 'ar'
-   '';
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "build";
+     tag = version;
+-    hash = "sha256-vm47wuSEKfU4CjonokylTyGe62jGS/5m2dhLKhY5TPc=";
++    hash = "sha256-gzNjBVxt2x1qeNyPfJ+thp33/AYyyxAri+Pcd+UVow4=";
+   };
+ 
+   build-system = [ flit-core ];

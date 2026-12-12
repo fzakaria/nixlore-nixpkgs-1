@@ -1,31 +1,99 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "Giacomo Di Clerico" <giacomodiclerico@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyvex: build with bitstring 4
-Date: Sat, 12 Dec 2026 15:13:34 +0000
-Message-ID: <601393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.bitstring: add 4.4.0
+Date: Sat, 12 Dec 2026 15:13:35 +0000
+Message-ID: <601393.patch.26cb134c5e05@nixpkgs.nixlore.dev>
+In-Reply-To: <601393@nixpkgs.nixlore.dev>
+References: <601393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601393/commits/26cb134c5e058eca3ca62d1bbc327eca9d90e88d
 X-GitHub-Login: MishowHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bitstring 5.0.0 (from #596878) removed `ConstBitStream`, which `pyvex` uses
-(`pyvex/lifting/util/lifter_helper.py`). This makes `python3Packages.pyvex`
-and `angr` fail the runtime dependency check:
-```
-Checking runtime dependencies for pyvex-10.0.8-cp312-abi3-linux_x86_64.whl
-  - bitstring<5 not satisfied by version 5.0.0
-```
-Add `bitstring_4` (4.4.0) and build `pyvex` against it until upstream supports
-bitstring 5.
-
-The `bitstring_4` definition is the same as the one added in #601051 for
-`pyln-proto`, which does not cover `pyvex`. If #601051 is merged first, the
-first commit here can be dropped and this rebased on top of master.
-
-Built `python3Packages.pyvex` locally on x86_64-linux.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601393
-base-commit: ea811e59e6b498ec225a625ab379e19d955adfdc
+ .../python-modules/bitstring/4.nix            | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bitstring/4.nix
+
+diff --git a/pkgs/development/python-modules/bitstring/4.nix b/pkgs/development/python-modules/bitstring/4.nix
+new file mode 100644
+index 000000000000..abe3c025ecc3
+--- /dev/null
++++ b/pkgs/development/python-modules/bitstring/4.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  bitarray,
++  setuptools,
++  hypothesis,
++  pytest-benchmark,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "bitstring";
++  version = "4.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "scott-griffiths";
++    repo = "bitstring";
++    tag = finalAttrs.version;
++    hash = "sha256-6AHmQ8l22qJEcXdSstpehRogSBmAEVlB/Yhr44hGvuc=";
++  };
++
++  pythonRemoveDeps = [ "tibs" ];
++
++  build-system = [ setuptools ];
++
++  dependencies = [ bitarray ];
++
++  nativeCheckInputs = [
++    hypothesis
++    pytest-benchmark
++    pytestCheckHook
++  ];
++
++  pytestFlags = [
++    "--benchmark-disable"
++  ];
++
++  disabledTestPaths = [
++    "tests/test_fp8.py"
++    "tests/test_mxfp.py"
++  ];
++
++  pythonImportsCheck = [ "bitstring" ];
++
++  passthru.skipBulkUpdate = true;
++
++  meta = {
++    description = "Module for binary data manipulation";
++    homepage = "https://github.com/scott-griffiths/bitstring";
++    changelog = "https://github.com/scott-griffiths/bitstring/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      prusnak
++      seberm
++    ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dbdcd2a07b33..41a820231c1f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2525,6 +2525,8 @@ self: super: with self; {
+ 
+   bitstring = callPackage ../development/python-modules/bitstring { };
+ 
++  bitstring_4 = callPackage ../development/python-modules/bitstring/4.nix { };
++
+   bitstruct = callPackage ../development/python-modules/bitstruct { };
+ 
+   bittensor = callPackage ../development/python-modules/bittensor { };

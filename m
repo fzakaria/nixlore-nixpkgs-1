@@ -1,52 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.memray: 1.19.3 -> 1.21.0
-Date: Sat, 12 Dec 2026 11:42:28 +0000
-Message-ID: <601275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.memray: 1.19.3 -> 1.21.0
+Date: Sat, 12 Dec 2026 11:42:29 +0000
+Message-ID: <601275.patch.426f25766bd1@nixpkgs.nixlore.dev>
+In-Reply-To: <601275@nixpkgs.nixlore.dev>
+References: <601275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601275/commits/426f25766bd16f613ded047917c861f6ccce4049
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Closes https://github.com/NixOS/nixpkgs/issues/600875
-
-## Things done
-
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [Nixpkgs Release Notes]
-  - [ ] Package update: when the change is major or breaking.
-- [NixOS Release Notes]
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
-[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/601275
-base-commit: 5d856fcfa0eb40ef8d874033e420447a69d3ffdc
+ .../python-modules/memray/default.nix         | 22 +++++++++++++------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/memray/default.nix b/pkgs/development/python-modules/memray/default.nix
+index 74d6c9404381..ff1d83e8d300 100644
+--- a/pkgs/development/python-modules/memray/default.nix
++++ b/pkgs/development/python-modules/memray/default.nix
+@@ -1,12 +1,13 @@
+ {
+   lib,
+   buildPythonPackage,
++  cmake,
+   cython,
+-  distutils,
+   fetchFromGitHub,
+   greenlet,
+   ipython,
+   jinja2,
++  ninja,
+   pkg-config,
+   pkgconfig,
+   pkgs,
+@@ -15,34 +16,37 @@
+   pytestCheckHook,
+   pythonOlder,
+   rich,
+-  setuptools,
++  scikit-build-core,
+   stdenv,
+   textual,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "memray";
+-  version = "1.19.3";
++  version = "1.21.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bloomberg";
+     repo = "memray";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-A9XbVpuW/MlMNdFq5bbpg90GFh5c1aEWQOvGAOXyUgc=";
++    hash = "sha256-epA2LqHwmOX6Rqi7xAvpSmgdC6OqgYBdf41iS/3yWEg=";
+   };
+ 
+   build-system = [
+-    distutils
+-    setuptools
++    cmake
++    cython
++    ninja
++    scikit-build-core
+   ];
+ 
++  dontUseCmakeConfigure = true;
++
+   __darwinAllowLocalNetworking = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+-    cython
+     pkgs.libunwind
+     pkgs.lz4
+   ]
+@@ -84,6 +88,10 @@ buildPythonPackage (finalAttrs: {
+   disabledTestPaths = [
+     # Very time-consuming and some tests fails (performance-related?)
+     "tests/integration/test_main.py"
++    # Try to compile native C extensions via setup.py at test time, which
++    # requires a build environment not available in the Nix sandbox
++    "tests/integration/test_extensions.py"
++    "tests/integration/test_native_tracking.py"
+   ];
+ 
+   meta = {

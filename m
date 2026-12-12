@@ -1,35 +1,30 @@
 From: "kafu-densha" <git@kafu.observer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] maintainers: add kafu-densha
-Date: Sat, 12 Dec 2026 15:19:46 +0000
-Message-ID: <601400.patch.84f8cabf7aef@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] cups: add kafu-densha to maintainers
+Date: Sat, 12 Dec 2026 15:19:47 +0000
+Message-ID: <601400.patch.2abc4c136277@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/84f8cabf7aeff6f996cb3d18c28cb8a0b8aba692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/2abc4c13627745729ec51105a40c6446d13a12e9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cu/cups/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 64b02f202878..875ea6638df1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15138,6 +15138,12 @@
-     github = "fractal-l";
-     githubId = 99148867;
-   };
-+  kafu-densha = {
-+    name = "elena";
-+    email = "git@kafu.observer";
-+    github = "kafu-densha";
-+    githubId = 33404760;
-+  };
-   kagehisa = {
-     name = "Sven Woelfel";
-     email = "woelfel.pub@gmail.com";
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index a570a279ab0b..e14a82b24109 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -195,6 +195,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       nick-linux
++      kafu-densha
+     ];
+     platforms = lib.platforms.unix;
+     pkgConfigModules = [ "cups" ];

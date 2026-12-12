@@ -1,27 +1,44 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xterm: wrap UTF and KOI8R scripts properly
-Date: Sat, 12 Dec 2026 02:19:47 +0000
-Message-ID: <485982.rc4896262787@nixpkgs.nixlore.dev>
-In-Reply-To: <485982.patch.d0346dd9be75@nixpkgs.nixlore.dev>
-References: <485982@nixpkgs.nixlore.dev> <485982.patch.d0346dd9be75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-swift: 1.41.0 -> 1.43.0
+Date: Sat, 12 Dec 2026 02:21:36 +0000
+Message-ID: <600734.c7642251593@nixpkgs.nixlore.dev>
+In-Reply-To: <600734@nixpkgs.nixlore.dev>
+References: <600734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485982#discussion_r4896262787
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600734#issuecomment-7642251593
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xterm/package.nix b/pkgs/by-name/xt/xterm/package.nix
-> @@ -95,7 +101,18 @@ stdenv.mkDerivation rec {
-> [...]
-> +      wrapProgramArgs=(--set XAPPLRESDIR $out/lib/X11/app-defaults/)
-> +      if [[ $bin =~ (u|koi8r)xterm ]]; then
-> +        wrapProgramArgs+=(--prefix PATH : $out/bin:${
-> +          lib.makeBinPath [
-> +            gnused
-> +            gawk
-> +            glibc
-> +            bashNonInteractive
+## :white_check_mark: `nixpkgs-review` result
 
-another missing command is `xmessage`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0cc51e`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0cc51ee0f6c9184a573102f314ccaf77a8321a6))
+
+Command: `nixpkgs-review pr 600734`
+Commit: [`05e986748abb960e5b8aeb22ab1f81213f14229f`](https://github.com/NixOS/nixpkgs/commit/05e986748abb960e5b8aeb22ab1f81213f14229f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05e986748abb960e5b8aeb22ab1f81213f14229f..pull/600734/head))
+Merge: [`a690e505faa2dac3ece7063235071ac4dcc88d85`](https://github.com/NixOS/nixpkgs/commit/a690e505faa2dac3ece7063235071ac4dcc88d85)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/48896887953/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-swift
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-swift
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- protoc-gen-swift

@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ceph: NixOS manual service documentation
-Date: Tue, 27 Oct 2026 17:56:01 +0000
-Message-ID: <347524.closed.1793123761@nixpkgs.nixlore.dev>
-In-Reply-To: <347524@nixpkgs.nixlore.dev>
-References: <347524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 3.0.37 -> 3.0.46
+Date: Sat, 12 Dec 2026 02:49:09 +0000
+Message-ID: <600700.merged.1797043749@nixpkgs.nixlore.dev>
+In-Reply-To: <600700@nixpkgs.nixlore.dev>
+References: <600700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347524
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600700
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f836bf973112fd47188168f43efd2f1a30665bbb.

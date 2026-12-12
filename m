@@ -1,104 +1,82 @@
 From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bign-handheld-thumbnailer: modernize
-Date: Sat, 12 Dec 2026 16:23:49 +0000
-Message-ID: <601415.patch.c23487d4d1f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bign-handheld-thumbnailer: 1.2.1 -> 2.0.0
+Date: Sat, 12 Dec 2026 16:23:50 +0000
+Message-ID: <601415.patch.bc9ba8ba28ee@nixpkgs.nixlore.dev>
 In-Reply-To: <601415@nixpkgs.nixlore.dev>
 References: <601415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601415/commits/c23487d4d1f2d1c3366a5f0e30d11aae4133e93d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601415/commits/bc9ba8ba28ee84ee9c5f313cee9443cdc7de8e99
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v2.0.0
 ---
- .../bi/bign-handheld-thumbnailer/package.nix  | 38 +++++++++----------
- 1 file changed, 17 insertions(+), 21 deletions(-)
+ .../bi/bign-handheld-thumbnailer/package.nix        | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-index 7a556a3a73f8..41b0b6b8dd3d 100644
+index 41b0b6b8dd3d..a10bb8c915db 100644
 --- a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
 +++ b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
--  bign-handheld-thumbnailer,
--  cargo,
-+  stdenv,
+@@ -3,11 +3,9 @@
+   stdenv,
    fetchFromGitHub,
-+  cargo,
-   glib,
+   cargo,
+-  glib,
    meson,
    ninja,
-@@ -10,14 +10,16 @@
-   pkg-config,
+   nix-update-script,
+-  pkg-config,
    rustPlatform,
    rustc,
--  stdenv,
--  testers,
-+  versionCheckHook,
- }:
+   versionCheckHook,
+@@ -15,7 +13,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "bign-handheld-thumbnailer";
-   version = "1.2.1";
+-  version = "1.2.1";
++  version = "2.0.0";
  
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -24,20 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "MateusRodCosta";
      repo = "bign-handheld-thumbnailer";
-@@ -25,13 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-RlqwAd1L5r3IQEQe1jY4oFKy615w5N1nB74V6DFTbxw=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RlqwAd1L5r3IQEQe1jY4oFKy615w5N1nB74V6DFTbxw=";
++    hash = "sha256-dt4DBGpwGcpfOl6X1BrUhe+mQ/XKICNoIXuvlM9yWuc=";
    };
  
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) pname version src;
--    hash = "sha256-VPsmZeZfWOTt2O2E0h7UA4rVRCt4nCD8+7N0G2UrxgI=";
--  };
--
--  strictDeps = true;
--
    nativeBuildInputs = [
      cargo
      meson
-@@ -44,26 +39,27 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [ glib ];
- 
-   mesonFlags = [
--    "-Dupdate_mime_database=false"
-+    (lib.mesonBool "generate_metainfo" true)
-+    (lib.mesonBool "update_mime_database" false)
+     ninja
+-    pkg-config
+     rustPlatform.cargoSetupHook
+     rustc
    ];
  
--  passthru = {
--    tests.version = testers.testVersion {
--      package = bign-handheld-thumbnailer;
--      version = "v${finalAttrs.version}";
--    };
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
+-  buildInputs = [ glib ];
+-
+   mesonFlags = [
+     (lib.mesonBool "generate_metainfo" true)
+     (lib.mesonBool "update_mime_database" false)
+@@ -48,13 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
  
--    updateScript = nix-update-script { };
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-VPsmZeZfWOTt2O2E0h7UA4rVRCt4nCD8+7N0G2UrxgI=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-VPsmZeZfWOTt2O2E0h7UA4rVRCt4nCD8+7N0G2UrxgI=";
++    hash = "sha256-w4JUXxSb6EGEUy/N7r6ae4l7uYEnKfJnNQFXQcIJUe4=";
    };
  
-+  passthru.updateScript = nix-update-script { };
-+
+   passthru.updateScript = nix-update-script { };
+ 
    meta = {
-     description = "Thumbnailer for Nintendo handheld systems (Nintendo DS and 3DS) roms and files";
+-    description = "Thumbnailer for Nintendo handheld systems (Nintendo DS and 3DS) roms and files";
++    description = "Thumbnailer for Nintendo handheld game consoles (DS and 3DS) roms and homebrew";
      homepage = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer";
--    changelog = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/${finalAttrs.src.tag}";
+     changelog = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ getchoo ];
-+    platforms = lib.platforms.unix;
-     mainProgram = "bign-handheld-thumbnailer";
--    # This is based on GIO
--    inherit (glib.meta) platforms;
-   };
- })

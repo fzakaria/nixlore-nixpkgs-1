@@ -1,33 +1,76 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] qt5.wrapQtAppsHook: propagate qtwayland to the target platform
-Date: Sat, 12 Dec 2026 00:14:35 +0000
-Message-ID: <601094.patch.506dc1a8278b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] qt5: add qtdeclarative to nativeBuildInputs for qmlcachegen
+Date: Sat, 12 Dec 2026 00:14:36 +0000
+Message-ID: <601094.patch.48f248e00c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <601094@nixpkgs.nixlore.dev>
 References: <601094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601094/commits/506dc1a8278bfa4ccc02eea2bdfdd86b9b987262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601094/commits/48f248e00c9d910d0270de9e58198b355c732bc5
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+qtgraphicaleffects, qtquickcontrols, qtquickcontrols2 and qtvirtualkeyboard run qmlcachegen during the build.
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix | 3 +++
+ pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix    | 3 +++
+ pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix   | 3 +++
+ pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix  | 3 +++
+ 4 files changed, 12 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 5ef17e29aa22..1d2ec39d77dc 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -308,6 +308,10 @@ let
-             makeBinaryWrapper
-           ]
-           ++ lib.optional stdenv.hostPlatform.isLinux qtwayland.dev;
-+          # Host platform qtwayland for the wrappers.  With strictDeps and in
-+          # cross builds, qtHostPathHook ignores the build platform copy above,
-+          # which then only provides tools on PATH, such as qmlcachegen.
-+          depsTargetTargetPropagated = lib.optional stdenv.targetPlatform.isLinux qtwayland.dev;
-           passthru.tests = callPackages ../../qt-6/tests/wrap-qt-apps-hook.nix {
-             inherit qtbase wrapQtAppsHook;
-           };
+diff --git a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
+index df1c9bf14884..e92e096bdb02 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
+@@ -3,6 +3,9 @@
+ qtModule {
+   pname = "qtgraphicaleffects";
+   propagatedBuildInputs = [ qtdeclarative ];
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+   outputs = [
+     "out"
+     "dev"
+diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
+index 3b78a2a6c87e..89c8edfe8891 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
+@@ -3,4 +3,7 @@
+ qtModule {
+   pname = "qtquickcontrols";
+   propagatedBuildInputs = [ qtdeclarative ];
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+ }
+diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
+index 041a00174374..71bd32fd420e 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
+@@ -3,6 +3,9 @@
+ qtModule {
+   pname = "qtquickcontrols2";
+   propagatedBuildInputs = [ qtdeclarative ];
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+   outputs = [
+     "out"
+     "dev"
+diff --git a/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix b/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
+index ca2b08531c86..91c2c6b494d1 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtvirtualkeyboard.nix
+@@ -8,6 +8,9 @@
+ 
+ qtModule {
+   pname = "qtvirtualkeyboard";
++  nativeBuildInputs = [
++    qtdeclarative # qmlcachegen
++  ];
+   propagatedBuildInputs = [
+     qtbase
+     qtdeclarative

@@ -1,42 +1,61 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.syrupy: 6.1.1 -> 7.0.4
-Date: Sat, 12 Dec 2026 02:15:32 +0000
-Message-ID: <601133.patch.58c2419b462c@nixpkgs.nixlore.dev>
-In-Reply-To: <601133@nixpkgs.nixlore.dev>
-References: <601133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm-fido: fix typo of ldflags
+Date: Sat, 12 Dec 2026 02:16:51 +0000
+Message-ID: <601134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601133/commits/58c2419b462c9428c459616b636fad22a4d0add9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601134
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/syrupy-project/syrupy/compare/v6.1.1...v7.0.4
+The attribute was typoed as `ldFlags`, meaning it had no effect. While I'm here, drop `-w` as it's implied by `-s`.
 
-Changelog: https://github.com/syrupy-project/syrupy/blob/v7.0.4/CHANGELOG.md
+Before:
+```
+[gt@Legion5:~/src/nixpkgs]$ du -h result/bin/tpm-fido
+4.6M	result/bin/tpm-fido
+```
+After:
+```
+[gt@Legion5:~/src/nixpkgs]$ du -h result/bin/tpm-fido
+4.3M	result/bin/tpm-fido
+```
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- pkgs/development/python-modules/syrupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
-index d9ff97878d31..5238973d9854 100644
---- a/pkgs/development/python-modules/syrupy/default.nix
-+++ b/pkgs/development/python-modules/syrupy/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "syrupy";
--  version = "6.1.1";
-+  version = "7.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "syrupy-project";
-     repo = "syrupy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+WuG0UDxbAIVci+/IfRqvKr4YM3ewzvEAtk6PEiBcpw=";
-+    hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
-   };
- 
-   build-system = [ hatchling ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/601134
+base-commit: 7579d8c8c8cd57248b9d2340cd9761dc8d95a79e

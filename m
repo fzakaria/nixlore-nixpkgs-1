@@ -1,15 +1,29 @@
-From: "gocza" <gocza@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ddclient: race condition (in systemd?)
-Date: Sun, 08 Nov 2026 20:23:13 +0000
-Message-ID: <350408.c6726645431@nixpkgs.nixlore.dev>
-In-Reply-To: <350408@nixpkgs.nixlore.dev>
-References: <350408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.13.6 -> 0.13.7
+Date: Sat, 12 Dec 2026 01:59:04 +0000
+Message-ID: <600904.rc4896170563@nixpkgs.nixlore.dev>
+In-Reply-To: <600904.patch.6f17e97b3d4b@nixpkgs.nixlore.dev>
+References: <600904@nixpkgs.nixlore.dev> <600904.patch.6f17e97b3d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350408#issuecomment-6726645431
-X-GitHub-Login: gocza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600904#discussion_r4896170563
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd argue that likely is the proper fix though? Since the service has [`DynamicUser`](https://www.mankier.com/5/systemd.exec#User/Group_Identity-DynamicUser), the ddclient user isn't an 'real' user but only exists in systemd (see the linked man page). When its NSS resolver isn't loaded yet, it will seem like the user doesn't exist, even when the service looks up its own name.
+> diff --git a/pkgs/by-name/en/entire/package.nix b/pkgs/by-name/en/entire/package.nix
+> @@ -2,27 +2,45 @@
+> [...]
+>    stdenv,
+>    writableTmpDirAsHomeHook,
+>    nix-update-script,
+>  }:
+>  
+> -buildGo127Module (finalAttrs: {
+> +let
+> +  # Entire requires Go 1.27.5 or newer.
+
+don't do this, we got https://github.com/NixOS/nixpkgs/pull/599489 already
+
+let's just target this to staging instead

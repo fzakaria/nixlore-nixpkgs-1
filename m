@@ -1,19 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cc-switch-cli: 5.11.3 -> 5.11.4 and fix darwin tests
-Date: Sat, 12 Dec 2026 11:29:17 +0000
-Message-ID: <598884.r6312612200@nixpkgs.nixlore.dev>
-In-Reply-To: <598884@nixpkgs.nixlore.dev>
-References: <598884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylxd: 2.4.0 -> 2.4.3
+Date: Sat, 12 Dec 2026 11:29:29 +0000
+Message-ID: <597509.merged.1797074969@nixpkgs.nixlore.dev>
+In-Reply-To: <597509@nixpkgs.nixlore.dev>
+References: <597509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/598884#pullrequestreview-6312612200
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/597509
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Merged into master as 8323ff4ee0521fbb1728d2043ae44d108c60db48.

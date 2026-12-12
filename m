@@ -1,16 +1,16 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] libtpms: enable strictDeps, structuredAttrs, modernize (#598015)
-Date: Sat, 12 Dec 2026 15:19:16 +0000
-Message-ID: <601400.patch.73731e858b93@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] swtpm: enable strictDeps, enable structuredAttrs (#597998)
+Date: Sat, 12 Dec 2026 15:19:17 +0000
+Message-ID: <601400.patch.c24e513fff4a@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/73731e858b93be0196f19752c08829f3ae0e55d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/c24e513fff4a33376bb535e9433b6e07fce9ea22
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261212151916.bvaP3DEDy1zrdVPy5Fw_ARxvjFhdjv76MYixR2EIWoM@z>
+Message-ID: <20261212151917.heyEQfDumlGkClRVM6UaZl-bxx6HeqeF9rBkRTAruUY@z>
 
-[nixlore: commit 73731e858b93be0196f19752c08829f3ae0e55d7 is a merge and has no patch of its own.]
+[nixlore: commit c24e513fff4a33376bb535e9433b6e07fce9ea22 is a merge and has no patch of its own.]

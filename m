@@ -1,60 +1,92 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doublecmd: 1.2.11 -> 1.2.12
-Date: Tue, 03 Nov 2026 05:11:36 +0000
-Message-ID: <581796.c6596006429@nixpkgs.nixlore.dev>
-In-Reply-To: <581796@nixpkgs.nixlore.dev>
-References: <581796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjdk8: build from source
+Date: Sat, 12 Dec 2026 14:56:32 +0000
+Message-ID: <601386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/581796#issuecomment-6596006429
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601386
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261103051136.IKgK80syAEsIIEfd5XTcXp6zJuwG0Nen2ttjl3bQJIU@z>
+Message-ID: <20261212145632.ITuadrHPQTX6tT7ahSf2ZxVRVb0EDBF3dx2--D8wovE@z>
 
-## :white_check_mark: `nixpkgs-review` result
+Bootstraps OpenJDK 8. Based on the [Guix bootstrap of the JDK](https://codeberg.org/guix/guix/src/commit/fccd7554669ed49178948c75b9e5bbdc8d7265ad/gnu/packages/java-bootstrap.scm). There are many reasons as to why this could be needed. Refer to #314873.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`c964f36`](https://github.com/Defelo/nixpkgs-review-gha/commit/c964f36d2d5ccbcfdd64a50066f8f8db2ee54f2c))
+Many things must be checked. I will edit this comment on every update. Reviews are appreciated.
 
-Command: `nixpkgs-review pr 581796`
-Commit: [`201aac88310f1a3144f0d87060bb75c43fce7493`](https://github.com/NixOS/nixpkgs/commit/201aac88310f1a3144f0d87060bb75c43fce7493) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/201aac88310f1a3144f0d87060bb75c43fce7493..pull/581796/head))
-Merge: [`4e3dbcb88b3abbd47a50b7aa445398b1abf1d402`](https://github.com/NixOS/nixpkgs/commit/4e3dbcb88b3abbd47a50b7aa445398b1abf1d402)
+## Current state
 
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/41582097747/attempts/1
+On `x86_64-linux`:
 
-Download packages from cache:
+- Jikes builds and runs
+- Classpath builds
+- Icedtea builds
+- JDK8 builds and runs
+  ```sh
+  ./result/bin/javac -version
+  javac 1.8.0_514
+  ```
+## Question marks
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/lq3ad4c6mgi69njky60v0q53b22mri7i-doublecmd-1.2.10
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/mi7zc407g2vmfcnsc721433i5pfa0kwj-doublecmd-1.2.10
-```
+If you have time, I require your advice and help on these points:
+
+- [ ] Eclipse mirror: `https://archive.eclipse.org/` might need an entry in `mirrors.nix`
+- [ ] Multi-stage: I have set up multiple scopes using `lib.makeScope`, but they're not very useful ATM. I have no idea on how to organize it.
+- [ ] File organization: does it make sense?
+- [ ] Deprecated software/sources: Multiple software packages used during this bootstrap are EOL, require patches, or compilation with `-Werror`. I have no solution. This is also what's done in Guix.
+- [ ] Package names: I named the packages after their respective software. Should they have a `-bootstrap` suffix?
+- [ ] The stupid hack at line 55 of `icedtea-7.nix`
+- [ ] Maintainers: Wrote `maintainers = [];` in pretty much every package
+- [ ] Licenses: double-checking doesn't hurt
+- [ ] Platforms: all builds on `x86_64-linux`, but we need the `meta.platforms` entries to make sense.
+- [ ] Commits: how should they be separated? One big commit?
+- [ ] Should this be marked as a major package update to be included in the NixOS release notes?
+
+## Links
+
+- The [Bootstrappable article](https://www.bootstrappable.org/projects/java.html) on the JDK
+- The [Guix JDK bootstrap](https://codeberg.org/guix/guix/src/commit/fccd7554669ed49178948c75b9e5bbdc8d7265ad/gnu/packages/java-bootstrap.scm)
+- #313216
+- Closes #314873
+- Closes #353512
+
+CC @bendlas who started a [similar bootstrap](https://github.com/bendlas/nixpkgs/blob/main/pkgs/development/compilers/openjdk/bootstrap-libre/default.nix) in 2024 If I'm not mistaken.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- doublecmd
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- doublecmd
+GitHub: https://github.com/NixOS/nixpkgs/pull/601386
+base-commit: df5bb79a425354ade4e9d07d943d96152ee7a460

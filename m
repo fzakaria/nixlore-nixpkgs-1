@@ -1,45 +1,43 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] theme-sh: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 12:26:39 +0000
-Message-ID: <601313.patch.59a868354d19@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] todo-txt-cli: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 12:26:40 +0000
+Message-ID: <601313.patch.a3cf93e91c9f@nixpkgs.nixlore.dev>
 In-Reply-To: <601313@nixpkgs.nixlore.dev>
 References: <601313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601313/commits/59a868354d19b4d771b10676945541011bc80488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601313/commits/a3cf93e91c9f51d016920af0a8d0f998cd10a198
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/theme-sh/package.nix | 7 +++++++
+ pkgs/by-name/to/todo-txt-cli/package.nix | 7 +++++++
  1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/th/theme-sh/package.nix b/pkgs/by-name/th/theme-sh/package.nix
-index d8257661af23..914ac261a68a 100644
---- a/pkgs/by-name/th/theme-sh/package.nix
-+++ b/pkgs/by-name/th/theme-sh/package.nix
+diff --git a/pkgs/by-name/to/todo-txt-cli/package.nix b/pkgs/by-name/to/todo-txt-cli/package.nix
+index 6f97d015d235..7858fe7e06b4 100644
+--- a/pkgs/by-name/to/todo-txt-cli/package.nix
++++ b/pkgs/by-name/to/todo-txt-cli/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
-   fetchFromGitHub,
+   fetchurl,
 +  bashNonInteractive,
-   makeWrapper,
-   coreutils,
-   gawk,
-@@ -18,8 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-zDw8WGBzO4/HRCgN7yoUxT49ibTz+QkRa5WpBQbl1nI=";
+ }:
+ let
+   version = "2.13.0";
+@@ -15,6 +16,12 @@ stdenv.mkDerivation {
+     sha256 = "sha256-07klQ0ApqsISITwQP7ZXOk+WDHTdRno++sm9mv6J0V8=";
    };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  # Shebang of theme.sh
++  # Shebang of bin/todo.sh
 +  buildInputs = [ bashNonInteractive ];
 +
-   dontBuild = true;
- 
    installPhase = ''
+     install -vd $out/bin
+     install -vm 755 todo.sh $out/bin

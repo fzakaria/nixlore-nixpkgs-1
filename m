@@ -1,12 +1,12 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.httpcore2: 2.16.2 -> 2.18.1
-Date: Sat, 12 Dec 2026 15:19:29 +0000
-Message-ID: <601400.patch.203a23ce6a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.httpx2: 2.16.2 -> 2.18.1
+Date: Sat, 12 Dec 2026 15:19:30 +0000
+Message-ID: <601400.patch.07c0a734b7f7@nixpkgs.nixlore.dev>
 In-Reply-To: <601400@nixpkgs.nixlore.dev>
 References: <601400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/203a23ce6a70d79e3c94f0eaaca189397bd1afc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/07c0a734b7f78b6e1e730808fd514c749c777163
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/pydantic/httpx2/compare/v2.16.2...v2.18.1
 
-Changelog: https://github.com/pydantic/httpx2/blob/v2.18.1/src/httpcore2/CHANGELOG.md
+Changelog: https://github.com/pydantic/httpx2/blob/v2.18.1/src/httpx2/CHANGELOG.md
 ---
- pkgs/development/python-modules/httpcore2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/httpx2/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpcore2/default.nix b/pkgs/development/python-modules/httpcore2/default.nix
-index b85187205c16..a332e2e53d3f 100644
---- a/pkgs/development/python-modules/httpcore2/default.nix
-+++ b/pkgs/development/python-modules/httpcore2/default.nix
-@@ -30,14 +30,14 @@
+diff --git a/pkgs/development/python-modules/httpx2/default.nix b/pkgs/development/python-modules/httpx2/default.nix
+index 60cf0cf8ff11..307b951e546e 100644
+--- a/pkgs/development/python-modules/httpx2/default.nix
++++ b/pkgs/development/python-modules/httpx2/default.nix
+@@ -3,7 +3,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   isPyPy,
+   pythonOlder,
+ 
+@@ -44,24 +43,16 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "httpcore2";
+   pname = "httpx2";
 -  version = "2.16.2";
 +  version = "2.18.1";
    pyproject = true;
@@ -39,4 +47,14 @@ index b85187205c16..a332e2e53d3f 100644
 +    hash = "sha256-ydotOA0Sh+Me/9RHhA3xgFWVvwG1+P+h7T8lLf2ggYs=";
    };
  
+-  patches = [
+-    (fetchpatch {
+-      name = "anyio-4.16-compat.patch";
+-      url = "https://github.com/pydantic/httpx2/commit/cabbaca8888c32f33371fc85fb86c46cfb571559.patch";
+-      hash = "sha256-1X66DVHgQB3Ef1iyU2gg95qOR0n0gdTQUbbCWZd6tCU=";
+-    })
+-  ];
+-
    postPatch = ''
+     pushd src/httpx2
+   '';

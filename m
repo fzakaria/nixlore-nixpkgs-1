@@ -1,42 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.distributed: 2026.8.0 -> 2026.11.0
-Date: Sat, 12 Dec 2026 11:24:13 +0000
-Message-ID: <601262.patch.6d26f92c2c60@nixpkgs.nixlore.dev>
-In-Reply-To: <601262@nixpkgs.nixlore.dev>
-References: <601262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraw: add patch for CVE-2026-135167
+Date: Sat, 12 Dec 2026 13:43:34 +0000
+Message-ID: <593437.merged.1797083014@nixpkgs.nixlore.dev>
+In-Reply-To: <593437@nixpkgs.nixlore.dev>
+References: <593437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601262/commits/6d26f92c2c60756e538b407a16b7469401310306
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/593437
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/distributed/compare/2026.8.0...2026.11.0
-
-Changelog: https://github.com/dask/distributed/releases/tag/2026.11.0
----
- pkgs/development/python-modules/distributed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index a464d4e73234..234caeace65c 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "distributed";
--  version = "2026.8.0";
-+  version = "2026.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = "distributed";
-     tag = finalAttrs.version;
--    hash = "sha256-Z7T/ik8GDnFESDl2OuvSGFo+SBcEY7gpVx31CoTTvao=";
-+    hash = "sha256-y05+slIk/U2qUe7OsP1+CosiH6+u47ICCZZ4bSh5/l4=";
-   };
- 
-   build-system = [
+Merged into staging as 5f729ff253ca133eed844163aa33cd7dbdc6f7eb.

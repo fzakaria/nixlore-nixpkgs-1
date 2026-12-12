@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove .envrc
-Date: Sat, 03 Oct 2026 07:23:06 +0000
-Message-ID: <325793.c5966731141@nixpkgs.nixlore.dev>
-In-Reply-To: <325793@nixpkgs.nixlore.dev>
-References: <325793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: 8.1.20 -> 8.1.23
+Date: Sat, 12 Dec 2026 06:50:19 +0000
+Message-ID: <601175.r6311495531@nixpkgs.nixlore.dev>
+In-Reply-To: <601175@nixpkgs.nixlore.dev>
+References: <601175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-5966731141
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601175#pullrequestreview-6311495531
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/documentation-needs-to-be-created-towards-agents/80179/59
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>

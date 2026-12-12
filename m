@@ -1,27 +1,27 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] cuyo: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:13:38 +0000
-Message-ID: <601254.patch.871906e5bfa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] kobodeluxe: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:13:39 +0000
+Message-ID: <601254.patch.c63af15dcf83@nixpkgs.nixlore.dev>
 In-Reply-To: <601254@nixpkgs.nixlore.dev>
 References: <601254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601254/commits/871906e5bfa349ea61ec83b510c0147860ea80c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601254/commits/c63af15dcf83ed88d05863734451caf4580a7071
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cu/cuyo/package.nix | 5 +++++
+ pkgs/by-name/ko/kobodeluxe/package.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/cu/cuyo/package.nix b/pkgs/by-name/cu/cuyo/package.nix
-index 1f816b9fa00c..1f5166fbafb4 100644
---- a/pkgs/by-name/cu/cuyo/package.nix
-+++ b/pkgs/by-name/cu/cuyo/package.nix
-@@ -16,12 +16,17 @@ stdenv.mkDerivation {
-     sha256 = "17yqv924x7yvwix7yz9jdhgyar8lzdhqvmpvv0any8rdkajhj23c";
+diff --git a/pkgs/by-name/ko/kobodeluxe/package.nix b/pkgs/by-name/ko/kobodeluxe/package.nix
+index 6be5b8b85cba..1ecc2a515d28 100644
+--- a/pkgs/by-name/ko/kobodeluxe/package.nix
++++ b/pkgs/by-name/ko/kobodeluxe/package.nix
+@@ -16,6 +16,9 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "0f7b910a399d985437564af8c5d81d6dcf22b96b26b01488d72baa6a6fdb5c2c";
    };
  
 +  strictDeps = true;
@@ -29,12 +29,13 @@ index 1f816b9fa00c..1f5166fbafb4 100644
 +
    buildInputs = [
      SDL
-     SDL_mixer
-     zlib
+     SDL_image
+@@ -23,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libGL
    ];
  
 +  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
 +
-   meta = {
-     homepage = "http://karimmi.de/cuyo";
-     description = "Stacking blocks game, with different rules for each level";
+   prePatch = ''
+     sed -e 's/char \*tok/const char \*tok/' -i graphics/window.cpp
+   '';

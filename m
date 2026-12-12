@@ -1,68 +1,55 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "M4jor-Tom" <M4jor-Tom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] apache-airflow: 3.3.2 -> 3.4.1; clean up, fixes and refactor
-Date: Sat, 12 Dec 2026 09:23:38 +0000
-Message-ID: <585749.c7649088723@nixpkgs.nixlore.dev>
-In-Reply-To: <585749@nixpkgs.nixlore.dev>
-References: <585749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pi-coding-agent: 1.9.0 -> 1.10.0
+Date: Sat, 12 Dec 2026 09:23:43 +0000
+Message-ID: <601213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/585749#issuecomment-7649088723
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601213
+X-GitHub-Login: M4jor-Tom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update from pi 1.9.0 to pi 1.10.0, adding gpt-6.3-astra to the model catalogs
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`272fbe1`](https://github.com/Defelo/nixpkgs-review-gha/commit/272fbe1ae308c5076fed59d02e08627e9e6fd39f))
+Changelog: https://github.com/earendil-works/pi/releases/tag/v1.10.0
 
-Command: `nixpkgs-review pr 585749 --tests`
-Commit: [`e756dd22df3f468a17a382611a0cee4b3154453f`](https://github.com/NixOS/nixpkgs/commit/e756dd22df3f468a17a382611a0cee4b3154453f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e756dd22df3f468a17a382611a0cee4b3154453f..pull/585749/head))
-Merge: [`ada5b7c9f8e9a9d7afec613558fb26f959557b71`](https://github.com/NixOS/nixpkgs/commit/ada5b7c9f8e9a9d7afec613558fb26f959557b71)
+Assisted-by: Pi (OpenAI GPT-6.2 Astra)
 
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/48955875612/attempts/1
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- apache-airflow.tests.python-with-packages
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.cadwyn
-- python313Packages.cadwyn-core
-- python314Packages.cadwyn
-- python314Packages.cadwyn-core
-- apache-airflow
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- apache-airflow.tests.python-with-packages
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.cadwyn
-- python313Packages.cadwyn-core
-- python314Packages.cadwyn
-- python314Packages.cadwyn-core
-- apache-airflow
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 test built:
-
-- apache-airflow.tests.python-with-packages
-
-  :white_check_mark: 5 packages built:
-
-- apache-airflow
-- python313Packages.cadwyn
-- python313Packages.cadwyn-core
-- python314Packages.cadwyn
-- python314Packages.cadwyn-core
+GitHub: https://github.com/NixOS/nixpkgs/pull/601213
+base-commit: e353c1182a03116ab466431d643f0b197fb34e94

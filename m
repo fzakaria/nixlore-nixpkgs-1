@@ -1,45 +1,41 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] trino-cli: enable strictDeps and structuredAttrs
-Date: Sat, 12 Dec 2026 11:04:32 +0000
-Message-ID: <601249.patch.24a67ae5f555@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xtensor: enable strictDeps and structuredAttrs
+Date: Sat, 12 Dec 2026 11:04:33 +0000
+Message-ID: <601249.patch.cf1744973882@nixpkgs.nixlore.dev>
 In-Reply-To: <601249@nixpkgs.nixlore.dev>
 References: <601249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601249/commits/24a67ae5f555ced3b6c208c44abd485b1eeaef8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601249/commits/cf17449738825f168052bfcdd7d9544cb883ce6a
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/trino-cli/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/xt/xtensor/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/tr/trino-cli/package.nix b/pkgs/by-name/tr/trino-cli/package.nix
-index 6bf706c5207c..e8824f98e167 100644
---- a/pkgs/by-name/tr/trino-cli/package.nix
-+++ b/pkgs/by-name/tr/trino-cli/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  bashNonInteractive,
-   jre_headless,
-   makeWrapper,
- }:
-@@ -12,8 +13,14 @@ stdenv.mkDerivation rec {
- 
-   jarfilename = "${pname}-${version}-executable.jar";
+diff --git a/pkgs/by-name/xt/xtensor/package.nix b/pkgs/by-name/xt/xtensor/package.nix
+index 4216778aaa38..e2d398ddba63 100644
+--- a/pkgs/by-name/xt/xtensor/package.nix
++++ b/pkgs/by-name/xt/xtensor/package.nix
+@@ -22,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-W8W1PX+A4i3BOCqmX/k7dY+/YPmzw6wu6C+4l7x2LkE=";
+   };
  
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -40,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-+  # Shebang of the shell stub at the start of the executable jar
-+  buildInputs = [ bashNonInteractive ];
-+
-   src = fetchurl {
-     url = "mirror://maven/io/trino/${pname}/${version}/${jarfilename}";
-     sha256 = "sha256-/k6cf7VpzWdnOvoWIpRfYwjh5ZvbglQZNSuAiHZhdXs=";
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+-  nativeCheckInputs = [
++  checkInputs = [
+     doctest
+   ];
+   checkTarget = "xtest";
